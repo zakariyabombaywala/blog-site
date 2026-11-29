@@ -2,7 +2,7 @@
 title: Typography for the web, from first principles
 description: Measure, rhythm and scale — the timeless rules behind text that is a pleasure to read on any screen.
 pubDate: 2026-09-30
-author: leo
+author: zakariya
 tags: [Design, CSS]
 coverHue: 55
 ---

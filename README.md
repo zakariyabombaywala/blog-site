@@ -26,7 +26,7 @@ title: My new post # required, ≤ 120 chars
 description: One-sentence summary # required, ≤ 240 chars — used in cards and SEO
 pubDate: 2026-12-01 # required
 updatedDate: 2026-12-10 # optional
-author: ava # required — an id from src/content/authors.json
+author: zakariya # optional — an id from src/content/authors.json; omit to publish as Quillyst
 tags: [CSS, Performance] # required, at least one
 featured: false # optional — the newest featured post is shown on the home page
 draft: false # optional — drafts show in `pnpm dev` only
@@ -83,6 +83,10 @@ export const meta: PageMeta = {
 - **Skipped automatically:** `404`/`500`, files or folders starting with `_`, and draft posts.
 - **Not in `sitemap.xml`:** the Topics page and every topic page (`/tags/` and `/tags/<topic>/`, still listed in `/sitemap` and `llms.txt`), and paginated blog pages (`/blog/2/` and up, listed nowhere). Their posts are already listed individually.
 - **Endpoints** such as `rss.xml.ts` are listed under "For machines" (in `/sitemap` and `llms.txt`) when they `export const meta = { title, description }`.
+
+## Hire me / Upwork promotion
+
+The Upwork link, pitch, services and process live in `HIRE` in `src/config/site.ts`. They feed the `/hire/` page, the call-to-action after every article and on the homepage (`src/components/hire/HireCTA.astro`), the sidebar card next to the table of contents (`HireCard.astro`), the author card's "Hire me" button, the footer credit and `llms.txt`. Change the text or link there and every placement updates.
 
 ## Search
 

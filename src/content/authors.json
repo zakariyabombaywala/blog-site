@@ -1,14 +1,19 @@
 [
   {
-    "id": "ava",
-    "name": "Ava Thompson",
-    "role": "Frontend Engineer",
-    "bio": "Writes about web performance, CSS architecture and the small details that make interfaces feel fast."
+    "id": "zakariya",
+    "name": "Muhammad Zakariya",
+    "role": "Front-End Tech Lead",
+    "bio": "Builds fast React, Astro and WordPress sites from Figma designs and connects them to CRMs and automations. Writes about the front-end techniques behind real client work.",
+    "links": {
+      "github": "https://github.com/zakariyabombaywala",
+      "upwork": "https://www.upwork.com/freelancers/~01fb216550d992227e"
+    }
   },
   {
-    "id": "leo",
-    "name": "Leo Martinez",
-    "role": "Product Designer",
-    "bio": "Designs systems that scale. Interested in typography, accessibility and design tooling."
+    "id": "quillyst",
+    "name": "Quillyst",
+    "role": "Editorial team",
+    "bio": "The Quillyst desk covers the ideas and trends shaping technology, work and everyday life.",
+    "avatar": "/favicon.svg"
   }
 ]

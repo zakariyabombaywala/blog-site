@@ -2,7 +2,7 @@
 title: A modern CSS layout cheatsheet for 2026
 description: Container queries, subgrid and :has() — the layout features you can finally use everywhere.
 pubDate: 2026-11-02
-author: ava
+author: zakariya
 tags: [CSS]
 coverHue: 190
 ---

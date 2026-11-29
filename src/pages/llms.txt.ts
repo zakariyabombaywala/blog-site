@@ -4,7 +4,7 @@
  * topics are listed without any manual step.
  */
 import type { APIRoute } from 'astro';
-import { SITE } from '@/config/site';
+import { HIRE, SITE } from '@/config/site';
 import { getAuthors } from '@/lib/posts';
 import { getMachineFiles, getRoutesBySection, requireSite, type SiteRoute } from '@/lib/routes';
 
@@ -44,6 +44,7 @@ export const GET: APIRoute = async ({ site }) => {
             .join(', ')}.`
         : `${SITE.name} publishes articles for curious readers.`,
       authorList && `Articles are written by ${authorList}.`,
+      `${SITE.name} is designed and built by ${HIRE.name} (${HIRE.role}), who is available for freelance React, Astro and WordPress work: ${url('/hire/')} or ${HIRE.upworkUrl}.`,
       `The complete text of every article is available as Markdown at ${url('/llms-full.txt')}.`,
     ]
       .filter(Boolean)

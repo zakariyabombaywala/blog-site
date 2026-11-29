@@ -2,7 +2,7 @@
 title: View transitions without a framework
 description: Native page transitions are here. A walkthrough of the API and how Astro makes it a one-liner.
 pubDate: 2026-09-15
-author: ava
+author: zakariya
 tags: [Astro, Animation]
 coverHue: 230
 ---

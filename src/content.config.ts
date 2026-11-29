@@ -15,7 +15,8 @@ const blog = defineCollection({
       description: z.string().max(240),
       pubDate: z.coerce.date(),
       updatedDate: z.coerce.date().optional(),
-      author: reference('authors'),
+      /** Author id from authors.json; omit it to publish as SITE.defaultAuthor (the site itself). */
+      author: reference('authors').optional(),
       tags: z.array(z.string()).min(1),
       featured: z.boolean().default(false),
       /** Drafts render in `pnpm dev` but are excluded from production builds. */
@@ -35,6 +36,15 @@ const authors = defineCollection({
     role: z.string(),
     bio: z.string(),
     avatar: z.string().optional(),
+    /** Profiles shown on the author card. */
+    links: z
+      .object({
+        github: z.url().optional(),
+        linkedin: z.url().optional(),
+        upwork: z.url().optional(),
+        website: z.url().optional(),
+      })
+      .default({}),
   }),
 });
 

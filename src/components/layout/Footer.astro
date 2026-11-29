@@ -2,7 +2,7 @@
 import Container from '@/components/ui/Container.astro';
 import Icon from '@/components/ui/Icon.astro';
 import NewsletterCTA from '@/components/sections/NewsletterCTA.astro';
-import { FOOTER_LINKS, SITE, SOCIAL_LINKS } from '@/config/site';
+import { FOOTER_LINKS, HIRE, SITE, SOCIAL_LINKS } from '@/config/site';
 import Logo from './Logo.astro';
 
 const year = new Date().getFullYear();
@@ -55,11 +55,19 @@ const year = new Date().getFullYear();
         © {year} {SITE.name}. All rights reserved.
       </p>
       <p>
-        Built with{' '}
-        <a href="https://astro.build" class="font-medium text-fg hover:text-accent">
-          Astro
+        Designed and built by{' '}
+        <a href="/hire/" class="font-medium text-fg hover:text-accent">
+          {HIRE.name}
         </a>{' '}
-        & Tailwind CSS
+        · available for hire on{' '}
+        <a
+          href={HIRE.upworkUrl}
+          target="_blank"
+          rel="noopener"
+          class="font-medium text-fg hover:text-accent"
+        >
+          Upwork
+        </a>
       </p>
     </Container>
   </div>

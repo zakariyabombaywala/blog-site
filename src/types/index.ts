@@ -17,6 +17,7 @@ export interface Author {
   bio: string;
   /** Initials-based avatar is rendered when no image is provided. */
   avatar?: string;
+  links: Partial<Record<'github' | 'linkedin' | 'upwork' | 'website', string>>;
 }
 
 /**

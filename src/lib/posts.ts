@@ -4,6 +4,7 @@
  * so filtering (drafts), sorting and shaping live in one place.
  */
 import { getCollection, type CollectionEntry } from 'astro:content';
+import { SITE } from '@/config/site';
 import type { Author, Post, TagSummary } from '@/types';
 import { getReadingTime, slugify } from './utils';
 
@@ -29,9 +30,11 @@ export async function getPostEntries(): Promise<PostEntry[]> {
 /** Shapes a collection entry into the UI-facing `Post` model. */
 export function toPost(entry: PostEntry, authors: Map<string, Author>): Post {
   const { data } = entry;
-  const author = authors.get(data.author.id);
+  // Posts without an `author` are published under the site's own byline.
+  const authorId = data.author?.id ?? SITE.defaultAuthor;
+  const author = authors.get(authorId);
   if (!author) {
-    throw new Error(`Post "${entry.id}" references unknown author "${data.author.id}".`);
+    throw new Error(`Post "${entry.id}" references unknown author "${authorId}".`);
   }
 
   return {

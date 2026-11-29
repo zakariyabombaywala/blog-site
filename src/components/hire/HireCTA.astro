@@ -1,0 +1,68 @@
+---
+/**
+ * Freelance call-to-action shown after every article and on the homepage.
+ * Copy and links come from HIRE in src/config/site.ts.
+ */
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { HIRE, SITE } from '@/config/site';
+
+interface Props {
+  /** Where the CTA sits, so clicks can be told apart in analytics later. */
+  placement: string;
+  class?: string;
+}
+
+const { placement, class: className } = Astro.props;
+const highlights = HIRE.services.slice(0, 4);
+---
+
+<section
+  class:list={[
+    'relative isolate overflow-hidden rounded-3xl border border-line bg-surface p-7 sm:p-10',
+    className,
+  ]}
+  aria-labelledby={`hire-cta-${placement}`}
+  data-hire-cta={placement}
+>
+  <div
+    class="absolute -top-20 -right-20 -z-10 size-64 rounded-full bg-orange-400/20 blur-3xl"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="absolute -bottom-24 -left-10 -z-10 size-64 rounded-full bg-accent/20 blur-3xl"
+    aria-hidden="true"
+  ></div>
+
+  <span class="mb-4 inline-flex items-center gap-2 rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent">
+    <span class="size-2 rounded-full bg-emerald-500"></span> Available for freelance work
+  </span>
+  <h2
+    id={`hire-cta-${placement}`}
+    class="text-2xl font-semibold tracking-tight text-balance sm:text-3xl"
+  >
+    {HIRE.pitch}
+  </h2>
+  <p class="mt-3 max-w-2xl text-pretty text-muted">
+    {SITE.name} is designed and built by <strong class="font-semibold text-fg">{HIRE.name}</strong>,
+    a {HIRE.role}. {HIRE.summary}
+  </p>
+
+  <ul class="mt-6 flex flex-wrap gap-2">
+    {highlights.map((service) => (
+      <li class="inline-flex items-center gap-1.5 rounded-full border border-line bg-bg/60 px-3 py-1.5 text-sm">
+        <Icon name={service.icon} size={15} class="text-accent" />
+        {service.title}
+      </li>
+    ))}
+  </ul>
+
+  <div class="mt-7 flex flex-wrap gap-3">
+    <Button href={HIRE.upworkUrl} target="_blank" rel="noopener" size="lg">
+      Hire me on Upwork <Icon name="arrow-up-right" size={18} />
+    </Button>
+    <Button href="/hire/" variant="secondary" size="lg">
+      See services
+    </Button>
+  </div>
+</section>

@@ -1,7 +1,7 @@
 ---
 /**
  * Article layout: progress bar, header, cover, prose body with sticky TOC,
- * author card and related posts. The article body is passed via the default slot.
+ * author card, hire call-to-action and related posts. The article body is passed via the default slot.
  */
 import BaseLayout from './BaseLayout.astro';
 import Container from '@/components/ui/Container.astro';
@@ -16,6 +16,8 @@ import TableOfContents from '@/components/blog/TableOfContents.astro';
 import ReadingProgress from '@/components/blog/ReadingProgress.astro';
 import ShareLinks from '@/components/blog/ShareLinks.astro';
 import PostCover from '@/components/blog/PostCover.astro';
+import HireCTA from '@/components/hire/HireCTA.astro';
+import HireCard from '@/components/hire/HireCard.astro';
 import { SITE } from '@/config/site';
 import { formatDate, slugify } from '@/lib/utils';
 import type { Heading, Post } from '@/types';
@@ -133,12 +135,14 @@ const url = new URL(Astro.url.pathname, Astro.site);
             <ShareLinks title={post.title} url={url} />
           </div>
           {author && <AuthorCard author={author} />}
+          <HireCTA placement="article" />
         </footer>
       </div>
 
       <aside class="hidden lg:block" data-pagefind-ignore>
-        <div class="sticky top-28">
+        <div class="sticky top-28 space-y-8">
           <TableOfContents headings={headings} />
+          <HireCard />
         </div>
       </aside>
     </Container>

@@ -2,7 +2,7 @@
 title: Accessible color palettes with OKLCH
 description: Perceptually uniform color makes contrast predictable. Here is how to build a palette that passes WCAG by design.
 pubDate: 2026-10-24
-author: leo
+author: zakariya
 tags: [Design Systems, Accessibility]
 coverHue: 145
 ---

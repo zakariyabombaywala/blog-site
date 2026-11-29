@@ -1,21 +1,59 @@
 ---
 import Avatar from '@/components/ui/Avatar.astro';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import type { IconName } from '@/components/ui/icons';
+import { HIRE } from '@/config/site';
 import type { Author } from '@/types';
 
 interface Props {
   author: Author;
+  /** Label above the name; the about page shows the card without it. */
+  eyebrow?: string | false;
 }
 
-const { author } = Astro.props;
+const { author, eyebrow = 'Written by' } = Astro.props;
+
+const LINK_META: Record<keyof Author['links'], { label: string; icon: IconName }> = {
+  upwork: { label: 'Upwork', icon: 'briefcase' },
+  github: { label: 'GitHub', icon: 'github' },
+  linkedin: { label: 'LinkedIn', icon: 'linkedin' },
+  website: { label: 'Website', icon: 'link' },
+};
+const links = (Object.keys(LINK_META) as (keyof Author['links'])[])
+  .filter((key) => author.links[key])
+  .map((key) => ({ ...LINK_META[key], href: author.links[key]! }));
+const hireable = author.id === HIRE.authorId;
 ---
 
-<aside class="flex flex-col gap-5 rounded-2xl border border-line bg-surface p-6 sm:flex-row sm:items-center">
+<aside class="flex flex-col gap-5 rounded-2xl border border-line bg-surface p-6 sm:flex-row sm:items-start">
   <Avatar name={author.name} src={author.avatar} size="lg" />
-  <div>
-    <p class="text-xs font-semibold tracking-wider text-muted uppercase">Written by</p>
+  <div class="min-w-0 flex-1">
+    {eyebrow && <p class="text-xs font-semibold tracking-wider text-muted uppercase">{eyebrow}</p>}
     <p class="mt-1 text-lg font-semibold">
       {author.name} <span class="text-sm font-normal text-muted">· {author.role}</span>
     </p>
     <p class="mt-2 text-sm leading-relaxed text-muted">{author.bio}</p>
+
+    {(links.length > 0 || hireable) && (
+      <div class="mt-4 flex flex-wrap items-center gap-2">
+        {hireable && (
+          <Button href="/hire/" size="sm">
+            Hire me <Icon name="arrow-right" size={15} />
+          </Button>
+        )}
+        {links.map((link) => (
+          <a
+            href={link.href}
+            target="_blank"
+            rel="me noopener"
+            class="inline-flex h-9 items-center gap-1.5 rounded-full border border-line px-3.5 text-sm text-muted transition-colors hover:border-fg/30 hover:text-fg"
+          >
+            <Icon name={link.icon} size={15} />
+            {link.label}
+          </a>
+        ))}
+      </div>
+    )}
   </div>
 </aside>

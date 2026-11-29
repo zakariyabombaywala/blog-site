@@ -5,7 +5,7 @@ import SectionHeader from '@/components/ui/SectionHeader.astro';
 import AuthorCard from '@/components/blog/AuthorCard.astro';
 import { getAuthors } from '@/lib/posts';
 import type { PageMeta } from '@/lib/routes';
-import { SITE } from '@/config/site';
+import { HIRE, SITE } from '@/config/site';
 
 /** Used for this page's <title> and for /sitemap, /sitemap.xml and /llms.txt. */
 export const meta: PageMeta = {
@@ -29,14 +29,18 @@ const authors = await getAuthors();
         Every article aims to leave you with something useful: a clearer picture, a practical next
         step, or a better question to ask.
       </p>
+      <p>
+        {SITE.name} is designed and built by {HIRE.name}, a {HIRE.role} who writes the technical
+        articles here. Want a site like this one? <a href="/hire/">See what I can build for you</a>.
+      </p>
     </div>
   </Section>
 
   <Section size="prose" spacing="sm">
-    <SectionHeader title="The authors" eyebrow="Team" />
+    <SectionHeader title="Who writes here" eyebrow="Authors" />
     <div class="space-y-4">
       {authors.map((author) => (
-        <AuthorCard author={author} />
+        <AuthorCard author={author} eyebrow={false} />
       ))}
     </div>
   </Section>

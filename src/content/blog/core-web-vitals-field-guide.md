@@ -2,7 +2,7 @@
 title: A field guide to Core Web Vitals
 description: 'Measure what matters: practical fixes for LCP, INP and CLS that move the numbers in real user data.'
 pubDate: 2026-10-12
-author: ava
+author: zakariya
 tags: [Performance]
 coverHue: 330
 ---

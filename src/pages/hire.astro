@@ -1,0 +1,118 @@
+---
+import PageLayout from '@/layouts/PageLayout.astro';
+import Section from '@/components/ui/Section.astro';
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import PostGrid from '@/components/blog/PostGrid.astro';
+import HireCTA from '@/components/hire/HireCTA.astro';
+import { HIRE, SITE } from '@/config/site';
+import { getAllPosts } from '@/lib/posts';
+import type { PageMeta } from '@/lib/routes';
+
+/** Used for this page's <title> and for /sitemap, /sitemap.xml and /llms.txt. */
+export const meta: PageMeta = {
+  title: `Hire ${HIRE.name}`,
+  description: `Freelance React, Astro and WordPress development and automation from the developer who built ${SITE.name}.`,
+  order: 40,
+};
+
+const articles = (await getAllPosts()).filter((post) => post.author.id === HIRE.authorId);
+---
+
+<PageLayout title={meta.title} eyebrow="Work with me" description={meta.description}>
+  <div slot="header" class="mt-8 flex flex-wrap gap-3">
+    <Button href={HIRE.upworkUrl} target="_blank" rel="noopener" size="lg">
+      Hire me on Upwork <Icon name="arrow-up-right" size={18} />
+    </Button>
+    <Button href="#services" variant="secondary" size="lg">
+      See services
+    </Button>
+  </div>
+
+  <Section size="prose" spacing="sm">
+    <div class="prose-blog">
+      <p>
+        I'm {HIRE.name}, a {HIRE.role}. {HIRE.summary}
+      </p>
+      <p>
+        You are looking at my work right now: {SITE.name} is an Astro and Tailwind CSS site I
+        designed and built, with generated social images, full-text search, RSS and automatic
+        sitemaps. My Upwork portfolio has more live client sites, including WordPress-to-Astro
+        migrations.
+      </p>
+    </div>
+  </Section>
+
+  <Section id="services" class="scroll-mt-20">
+    <SectionHeader eyebrow="Services" title="What I can build for you" />
+    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {HIRE.services.map((service) => (
+        <li class="rounded-2xl border border-line bg-surface p-6">
+          <span class="grid size-10 place-items-center rounded-xl bg-accent-soft text-accent">
+            <Icon name={service.icon} size={20} />
+          </span>
+          <h3 class="mt-4 font-semibold">{service.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">{service.description}</p>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section spacing="sm">
+    <div class="grid gap-10 lg:grid-cols-2">
+      <div>
+        <SectionHeader eyebrow="Why me" title="Why clients hire me" />
+        <ul class="space-y-3">
+          {HIRE.reasons.map((reason) => (
+            <li class="flex gap-3 text-muted">
+              <Icon name="check" size={20} class="mt-0.5 shrink-0 text-emerald-500" />
+              {reason}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <SectionHeader eyebrow="Process" title="How I work" />
+        <ol class="space-y-4">
+          {HIRE.process.map((step, index) => (
+            <li class="flex gap-4">
+              <span class="grid size-8 shrink-0 place-items-center rounded-full border border-line text-sm font-semibold">
+                {index + 1}
+              </span>
+              <div>
+                <p class="font-semibold">{step.title}</p>
+                <p class="text-sm text-muted">{step.description}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </Section>
+
+  <Section spacing="sm">
+    <SectionHeader eyebrow="Stack" title="Tools I use" />
+    <ul class="flex flex-wrap gap-2">
+      {HIRE.stack.map((tool) => (
+        <li class="rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm">{tool}</li>
+      ))}
+    </ul>
+  </Section>
+
+  {articles.length > 0 && (
+    <Section>
+      <SectionHeader
+        eyebrow="Writing"
+        title="Articles I've written"
+        description="Front-end techniques I use in client projects."
+        action={{ label: 'View all posts', href: '/blog/' }}
+      />
+      <PostGrid posts={articles.slice(0, 3)} />
+    </Section>
+  )}
+
+  <Section spacing="sm">
+    <HireCTA placement="hire-page" />
+  </Section>
+</PageLayout>

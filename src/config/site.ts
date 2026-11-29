@@ -2,6 +2,7 @@
  * Single source of truth for site-wide metadata, navigation and social links.
  * Components read from here instead of hard-coding strings.
  */
+import type { IconName } from '@/components/ui/icons';
 import type { NavItem, SocialLink } from '@/types';
 
 export const SITE = {
@@ -10,6 +11,8 @@ export const SITE = {
   description:
     'Clear, well-researched articles on the ideas and trends shaping technology, work and everyday life.',
   author: 'Quillyst',
+  /** Author id (src/content/authors.json) used when a post's frontmatter has no `author`. */
+  defaultAuthor: 'quillyst',
   /** Homepage headline; `accent` renders in the italic display font. Also on the default social image. */
   headline: { text: 'Ideas, guides & stories', accent: 'worth your time.' },
   locale: 'en-US',
@@ -54,12 +57,106 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'Blog', href: '/blog/' },
   { label: 'Topics', href: '/tags/' },
   { label: 'About', href: '/about/' },
+  { label: 'Hire me', href: '/hire/' },
 ];
 
+/**
+ * Freelance promotion. The /hire/ page, the article call-to-action, the sidebar card and the
+ * author card all read from here, so the Upwork link and pitch live in one place.
+ */
+export const HIRE = {
+  /** Author (src/content/authors.json) who is available for hire. */
+  authorId: 'zakariya',
+  name: 'Muhammad Zakariya',
+  role: 'Front-End Tech Lead',
+  upworkUrl: 'https://www.upwork.com/freelancers/~01fb216550d992227e',
+  pitch: 'Need a fast website like this one?',
+  summary:
+    'I build React, Astro and WordPress sites from your Figma designs, then connect them to your CRM and tools so leads and data flow automatically.',
+  services: [
+    {
+      icon: 'layout',
+      title: 'Figma to website',
+      description:
+        'Pixel-accurate, fully responsive builds in clean code that is easy to maintain.',
+    },
+    {
+      icon: 'zap',
+      title: 'Astro websites',
+      description:
+        'Very fast sites with strong Core Web Vitals, including WordPress-to-Astro migrations.',
+    },
+    {
+      icon: 'code',
+      title: 'React front-ends',
+      description: 'Component-based interfaces and interactive web apps.',
+    },
+    {
+      icon: 'globe',
+      title: 'Custom WordPress',
+      description:
+        'Custom and child themes, plugin work in PHP and JS, plus Elementor, Kadence, Bricks and Avada builds.',
+    },
+    {
+      icon: 'plug',
+      title: 'Automation and integrations',
+      description:
+        'GoHighLevel funnels and CRM, Zapier, APIs and webhooks so repetitive tasks run on their own.',
+    },
+    {
+      icon: 'sparkles',
+      title: 'Speed and SEO fixes',
+      description:
+        'Faster load times, technical SEO, schema markup and conversion-focused landing pages.',
+    },
+  ],
+  reasons: [
+    'Your site matches your design in Chrome, Safari and Firefox, on desktop, tablet and phone.',
+    'Speed and Core Web Vitals are planned from day one, not patched in later.',
+    'One developer end to end: website, backend and automations built to work together.',
+    'Clean code and editable sections, so your team can update content without a developer.',
+    'Regular progress updates, honest timelines and no surprises.',
+  ],
+  process: [
+    {
+      title: 'Review',
+      description: 'I go through your design, site or brief and ask the right questions.',
+    },
+    {
+      title: 'Plan',
+      description: 'You get a clear plan, timeline and a fixed quote or hourly estimate.',
+    },
+    {
+      title: 'Build',
+      description: 'I build in stages and share previews you can check along the way.',
+    },
+    {
+      title: 'Launch',
+      description: 'I test on real devices and browsers, then hand over with a walkthrough.',
+    },
+  ],
+  stack: [
+    'React',
+    'Astro',
+    'JavaScript',
+    'Tailwind CSS',
+    'SCSS',
+    'WordPress',
+    'PHP',
+    'MySQL',
+    'Figma',
+    'GoHighLevel',
+    'Zapier',
+    'REST APIs',
+  ],
+} as const satisfies {
+  services: readonly { icon: IconName; title: string; description: string }[];
+  [key: string]: unknown;
+};
+
 export const SOCIAL_LINKS: SocialLink[] = [
-  { label: 'GitHub', href: 'https://github.com', icon: 'github' },
-  { label: 'X', href: 'https://x.com', icon: 'x' },
-  { label: 'LinkedIn', href: 'https://linkedin.com', icon: 'linkedin' },
+  { label: 'Upwork', href: HIRE.upworkUrl, icon: 'briefcase' },
+  { label: 'GitHub', href: 'https://github.com/zakariyabombaywala', icon: 'github' },
   { label: 'RSS feed', href: '/rss.xml', icon: 'rss' },
 ];
 
@@ -70,6 +167,7 @@ export const FOOTER_LINKS: { title: string; links: NavItem[] }[] = [
       { label: 'All posts', href: '/blog/' },
       { label: 'Topics', href: '/tags/' },
       { label: 'About', href: '/about/' },
+      { label: 'Hire me', href: '/hire/' },
     ],
   },
   {

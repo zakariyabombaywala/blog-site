@@ -6,6 +6,7 @@ import Section from '@/components/ui/Section.astro';
 import SectionHeader from '@/components/ui/SectionHeader.astro';
 import FeaturedPost from '@/components/blog/FeaturedPost.astro';
 import PostGrid from '@/components/blog/PostGrid.astro';
+import HireCTA from '@/components/hire/HireCTA.astro';
 import { getAllPosts, getAllTags, getAuthors, getFeaturedPost } from '@/lib/posts';
 import type { PageMeta } from '@/lib/routes';
 
@@ -52,5 +53,9 @@ const latest = posts.filter((post) => post.slug !== featured?.slug).slice(0, 6);
       action={{ label: 'All topics', href: '/tags/' }}
     />
     <TopicGrid topics={topics} />
+  </Section>
+
+  <Section spacing="sm">
+    <HireCTA placement="home" />
   </Section>
 </BaseLayout>
