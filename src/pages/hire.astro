@@ -31,6 +31,13 @@ const articles = (await getAllPosts()).filter((post) => post.author.id === HIRE.
   </div>
 
   <Section size="prose" spacing="sm">
+    <img
+      src={HIRE.photo}
+      alt={HIRE.name}
+      width="256"
+      height="256"
+      class="mb-8 size-28 rounded-full object-cover ring-4 ring-accent/30"
+    />
     <div class="prose-blog">
       <p>
         I'm {HIRE.name}, a {HIRE.role}. {HIRE.summary}

@@ -3,9 +3,11 @@
     "id": "zakariya",
     "name": "Muhammad Zakariya",
     "role": "Front-End Tech Lead",
+    "avatar": "/authors/zakariya.webp",
     "bio": "Builds fast React, Astro and WordPress sites from Figma designs and connects them to CRMs and automations. Writes about the front-end techniques behind real client work.",
     "links": {
       "github": "https://github.com/zakariyabombaywala",
+      "linkedin": "https://www.linkedin.com/in/zakariya-bombaywala/",
       "upwork": "https://www.upwork.com/freelancers/~01fb216550d992227e"
     }
   },

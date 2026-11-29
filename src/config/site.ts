@@ -69,6 +69,7 @@ export const HIRE = {
   authorId: 'zakariya',
   name: 'Muhammad Zakariya',
   role: 'Front-End Tech Lead',
+  photo: '/authors/zakariya.webp',
   upworkUrl: 'https://www.upwork.com/freelancers/~01fb216550d992227e',
   pitch: 'Need a fast website like this one?',
   summary:
@@ -156,6 +157,7 @@ export const HIRE = {
 
 export const SOCIAL_LINKS: SocialLink[] = [
   { label: 'Upwork', href: HIRE.upworkUrl, icon: 'briefcase' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/zakariya-bombaywala/', icon: 'linkedin' },
   { label: 'GitHub', href: 'https://github.com/zakariyabombaywala', icon: 'github' },
   { label: 'RSS feed', href: '/rss.xml', icon: 'rss' },
 ];
