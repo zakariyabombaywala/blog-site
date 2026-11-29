@@ -5,11 +5,13 @@
 import type { NavItem, SocialLink } from '@/types';
 
 export const SITE = {
-  name: 'Inkwell',
-  title: 'Inkwell — Notes on code, design & the craft of building',
+  name: 'Quillyst',
+  title: 'Quillyst — Ideas, guides & stories worth your time',
   description:
-    'A modern blog about web development, design systems, and building thoughtful software.',
-  author: 'Inkwell Team',
+    'Clear, well-researched articles on the ideas and trends shaping technology, work and everyday life.',
+  author: 'Quillyst',
+  /** Homepage headline; `accent` renders in the italic display font. Also on the default social image. */
+  headline: { text: 'Ideas, guides & stories', accent: 'worth your time.' },
   locale: 'en-US',
   postsPerPage: 6,
 } as const;

@@ -7,6 +7,7 @@ import { resolve } from 'node:path';
 import satori from 'satori';
 import sharp from 'sharp';
 import { OG_IMAGE_SIZE, SITE } from '@/config/site';
+import { brandMarkDataUri } from './brand';
 
 // ---------------------------------------------------------------------------
 // Fonts — satori needs raw TTF/OTF/WOFF data (not WOFF2 or variable fonts).
@@ -35,7 +36,13 @@ function loadFonts() {
 type Style = Record<string, string | number>;
 interface Node {
   type: string;
-  props: { style?: Style; children?: Child | Child[] };
+  props: {
+    style?: Style;
+    children?: Child | Child[];
+    src?: string;
+    width?: number;
+    height?: number;
+  };
 }
 type Child = Node | string;
 
@@ -80,25 +87,13 @@ function frame(hue: number, body: Child[], footer: Child[]): Node {
       fontFamily: 'Inter',
     },
     [
-      // Logo
+      // Logo: the same brand mark as the header and favicon.
       h('div', { width: CONTENT_WIDTH, alignItems: 'center', gap: 16 }, [
-        h(
-          'div',
-          {
-            width: 52,
-            height: 52,
-            borderRadius: 14,
-            backgroundColor: COLORS.fg,
-            color: COLORS.bg,
-            alignItems: 'center',
-            justifyContent: 'center',
-            fontFamily: 'Instrument Serif',
-            fontStyle: 'italic',
-            fontSize: 34,
-          },
-          'i',
-        ),
-        h('div', { fontFamily: 'Instrument Serif', fontStyle: 'italic', fontSize: 40 }, SITE.name),
+        {
+          type: 'img',
+          props: { src: brandMarkDataUri(), width: 56, height: 56, style: { borderRadius: 14 } },
+        },
+        h('div', { fontFamily: 'Instrument Serif', fontStyle: 'italic', fontSize: 42 }, SITE.name),
       ]),
       h('div', { width: CONTENT_WIDTH, flexDirection: 'column', gap: 20 }, body),
       h(
@@ -192,7 +187,8 @@ export function renderDefaultOgImage(site?: URL): Promise<Uint8Array<ArrayBuffer
           'div',
           { flexWrap: 'wrap', fontSize: 80, fontWeight: 700, lineHeight: 1.05, letterSpacing: -2 },
           [
-            'Notes on code, design ',
+            // Same headline as the homepage (SITE.headline in src/config/site.ts).
+            `${SITE.headline.text} `,
             h(
               'span',
               {
@@ -201,9 +197,8 @@ export function renderDefaultOgImage(site?: URL): Promise<Uint8Array<ArrayBuffer
                 fontWeight: 400,
                 color: accent(275, 75),
               },
-              '& the craft',
+              SITE.headline.accent,
             ),
-            ' of building.',
           ],
         ),
       ],

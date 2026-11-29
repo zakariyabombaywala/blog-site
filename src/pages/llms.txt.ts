@@ -36,7 +36,13 @@ export const GET: APIRoute = async ({ site }) => {
     `# ${SITE.name}`,
     `> ${SITE.description}`,
     [
-      `${SITE.name} publishes in-depth articles on web development, design systems, accessibility and performance.`,
+      // Topics are read from the site, so this line stays accurate as categories change.
+      topics.length
+        ? `${SITE.name} publishes articles on topics including ${topics
+            .slice(0, 6)
+            .map((t) => t.title)
+            .join(', ')}.`
+        : `${SITE.name} publishes articles for curious readers.`,
       authorList && `Articles are written by ${authorList}.`,
       `The complete text of every article is available as Markdown at ${url('/llms-full.txt')}.`,
     ]

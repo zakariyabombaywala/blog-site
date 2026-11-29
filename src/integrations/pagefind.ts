@@ -25,7 +25,7 @@ export default function pagefindIntegration(): AstroIntegration {
   let outDir = '';
 
   return {
-    name: 'inkwell:pagefind',
+    name: 'site:pagefind',
     hooks: {
       'astro:config:done': ({ config }) => {
         outDir = fileURLToPath(config.outDir);

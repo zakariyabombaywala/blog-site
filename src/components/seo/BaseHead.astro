@@ -46,8 +46,9 @@ const rssURL = new URL('/rss.xml', Astro.site);
 <link rel="canonical" href={canonicalURL} />
 {noindex && <meta name="robots" content="noindex, follow" />}
 
+<!-- Both icons are generated from the brand mark (src/lib/brand.ts). -->
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
 <link rel="alternate" type="application/rss+xml" title={`${SITE.name} RSS feed`} href={rssURL} />
 

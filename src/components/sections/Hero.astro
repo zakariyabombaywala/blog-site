@@ -3,6 +3,7 @@ import Button from '@/components/ui/Button.astro';
 import Container from '@/components/ui/Container.astro';
 import Icon from '@/components/ui/Icon.astro';
 import Avatar from '@/components/ui/Avatar.astro';
+import { SITE } from '@/config/site';
 import type { Author } from '@/types';
 
 interface Props {
@@ -28,18 +29,17 @@ const { postCount, topicCount, authors } = Astro.props;
       class="mx-auto mb-8 inline-flex animate-fade-up items-center gap-2 rounded-full border border-line bg-surface/70 py-1 pr-3 pl-1 text-xs font-medium backdrop-blur transition-colors hover:border-accent/50"
     >
       <span class="rounded-full bg-accent px-2 py-0.5 text-accent-fg">New</span>
-      Fresh articles every week
+      Fresh reads on what's trending
       <Icon name="arrow-right" size={14} class="text-muted" />
     </a>
 
     <h1 class="mx-auto max-w-4xl animate-fade-up text-5xl font-semibold tracking-tight text-balance [animation-delay:80ms] sm:text-7xl">
-      Notes on code, design{' '}
-      <span class="font-display font-normal text-accent italic">&amp; the craft</span> of building.
+      {SITE.headline.text}{' '}
+      <span class="font-display font-normal text-accent italic">{SITE.headline.accent}</span>
     </h1>
 
     <p class="mx-auto mt-6 max-w-2xl animate-fade-up text-lg text-pretty text-muted [animation-delay:160ms] sm:text-xl">
-      In-depth articles on modern web development, design systems and performance — written for
-      people who care about the details.
+      {SITE.description}
     </p>
 
     <div class="mt-10 flex animate-fade-up flex-wrap items-center justify-center gap-3 [animation-delay:240ms]">

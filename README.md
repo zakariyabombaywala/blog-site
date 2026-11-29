@@ -1,4 +1,6 @@
-# Inkwell
+# Quillyst
+
+Source for [quillyst.com](https://quillyst.com).
 
 A modern blog built with [Astro](https://astro.build), Tailwind CSS v4 and MDX.
 
