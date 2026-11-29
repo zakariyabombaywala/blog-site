@@ -1,0 +1,33 @@
+---
+/**
+ * Runs before first paint so the page never flashes the wrong theme.
+ * Order of precedence: the visitor's saved choice, then THEME.default (src/config/site.ts).
+ * Re-applied after every ClientRouter swap so the new document keeps the theme.
+ */
+import { THEME } from '@/config/site';
+
+const defaultTheme = THEME.default;
+---
+
+<script is:inline define:vars={{ defaultTheme }}>
+  (() => {
+    const getTheme = () => {
+      try {
+        const stored = localStorage.getItem('theme');
+        if (stored === 'light' || stored === 'dark') return stored;
+      } catch {}
+      return defaultTheme;
+    };
+
+    const apply = () => {
+      const theme = getTheme();
+      document.documentElement.classList.toggle('dark', theme === 'dark');
+      // Keep the mobile browser UI color in sync (values live on the meta tag).
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta?.dataset[theme]) meta.setAttribute('content', meta.dataset[theme]);
+    };
+
+    apply();
+    document.addEventListener('astro:after-swap', apply);
+  })();
+</script>

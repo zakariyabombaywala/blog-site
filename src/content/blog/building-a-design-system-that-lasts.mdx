@@ -1,0 +1,62 @@
+---
+title: Building a design system that actually lasts
+description: Tokens, primitives and the boring decisions that keep a component library useful years after launch.
+pubDate: 2026-11-18
+author: leo
+tags: [Design Systems, CSS]
+featured: true
+cover: ../../assets/blog/design-system-cover.jpg
+coverAlt: Abstract grid of rounded violet, pink and orange tiles on a dark background
+coverHue: 275
+---
+
+Every product team eventually hits the same wall: the interface grows faster than the decisions behind it. Buttons drift, spacing becomes negotiable, and "just this once" turns into a pattern. This article walks through a practical approach that keeps things consistent without slowing anyone down.
+
+## Start with tokens, not components
+
+Components are the visible part of a system, but **tokens** are the foundation. Color, spacing, radius and type scale should exist as named values before a single component is built. When a brand color changes, you change one line — not three hundred.
+
+```css
+:root {
+  --color-accent: oklch(0.56 0.21 275);
+  --radius-card: 1rem;
+  --space-section: clamp(3rem, 8vw, 7rem);
+}
+```
+
+### Naming matters more than values
+
+Prefer semantic names like `--surface` and `--muted` over raw ones like `--gray-200`. Semantic names describe _intent_, which makes dark mode and theming almost free.
+
+<Callout type="tip" title="Rule of thumb">
+  If a token name tells you what it **looks like**, it is a primitive. If it tells you where it is
+  **used**, it is semantic. Components should only ever reference semantic tokens.
+</Callout>
+
+## Build a small set of primitives
+
+Resist the urge to build everything at once. A handful of well-designed primitives covers most of an interface:
+
+- **Container** — consistent page width and gutters.
+- **Section** — vertical rhythm between blocks.
+- **Button** and **Badge** — the most reused interactive pieces.
+- **Card** — a predictable surface for grouped content.
+
+> A design system is not a project. It is a product serving products — and it needs an owner.
+
+## Document the decisions
+
+Code shows _what_; documentation explains _why_. A short note next to each component describing when to use it — and when not to — saves hours of review comments later.
+
+### Keep it alive
+
+Schedule regular audits, track adoption, and treat breaking changes with the same care as a public API. Systems that are maintained get used; systems that are used get better.
+
+<Callout type="warning">
+  Avoid "snowflake" props such as `marginTop` on every component. They feel flexible on day one and
+  quietly dissolve your spacing scale by day ninety.
+</Callout>
+
+## Wrapping up
+
+Start with tokens, keep primitives small, and write down your reasoning. The result is an interface that scales with your team instead of against it.

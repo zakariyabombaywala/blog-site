@@ -1,0 +1,42 @@
+---
+import PageLayout from '@/layouts/PageLayout.astro';
+import Section from '@/components/ui/Section.astro';
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import AuthorCard from '@/components/blog/AuthorCard.astro';
+import { getAuthors } from '@/lib/posts';
+import type { PageMeta } from '@/lib/routes';
+import { SITE } from '@/config/site';
+
+/** Used for this page's <title> and for /sitemap, /sitemap.xml and /llms.txt. */
+export const meta: PageMeta = {
+  title: `About ${SITE.name}`,
+  description: 'A small independent publication about building for the web with care.',
+  order: 30,
+};
+
+const authors = await getAuthors();
+---
+
+<PageLayout title={meta.title} eyebrow="About" description={meta.description}>
+  <Section size="prose">
+    <div class="prose-blog">
+      <p>
+        {SITE.name} started as a place to write down what we learn while building products — the
+        patterns that worked, the ones that didn't, and the reasoning in between.
+      </p>
+      <p>
+        We focus on depth over volume: practical articles on front-end engineering, design systems,
+        accessibility and performance, written to still be useful a year from now.
+      </p>
+    </div>
+  </Section>
+
+  <Section size="prose" spacing="sm">
+    <SectionHeader title="The authors" eyebrow="Team" />
+    <div class="space-y-4">
+      {authors.map((author) => (
+        <AuthorCard author={author} />
+      ))}
+    </div>
+  </Section>
+</PageLayout>

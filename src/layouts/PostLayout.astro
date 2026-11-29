@@ -1,0 +1,157 @@
+---
+/**
+ * Article layout: progress bar, header, cover, prose body with sticky TOC,
+ * author card and related posts. The article body is passed via the default slot.
+ */
+import BaseLayout from './BaseLayout.astro';
+import Container from '@/components/ui/Container.astro';
+import Section from '@/components/ui/Section.astro';
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import Icon from '@/components/ui/Icon.astro';
+import Badge from '@/components/ui/Badge.astro';
+import PostMeta from '@/components/blog/PostMeta.astro';
+import PostGrid from '@/components/blog/PostGrid.astro';
+import AuthorCard from '@/components/blog/AuthorCard.astro';
+import TableOfContents from '@/components/blog/TableOfContents.astro';
+import ReadingProgress from '@/components/blog/ReadingProgress.astro';
+import ShareLinks from '@/components/blog/ShareLinks.astro';
+import PostCover from '@/components/blog/PostCover.astro';
+import { SITE } from '@/config/site';
+import { formatDate, slugify } from '@/lib/utils';
+import type { Heading, Post } from '@/types';
+
+interface Props {
+  post: Post;
+  headings: Heading[];
+  related: Post[];
+}
+
+const { post, headings, related } = Astro.props;
+const { author } = post;
+const url = new URL(Astro.url.pathname, Astro.site);
+---
+
+<BaseLayout
+  title={post.title}
+  description={post.excerpt}
+  type="article"
+  publishedAt={post.publishedAt}
+  updatedAt={post.updatedAt}
+  author={post.author.name}
+  tags={post.tags}
+  image={`/og/blog/${post.slug}.png`}
+  imageAlt={`${post.title} — ${SITE.name}`}
+  noindex={post.draft}
+>
+  <ReadingProgress />
+
+  <!-- Search: Pagefind indexes only this article; data-pagefind-ignore drops page chrome. -->
+  <article data-pagefind-body>
+    <!-- Search metadata and filters (not rendered) -->
+    <div hidden>
+      <span data-pagefind-meta={`date:${formatDate(post.publishedAt)}`}></span>
+      <span data-pagefind-meta={`readingTime:${post.readingTime}`}></span>
+      <span data-pagefind-meta={`hue:${post.coverHue}`}></span>
+      <!-- Explicit (empty) image stops Pagefind auto-picking an <img> from elsewhere on the
+           page; its /_astro/... URL is searchable and made "astro" match every post. -->
+      <span data-pagefind-meta="image:"></span>
+      {post.tags.map((tag) => (
+        <span data-pagefind-filter={`tag:${tag}`}></span>
+      ))}
+    </div>
+
+    <!-- Article header -->
+    <Container size="prose" class="pt-12 text-center sm:pt-16">
+      <a
+        href="/blog/"
+        data-pagefind-ignore
+        class="group mb-8 inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg"
+      >
+        <Icon
+          name="arrow-left"
+          size={16}
+          class="transition-transform group-hover:-translate-x-0.5"
+        />
+        All posts
+      </a>
+      <div class="mb-5 flex flex-wrap justify-center gap-2" data-pagefind-ignore>
+        {post.tags.map((tag) => (
+          <Badge label={tag} href={`/tags/${slugify(tag)}/`} />
+        ))}
+      </div>
+      <h1
+        data-pagefind-meta="title"
+        class="text-4xl font-semibold tracking-tight text-balance sm:text-5xl"
+      >
+        {post.title}
+      </h1>
+      <p class="mt-5 text-lg text-pretty text-muted" data-pagefind-weight="3">
+        {post.excerpt}
+      </p>
+      <div class="mt-8 flex justify-center" data-pagefind-ignore>
+        <PostMeta post={post} size="md" />
+      </div>
+      {post.draft && (
+        <p class="mt-6 inline-block rounded-full bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-600 dark:text-amber-400">
+          Draft — hidden in production builds
+        </p>
+      )}
+      {post.updatedAt && (
+        <p class="mt-4 text-xs text-muted" data-pagefind-ignore>
+          Updated <time datetime={post.updatedAt.toISOString()}>{formatDate(post.updatedAt)}</time>
+        </p>
+      )}
+    </Container>
+
+    <!-- Cover -->
+    <Container class="mt-12">
+      <div class="overflow-hidden rounded-3xl border border-line" data-pagefind-ignore>
+        <PostCover
+          post={post}
+          decorative={false}
+          priority
+          sizes="(min-width: 1152px) 1088px, 100vw"
+          class="aspect-[21/9] w-full"
+        />
+      </div>
+    </Container>
+
+    <!-- Body + TOC -->
+    <Container class="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-16">
+      <div class="mx-auto w-full max-w-prose min-w-0">
+        <div class="prose-blog">
+          <slot />
+        </div>
+
+        <footer class="mt-14 space-y-8 border-t border-line pt-8" data-pagefind-ignore>
+          <div class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap gap-2">
+              {post.tags.map((tag) => (
+                <Badge label={`#${tag}`} href={`/tags/${slugify(tag)}/`} variant="outline" />
+              ))}
+            </div>
+            <ShareLinks title={post.title} url={url} />
+          </div>
+          {author && <AuthorCard author={author} />}
+        </footer>
+      </div>
+
+      <aside class="hidden lg:block" data-pagefind-ignore>
+        <div class="sticky top-28">
+          <TableOfContents headings={headings} />
+        </div>
+      </aside>
+    </Container>
+  </article>
+
+  {related.length > 0 && (
+    <Section class="mt-10 border-t border-line">
+      <SectionHeader
+        title="Keep reading"
+        eyebrow="Related"
+        action={{ label: 'View all posts', href: '/blog/' }}
+      />
+      <PostGrid posts={related} />
+    </Section>
+  )}
+</BaseLayout>

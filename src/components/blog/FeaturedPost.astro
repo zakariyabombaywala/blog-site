@@ -1,0 +1,51 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import Badge from '@/components/ui/Badge.astro';
+import type { Post } from '@/types';
+import PostMeta from './PostMeta.astro';
+import PostCover from './PostCover.astro';
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const href = `/blog/${post.slug}/`;
+---
+
+<article class="group relative grid overflow-hidden rounded-3xl border border-line bg-surface shadow-sm transition-shadow hover:shadow-xl hover:shadow-accent/5 lg:grid-cols-2">
+  <div class="relative aspect-[16/10] overflow-hidden lg:aspect-auto lg:min-h-[26rem]">
+    <PostCover
+      post={post}
+      sizes="(min-width: 1024px) 600px, 100vw"
+      class="absolute inset-0 size-full transition-transform duration-700 ease-out group-hover:scale-105"
+    />
+    <span class="absolute top-5 left-5 inline-flex items-center gap-1.5 rounded-full bg-bg/80 px-3 py-1 text-xs font-semibold backdrop-blur">
+      <Icon name="sparkles" size={14} class="text-accent" /> Featured
+    </span>
+  </div>
+
+  <div class="flex flex-col justify-center p-8 sm:p-12">
+    <div class="mb-5 flex flex-wrap gap-2">
+      {post.tags.map((tag) => (
+        <Badge label={tag} />
+      ))}
+    </div>
+    <h2 class="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+      <a href={href} class="after:absolute after:inset-0 after:content-['']">
+        {post.title}
+      </a>
+    </h2>
+    <p class="mt-4 text-pretty text-muted sm:text-lg">{post.excerpt}</p>
+    <div class="mt-8 flex flex-wrap items-center justify-between gap-4">
+      <PostMeta post={post} size="md" />
+      <span
+        class="inline-flex items-center gap-1.5 text-sm font-medium text-accent"
+        aria-hidden="true"
+      >
+        Read article
+        <Icon name="arrow-right" size={16} class="transition-transform group-hover:translate-x-1" />
+      </span>
+    </div>
+  </div>
+</article>

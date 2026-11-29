@@ -1,0 +1,151 @@
+---
+/**
+ * Human-readable sitemap. Every section is discovered automatically by
+ * src/lib/routes.ts, so new pages, posts, topics and feeds appear without edits here.
+ */
+import PageLayout from '@/layouts/PageLayout.astro';
+import Section from '@/components/ui/Section.astro';
+import Icon from '@/components/ui/Icon.astro';
+import Badge from '@/components/ui/Badge.astro';
+import { getMachineFiles, getRoutesBySection, type PageMeta } from '@/lib/routes';
+import { formatDate } from '@/lib/utils';
+
+export const meta: PageMeta = {
+  title: 'Sitemap',
+  description: 'Every page, article and topic on the site in one place.',
+  lastModified: 'content',
+  order: 90,
+};
+
+const [{ pages, posts, topics }, machineFiles] = await Promise.all([
+  getRoutesBySection(),
+  getMachineFiles(),
+]);
+
+// Group articles by year, newest first (routes are already sorted newest first).
+const postsByYear = Map.groupBy(posts, (route) => (route.date ?? new Date(0)).getFullYear());
+
+const heading = 'mb-5 flex items-center gap-2 text-sm font-semibold tracking-wider uppercase';
+const count = 'rounded-full bg-surface-2 px-2 py-0.5 text-xs font-medium text-muted tabular-nums';
+---
+
+<PageLayout title={meta.title} eyebrow="Navigate" description={meta.description}>
+  <Section>
+    <div class="grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-20">
+      <!-- Pages, topics and machine-readable files -->
+      <div class="space-y-14">
+        <section aria-labelledby="sitemap-pages">
+          <h2 id="sitemap-pages" class={heading}>
+            Pages <span class={count}>{pages.length}</span>
+          </h2>
+          <ul class="divide-y divide-line rounded-2xl border border-line bg-surface">
+            {pages.map((page) => (
+              <li>
+                <a href={page.path} class="group flex items-center justify-between gap-4 px-5 py-4">
+                  <span>
+                    <span class="block font-medium group-hover:text-accent">{page.title}</span>
+                    {page.description && (
+                      <span class="block text-sm text-muted">{page.description}</span>
+                    )}
+                  </span>
+                  <Icon
+                    name="arrow-right"
+                    size={16}
+                    class="text-muted transition-transform group-hover:translate-x-0.5 group-hover:text-accent"
+                  />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {topics.length > 0 && (
+          <section aria-labelledby="sitemap-topics">
+            <h2 id="sitemap-topics" class={heading}>
+              Topics <span class={count}>{topics.length}</span>
+            </h2>
+            <ul class="flex flex-wrap gap-2">
+              {topics.map((topic) => (
+                <li>
+                  <Badge
+                    label={topic.title}
+                    href={topic.path}
+                    count={topic.count}
+                    variant="outline"
+                  />
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {machineFiles.length > 0 && (
+          <section aria-labelledby="sitemap-machines">
+            <h2 id="sitemap-machines" class={heading}>
+              For machines
+            </h2>
+            <ul class="space-y-3 text-sm">
+              {machineFiles.map((file) => (
+                <li>
+                  <a href={file.path} class="group inline-flex items-start gap-2">
+                    <Icon
+                      name={file.path.includes('rss') ? 'rss' : 'link'}
+                      size={16}
+                      class="mt-0.5 text-muted group-hover:text-accent"
+                    />
+                    <span>
+                      <span class="font-medium group-hover:text-accent">{file.title}</span>
+                      <span class="ml-1.5 font-mono text-xs text-muted">{file.path}</span>
+                      {file.description && <span class="block text-muted">{file.description}</span>}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+      </div>
+
+      <!-- Articles by year -->
+      <section aria-labelledby="sitemap-articles">
+        <h2 id="sitemap-articles" class={heading}>
+          Articles <span class={count}>{posts.length}</span>
+        </h2>
+        <div class="space-y-10">
+          {[...postsByYear].map(([year, routes]) => (
+            <div class="grid gap-4 sm:grid-cols-[5rem_minmax(0,1fr)]">
+              <h3 class="font-display text-3xl text-muted italic">{year}</h3>
+              <ol class="space-y-1">
+                {routes.map((route) => (
+                  <li>
+                    <a
+                      href={route.path}
+                      class="group -mx-3 flex flex-col gap-1 rounded-xl px-3 py-3 transition-colors hover:bg-surface-2 sm:flex-row sm:items-baseline sm:gap-6"
+                    >
+                      {route.date && (
+                        <time
+                          datetime={route.date.toISOString()}
+                          class="shrink-0 text-sm text-muted tabular-nums sm:w-24"
+                        >
+                          {formatDate(route.date)}
+                        </time>
+                      )}
+                      <span class="min-w-0">
+                        <span class="block font-medium group-hover:text-accent">{route.title}</span>
+                        {route.description && (
+                          <span class="mt-0.5 line-clamp-1 text-sm text-muted">
+                            {route.description}
+                          </span>
+                        )}
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  </Section>
+</PageLayout>

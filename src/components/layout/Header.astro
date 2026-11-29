@@ -1,0 +1,111 @@
+---
+import Container from '@/components/ui/Container.astro';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { SOCIAL_LINKS } from '@/config/site';
+import Logo from './Logo.astro';
+import NavLinks from './NavLinks.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import SearchButton from '@/components/search/SearchButton.astro';
+
+const github = SOCIAL_LINKS.find((link) => link.icon === 'github');
+---
+
+<header
+  data-site-header
+  class="group/header sticky top-0 z-50 border-b border-transparent bg-bg/70 backdrop-blur-xl transition-colors data-[scrolled]:border-line"
+>
+  <Container class="flex h-16 items-center justify-between gap-4">
+    <Logo />
+
+    <nav aria-label="Primary" class="hidden md:block">
+      <NavLinks />
+    </nav>
+
+    <div class="flex items-center gap-1">
+      <SearchButton />
+      {github && (
+        <a
+          href={github.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden size-9 place-items-center rounded-full text-muted transition-colors hover:bg-surface-2 hover:text-fg sm:grid"
+        >
+          <Icon name="github" size={18} label={github.label} />
+        </a>
+      )}
+      <ThemeToggle />
+      <div class="ml-2 hidden sm:block">
+        <Button href="#newsletter" size="sm">
+          Subscribe
+        </Button>
+      </div>
+
+      <button
+        type="button"
+        data-menu-toggle
+        aria-controls="mobile-menu"
+        aria-expanded="false"
+        class="grid size-9 place-items-center rounded-full text-fg hover:bg-surface-2 md:hidden"
+      >
+        <span class="sr-only">Open menu</span>
+        <Icon name="menu" size={20} class="group-data-[menu-open]/header:hidden" />
+        <Icon name="close" size={20} class="hidden group-data-[menu-open]/header:block" />
+      </button>
+    </div>
+  </Container>
+
+  <!-- Mobile menu panel -->
+  <div
+    id="mobile-menu"
+    class="hidden border-t border-line bg-bg/95 backdrop-blur-xl group-data-[menu-open]/header:block md:hidden!"
+  >
+    <Container class="py-4">
+      <nav aria-label="Mobile">
+        <NavLinks orientation="vertical" />
+      </nav>
+      <div class="mt-4 border-t border-line pt-4">
+        <Button href="#newsletter" class="w-full">
+          Subscribe to the newsletter
+        </Button>
+      </div>
+    </Container>
+  </div>
+</header>
+
+<script>
+  const getHeader = () => document.querySelector<HTMLElement>('[data-site-header]');
+
+  function setMenuOpen(open: boolean) {
+    const header = getHeader();
+    const toggle = header?.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+    if (!header || !toggle) return;
+    header.toggleAttribute('data-menu-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.querySelector('.sr-only')!.textContent = open ? 'Close menu' : 'Open menu';
+  }
+
+  const onScroll = () => getHeader()?.toggleAttribute('data-scrolled', window.scrollY > 8);
+
+  // Listeners are bound once (module scripts run once) and use delegation,
+  // so they keep working across ClientRouter page swaps.
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  document.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement | null;
+    if (target?.closest('[data-menu-toggle]')) {
+      setMenuOpen(!getHeader()?.hasAttribute('data-menu-open'));
+    } else if (target?.closest('#mobile-menu a')) {
+      setMenuOpen(false);
+    }
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') setMenuOpen(false);
+  });
+
+  document.addEventListener('astro:page-load', () => {
+    setMenuOpen(false);
+    onScroll();
+  });
+</script>

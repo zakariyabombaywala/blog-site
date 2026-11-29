@@ -1,0 +1,50 @@
+---
+/**
+ * A post's cover: an optimized <Image> when the post has a `cover`, otherwise
+ * the generated gradient. Callers set size/position through `class`.
+ */
+import { Image } from 'astro:assets';
+import CoverArt from '@/components/ui/CoverArt.astro';
+import type { Post } from '@/types';
+
+interface Props {
+  post: Post;
+  class?: string;
+  /** `sizes` hint for responsive images; match the rendered width. */
+  sizes?: string;
+  /** Set on the above-the-fold cover (article hero) so it is not lazy-loaded. */
+  priority?: boolean;
+  /** Decorative in cards (the title is right next to it); described on the article page. */
+  decorative?: boolean;
+}
+
+const {
+  post,
+  class: className,
+  sizes = '(min-width: 1024px) 400px, 100vw',
+  priority = false,
+  decorative = true,
+} = Astro.props;
+
+const transitionName = `cover-${post.slug}`;
+---
+
+{post.cover ? (
+  <Image
+    src={post.cover}
+    alt={decorative ? '' : (post.coverAlt ?? post.title)}
+    widths={[480, 800, 1200, 1600]}
+    sizes={sizes}
+    loading={priority ? 'eager' : 'lazy'}
+    fetchpriority={priority ? 'high' : 'auto'}
+    class:list={['object-cover', className]}
+    transition:name={transitionName}
+  />
+) : (
+  <CoverArt
+    hue={post.coverHue}
+    title={decorative ? undefined : post.title}
+    class={className}
+    transitionName={transitionName}
+  />
+)}

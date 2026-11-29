@@ -1,0 +1,68 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import Button from '@/components/ui/Button.astro';
+---
+
+<div
+  id="newsletter"
+  class="relative isolate scroll-mt-24 overflow-hidden rounded-3xl border border-line bg-surface p-8 sm:p-12"
+>
+  <div
+    class="absolute -top-24 -right-24 -z-10 size-72 rounded-full bg-accent/25 blur-3xl"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="absolute -bottom-32 -left-16 -z-10 size-72 rounded-full bg-fuchsia-500/15 blur-3xl"
+    aria-hidden="true"
+  ></div>
+
+  <div class="grid items-center gap-8 lg:grid-cols-[1.2fr_1fr]">
+    <div>
+      <span class="mb-4 inline-flex items-center gap-2 rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent">
+        <Icon name="mail" size={14} /> Newsletter
+      </span>
+      <h2 class="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+        Fresh ideas, <span class="font-display font-normal italic">straight to your inbox.</span>
+      </h2>
+      <p class="mt-3 max-w-lg text-muted">
+        One thoughtful email a month on web development and design. No spam, unsubscribe anytime.
+      </p>
+    </div>
+
+    <!-- TODO (newsletter phase): connect to an email provider endpoint. -->
+    <form data-newsletter-form class="flex flex-col gap-3 sm:flex-row" novalidate>
+      <label for="newsletter-email" class="sr-only">
+        Email address
+      </label>
+      <input
+        id="newsletter-email"
+        type="email"
+        name="email"
+        required
+        autocomplete="email"
+        placeholder="you@example.com"
+        class="h-12 w-full rounded-full border border-line bg-bg px-5 text-sm transition outline-none placeholder:text-muted/70 focus:border-accent focus:ring-4 focus:ring-ring"
+      />
+      <Button type="submit" size="lg" class="shrink-0">
+        Subscribe
+      </Button>
+    </form>
+  </div>
+  <p data-newsletter-status class="mt-4 min-h-5 text-sm text-muted" aria-live="polite"></p>
+</div>
+
+<script>
+  document.addEventListener('submit', (event) => {
+    const form = (event.target as HTMLElement).closest<HTMLFormElement>('[data-newsletter-form]');
+    if (!form) return;
+    event.preventDefault();
+
+    const status = form.parentElement?.parentElement?.querySelector('[data-newsletter-status]');
+    const email = form.querySelector<HTMLInputElement>('input[type="email"]');
+    if (!status || !email) return;
+
+    status.textContent = email.checkValidity()
+      ? 'Subscriptions open soon — the signup backend arrives in a later phase.'
+      : 'Please enter a valid email address.';
+  });
+</script>

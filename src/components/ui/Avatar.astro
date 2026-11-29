@@ -1,0 +1,36 @@
+---
+import { getInitials } from '@/lib/utils';
+
+interface Props {
+  name: string;
+  src?: string;
+  size?: 'sm' | 'md' | 'lg';
+}
+
+const { name, src, size = 'md' } = Astro.props;
+
+const sizeClass = {
+  sm: 'size-7 text-[0.65rem]',
+  md: 'size-10 text-sm',
+  lg: 'size-16 text-lg',
+}[size];
+---
+
+{src ? (
+  <img
+    src={src}
+    alt={name}
+    class:list={['rounded-full object-cover ring-2 ring-bg', sizeClass]}
+    loading="lazy"
+  />
+) : (
+  <span
+    class:list={[
+      'inline-grid place-items-center rounded-full bg-linear-to-br from-accent to-fuchsia-500 font-semibold text-white ring-2 ring-bg',
+      sizeClass,
+    ]}
+    aria-hidden="true"
+  >
+    {getInitials(name)}
+  </span>
+)}

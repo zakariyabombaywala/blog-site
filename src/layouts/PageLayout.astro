@@ -1,0 +1,20 @@
+---
+/** Standard content page: base shell + a hero-style page header. */
+import BaseLayout from './BaseLayout.astro';
+import PageHeader from '@/components/layout/PageHeader.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  eyebrow?: string;
+}
+
+const { title, description, eyebrow } = Astro.props;
+---
+
+<BaseLayout title={title} description={description}>
+  <PageHeader title={title} description={description} eyebrow={eyebrow}>
+    <slot name="header" />
+  </PageHeader>
+  <slot />
+</BaseLayout>

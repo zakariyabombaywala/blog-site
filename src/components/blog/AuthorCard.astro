@@ -1,0 +1,21 @@
+---
+import Avatar from '@/components/ui/Avatar.astro';
+import type { Author } from '@/types';
+
+interface Props {
+  author: Author;
+}
+
+const { author } = Astro.props;
+---
+
+<aside class="flex flex-col gap-5 rounded-2xl border border-line bg-surface p-6 sm:flex-row sm:items-center">
+  <Avatar name={author.name} src={author.avatar} size="lg" />
+  <div>
+    <p class="text-xs font-semibold tracking-wider text-muted uppercase">Written by</p>
+    <p class="mt-1 text-lg font-semibold">
+      {author.name} <span class="text-sm font-normal text-muted">· {author.role}</span>
+    </p>
+    <p class="mt-2 text-sm leading-relaxed text-muted">{author.bio}</p>
+  </div>
+</aside>

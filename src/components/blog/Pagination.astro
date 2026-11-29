@@ -1,0 +1,71 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+
+interface Props {
+  currentPage: number;
+  lastPage: number;
+  prevUrl?: string;
+  nextUrl?: string;
+  /** Base path for numbered links; page 1 maps to the base itself. */
+  basePath: string;
+}
+
+const { currentPage, lastPage, basePath } = Astro.props;
+
+/** Trailing-slash URLs to match canonical URLs (and avoid a redirect on the host). */
+const withSlash = (url: string) => (url.endsWith('/') ? url : `${url}/`);
+const base = basePath.replace(/\/+$/, '');
+const pageUrl = (page: number) => withSlash(page === 1 ? base : `${base}/${page}`);
+const prevUrl = Astro.props.prevUrl && withSlash(Astro.props.prevUrl);
+const nextUrl = Astro.props.nextUrl && withSlash(Astro.props.nextUrl);
+const pages = Array.from({ length: lastPage }, (_, i) => i + 1);
+
+const navBtn =
+  'inline-flex h-10 items-center gap-1.5 rounded-full border border-line px-4 text-sm font-medium transition-colors';
+---
+
+{lastPage > 1 && (
+  <nav aria-label="Pagination" class="mt-16 flex items-center justify-between gap-4">
+    {prevUrl ? (
+      <a href={prevUrl} class:list={[navBtn, 'hover:bg-surface-2']} rel="prev">
+        <Icon name="chevron-left" size={16} /> Newer
+      </a>
+    ) : (
+      <span class:list={[navBtn, 'pointer-events-none opacity-40']} aria-hidden="true">
+        <Icon name="chevron-left" size={16} /> Newer
+      </span>
+    )}
+
+    <ol class="hidden items-center gap-1 sm:flex">
+      {pages.map((page) => (
+        <li>
+          <a
+            href={pageUrl(page)}
+            aria-current={page === currentPage ? 'page' : undefined}
+            class:list={[
+              'grid size-10 place-items-center rounded-full text-sm font-medium tabular-nums transition-colors',
+              page === currentPage
+                ? 'bg-fg text-bg'
+                : 'text-muted hover:bg-surface-2 hover:text-fg',
+            ]}
+          >
+            {page}
+          </a>
+        </li>
+      ))}
+    </ol>
+    <p class="text-sm text-muted sm:hidden">
+      Page {currentPage} of {lastPage}
+    </p>
+
+    {nextUrl ? (
+      <a href={nextUrl} class:list={[navBtn, 'hover:bg-surface-2']} rel="next">
+        Older <Icon name="chevron-right" size={16} />
+      </a>
+    ) : (
+      <span class:list={[navBtn, 'pointer-events-none opacity-40']} aria-hidden="true">
+        Older <Icon name="chevron-right" size={16} />
+      </span>
+    )}
+  </nav>
+)}

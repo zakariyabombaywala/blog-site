@@ -1,0 +1,39 @@
+---
+/**
+ * Generated gradient cover used until posts get real images (Phase 2+).
+ * Swap for <Image /> from astro:assets without changing card layouts.
+ * Callers control size/position through `class`.
+ */
+interface Props {
+  hue: number;
+  title?: string;
+  class?: string;
+  /** Shared-element name so the cover morphs between pages via view transitions. */
+  transitionName?: string;
+}
+
+const { hue, title, class: className, transitionName } = Astro.props;
+const h2 = (hue + 45) % 360;
+const h3 = (hue + 300) % 360;
+---
+
+<div
+  class:list={['cover-art', className]}
+  style={`--h1:${hue};--h2:${h2};--h3:${h3};`}
+  role={title ? 'img' : undefined}
+  aria-label={title}
+  aria-hidden={title ? undefined : 'true'}
+  transition:name={transitionName}
+></div>
+
+<style>
+  .cover-art {
+    background:
+      radial-gradient(var(--line) 1px, transparent 1px) 0 0 / 18px 18px,
+      radial-gradient(at 20% 25%, oklch(0.78 0.16 var(--h2)) 0px, transparent 55%),
+      radial-gradient(at 85% 15%, oklch(0.72 0.17 var(--h3)) 0px, transparent 50%),
+      radial-gradient(at 70% 90%, oklch(0.6 0.2 var(--h1)) 0px, transparent 55%),
+      oklch(0.55 0.18 var(--h1));
+    background-blend-mode: soft-light, normal, normal, normal, normal;
+  }
+</style>

@@ -1,0 +1,60 @@
+---
+import type { GetStaticPaths, Page } from 'astro';
+import PageLayout from '@/layouts/PageLayout.astro';
+import Section from '@/components/ui/Section.astro';
+import PostGrid from '@/components/blog/PostGrid.astro';
+import TagList from '@/components/blog/TagList.astro';
+import Pagination from '@/components/blog/Pagination.astro';
+import { SITE } from '@/config/site';
+import { getAllPosts, getAllTags } from '@/lib/posts';
+import type { SitemapMetaFn } from '@/lib/routes';
+import type { Post } from '@/types';
+
+/** Generates /blog, /blog/2, /blog/3 ... */
+export const getStaticPaths = (async ({ paginate }) => {
+  return paginate(await getAllPosts(), { pageSize: SITE.postsPerPage });
+}) satisfies GetStaticPaths;
+
+interface Props {
+  page: Page<Post>;
+}
+
+/**
+ * Listing metadata per generated page. /blog is a main page; /blog/2, /blog/3 … are left
+ * out of every listing (incl. sitemap.xml): their posts are already listed individually.
+ */
+export const sitemapMeta: SitemapMetaFn<Props> = ({ props: { page } }) =>
+  page.currentPage === 1
+    ? {
+        title: 'Blog',
+        description: 'Every article, newest first',
+        lastModified: 'content',
+        order: 10,
+      }
+    : { title: `Blog — page ${page.currentPage}`, index: false };
+
+const { page } = Astro.props;
+const tags = await getAllTags();
+const title = page.currentPage === 1 ? 'All posts' : `All posts — page ${page.currentPage}`;
+---
+
+<PageLayout
+  title={title}
+  eyebrow="The blog"
+  description="Articles, tutorials and deep dives on building for the modern web."
+>
+  <div slot="header" class="mt-8">
+    <TagList tags={tags} showAll />
+  </div>
+
+  <Section>
+    <PostGrid posts={page.data} />
+    <Pagination
+      basePath="/blog"
+      currentPage={page.currentPage}
+      lastPage={page.lastPage}
+      prevUrl={page.url.prev}
+      nextUrl={page.url.next}
+    />
+  </Section>
+</PageLayout>

@@ -1,0 +1,35 @@
+---
+import Badge from '@/components/ui/Badge.astro';
+import { slugify } from '@/lib/utils';
+
+interface Props {
+  tags: { name: string; count?: number }[];
+  /** Slug of the currently selected tag, rendered as active. */
+  activeSlug?: string;
+  /** Prepend an "All" chip linking to the blog index. */
+  showAll?: boolean;
+}
+
+const { tags, activeSlug, showAll = false } = Astro.props;
+---
+
+<ul class="flex flex-wrap gap-2" aria-label="Topics">
+  {showAll && (
+    <li>
+      <Badge label="All" href="/blog/" variant={activeSlug ? 'outline' : 'soft'} />
+    </li>
+  )}
+  {tags.map((tag) => {
+    const slug = slugify(tag.name);
+    return (
+      <li>
+        <Badge
+          label={tag.name}
+          href={`/tags/${slug}/`}
+          count={tag.count}
+          variant={slug === activeSlug ? 'soft' : 'outline'}
+        />
+      </li>
+    );
+  })}
+</ul>

@@ -1,0 +1,203 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+/* Class-based dark mode, toggled on <html> by ThemeToggle + the inline theme script. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------ */
+/* Design tokens                                                       */
+/* Semantic colors live as CSS variables so light/dark swap in one     */
+/* place; @theme inline exposes them as Tailwind utilities             */
+/* (bg-surface, text-muted, border-line, text-accent, ...).            */
+/* ------------------------------------------------------------------ */
+:root {
+  --bg: oklch(0.985 0.003 260);
+  --surface: oklch(1 0 0);
+  --surface-2: oklch(0.965 0.005 260);
+  --fg: oklch(0.21 0.02 265);
+  --muted: oklch(0.5 0.02 265);
+  --line: oklch(0.91 0.008 260);
+  --accent: oklch(0.56 0.21 275);
+  --accent-fg: oklch(0.99 0 0);
+  --accent-soft: oklch(0.94 0.04 275);
+  --ring: oklch(0.56 0.21 275 / 0.45);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: oklch(0.16 0.012 265);
+  --surface: oklch(0.2 0.014 265);
+  --surface-2: oklch(0.24 0.015 265);
+  --fg: oklch(0.95 0.005 260);
+  --muted: oklch(0.7 0.015 265);
+  --line: oklch(0.3 0.015 265);
+  --accent: oklch(0.72 0.16 275);
+  --accent-fg: oklch(0.16 0.012 265);
+  --accent-soft: oklch(0.3 0.07 275);
+  --ring: oklch(0.72 0.16 275 / 0.5);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-ring: var(--ring);
+}
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Instrument Serif', ui-serif, Georgia, serif;
+  --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, monospace;
+
+  --container-content: 72rem;
+  --container-prose: 44rem;
+
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply bg-bg font-sans text-fg;
+  }
+
+  /* Stop the page scrolling behind an open modal (search). */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  ::selection {
+    @apply bg-accent text-accent-fg;
+  }
+
+  :focus-visible {
+    @apply rounded-md outline-2 outline-offset-2 outline-accent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Components                                                          */
+/* ------------------------------------------------------------------ */
+@layer components {
+  /* Long-form article typography, tuned to the token palette. */
+  .prose-blog {
+    @apply prose max-w-none prose-neutral dark:prose-invert;
+    --tw-prose-body: var(--fg);
+    --tw-prose-headings: var(--fg);
+    --tw-prose-links: var(--accent);
+    --tw-prose-bold: var(--fg);
+    --tw-prose-quotes: var(--fg);
+    --tw-prose-quote-borders: var(--accent);
+    --tw-prose-code: var(--fg);
+    --tw-prose-hr: var(--line);
+    --tw-prose-bullets: var(--muted);
+    --tw-prose-counters: var(--muted);
+    --tw-prose-invert-body: var(--fg);
+    --tw-prose-invert-headings: var(--fg);
+    --tw-prose-invert-links: var(--accent);
+    --tw-prose-invert-bold: var(--fg);
+    --tw-prose-invert-quotes: var(--fg);
+    --tw-prose-invert-quote-borders: var(--accent);
+    --tw-prose-invert-code: var(--fg);
+    --tw-prose-invert-hr: var(--line);
+    font-size: 1.0625rem;
+    line-height: 1.8;
+  }
+
+  .prose-blog :where(h2, h3) {
+    @apply scroll-mt-28 font-semibold tracking-tight;
+  }
+
+  .prose-blog :where(a) {
+    @apply decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent;
+  }
+
+  .prose-blog :where(code):not(:where(pre *)) {
+    @apply rounded-md bg-surface-2 px-1.5 py-0.5 font-mono text-[0.875em] font-medium;
+  }
+
+  .prose-blog :where(code):not(:where(pre *))::before,
+  .prose-blog :where(code):not(:where(pre *))::after {
+    content: none;
+  }
+
+  .prose-blog :where(pre) {
+    @apply rounded-xl border border-line bg-surface-2 text-fg;
+  }
+
+  /* Shiki code blocks: keep our surface color, swap token colors for dark mode.
+     Shiki writes inline light colors plus --shiki-dark* variables (astro.config.mjs). */
+  .prose-blog pre.astro-code {
+    background-color: var(--surface-2) !important;
+    @apply text-[0.875rem] leading-relaxed;
+  }
+
+  .dark .astro-code,
+  .dark .astro-code span {
+    color: var(--shiki-dark) !important;
+    font-style: var(--shiki-dark-font-style) !important;
+    font-weight: var(--shiki-dark-font-weight) !important;
+    text-decoration: var(--shiki-dark-text-decoration) !important;
+  }
+
+  /* Search dialog (SearchDialog.astro). Results are injected as HTML, so they're styled here. */
+  .kbd {
+    @apply rounded border border-line bg-surface-2 px-1 font-sans text-[0.65rem];
+  }
+
+  #search-results [aria-selected='true'] > .search-result,
+  .search-result:hover {
+    @apply bg-surface-2;
+  }
+
+  .search-excerpt mark {
+    @apply bg-transparent font-medium text-accent;
+  }
+
+  /* Subtle dotted grid used behind hero sections. */
+  .bg-grid {
+    background-image: radial-gradient(var(--line) 1px, transparent 1px);
+    background-size: 22px 22px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+}

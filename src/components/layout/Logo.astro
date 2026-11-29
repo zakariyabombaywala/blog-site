@@ -1,0 +1,14 @@
+---
+import { SITE } from '@/config/site';
+---
+
+<a href="/" class="group inline-flex items-center gap-2.5" aria-label={`${SITE.name} home`}>
+  <span
+    class="relative grid size-8 place-items-center overflow-hidden rounded-xl bg-fg text-bg shadow-sm transition-transform group-hover:-rotate-6"
+    aria-hidden="true"
+  >
+    <span class="absolute inset-0 bg-linear-to-br from-accent via-fuchsia-500 to-orange-400 opacity-0 transition-opacity group-hover:opacity-100"></span>
+    <span class="relative font-display text-xl leading-none italic">i</span>
+  </span>
+  <span class="font-display text-2xl leading-none tracking-tight">{SITE.name}</span>
+</a>

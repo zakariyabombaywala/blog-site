@@ -1,0 +1,14 @@
+[
+  {
+    "id": "ava",
+    "name": "Ava Thompson",
+    "role": "Frontend Engineer",
+    "bio": "Writes about web performance, CSS architecture and the small details that make interfaces feel fast."
+  },
+  {
+    "id": "leo",
+    "name": "Leo Martinez",
+    "role": "Product Designer",
+    "bio": "Designs systems that scale. Interested in typography, accessibility and design tooling."
+  }
+]

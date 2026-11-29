@@ -1,0 +1,49 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import type { TagSummary } from '@/types';
+
+interface Props {
+  topics: TagSummary[];
+}
+
+const { topics } = Astro.props;
+// Spread hues around the wheel so each topic card gets its own tint.
+const hueFor = (index: number) => (275 + index * 47) % 360;
+---
+
+<ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+  {topics.map((topic, index) => (
+    <li>
+      <a
+        href={`/tags/${topic.slug}/`}
+        class="group relative flex h-full flex-col justify-between gap-8 overflow-hidden rounded-2xl border border-line bg-surface p-6 transition-all hover:-translate-y-0.5 hover:border-fg/20 hover:shadow-lg"
+        style={`--topic-hue:${hueFor(index)}`}
+      >
+        <span
+          class="absolute -top-10 -right-10 size-32 rounded-full opacity-30 blur-2xl transition-opacity group-hover:opacity-60"
+          style="background: oklch(0.7 0.17 var(--topic-hue))"
+          aria-hidden="true"
+        />
+        <span
+          class="grid size-10 place-items-center rounded-xl text-white"
+          style="background: oklch(0.6 0.18 var(--topic-hue))"
+        >
+          <Icon name="hash" size={18} />
+        </span>
+        <span class="flex items-end justify-between gap-4">
+          <span>
+            <span class="block font-semibold">{topic.name}</span>
+            <span class="text-sm text-muted">
+              {topic.count} {topic.count === 1 ? 'article' : 'articles'}
+            </span>
+          </span>
+          <Icon
+            name="arrow-up-right"
+            size={18}
+            class="text-muted transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-fg"
+          />
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,24 @@
+---
+interface Props {
+  label: string;
+  href?: string;
+  variant?: 'soft' | 'outline';
+  count?: number;
+}
+
+const { label, href, variant = 'soft', count } = Astro.props;
+
+const Tag = href ? 'a' : 'span';
+const classes = [
+  'inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium transition-colors',
+  variant === 'soft'
+    ? 'bg-accent-soft text-accent'
+    : 'border border-line text-muted hover:border-accent/50 hover:text-fg',
+  href && variant === 'soft' && 'hover:bg-accent hover:text-accent-fg',
+];
+---
+
+<Tag href={href} class:list={classes}>
+  {label}
+  {count !== undefined && <span class="tabular-nums opacity-60">{count}</span>}
+</Tag>

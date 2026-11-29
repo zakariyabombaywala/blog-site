@@ -1,0 +1,31 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import { ICONS, type IconName } from './icons';
+
+interface Props extends HTMLAttributes<'svg'> {
+  name: IconName;
+  size?: number;
+  /** Accessible label. When omitted the icon is treated as decorative. */
+  label?: string;
+}
+
+const { name, size = 20, label, class: className, ...rest } = Astro.props;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.75"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class:list={['shrink-0', className]}
+  role={label ? 'img' : undefined}
+  aria-label={label}
+  aria-hidden={label ? undefined : 'true'}
+  {...rest}
+  set:html={ICONS[name]}
+/>

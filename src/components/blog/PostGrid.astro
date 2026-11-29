@@ -1,0 +1,24 @@
+---
+import type { Post } from '@/types';
+import PostCard from './PostCard.astro';
+
+interface Props {
+  posts: Post[];
+  columns?: 2 | 3;
+  emptyMessage?: string;
+}
+
+const { posts, columns = 3, emptyMessage = 'No posts yet — check back soon.' } = Astro.props;
+---
+
+{posts.length > 0 ? (
+  <div class:list={['grid gap-x-8 gap-y-14 sm:grid-cols-2', columns === 3 && 'lg:grid-cols-3']}>
+    {posts.map((post) => (
+      <PostCard post={post} />
+    ))}
+  </div>
+) : (
+  <p class="rounded-2xl border border-dashed border-line p-12 text-center text-muted">
+    {emptyMessage}
+  </p>
+)}

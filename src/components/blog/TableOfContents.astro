@@ -1,0 +1,63 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+import type { Heading } from '@/types';
+
+interface Props {
+  headings: Heading[];
+}
+
+const { headings } = Astro.props;
+const items = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+---
+
+{items.length > 0 && (
+  <nav aria-label="Table of contents" data-toc>
+    <p class="mb-4 flex items-center gap-2 text-xs font-semibold tracking-wider text-muted uppercase">
+      <Icon name="list" size={14} /> On this page
+    </p>
+    <ul class="space-y-1 border-l border-line text-sm">
+      {items.map((heading) => (
+        <li>
+          <a
+            href={`#${heading.slug}`}
+            data-toc-link={heading.slug}
+            class:list={[
+              '-ml-px block border-l-2 border-transparent py-1 text-muted transition-colors hover:text-fg data-[active]:border-accent data-[active]:font-medium data-[active]:text-fg',
+              heading.depth === 3 ? 'pl-7' : 'pl-4',
+            ]}
+          >
+            {heading.text}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}
+
+<script>
+  let observer: IntersectionObserver | undefined;
+
+  function initToc() {
+    observer?.disconnect();
+    const links = document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]');
+    if (!links.length) return;
+
+    const setActive = (slug: string) =>
+      links.forEach((link) => link.toggleAttribute('data-active', link.dataset.tocLink === slug));
+
+    observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries.find((entry) => entry.isIntersecting);
+        if (visible) setActive(visible.target.id);
+      },
+      { rootMargin: '-96px 0px -70% 0px' },
+    );
+
+    links.forEach((link) => {
+      const target = document.getElementById(link.dataset.tocLink!);
+      if (target) observer!.observe(target);
+    });
+  }
+
+  document.addEventListener('astro:page-load', initToc);
+</script>

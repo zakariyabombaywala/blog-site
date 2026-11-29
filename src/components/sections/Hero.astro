@@ -1,0 +1,75 @@
+---
+import Button from '@/components/ui/Button.astro';
+import Container from '@/components/ui/Container.astro';
+import Icon from '@/components/ui/Icon.astro';
+import Avatar from '@/components/ui/Avatar.astro';
+import type { Author } from '@/types';
+
+interface Props {
+  postCount: number;
+  topicCount: number;
+  authors: Author[];
+}
+
+const { postCount, topicCount, authors } = Astro.props;
+---
+
+<section class="relative isolate overflow-hidden">
+  <!-- Decorative background -->
+  <div class="bg-grid absolute inset-0 -z-10" aria-hidden="true"></div>
+  <div
+    class="absolute top-[-10%] left-1/2 -z-10 h-[32rem] w-[52rem] -translate-x-1/2 rounded-full bg-linear-to-tr from-accent/30 via-fuchsia-400/20 to-orange-300/20 blur-3xl"
+    aria-hidden="true"
+  ></div>
+
+  <Container class="pt-20 pb-16 text-center sm:pt-28 sm:pb-24">
+    <a
+      href="/blog/"
+      class="mx-auto mb-8 inline-flex animate-fade-up items-center gap-2 rounded-full border border-line bg-surface/70 py-1 pr-3 pl-1 text-xs font-medium backdrop-blur transition-colors hover:border-accent/50"
+    >
+      <span class="rounded-full bg-accent px-2 py-0.5 text-accent-fg">New</span>
+      Fresh articles every week
+      <Icon name="arrow-right" size={14} class="text-muted" />
+    </a>
+
+    <h1 class="mx-auto max-w-4xl animate-fade-up text-5xl font-semibold tracking-tight text-balance [animation-delay:80ms] sm:text-7xl">
+      Notes on code, design{' '}
+      <span class="font-display font-normal text-accent italic">&amp; the craft</span> of building.
+    </h1>
+
+    <p class="mx-auto mt-6 max-w-2xl animate-fade-up text-lg text-pretty text-muted [animation-delay:160ms] sm:text-xl">
+      In-depth articles on modern web development, design systems and performance — written for
+      people who care about the details.
+    </p>
+
+    <div class="mt-10 flex animate-fade-up flex-wrap items-center justify-center gap-3 [animation-delay:240ms]">
+      <Button href="/blog/" size="lg">
+        Start reading <Icon name="arrow-right" size={18} />
+      </Button>
+      <Button href="/tags/" variant="secondary" size="lg">
+        Browse topics
+      </Button>
+    </div>
+
+    <div class="mt-14 flex animate-fade-up flex-wrap items-center justify-center gap-x-8 gap-y-4 text-sm text-muted [animation-delay:320ms]">
+      <div class="flex items-center gap-3">
+        <div class="flex -space-x-2">
+          {authors.map((author) => (
+            <Avatar name={author.name} src={author.avatar} size="sm" />
+          ))}
+        </div>
+        <span>
+          Written by {authors.length} {authors.length === 1 ? 'author' : 'authors'}
+        </span>
+      </div>
+      <span class="hidden h-4 w-px bg-line sm:block" aria-hidden="true"></span>
+      <span>
+        <strong class="font-semibold text-fg">{postCount}</strong> articles
+      </span>
+      <span class="hidden h-4 w-px bg-line sm:block" aria-hidden="true"></span>
+      <span>
+        <strong class="font-semibold text-fg">{topicCount}</strong> topics
+      </span>
+    </div>
+  </Container>
+</section>

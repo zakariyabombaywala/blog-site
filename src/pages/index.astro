@@ -1,0 +1,56 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Hero from '@/components/sections/Hero.astro';
+import TopicGrid from '@/components/sections/TopicGrid.astro';
+import Section from '@/components/ui/Section.astro';
+import SectionHeader from '@/components/ui/SectionHeader.astro';
+import FeaturedPost from '@/components/blog/FeaturedPost.astro';
+import PostGrid from '@/components/blog/PostGrid.astro';
+import { getAllPosts, getAllTags, getAuthors, getFeaturedPost } from '@/lib/posts';
+import type { PageMeta } from '@/lib/routes';
+
+/** Listing metadata for /sitemap, /sitemap.xml and /llms.txt (see src/lib/routes.ts). */
+export const meta: PageMeta = {
+  title: 'Home',
+  description: 'Featured and latest articles',
+  lastModified: 'content',
+  order: 0,
+};
+
+const [posts, featured, topics, authors] = await Promise.all([
+  getAllPosts(),
+  getFeaturedPost(),
+  getAllTags(),
+  getAuthors(),
+]);
+const latest = posts.filter((post) => post.slug !== featured?.slug).slice(0, 6);
+---
+
+<BaseLayout>
+  <Hero postCount={posts.length} topicCount={topics.length} authors={authors} />
+
+  {featured && (
+    <Section spacing="sm">
+      <FeaturedPost post={featured} />
+    </Section>
+  )}
+
+  <Section>
+    <SectionHeader
+      eyebrow="Latest"
+      title="Recently published"
+      description="Fresh writing on the web platform, design and engineering practice."
+      action={{ label: 'View all posts', href: '/blog/' }}
+    />
+    <PostGrid posts={latest} />
+  </Section>
+
+  <Section>
+    <SectionHeader
+      eyebrow="Explore"
+      title="Browse by topic"
+      action={{ label: 'All topics', href: '/tags/' }}
+    />
+    <TopicGrid topics={topics} />
+  </Section>
+</BaseLayout>

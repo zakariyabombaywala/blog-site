@@ -1,0 +1,66 @@
+---
+import Container from '@/components/ui/Container.astro';
+import Icon from '@/components/ui/Icon.astro';
+import NewsletterCTA from '@/components/sections/NewsletterCTA.astro';
+import { FOOTER_LINKS, SITE, SOCIAL_LINKS } from '@/config/site';
+import Logo from './Logo.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-24 border-t border-line">
+  <Container class="pt-16">
+    <NewsletterCTA />
+  </Container>
+
+  <Container class="grid gap-12 py-16 md:grid-cols-[1.5fr_repeat(2,1fr)]">
+    <div class="max-w-sm">
+      <Logo />
+      <p class="mt-4 text-sm leading-relaxed text-muted">{SITE.description}</p>
+      <ul class="mt-6 flex gap-2">
+        {SOCIAL_LINKS.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              target={link.href.startsWith('http') ? '_blank' : undefined}
+              rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+              class="grid size-10 place-items-center rounded-full border border-line text-muted transition-colors hover:border-fg/30 hover:text-fg"
+            >
+              <Icon name={link.icon} size={17} label={link.label} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    {FOOTER_LINKS.map((group) => (
+      <div>
+        <h3 class="text-sm font-semibold">{group.title}</h3>
+        <ul class="mt-4 space-y-3">
+          {group.links.map((link) => (
+            <li>
+              <a href={link.href} class="text-sm text-muted transition-colors hover:text-fg">
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </Container>
+
+  <div class="border-t border-line">
+    <Container class="flex flex-col items-center justify-between gap-3 py-6 text-xs text-muted sm:flex-row">
+      <p>
+        © {year} {SITE.name}. All rights reserved.
+      </p>
+      <p>
+        Built with{' '}
+        <a href="https://astro.build" class="font-medium text-fg hover:text-accent">
+          Astro
+        </a>{' '}
+        & Tailwind CSS
+      </p>
+    </Container>
+  </div>
+</footer>

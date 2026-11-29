@@ -1,0 +1,64 @@
+/**
+ * /llms.txt — a Markdown index of the site for large language models (https://llmstxt.org).
+ * Built from the same automatic route discovery as the sitemaps, so new pages, posts and
+ * topics are listed without any manual step.
+ */
+import type { APIRoute } from 'astro';
+import { SITE } from '@/config/site';
+import { getAuthors } from '@/lib/posts';
+import { getMachineFiles, getRoutesBySection, requireSite, type SiteRoute } from '@/lib/routes';
+
+export const meta = {
+  title: 'llms.txt',
+  description: 'A Markdown summary of the site for AI assistants and LLM tools.',
+};
+
+/** Keep link text from breaking Markdown link syntax. */
+const escapeLinkText = (text: string) => text.replace(/([[\]])/g, '\\$1');
+
+export const GET: APIRoute = async ({ site }) => {
+  const base = requireSite(site);
+  const url = (path: string) => new URL(path, base).href;
+
+  const [{ pages, posts, topics }, machineFiles, authors] = await Promise.all([
+    getRoutesBySection(),
+    getMachineFiles(),
+    getAuthors(),
+  ]);
+
+  const link = (route: Pick<SiteRoute, 'title' | 'path' | 'description'>) =>
+    `- [${escapeLinkText(route.title)}](${url(route.path)})${route.description ? `: ${route.description}` : ''}`;
+
+  const authorList = authors.map((a) => `${a.name} (${a.role})`).join(', ');
+  const otherFiles = machineFiles.filter((file) => file.path !== '/llms.txt');
+
+  const sections = [
+    `# ${SITE.name}`,
+    `> ${SITE.description}`,
+    [
+      `${SITE.name} publishes in-depth articles on web development, design systems, accessibility and performance.`,
+      authorList && `Articles are written by ${authorList}.`,
+      `The complete text of every article is available as Markdown at ${url('/llms-full.txt')}.`,
+    ]
+      .filter(Boolean)
+      .join(' '),
+    pages.length && ['## Pages', ...pages.map(link)].join('\n'),
+    posts.length && ['## Articles', ...posts.map(link)].join('\n'),
+    // "Optional" is the llms.txt convention for links that can be skipped for brevity.
+    [
+      '## Optional',
+      ...topics.map((topic) =>
+        link({
+          ...topic,
+          title: `Topic: ${topic.title}`,
+          description: topic.count ? `${topic.count} article${topic.count === 1 ? '' : 's'}` : '',
+        }),
+      ),
+      ...otherFiles.map(link),
+    ].join('\n'),
+  ];
+
+  return new Response(sections.filter(Boolean).join('\n\n') + '\n', {
+    headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+  });
+};

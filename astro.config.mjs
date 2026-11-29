@@ -1,0 +1,48 @@
+// @ts-check
+import { defineConfig } from 'astro/config';
+import tailwindcss from '@tailwindcss/vite';
+import mdx from '@astrojs/mdx';
+import pagefind from './src/integrations/pagefind.ts';
+
+/**
+ * The public URL of the site, used for canonical links, sitemap.xml, RSS, robots.txt,
+ * llms.txt and social images. Set SITE_URL in the hosting dashboard (or a local .env):
+ *   SITE_URL=https://yourdomain.com
+ * Changing domains is then a settings change, not a code change.
+ */
+try {
+  process.loadEnvFile(); // reads ./.env if present (Node's built-in loader); never overrides real env vars
+} catch {
+  /* no .env file — rely on the environment (e.g. the hosting dashboard) */
+}
+const { SITE_URL } = process.env;
+const isBuild = process.argv.includes('build');
+
+if (isBuild && !SITE_URL) {
+  console.warn(
+    '\n[site] SITE_URL is not set — absolute URLs will point to http://localhost:4321.\n' +
+      '       Set SITE_URL (e.g. https://yourdomain.com) for production builds.\n',
+  );
+}
+
+// https://astro.build/config
+export default defineConfig({
+  site: SITE_URL || 'http://localhost:4321',
+  // pagefind runs last so it indexes the final HTML output.
+  // The sitemap is a route (src/pages/sitemap.xml.ts), so it also works in `pnpm dev`.
+  integrations: [mdx(), pagefind()],
+  markdown: {
+    shikiConfig: {
+      // Dual themes: light is the default, `.dark` swaps to the dark palette (see global.css).
+      themes: { light: 'github-light', dark: 'github-dark-dimmed' },
+      wrap: false,
+    },
+  },
+  prefetch: {
+    prefetchAll: true,
+    defaultStrategy: 'hover',
+  },
+  vite: {
+    plugins: [tailwindcss()],
+  },
+});

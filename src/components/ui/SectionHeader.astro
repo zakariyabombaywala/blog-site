@@ -1,0 +1,35 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+  title: string;
+  eyebrow?: string;
+  description?: string;
+  /** Optional "view all" style link aligned to the right. */
+  action?: { label: string; href: string };
+  as?: 'h1' | 'h2' | 'h3';
+}
+
+const { title, eyebrow, description, action, as: Heading = 'h2' } = Astro.props;
+---
+
+<div class="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+  <div class="max-w-2xl">
+    {eyebrow && (
+      <p class="mb-3 text-xs font-semibold tracking-[0.18em] text-accent uppercase">{eyebrow}</p>
+    )}
+    <Heading class="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+      {title}
+    </Heading>
+    {description && <p class="mt-3 text-base text-pretty text-muted">{description}</p>}
+  </div>
+  {action && (
+    <a
+      href={action.href}
+      class="group inline-flex shrink-0 items-center gap-1.5 text-sm font-medium text-fg hover:text-accent"
+    >
+      {action.label}
+      <Icon name="arrow-right" size={16} class="transition-transform group-hover:translate-x-0.5" />
+    </a>
+  )}
+</div>

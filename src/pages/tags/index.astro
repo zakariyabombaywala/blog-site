@@ -1,0 +1,27 @@
+---
+import PageLayout from '@/layouts/PageLayout.astro';
+import Section from '@/components/ui/Section.astro';
+import TopicGrid from '@/components/sections/TopicGrid.astro';
+import { getAllTags } from '@/lib/posts';
+import type { PageMeta } from '@/lib/routes';
+
+/**
+ * Used for this page's <title> and for /sitemap and /llms.txt. Like the topic pages,
+ * it's left out of sitemap.xml (`sitemap: false`).
+ */
+export const meta: PageMeta = {
+  title: 'Topics',
+  description: 'Every article is filed under one or more topics. Pick one to dive in.',
+  lastModified: 'content',
+  order: 20,
+  sitemap: false,
+};
+
+const topics = await getAllTags();
+---
+
+<PageLayout title={meta.title} eyebrow="Explore" description={meta.description}>
+  <Section>
+    <TopicGrid topics={topics} />
+  </Section>
+</PageLayout>

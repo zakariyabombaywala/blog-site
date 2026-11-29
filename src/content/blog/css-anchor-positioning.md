@@ -1,0 +1,17 @@
+---
+title: Tooltips and popovers with CSS anchor positioning
+description: Position floating UI relative to any element using only CSS — no positioning library required.
+pubDate: 2026-12-05
+author: ava
+tags: [CSS]
+draft: true
+coverHue: 300
+---
+
+_Draft — visible in `pnpm dev`, excluded from production builds._
+
+## Outline
+
+- What anchor positioning solves
+- `anchor-name` and `position-anchor`
+- Fallbacks with `position-try`

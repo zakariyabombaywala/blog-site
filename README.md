@@ -1,0 +1,103 @@
+# Inkwell
+
+A modern blog built with [Astro](https://astro.build), Tailwind CSS v4 and MDX.
+
+## Commands
+
+| Command        | Action                                     |
+| :------------- | :----------------------------------------- |
+| `pnpm install` | Install dependencies                       |
+| `pnpm dev`     | Start the dev server at `localhost:4321`   |
+| `pnpm build`   | Build the production site to `./dist/`     |
+| `pnpm preview` | Preview the production build locally       |
+| `pnpm check`   | Type-check `.astro`, `.ts` and frontmatter |
+| `pnpm format`  | Format everything with Prettier            |
+
+## Writing a post
+
+Add a `.md` or `.mdx` file to `src/content/blog/`. The file name becomes the URL
+(`my-post.md` → `/blog/my-post`). Frontmatter is validated by `src/content.config.ts`:
+
+```yaml
+---
+title: My new post # required, ≤ 120 chars
+description: One-sentence summary # required, ≤ 240 chars — used in cards and SEO
+pubDate: 2026-12-01 # required
+updatedDate: 2026-12-10 # optional
+author: ava # required — an id from src/content/authors.json
+tags: [CSS, Performance] # required, at least one
+featured: false # optional — the newest featured post is shown on the home page
+draft: false # optional — drafts show in `pnpm dev` only
+cover: ../../assets/blog/my-cover.jpg # optional — optimized automatically
+coverAlt: Description of the cover # optional
+coverHue: 200 # optional — gradient cover color (0–360) when there is no image
+---
+```
+
+Reading time and the table of contents are generated automatically.
+In `.mdx` posts you can use `<Callout type="note | tip | warning" title="...">` without importing it.
+
+## Project structure
+
+```
+src/
+  components/   ui/ (primitives), layout/, blog/, sections/, seo/, mdx/
+  content/      blog posts (Markdown/MDX) and authors.json
+  layouts/      BaseLayout → PageLayout / PostLayout
+  lib/          posts.ts (content queries), utils.ts
+  config/       site.ts (name, navigation, social links)
+  styles/       global.css (design tokens, prose, code themes)
+  pages/        routes
+```
+
+## SEO
+
+- **RSS:** `/rss.xml` lists every published post (`src/pages/rss.xml.ts`).
+- **Social cards:** each post gets a 1200×630 PNG at `/og/blog/<slug>.png`, and every other page uses `/og/default.png`. They're rendered at build time by `src/lib/og.ts` (satori + sharp), using the post's `coverHue`.
+- **Automatic listings:** `/sitemap` (a readable page), `/sitemap.xml`, `/llms.txt` and `/llms-full.txt` are generated from **automatic route discovery** in `src/lib/routes.ts`. All of them work in `pnpm dev` too.
+- **Robots:** `/robots.txt` is built from `ROBOTS` in `src/config/site.ts`. It points to the sitemap and llms.txt and uses `site` from `astro.config.mjs`, so set that to your real domain before deploying.
+- **Meta tags:** canonical URLs, Open Graph, Twitter/X cards and `article:*` tags come from `src/components/seo/BaseHead.astro`. The 404 page and drafts are marked `noindex`.
+
+## Adding pages
+
+Create a file in `src/pages`, and it appears in `/sitemap`, `/sitemap.xml` and `/llms.txt` automatically. No list to update.
+
+```astro
+---
+import type { PageMeta } from '@/lib/routes';
+
+// Optional: without this, the title comes from the URL (/contact → "Contact").
+export const meta: PageMeta = {
+  title: 'Contact',
+  description: 'How to reach us',
+  order: 40, // position among the main pages
+  // index: false,   // keep it out of every listing (/sitemap, sitemap.xml, llms.txt)
+  // sitemap: false, // leave it out of sitemap.xml only
+};
+---
+```
+
+- **Dynamic routes** (`[slug].astro`) are expanded through their `getStaticPaths()`. Export `sitemapMeta` to describe each generated page (see `src/pages/blog/[slug].astro`).
+- **Skipped automatically:** `404`/`500`, files or folders starting with `_`, and draft posts.
+- **Not in `sitemap.xml`:** the Topics page and every topic page (`/tags/` and `/tags/<topic>/`, still listed in `/sitemap` and `llms.txt`), and paginated blog pages (`/blog/2/` and up, listed nowhere). Their posts are already listed individually.
+- **Endpoints** such as `rss.xml.ts` are listed under "For machines" (in `/sitemap` and `llms.txt`) when they `export const meta = { title, description }`.
+
+## Search
+
+Search uses [Pagefind](https://pagefind.app). A small integration (`src/integrations/pagefind.ts`) indexes the built HTML after `pnpm build` and writes the index to `dist/pagefind/`. Only post content is indexed: `PostLayout.astro` marks the article with `data-pagefind-body` and leaves out navigation, cover, share links and the author card.
+
+- Open search with the header button, **Ctrl K** / **⌘K**, or **/**. Use ↑ ↓ to move, ↵ to open and Esc to close.
+- **In dev**, search uses the index from the last build. Run `pnpm build` once, and again after adding or editing posts, to refresh it.
+
+## Deploy (Cloudflare Workers, free)
+
+The site is fully static. `wrangler.jsonc` tells Cloudflare to serve `dist/` and use the custom 404 page.
+
+1. In the Cloudflare dashboard, open **Workers & Pages → Create application → Import a repository** and pick this GitHub repo.
+2. Set the **build command** to `pnpm build` and the **deploy command** to `npx wrangler deploy`.
+3. Under **Variables**, add `SITE_URL` set to your public URL (the `*.workers.dev` address at first, then your domain).
+4. Save and deploy. Every push to `main` now redeploys automatically.
+
+To add a custom domain later, go to **Worker → Settings → Domains & Routes → Add custom domain**, then update `SITE_URL` and redeploy.
+
+GitHub Actions (`.github/workflows/ci.yml`) runs `check`, `format:check` and `build` on every push and pull request.

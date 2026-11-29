@@ -1,0 +1,39 @@
+---
+import { NAV_ITEMS } from '@/config/site';
+import { isActivePath } from '@/lib/utils';
+
+interface Props {
+  orientation?: 'horizontal' | 'vertical';
+}
+
+const { orientation = 'horizontal' } = Astro.props;
+const pathname = Astro.url.pathname;
+const horizontal = orientation === 'horizontal';
+---
+
+<ul
+  class:list={[
+    horizontal
+      ? 'flex items-center gap-1 rounded-full border border-line bg-surface/70 p-1 shadow-xs'
+      : 'flex flex-col gap-1',
+  ]}
+>
+  {NAV_ITEMS.map((item) => {
+    const active = isActivePath(item.href, pathname);
+    return (
+      <li>
+        <a
+          href={item.href}
+          aria-current={active ? 'page' : undefined}
+          class:list={[
+            'block font-medium transition-colors',
+            horizontal ? 'rounded-full px-4 py-1.5 text-sm' : 'rounded-xl px-4 py-3 text-lg',
+            active ? 'bg-fg text-bg' : 'text-muted hover:bg-surface-2 hover:text-fg',
+          ]}
+        >
+          {item.label}
+        </a>
+      </li>
+    );
+  })}
+</ul>

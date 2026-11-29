@@ -1,0 +1,54 @@
+---
+import Icon from '@/components/ui/Icon.astro';
+
+interface Props {
+  title: string;
+  url: URL;
+}
+
+const { title, url } = Astro.props;
+const encodedUrl = encodeURIComponent(url.toString());
+const encodedTitle = encodeURIComponent(title);
+
+const targets = [
+  {
+    label: 'Share on X',
+    icon: 'x',
+    href: `https://x.com/intent/post?text=${encodedTitle}&url=${encodedUrl}`,
+  },
+  {
+    label: 'Share on LinkedIn',
+    icon: 'linkedin',
+    href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
+  },
+] as const;
+
+const btn =
+  'grid size-9 place-items-center rounded-full border border-line text-muted transition-colors hover:border-fg/30 hover:text-fg';
+---
+
+<div class="flex items-center gap-2">
+  <span class="mr-1 text-sm text-muted">Share</span>
+  {targets.map((t) => (
+    <a href={t.href} target="_blank" rel="noopener noreferrer" class={btn}>
+      <Icon name={t.icon} size={16} label={t.label} />
+    </a>
+  ))}
+  <button type="button" class={btn} data-copy-link={url.toString()}>
+    <Icon name="link" size={16} label="Copy link" />
+  </button>
+</div>
+
+<script>
+  document.addEventListener('click', async (event) => {
+    const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-copy-link]');
+    if (!button) return;
+    try {
+      await navigator.clipboard.writeText(button.dataset.copyLink!);
+      button.classList.add('text-accent!', 'border-accent!');
+      setTimeout(() => button.classList.remove('text-accent!', 'border-accent!'), 1500);
+    } catch {
+      /* clipboard blocked — no-op */
+    }
+  });
+</script>

@@ -1,0 +1,37 @@
+---
+import Avatar from '@/components/ui/Avatar.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { formatDate } from '@/lib/utils';
+import type { Post } from '@/types';
+
+interface Props {
+  post: Post;
+  showAuthor?: boolean;
+  size?: 'sm' | 'md';
+}
+
+const { post, showAuthor = true, size = 'sm' } = Astro.props;
+const { author } = post;
+---
+
+<div
+  class:list={[
+    'flex flex-wrap items-center gap-x-4 gap-y-2 text-muted',
+    size === 'sm' ? 'text-xs' : 'text-sm',
+  ]}
+>
+  {showAuthor && author && (
+    <span class="inline-flex items-center gap-2 font-medium text-fg">
+      <Avatar name={author.name} src={author.avatar} size={size === 'sm' ? 'sm' : 'md'} />
+      {author.name}
+    </span>
+  )}
+  <span class="inline-flex items-center gap-1.5">
+    <Icon name="calendar" size={14} />
+    <time datetime={post.publishedAt.toISOString()}>{formatDate(post.publishedAt)}</time>
+  </span>
+  <span class="inline-flex items-center gap-1.5">
+    <Icon name="clock" size={14} />
+    {post.readingTime} min read
+  </span>
+</div>

@@ -1,0 +1,55 @@
+---
+import type { Post } from '@/types';
+import PostMeta from './PostMeta.astro';
+import PostCover from './PostCover.astro';
+
+interface Props {
+  post: Post;
+  /** `vertical` for grids, `horizontal` for compact lists. */
+  layout?: 'vertical' | 'horizontal';
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { post, layout = 'vertical', headingLevel: Heading = 'h3' } = Astro.props;
+const href = `/blog/${post.slug}/`;
+const horizontal = layout === 'horizontal';
+---
+
+<article
+  class:list={[
+    'group relative flex gap-5',
+    horizontal ? 'flex-col sm:flex-row sm:items-center' : 'flex-col',
+  ]}
+>
+  <div
+    class:list={[
+      'overflow-hidden rounded-2xl border border-line',
+      horizontal ? 'aspect-[16/10] sm:w-64 sm:shrink-0' : 'aspect-[16/10]',
+    ]}
+  >
+    <PostCover
+      post={post}
+      sizes={horizontal ? '256px' : '(min-width: 1024px) 400px, (min-width: 640px) 50vw, 100vw'}
+      class="size-full transition-transform duration-500 ease-out group-hover:scale-105"
+    />
+  </div>
+
+  <div class="flex flex-1 flex-col">
+    <p class="mb-2 text-xs font-semibold tracking-wider text-accent uppercase">
+      {post.tags.join(' · ')}
+    </p>
+    <Heading class="text-xl font-semibold tracking-tight text-balance">
+      <!-- Stretched link: the whole card is clickable, with one accessible link. -->
+      <a
+        href={href}
+        class="after:absolute after:inset-0 after:content-[''] group-hover:text-accent"
+      >
+        {post.title}
+      </a>
+    </Heading>
+    <p class="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">{post.excerpt}</p>
+    <div class="mt-4">
+      <PostMeta post={post} />
+    </div>
+  </div>
+</article>

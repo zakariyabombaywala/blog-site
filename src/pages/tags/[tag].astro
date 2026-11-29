@@ -1,0 +1,51 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import PageLayout from '@/layouts/PageLayout.astro';
+import Section from '@/components/ui/Section.astro';
+import PostGrid from '@/components/blog/PostGrid.astro';
+import TagList from '@/components/blog/TagList.astro';
+import { getAllTags, getPostsByTag } from '@/lib/posts';
+import type { SitemapMetaFn } from '@/lib/routes';
+
+export const getStaticPaths = (async () => {
+  const tags = await getAllTags();
+  return tags.map((tag) => ({
+    params: { tag: tag.slug },
+    props: { tag, allTags: tags },
+  }));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+/**
+ * Listing metadata per topic. Topic archives stay in /sitemap and llms.txt but are left
+ * out of sitemap.xml (`sitemap: false`): they only repeat posts that are listed already.
+ */
+export const sitemapMeta: SitemapMetaFn<Props> = async ({ props: { tag } }) => {
+  const posts = await getPostsByTag(tag.slug);
+  return {
+    title: tag.name,
+    section: 'topics',
+    count: tag.count,
+    sitemap: false,
+    lastModified: posts[0] && (posts[0].updatedAt ?? posts[0].publishedAt),
+  };
+};
+
+const { tag, allTags } = Astro.props;
+const posts = await getPostsByTag(tag.slug);
+---
+
+<PageLayout
+  title={tag.name}
+  eyebrow="Topic"
+  description={`${tag.count} ${tag.count === 1 ? 'article' : 'articles'} filed under ${tag.name}.`}
+>
+  <div slot="header" class="mt-8">
+    <TagList tags={allTags} activeSlug={tag.slug} showAll />
+  </div>
+
+  <Section>
+    <PostGrid posts={posts} />
+  </Section>
+</PageLayout>
