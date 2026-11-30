@@ -11,7 +11,7 @@ interface Props {
 }
 
 const { post, layout = 'vertical', headingLevel: Heading = 'h3' } = Astro.props;
-const href = `/blog/${post.slug}/`;
+const href = post.url;
 const horizontal = layout === 'horizontal';
 ---
 
@@ -36,7 +36,7 @@ const horizontal = layout === 'horizontal';
 
   <div class="flex flex-1 flex-col">
     <p class="mb-2 text-xs font-semibold tracking-wider text-accent uppercase">
-      {post.tags.join(' · ')}
+      {post.category.name}
     </p>
     <Heading class="text-xl font-semibold tracking-tight text-balance">
       <!-- Stretched link: the whole card is clickable, with one accessible link. -->

@@ -3,6 +3,7 @@ title: View transitions without a framework
 description: Native page transitions are here. A walkthrough of the API and how Astro makes it a one-liner.
 pubDate: 2026-09-15
 author: zakariya
+category: web-development
 tags: [Astro, Animation]
 illustration: view-transitions
 coverAlt: 'A thumbnail on a list page morphing into the hero image of a detail page'

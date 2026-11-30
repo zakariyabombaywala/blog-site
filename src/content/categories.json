@@ -1,0 +1,47 @@
+[
+  {
+    "id": "web-development",
+    "name": "Web Development",
+    "description": "Practical guides to building fast, modern websites: frameworks, CSS, performance and the platform."
+  },
+  {
+    "id": "design",
+    "name": "Design",
+    "description": "Typography, color, design systems and the details that make interfaces a pleasure to use."
+  },
+  {
+    "id": "ai",
+    "name": "AI",
+    "description": "How artificial intelligence works, the tools worth using and what it means for work and life."
+  },
+  {
+    "id": "technology",
+    "name": "Technology",
+    "description": "Gadgets, software and the tech trends shaping how we live and work."
+  },
+  {
+    "id": "business",
+    "name": "Business",
+    "description": "Startups, freelancing, marketing and the ideas that help small businesses grow."
+  },
+  {
+    "id": "productivity",
+    "name": "Productivity",
+    "description": "Habits, tools and workflows for getting more done with less stress."
+  },
+  {
+    "id": "finance",
+    "name": "Finance",
+    "description": "Clear explanations of money, saving and personal finance."
+  },
+  {
+    "id": "health",
+    "name": "Health",
+    "description": "Evidence-based reads on fitness, sleep, nutrition and wellbeing."
+  },
+  {
+    "id": "lifestyle",
+    "name": "Lifestyle",
+    "description": "Travel, home, culture and ideas for everyday life."
+  }
+]

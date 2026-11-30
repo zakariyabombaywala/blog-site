@@ -29,7 +29,8 @@ export const GET: APIRoute = async ({ site }) => {
     [
       `# ${post.title}`,
       [
-        `URL: ${new URL(`/blog/${post.slug}/`, base).href}`,
+        `URL: ${new URL(post.url, base).href}`,
+        `Category: ${post.category.name}`,
         `Author: ${post.author.name}`,
         `Published: ${isoDate(post.publishedAt)}`,
         post.updatedAt && `Updated: ${isoDate(post.updatedAt)}`,

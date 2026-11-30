@@ -20,7 +20,7 @@ export const GET: APIRoute = async ({ site }) => {
   const base = requireSite(site);
   const url = (path: string) => new URL(path, base).href;
 
-  const [{ pages, posts, topics }, machineFiles, authors] = await Promise.all([
+  const [{ pages, categories, posts, topics }, machineFiles, authors] = await Promise.all([
     getRoutesBySection(),
     getMachineFiles(),
     getAuthors(),
@@ -36,12 +36,9 @@ export const GET: APIRoute = async ({ site }) => {
     `# ${SITE.name}`,
     `> ${SITE.description}`,
     [
-      // Topics are read from the site, so this line stays accurate as categories change.
-      topics.length
-        ? `${SITE.name} publishes articles on topics including ${topics
-            .slice(0, 6)
-            .map((t) => t.title)
-            .join(', ')}.`
+      // Read from the site, so this line stays accurate as categories are added.
+      categories.length
+        ? `${SITE.name} publishes articles in ${categories.map((c) => c.title).join(', ')}. Article URLs follow /<category>/<article>/.`
         : `${SITE.name} publishes articles for curious readers.`,
       authorList && `Articles are written by ${authorList}.`,
       `${SITE.name} is designed and built by ${HIRE.name} (${HIRE.role}), who is available for freelance React, Astro and WordPress work: ${url('/hire/')} or ${HIRE.upworkUrl}.`,
@@ -50,6 +47,7 @@ export const GET: APIRoute = async ({ site }) => {
       .filter(Boolean)
       .join(' '),
     pages.length && ['## Pages', ...pages.map(link)].join('\n'),
+    categories.length && ['## Categories', ...categories.map(link)].join('\n'),
     posts.length && ['## Articles', ...posts.map(link)].join('\n'),
     // "Optional" is the llms.txt convention for links that can be skipped for brevity.
     [

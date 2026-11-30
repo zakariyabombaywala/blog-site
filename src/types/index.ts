@@ -21,17 +21,31 @@ export interface Author {
   links: Partial<Record<'github' | 'linkedin' | 'upwork' | 'website', string>>;
 }
 
+export interface Category {
+  /** URL slug, e.g. `web-development`. */
+  id: string;
+  name: string;
+  description: string;
+}
+
+export interface CategorySummary extends Category {
+  count: number;
+}
+
 /**
  * A blog post as the UI consumes it. Built from a `blog` collection entry by
  * `toPost()` in src/lib/posts.ts, so components never depend on raw frontmatter.
  */
 export interface Post {
   slug: string;
+  /** Canonical path: /<category>/<slug>/. */
+  url: string;
   title: string;
   excerpt: string;
   publishedAt: Date;
   updatedAt?: Date;
   readingTime: number;
+  category: Category;
   tags: string[];
   author: Author;
   featured: boolean;

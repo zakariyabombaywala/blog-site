@@ -6,7 +6,7 @@ import PostGrid from '@/components/blog/PostGrid.astro';
 import TagList from '@/components/blog/TagList.astro';
 import Pagination from '@/components/blog/Pagination.astro';
 import { SITE } from '@/config/site';
-import { getAllPosts, getAllTags } from '@/lib/posts';
+import { getActiveCategories, getAllPosts } from '@/lib/posts';
 import type { SitemapMetaFn } from '@/lib/routes';
 import type { Post } from '@/types';
 
@@ -34,7 +34,7 @@ export const sitemapMeta: SitemapMetaFn<Props> = ({ props: { page } }) =>
     : { title: `Blog — page ${page.currentPage}`, index: false };
 
 const { page } = Astro.props;
-const tags = await getAllTags();
+const categories = await getActiveCategories();
 const title = page.currentPage === 1 ? 'All posts' : `All posts — page ${page.currentPage}`;
 ---
 
@@ -44,7 +44,11 @@ const title = page.currentPage === 1 ? 'All posts' : `All posts — page ${page.
   description="Articles, guides and deep dives across every topic we cover."
 >
   <div slot="header" class="mt-8">
-    <TagList tags={tags} showAll />
+    <TagList
+      label="Categories"
+      items={categories.map((c) => ({ name: c.name, href: `/${c.id}/`, count: c.count }))}
+      allHref="/blog/"
+    />
   </div>
 
   <Section>

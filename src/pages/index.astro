@@ -7,7 +7,7 @@ import SectionHeader from '@/components/ui/SectionHeader.astro';
 import FeaturedPost from '@/components/blog/FeaturedPost.astro';
 import PostGrid from '@/components/blog/PostGrid.astro';
 import HireCTA from '@/components/hire/HireCTA.astro';
-import { getAllPosts, getAllTags, getAuthors, getFeaturedPost } from '@/lib/posts';
+import { getActiveCategories, getAllPosts, getAuthors, getFeaturedPost } from '@/lib/posts';
 import type { PageMeta } from '@/lib/routes';
 
 /** Listing metadata for /sitemap, /sitemap.xml and /llms.txt (see src/lib/routes.ts). */
@@ -18,17 +18,17 @@ export const meta: PageMeta = {
   order: 0,
 };
 
-const [posts, featured, topics, authors] = await Promise.all([
+const [posts, featured, categories, authors] = await Promise.all([
   getAllPosts(),
   getFeaturedPost(),
-  getAllTags(),
+  getActiveCategories(),
   getAuthors(),
 ]);
 const latest = posts.filter((post) => post.slug !== featured?.slug).slice(0, 6);
 ---
 
 <BaseLayout>
-  <Hero postCount={posts.length} topicCount={topics.length} authors={authors} />
+  <Hero postCount={posts.length} categoryCount={categories.length} authors={authors} />
 
   {featured && (
     <Section spacing="sm">
@@ -49,10 +49,18 @@ const latest = posts.filter((post) => post.slug !== featured?.slug).slice(0, 6);
   <Section>
     <SectionHeader
       eyebrow="Explore"
-      title="Browse by topic"
-      action={{ label: 'All topics', href: '/tags/' }}
+      title="Browse by category"
+      action={{ label: 'All categories', href: '/categories/' }}
     />
-    <TopicGrid topics={topics} />
+    <TopicGrid
+      icon="folder"
+      items={categories.map((c) => ({
+        name: c.name,
+        href: `/${c.id}/`,
+        count: c.count,
+        description: c.description,
+      }))}
+    />
   </Section>
 
   <Section spacing="sm">

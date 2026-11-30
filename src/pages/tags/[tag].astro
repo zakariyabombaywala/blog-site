@@ -42,7 +42,11 @@ const posts = await getPostsByTag(tag.slug);
   description={`${tag.count} ${tag.count === 1 ? 'article' : 'articles'} filed under ${tag.name}.`}
 >
   <div slot="header" class="mt-8">
-    <TagList tags={allTags} activeSlug={tag.slug} showAll />
+    <TagList
+      label="Topics"
+      items={allTags.map((t) => ({ name: t.name, href: `/tags/${t.slug}/`, count: t.count }))}
+      activeHref={`/tags/${tag.slug}/`}
+    />
   </div>
 
   <Section>

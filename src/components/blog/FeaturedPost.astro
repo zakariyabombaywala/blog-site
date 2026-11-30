@@ -10,7 +10,7 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const href = `/blog/${post.slug}/`;
+const href = post.url;
 ---
 
 <article class="group relative grid overflow-hidden rounded-3xl border border-line bg-surface shadow-sm transition-shadow hover:shadow-xl hover:shadow-accent/5 lg:grid-cols-2">
@@ -27,8 +27,9 @@ const href = `/blog/${post.slug}/`;
 
   <div class="flex flex-col justify-center p-8 sm:p-12">
     <div class="mb-5 flex flex-wrap gap-2">
+      <Badge label={post.category.name} />
       {post.tags.map((tag) => (
-        <Badge label={tag} />
+        <Badge label={tag} variant="outline" />
       ))}
     </div>
     <h2 class="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">

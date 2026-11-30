@@ -17,8 +17,9 @@ A modern blog built with [Astro](https://astro.build), Tailwind CSS v4 and MDX.
 
 ## Writing a post
 
-Add a `.md` or `.mdx` file to `src/content/blog/`. The file name becomes the URL
-(`my-post.md` → `/blog/my-post`). Frontmatter is validated by `src/content.config.ts`:
+Add a `.md` or `.mdx` file to `src/content/blog/`. The URL is the post's category followed by
+the file name (`my-post.md` in `web-development` → `/web-development/my-post/`). Frontmatter is
+validated by `src/content.config.ts`:
 
 ```yaml
 ---
@@ -27,16 +28,21 @@ description: One-sentence summary # required, ≤ 240 chars — used in cards an
 pubDate: 2026-12-01 # required
 updatedDate: 2026-12-10 # optional
 author: zakariya # optional — an id from src/content/authors.json; omit to publish as Quillyst
-tags: [CSS, Performance] # required, at least one
+category: web-development # required — an id from src/content/categories.json (also the URL)
+tags: [CSS, Performance] # required, at least one — topic pages under /tags/
 featured: false # optional — the newest featured post is shown on the home page
 draft: false # optional — drafts show in `pnpm dev` only
-cover: ../../assets/blog/my-cover.jpg # optional — optimized automatically
+illustration: islands # optional — animated cover from src/components/covers/names.ts
+cover: ../../assets/blog/my-cover.jpg # optional — photo cover, wins over illustration
 coverAlt: Description of the cover # optional
-coverHue: 200 # optional — gradient cover color (0–360) when there is no image
+coverHue: 200 # optional — tint (0–360) for the illustration or gradient cover
 ---
 ```
 
 Reading time and the table of contents are generated automatically.
+
+Categories live in `src/content/categories.json` (id = URL slug). A category gets its page at
+`/<id>/` as soon as it has a published post. Old `/blog/<post>/` links redirect to the new URL.
 In `.mdx` posts you can use `<Callout type="note | tip | warning" title="...">` without importing it.
 
 ## Project structure

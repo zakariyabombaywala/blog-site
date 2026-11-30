@@ -1,21 +1,23 @@
 ---
+/** Card grid for categories or topics. */
 import Icon from '@/components/ui/Icon.astro';
-import type { TagSummary } from '@/types';
+import type { IconName } from '@/components/ui/icons';
 
 interface Props {
-  topics: TagSummary[];
+  items: { name: string; href: string; count: number; description?: string }[];
+  icon?: IconName;
 }
 
-const { topics } = Astro.props;
-// Spread hues around the wheel so each topic card gets its own tint.
+const { items, icon = 'hash' } = Astro.props;
+// Spread hues around the wheel so each card gets its own tint.
 const hueFor = (index: number) => (275 + index * 47) % 360;
 ---
 
 <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-  {topics.map((topic, index) => (
+  {items.map((item, index) => (
     <li>
       <a
-        href={`/tags/${topic.slug}/`}
+        href={item.href}
         class="group relative flex h-full flex-col justify-between gap-8 overflow-hidden rounded-2xl border border-line bg-surface p-6 transition-all hover:-translate-y-0.5 hover:border-fg/20 hover:shadow-lg"
         style={`--topic-hue:${hueFor(index)}`}
       >
@@ -28,19 +30,22 @@ const hueFor = (index: number) => (275 + index * 47) % 360;
           class="grid size-10 place-items-center rounded-xl text-white"
           style="background: oklch(0.6 0.18 var(--topic-hue))"
         >
-          <Icon name="hash" size={18} />
+          <Icon name={icon} size={18} />
         </span>
         <span class="flex items-end justify-between gap-4">
           <span>
-            <span class="block font-semibold">{topic.name}</span>
-            <span class="text-sm text-muted">
-              {topic.count} {topic.count === 1 ? 'article' : 'articles'}
+            <span class="block font-semibold">{item.name}</span>
+            {item.description && (
+              <span class="mt-1 line-clamp-2 block text-sm text-muted">{item.description}</span>
+            )}
+            <span class="mt-1 block text-sm text-muted">
+              {item.count} {item.count === 1 ? 'article' : 'articles'}
             </span>
           </span>
           <Icon
             name="arrow-up-right"
             size={18}
-            class="text-muted transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-fg"
+            class="shrink-0 text-muted transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-fg"
           />
         </span>
       </a>

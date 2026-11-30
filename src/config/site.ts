@@ -55,7 +55,7 @@ export const OG_IMAGE_SIZE = { width: 1200, height: 630 } as const;
 export const NAV_ITEMS: NavItem[] = [
   { label: 'Home', href: '/' },
   { label: 'Blog', href: '/blog/' },
-  { label: 'Topics', href: '/tags/' },
+  { label: 'Categories', href: '/categories/' },
   { label: 'About', href: '/about/' },
   { label: 'Hire me', href: '/hire/' },
 ];
@@ -167,6 +167,7 @@ export const FOOTER_LINKS: { title: string; links: NavItem[] }[] = [
     title: 'Explore',
     links: [
       { label: 'All posts', href: '/blog/' },
+      { label: 'Categories', href: '/categories/' },
       { label: 'Topics', href: '/tags/' },
       { label: 'About', href: '/about/' },
       { label: 'Hire me', href: '/hire/' },

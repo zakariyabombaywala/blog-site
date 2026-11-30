@@ -1,0 +1,81 @@
+---
+/** Category archive: /<category>/, then /<category>/2/, /<category>/3/ ... */
+import type { GetStaticPaths, Page } from 'astro';
+import PageLayout from '@/layouts/PageLayout.astro';
+import Section from '@/components/ui/Section.astro';
+import PostGrid from '@/components/blog/PostGrid.astro';
+import TagList from '@/components/blog/TagList.astro';
+import Pagination from '@/components/blog/Pagination.astro';
+import { SITE } from '@/config/site';
+import { getActiveCategories, getPostsByCategory } from '@/lib/posts';
+import { RESERVED_TOP_LEVEL, type SitemapMetaFn } from '@/lib/routes';
+import type { CategorySummary, Post } from '@/types';
+
+export const getStaticPaths = (async ({ paginate }) => {
+  const categories = await getActiveCategories();
+  const clash = categories.find((category) => RESERVED_TOP_LEVEL.has(category.id));
+  if (clash) {
+    throw new Error(
+      `Category "${clash.id}" uses the same URL as an existing page. Rename it in src/content/categories.json.`,
+    );
+  }
+
+  const paths = await Promise.all(
+    categories.map(async (category) =>
+      paginate(await getPostsByCategory(category.id), {
+        params: { category: category.id },
+        props: { category, categories },
+        pageSize: SITE.postsPerPage,
+      }),
+    ),
+  );
+  return paths.flat();
+}) satisfies GetStaticPaths;
+
+interface Props {
+  page: Page<Post>;
+  category: CategorySummary;
+  categories: CategorySummary[];
+}
+
+/**
+ * Listing metadata. The first page of each category is listed everywhere (including
+ * sitemap.xml); page 2+ only repeat posts that are listed already, so they are left out.
+ */
+export const sitemapMeta: SitemapMetaFn<Props> = ({ props: { page, category } }) =>
+  page.currentPage === 1
+    ? {
+        title: category.name,
+        description: category.description,
+        section: 'categories',
+        count: category.count,
+        lastModified: page.data[0] && (page.data[0].updatedAt ?? page.data[0].publishedAt),
+      }
+    : { title: `${category.name} — page ${page.currentPage}`, index: false };
+
+const { page, category, categories } = Astro.props;
+const title =
+  page.currentPage === 1 ? category.name : `${category.name} — page ${page.currentPage}`;
+---
+
+<PageLayout title={title} eyebrow="Category" description={category.description}>
+  <div slot="header" class="mt-8">
+    <TagList
+      label="Categories"
+      items={categories.map((c) => ({ name: c.name, href: `/${c.id}/`, count: c.count }))}
+      activeHref={`/${category.id}/`}
+      allHref="/blog/"
+    />
+  </div>
+
+  <Section>
+    <PostGrid posts={page.data} />
+    <Pagination
+      basePath={`/${category.id}`}
+      currentPage={page.currentPage}
+      lastPage={page.lastPage}
+      prevUrl={page.url.prev}
+      nextUrl={page.url.next}
+    />
+  </Section>
+</PageLayout>

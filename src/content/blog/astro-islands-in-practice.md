@@ -3,6 +3,7 @@ title: 'Astro islands in practice: shipping less JavaScript'
 description: How partial hydration changes the way you think about interactivity, with real-world patterns and trade-offs.
 pubDate: 2026-11-10
 author: zakariya
+category: web-development
 tags: [Astro, Performance]
 illustration: islands
 coverAlt: 'A mostly static web page with three glowing interactive islands: an image carousel, an add-to-cart button and a like counter'

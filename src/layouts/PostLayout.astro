@@ -57,6 +57,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
       <!-- Explicit (empty) image stops Pagefind auto-picking an <img> from elsewhere on the
            page; its /_astro/... URL is searchable and made "astro" match every post. -->
       <span data-pagefind-meta="image:"></span>
+      <span data-pagefind-filter={`category:${post.category.name}`}></span>
       {post.tags.map((tag) => (
         <span data-pagefind-filter={`tag:${tag}`}></span>
       ))}
@@ -64,22 +65,33 @@ const url = new URL(Astro.url.pathname, Astro.site);
 
     <!-- Article header -->
     <Container size="prose" class="pt-12 text-center sm:pt-16">
-      <a
-        href="/blog/"
-        data-pagefind-ignore
-        class="group mb-8 inline-flex items-center gap-1.5 text-sm text-muted hover:text-fg"
-      >
-        <Icon
-          name="arrow-left"
-          size={16}
-          class="transition-transform group-hover:-translate-x-0.5"
-        />
-        All posts
-      </a>
+      <nav aria-label="Breadcrumb" data-pagefind-ignore class="mb-8">
+        <ol class="inline-flex flex-wrap items-center justify-center gap-1.5 text-sm text-muted">
+          <li>
+            <a href="/" class="hover:text-fg">
+              Home
+            </a>
+          </li>
+          <li aria-hidden="true">
+            <Icon name="chevron-right" size={14} />
+          </li>
+          <li>
+            <a href="/blog/" class="hover:text-fg">
+              Blog
+            </a>
+          </li>
+          <li aria-hidden="true">
+            <Icon name="chevron-right" size={14} />
+          </li>
+          <li>
+            <a href={`/${post.category.id}/`} class="font-medium text-fg hover:text-accent">
+              {post.category.name}
+            </a>
+          </li>
+        </ol>
+      </nav>
       <div class="mb-5 flex flex-wrap justify-center gap-2" data-pagefind-ignore>
-        {post.tags.map((tag) => (
-          <Badge label={tag} href={`/tags/${slugify(tag)}/`} />
-        ))}
+        <Badge label={post.category.name} href={`/${post.category.id}/`} />
       </div>
       <h1
         data-pagefind-meta="title"

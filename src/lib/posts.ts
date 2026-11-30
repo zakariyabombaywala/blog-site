@@ -1,11 +1,11 @@
 /**
- * Query layer over the `blog` and `authors` content collections.
+ * Query layer over the `blog`, `authors` and `categories` content collections.
  * Pages and components import from here — never call getCollection() directly —
  * so filtering (drafts), sorting and shaping live in one place.
  */
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { SITE } from '@/config/site';
-import type { Author, Post, TagSummary } from '@/types';
+import type { Author, Category, CategorySummary, Post, TagSummary } from '@/types';
 import { getReadingTime, slugify } from './utils';
 
 export type PostEntry = CollectionEntry<'blog'>;
@@ -21,6 +21,14 @@ export async function getAuthors(): Promise<Author[]> {
   return entries.map(({ id, data }) => ({ id, ...data }));
 }
 
+export async function getCategories(): Promise<Category[]> {
+  const entries = await getCollection('categories');
+  return entries.map(({ id, data }) => ({ id, ...data }));
+}
+
+/** Canonical article path: /<category>/<slug>/. */
+export const getPostUrl = (categoryId: string, slug: string) => `/${categoryId}/${slug}/`;
+
 /** Raw entries (newest first) — needed where the body must be rendered. */
 export async function getPostEntries(): Promise<PostEntry[]> {
   const entries = await getCollection('blog', isVisible);
@@ -28,7 +36,12 @@ export async function getPostEntries(): Promise<PostEntry[]> {
 }
 
 /** Shapes a collection entry into the UI-facing `Post` model. */
-export function toPost(entry: PostEntry, authors: Map<string, Author>): Post {
+interface Lookups {
+  authors: Map<string, Author>;
+  categories: Map<string, Category>;
+}
+
+export function toPost(entry: PostEntry, { authors, categories }: Lookups): Post {
   const { data } = entry;
   // Posts without an `author` are published under the site's own byline.
   const authorId = data.author?.id ?? SITE.defaultAuthor;
@@ -36,14 +49,20 @@ export function toPost(entry: PostEntry, authors: Map<string, Author>): Post {
   if (!author) {
     throw new Error(`Post "${entry.id}" references unknown author "${authorId}".`);
   }
+  const category = categories.get(data.category.id);
+  if (!category) {
+    throw new Error(`Post "${entry.id}" references unknown category "${data.category.id}".`);
+  }
 
   return {
     slug: entry.id,
+    url: getPostUrl(category.id, entry.id),
     title: data.title,
     excerpt: data.description,
     publishedAt: data.pubDate,
     updatedAt: data.updatedDate,
     readingTime: getReadingTime(entry.body ?? ''),
+    category,
     tags: data.tags,
     author,
     featured: data.featured,
@@ -55,21 +74,24 @@ export function toPost(entry: PostEntry, authors: Map<string, Author>): Post {
   };
 }
 
-async function getAuthorMap(): Promise<Map<string, Author>> {
-  const authors = await getAuthors();
-  return new Map(authors.map((author) => [author.id, author]));
+async function getLookups(): Promise<Lookups> {
+  const [authors, categories] = await Promise.all([getAuthors(), getCategories()]);
+  return {
+    authors: new Map(authors.map((author) => [author.id, author])),
+    categories: new Map(categories.map((category) => [category.id, category])),
+  };
 }
 
 /** All visible posts, newest first. */
 export async function getAllPosts(): Promise<Post[]> {
-  const [entries, authors] = await Promise.all([getPostEntries(), getAuthorMap()]);
-  return entries.map((entry) => toPost(entry, authors));
+  const [entries, lookups] = await Promise.all([getPostEntries(), getLookups()]);
+  return entries.map((entry) => toPost(entry, lookups));
 }
 
 /** Entry + shaped post pairs, for routes that render the article body. */
 export async function getPostsWithEntries(): Promise<{ entry: PostEntry; post: Post }[]> {
-  const [entries, authors] = await Promise.all([getPostEntries(), getAuthorMap()]);
-  return entries.map((entry) => ({ entry, post: toPost(entry, authors) }));
+  const [entries, lookups] = await Promise.all([getPostEntries(), getLookups()]);
+  return entries.map((entry) => ({ entry, post: toPost(entry, lookups) }));
 }
 
 export async function getFeaturedPost(): Promise<Post | undefined> {
@@ -77,12 +99,17 @@ export async function getFeaturedPost(): Promise<Post | undefined> {
   return posts.find((post) => post.featured) ?? posts[0];
 }
 
-/** Posts sharing the most tags with `post`, newest first on ties. */
+/** Posts sharing the category and the most tags with `post`, newest first on ties. */
 export async function getRelatedPosts(post: Post, limit = 3): Promise<Post[]> {
   const posts = await getAllPosts();
   return posts
     .filter((p) => p.slug !== post.slug)
-    .map((p) => ({ post: p, score: p.tags.filter((t) => post.tags.includes(t)).length }))
+    .map((p) => ({
+      post: p,
+      score:
+        (p.category.id === post.category.id ? 2 : 0) +
+        p.tags.filter((t) => post.tags.includes(t)).length,
+    }))
     .sort((a, b) => b.score - a.score)
     .slice(0, limit)
     .map(({ post: p }) => p);
@@ -102,4 +129,21 @@ export async function getAllTags(): Promise<TagSummary[]> {
 export async function getPostsByTag(tagSlug: string): Promise<Post[]> {
   const posts = await getAllPosts();
   return posts.filter((post) => post.tags.some((tag) => slugify(tag) === tagSlug));
+}
+
+/** Categories that have at least one visible post, biggest first. */
+export async function getActiveCategories(): Promise<CategorySummary[]> {
+  const [categories, posts] = await Promise.all([getCategories(), getAllPosts()]);
+  return categories
+    .map((category) => ({
+      ...category,
+      count: posts.filter((post) => post.category.id === category.id).length,
+    }))
+    .filter((category) => category.count > 0)
+    .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+}
+
+export async function getPostsByCategory(categoryId: string): Promise<Post[]> {
+  const posts = await getAllPosts();
+  return posts.filter((post) => post.category.id === categoryId);
 }

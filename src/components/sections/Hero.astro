@@ -8,11 +8,11 @@ import type { Author } from '@/types';
 
 interface Props {
   postCount: number;
-  topicCount: number;
+  categoryCount: number;
   authors: Author[];
 }
 
-const { postCount, topicCount, authors } = Astro.props;
+const { postCount, categoryCount, authors } = Astro.props;
 ---
 
 <section class="relative isolate overflow-hidden">
@@ -46,8 +46,8 @@ const { postCount, topicCount, authors } = Astro.props;
       <Button href="/blog/" size="lg">
         Start reading <Icon name="arrow-right" size={18} />
       </Button>
-      <Button href="/tags/" variant="secondary" size="lg">
-        Browse topics
+      <Button href="/categories/" variant="secondary" size="lg">
+        Browse categories
       </Button>
     </div>
 
@@ -68,7 +68,8 @@ const { postCount, topicCount, authors } = Astro.props;
       </span>
       <span class="hidden h-4 w-px bg-line sm:block" aria-hidden="true"></span>
       <span>
-        <strong class="font-semibold text-fg">{topicCount}</strong> topics
+        <strong class="font-semibold text-fg">{categoryCount}</strong>
+        {categoryCount === 1 ? 'category' : 'categories'}
       </span>
     </div>
   </Container>

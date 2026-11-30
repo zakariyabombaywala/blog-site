@@ -18,6 +18,8 @@ const blog = defineCollection({
       updatedDate: z.coerce.date().optional(),
       /** Author id from authors.json; omit it to publish as SITE.defaultAuthor (the site itself). */
       author: reference('authors').optional(),
+      /** One category per post; it is also the first URL segment: /<category>/<slug>/. */
+      category: reference('categories'),
       tags: z.array(z.string()).min(1),
       featured: z.boolean().default(false),
       /** Drafts render in `pnpm dev` but are excluded from production builds. */
@@ -51,4 +53,17 @@ const authors = defineCollection({
   }),
 });
 
-export const collections = { blog, authors };
+/**
+ * Site sections. The id is the URL slug (/web-development/...), so keep it short, lowercase
+ * and different from every top-level page (blog, tags, about, ...). Only categories with
+ * published posts get a page.
+ */
+const categories = defineCollection({
+  loader: file('./src/content/categories.json'),
+  schema: z.object({
+    name: z.string(),
+    description: z.string(),
+  }),
+});
+
+export const collections = { blog, authors, categories };

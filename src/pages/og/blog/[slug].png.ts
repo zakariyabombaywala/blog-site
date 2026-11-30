@@ -16,7 +16,7 @@ export const GET: APIRoute<Props> = async ({ props, site }) => {
   const png = await renderPostOgImage(
     {
       title: post.title,
-      tags: post.tags,
+      tags: [post.category.name, ...post.tags],
       authorName: post.author.name,
       date: formatDate(post.publishedAt),
       readingTime: post.readingTime,

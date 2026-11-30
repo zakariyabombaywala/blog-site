@@ -16,7 +16,7 @@ import { SITE } from '@/config/site';
 import { getAllPosts } from './posts';
 
 /** How an entry is grouped in the HTML sitemap and llms.txt. */
-export type RouteSection = 'pages' | 'posts' | 'topics';
+export type RouteSection = 'pages' | 'categories' | 'posts' | 'topics';
 
 export interface PageMeta {
   title: string;
@@ -40,7 +40,7 @@ export interface PageMeta {
 }
 
 export interface SiteRoute extends Omit<PageMeta, 'lastModified'> {
-  /** Site-relative path with a trailing slash, e.g. `/blog/my-post/`. */
+  /** Site-relative path with a trailing slash, e.g. `/web-development/my-post/`. */
   path: string;
   section: RouteSection;
   lastModified?: Date;
@@ -193,7 +193,7 @@ async function discoverRoutes(): Promise<SiteRoute[]> {
     }),
   );
 
-  const sectionOrder: RouteSection[] = ['pages', 'posts', 'topics'];
+  const sectionOrder: RouteSection[] = ['pages', 'categories', 'posts', 'topics'];
   return groups
     .flat()
     .filter((route) => route.index !== false)
@@ -224,7 +224,12 @@ export async function getXmlSitemapRoutes(): Promise<SiteRoute[]> {
 /** Routes grouped by section, for the HTML sitemap and llms.txt. */
 export async function getRoutesBySection(): Promise<Record<RouteSection, SiteRoute[]>> {
   const routes = await getSiteRoutes();
-  const bySection: Record<RouteSection, SiteRoute[]> = { pages: [], posts: [], topics: [] };
+  const bySection: Record<RouteSection, SiteRoute[]> = {
+    pages: [],
+    categories: [],
+    posts: [],
+    topics: [],
+  };
   for (const route of routes) bySection[route.section].push(route);
   return bySection;
 }
@@ -248,3 +253,13 @@ export function requireSite(site: URL | undefined): URL {
     throw new Error(`Set \`site\` in astro.config.mjs (${SITE.name} needs absolute URLs).`);
   return site;
 }
+
+/**
+ * First URL segments taken by static pages and folders (about, blog, tags, rss.xml, ...).
+ * Category slugs share the top level of the URL space, so they must avoid these.
+ */
+export const RESERVED_TOP_LEVEL = new Set(
+  [...Object.keys(pageModules), ...Object.keys(endpointModules)]
+    .map((file) => toSegments(file)[0])
+    .filter((segment): segment is string => !!segment && !segment.includes('[')),
+);

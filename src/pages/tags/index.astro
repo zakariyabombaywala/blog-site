@@ -11,7 +11,7 @@ import type { PageMeta } from '@/lib/routes';
  */
 export const meta: PageMeta = {
   title: 'Topics',
-  description: 'Every article is filed under one or more topics. Pick one to dive in.',
+  description: 'Topics are tags that cut across categories. Pick one to dive in.',
   lastModified: 'content',
   order: 20,
   sitemap: false,
@@ -22,6 +22,8 @@ const topics = await getAllTags();
 
 <PageLayout title={meta.title} eyebrow="Explore" description={meta.description}>
   <Section>
-    <TopicGrid topics={topics} />
+    <TopicGrid
+      items={topics.map((t) => ({ name: t.name, href: `/tags/${t.slug}/`, count: t.count }))}
+    />
   </Section>
 </PageLayout>
