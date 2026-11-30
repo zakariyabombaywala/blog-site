@@ -4,6 +4,8 @@ description: Container queries, subgrid and :has() — the layout features you c
 pubDate: 2026-11-02
 author: zakariya
 tags: [CSS]
+illustration: css-layout
+coverAlt: 'A card grid inside a query container, with shared subgrid rows and the CSS that builds it'
 coverHue: 190
 ---
 

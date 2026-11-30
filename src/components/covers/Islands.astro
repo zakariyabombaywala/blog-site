@@ -1,0 +1,102 @@
+---
+/** Astro islands: a static page (grey "sea") with three glowing interactive islands. */
+import Bars from './parts/Bars.astro';
+import Chip from './parts/Chip.astro';
+import Window from './parts/Window.astro';
+
+/** Sine wave across the canvas; one period is 200 units so the drift loops seamlessly. */
+const wave = (y: number, amp: number) => {
+  let d = `M-200 ${y}`;
+  for (let x = -200; x < 1800; x += 200) d += ` q50 ${-amp} 100 0 q50 ${amp} 100 0`;
+  return d;
+};
+---
+
+<!-- The sea -->
+<path class="cv-line cv-drift" d={wave(800, 14)}></path>
+<path class="cv-line cv-drift" style="animation-duration:13s" d={wave(836, 10)}></path>
+
+<Window x={330} y={150} w={940} h={600} />
+
+<!-- Static HTML: nav and text -->
+<rect class="cv-bar-strong" x="380" y="226" width="130" height="22" rx="11"></rect>
+<rect class="cv-bar" x="1000" y="231" width="70" height="12" rx="6"></rect>
+<rect class="cv-bar" x="1090" y="231" width="70" height="12" rx="6"></rect>
+<rect class="cv-bar" x="1180" y="231" width="50" height="12" rx="6"></rect>
+<rect class="cv-bar-strong" x="870" y="300" width="300" height="24" rx="12"></rect>
+<Bars x={870} y={346} widths={[350, 320, 340, 250]} />
+<Bars x={380} y={584} widths={[840, 760]} />
+
+<!-- Island 1: image carousel -->
+<g class="cv-a cv-pulse">
+  <rect
+    class="cv-soft-1 cv-stroke-1 cv-glow"
+    x="380"
+    y="290"
+    width="440"
+    height="252"
+    rx="20"
+  ></rect>
+</g>
+<rect class="cv-surface-2" x="402" y="312" width="396" height="170" rx="12"></rect>
+<circle class="cv-fill-2" cx="720" cy="356" r="24"></circle>
+<path
+  class="cv-fill-1"
+  style="opacity:.75"
+  d="M402 470 L520 372 L600 438 L660 392 L798 482 L402 482Z"
+></path>
+<circle class="cv-fill-1" cx="566" cy="512" r="7"></circle>
+<circle class="cv-dot" cx="590" cy="512" r="7"></circle>
+<circle class="cv-dot" cx="614" cy="512" r="7"></circle>
+<Chip x={400} y={271} text="client:visible" accent />
+
+<!-- Island 2: add-to-cart button and toggle -->
+<g class="cv-a cv-pulse" style="animation-delay:1s">
+  <rect
+    class="cv-soft-1 cv-stroke-1 cv-glow"
+    x="870"
+    y="450"
+    width="350"
+    height="96"
+    rx="20"
+  ></rect>
+</g>
+<rect class="cv-fill-1" x="892" y="471" width="196" height="54" rx="27"></rect>
+<text
+  class="cv-ink"
+  x="990"
+  y="499"
+  text-anchor="middle"
+  dominant-baseline="central"
+  font-size="22"
+  font-weight="600"
+>
+  Add to cart
+</text>
+<rect class="cv-surface-2" x="1118" y="480" width="78" height="36" rx="18"></rect>
+<circle class="cv-fill-2 cv-toggle" cx="1137" cy="498" r="13"></circle>
+<Chip x={890} y={431} text="client:idle" accent />
+
+<!-- Island 3: like counter -->
+<g class="cv-a cv-pulse" style="animation-delay:2s">
+  <rect
+    class="cv-soft-1 cv-stroke-1 cv-glow"
+    x="380"
+    y="662"
+    width="420"
+    height="66"
+    rx="18"
+  ></rect>
+</g>
+<path
+  class="cv-fill-2"
+  d="M420 712c-14-10-24-18-24-29 0-8 6-14 13-14 5 0 9 3 11 7 2-4 6-7 11-7 7 0 13 6 13 14 0 11-10 19-24 29z"
+></path>
+<text x="462" y="696" dominant-baseline="central" font-size="24" font-weight="600">
+  128
+</text>
+<Bars x={530} y={690} widths={[220]} />
+<Chip x={400} y={643} text="client:load" accent />
+
+<!-- Takeaway -->
+<Chip x={1270} y={112} text="0 KB JS by default" size={24} accent center />

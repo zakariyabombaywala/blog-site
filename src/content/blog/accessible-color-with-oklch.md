@@ -4,6 +4,8 @@ description: Perceptually uniform color makes contrast predictable. Here is how 
 pubDate: 2026-10-24
 author: zakariya
 tags: [Design Systems, Accessibility]
+illustration: oklch
+coverAlt: 'Red, green and blue color ramps stepped through identical OKLCH lightness values, with passing contrast checks'
 coverHue: 145
 ---
 

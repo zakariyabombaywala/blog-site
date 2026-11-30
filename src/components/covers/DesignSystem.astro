@@ -1,0 +1,109 @@
+---
+/** Design system: tokens on the left feed the components on the right. */
+import Bars from './parts/Bars.astro';
+
+const colorTokens = [
+  { y: 286, name: '--accent', cls: 'cv-fill-1' },
+  { y: 344, name: '--accent-2', cls: 'cv-fill-2' },
+  { y: 402, name: '--highlight', cls: 'cv-fill-3' },
+  { y: 460, name: '--surface', cls: 'cv-surface-2' },
+];
+const spaceTokens = [4, 8, 16, 32].map((px, i) => ({ px, y: 534 + i * 42 }));
+
+/** [token y, component y] pairs, drawn as flowing connectors. */
+const links: [number, number, string][] = [
+  [286, 230, 'cv-stroke-1'],
+  [344, 352, 'cv-stroke-2'],
+  [402, 470, 'cv-stroke-1'],
+  [460, 520, 'cv-stroke-2'],
+  [576, 670, 'cv-stroke-1'],
+];
+---
+
+<!-- Tokens -->
+<rect class="cv-panel" x="250" y="190" width="350" height="530" rx="24"></rect>
+<text x="282" y="240" font-size="26" font-weight="600">
+  Tokens
+</text>
+{colorTokens.map((t) => (
+  <g>
+    <circle class={t.cls} cx="300" cy={t.y} r="18" />
+    <text class="cv-mono cv-muted" x="334" y={t.y} dominant-baseline="central" font-size="20">
+      {t.name}
+    </text>
+  </g>
+))}
+{spaceTokens.map((t) => (
+  <g>
+    <rect
+      class="cv-fill-1"
+      style="opacity:.7"
+      x="282"
+      y={t.y - 7}
+      width={t.px * 4}
+      height="14"
+      rx="4"
+    />
+    <text
+      class="cv-mono cv-muted"
+      x={282 + t.px * 4 + 16}
+      y={t.y}
+      dominant-baseline="central"
+      font-size="20"
+    >
+      {`space-${t.px}`}
+    </text>
+  </g>
+))}
+
+<!-- Connectors -->
+{links.map(([from, to, cls], i) => (
+  <path
+    class:list={[cls, 'cv-flow']}
+    style={`stroke-width:2.5;opacity:.75;animation-delay:${i * 0.25}s`}
+    d={`M600 ${from}C800 ${from} 800 ${to} 990 ${to}`}
+  />
+))}
+
+<!-- Components -->
+<rect class="cv-fill-1 cv-glow" x="1000" y="200" width="200" height="60" rx="30"></rect>
+<text
+  class="cv-ink"
+  x="1100"
+  y="230"
+  text-anchor="middle"
+  dominant-baseline="central"
+  font-size="24"
+  font-weight="600"
+>
+  Button
+</text>
+<rect
+  x="1218"
+  y="200"
+  width="142"
+  height="60"
+  rx="30"
+  fill="none"
+  stroke="rgb(255 255 255/.3)"
+  stroke-width="2"
+></rect>
+<text x="1289" y="230" text-anchor="middle" dominant-baseline="central" font-size="22">
+  Cancel
+</text>
+
+<rect class="cv-bar" x="1000" y="296" width="120" height="12" rx="6"></rect>
+<rect class="cv-surface cv-stroke-2" x="1000" y="322" width="360" height="60" rx="14"></rect>
+<rect class="cv-fill-2 cv-blink" x="1024" y="338" width="3" height="28"></rect>
+
+<rect class="cv-surface" x="1000" y="420" width="360" height="200" rx="20"></rect>
+<circle class="cv-fill-2" cx="1044" cy="466" r="22"></circle>
+<rect class="cv-bar-strong" x="1080" y="452" width="160" height="16" rx="8"></rect>
+<rect class="cv-bar" x="1080" y="478" width="110" height="12" rx="6"></rect>
+<Bars x={1024} y={520} widths={[312, 270]} gap={26} />
+<rect class="cv-soft-2" x="1024" y="576" width="92" height="28" rx="14"></rect>
+<rect class="cv-fill-3" style="opacity:.8" x="1040" y="586" width="60" height="8" rx="4"></rect>
+
+<rect class="cv-fill-1" x="1000" y="650" width="78" height="40" rx="20"></rect>
+<circle cx="1058" cy="670" r="15" fill="#fff"></circle>
+<rect class="cv-bar" x="1096" y="664" width="150" height="12" rx="6"></rect>

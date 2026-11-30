@@ -4,6 +4,8 @@ description: How partial hydration changes the way you think about interactivity
 pubDate: 2026-11-10
 author: zakariya
 tags: [Astro, Performance]
+illustration: islands
+coverAlt: 'A mostly static web page with three glowing interactive islands: an image carousel, an add-to-cart button and a like counter'
 coverHue: 25
 ---
 

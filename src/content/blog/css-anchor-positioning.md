@@ -5,6 +5,8 @@ pubDate: 2026-12-05
 author: zakariya
 tags: [CSS]
 draft: true
+illustration: anchor-positioning
+coverAlt: 'A tooltip tethered to an anchor button, with a flipped fallback position below it'
 coverHue: 300
 ---
 

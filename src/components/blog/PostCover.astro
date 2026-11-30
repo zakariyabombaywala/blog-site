@@ -1,10 +1,11 @@
 ---
 /**
- * A post's cover: an optimized <Image> when the post has a `cover`, otherwise
- * the generated gradient. Callers set size/position through `class`.
+ * A post's cover, in order of preference: an optimized <Image> (`cover`), an animated
+ * topic illustration (`illustration`), or the generated gradient. Callers set size/position through `class`.
  */
 import { Image } from 'astro:assets';
 import CoverArt from '@/components/ui/CoverArt.astro';
+import CoverIllustration from '@/components/covers/CoverIllustration.astro';
 import type { Post } from '@/types';
 
 interface Props {
@@ -16,6 +17,8 @@ interface Props {
   priority?: boolean;
   /** Decorative in cards (the title is right next to it); described on the article page. */
   decorative?: boolean;
+  /** Animate the illustration continuously (article header); cards animate on hover. */
+  animate?: boolean;
 }
 
 const {
@@ -24,6 +27,7 @@ const {
   sizes = '(min-width: 1024px) 400px, 100vw',
   priority = false,
   decorative = true,
+  animate = false,
 } = Astro.props;
 
 const transitionName = `cover-${post.slug}`;
@@ -39,6 +43,15 @@ const transitionName = `cover-${post.slug}`;
     fetchpriority={priority ? 'high' : 'auto'}
     class:list={['object-cover', className]}
     transition:name={transitionName}
+  />
+) : post.illustration ? (
+  <CoverIllustration
+    name={post.illustration}
+    hue={post.coverHue}
+    title={decorative ? undefined : (post.coverAlt ?? post.title)}
+    class={className}
+    transitionName={transitionName}
+    animate={animate}
   />
 ) : (
   <CoverArt

@@ -1,0 +1,308 @@
+---
+/**
+ * Animated topic illustration used as a post cover (frontmatter `illustration`).
+ *
+ * Each artwork is inline SVG on a 1600×900 canvas, drawn so the important parts sit
+ * inside x 80–1520 / y 110–790: that survives both the 21:9 article crop and the
+ * 16:10 card crop. Colors come from the post's `coverHue`.
+ *
+ * Motion: always on in the article header, on hover/focus in cards, and off for
+ * visitors who prefer reduced motion.
+ */
+import type { CoverIllustrationName } from './names';
+import AnchorPositioning from './AnchorPositioning.astro';
+import CssLayout from './CssLayout.astro';
+import DesignSystem from './DesignSystem.astro';
+import Islands from './Islands.astro';
+import Oklch from './Oklch.astro';
+import Typography from './Typography.astro';
+import ViewTransitions from './ViewTransitions.astro';
+import WebVitals from './WebVitals.astro';
+
+const ARTWORK = {
+  islands: Islands,
+  'css-layout': CssLayout,
+  'web-vitals': WebVitals,
+  oklch: Oklch,
+  typography: Typography,
+  'view-transitions': ViewTransitions,
+  'design-system': DesignSystem,
+  'anchor-positioning': AnchorPositioning,
+} satisfies Record<CoverIllustrationName, unknown>;
+
+interface Props {
+  name: CoverIllustrationName;
+  hue: number;
+  /** Accessible description; omit when decorative. */
+  title?: string;
+  class?: string;
+  transitionName?: string;
+  /** Play the animation continuously instead of only on hover. */
+  animate?: boolean;
+}
+
+const { name, hue, title, class: className, transitionName, animate = false } = Astro.props;
+const Artwork = ARTWORK[name];
+---
+
+<div
+  class:list={['cv', className]}
+  style={`--h1:${hue};--h2:${(hue + 45) % 360};--h3:${(hue + 300) % 360};`}
+  role={title ? 'img' : undefined}
+  aria-label={title}
+  aria-hidden={title ? undefined : 'true'}
+  data-animate={animate ? '' : undefined}
+  transition:name={transitionName}
+>
+  <svg
+    viewBox="0 0 1600 900"
+    preserveAspectRatio="xMidYMid slice"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <Artwork />
+  </svg>
+</div>
+
+<style is:global>
+  .cv {
+    --c1: oklch(0.8 0.14 var(--h1));
+    --c2: oklch(0.8 0.13 var(--h2));
+    --c3: oklch(0.84 0.11 var(--h3));
+    --cv-good: oklch(0.8 0.17 150);
+    overflow: hidden;
+    background:
+      radial-gradient(rgb(255 255 255 / 0.07) 1.5px, transparent 1.5px) 0 0 / 22px 22px,
+      radial-gradient(ellipse at 12% 10%, oklch(0.5 0.17 var(--h2) / 0.55), transparent 55%),
+      radial-gradient(ellipse at 90% 95%, oklch(0.48 0.18 var(--h1) / 0.65), transparent 60%),
+      radial-gradient(ellipse at 88% 5%, oklch(0.45 0.15 var(--h3) / 0.35), transparent 45%),
+      oklch(0.17 0.025 var(--h1));
+  }
+  .cv > svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Text */
+  .cv text {
+    font-family: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+    fill: rgb(255 255 255 / 0.88);
+  }
+  .cv .cv-mono,
+  .cv-chip text {
+    font-family: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, monospace;
+  }
+  .cv .cv-serif {
+    font-family: 'Instrument Serif', ui-serif, Georgia, serif;
+  }
+  .cv .cv-muted {
+    fill: rgb(255 255 255 / 0.5);
+  }
+  .cv .cv-ink {
+    fill: oklch(0.22 0.04 var(--h1));
+  }
+  .cv .cv-text-1 {
+    fill: var(--c1);
+  }
+  .cv .cv-text-2 {
+    fill: var(--c2);
+  }
+
+  /* Shapes */
+  .cv .cv-surface {
+    fill: rgb(255 255 255 / 0.05);
+    stroke: rgb(255 255 255 / 0.14);
+    stroke-width: 2;
+  }
+  .cv .cv-surface-2 {
+    fill: rgb(255 255 255 / 0.09);
+  }
+  .cv .cv-panel {
+    fill: oklch(0.2 0.03 var(--h1) / 0.94);
+    stroke: rgb(255 255 255 / 0.16);
+    stroke-width: 2;
+  }
+  .cv .cv-line {
+    fill: none;
+    stroke: rgb(255 255 255 / 0.14);
+    stroke-width: 2;
+  }
+  .cv .cv-bar {
+    fill: rgb(255 255 255 / 0.13);
+  }
+  .cv .cv-bar-strong {
+    fill: rgb(255 255 255 / 0.32);
+  }
+  .cv .cv-dot {
+    fill: rgb(255 255 255 / 0.22);
+  }
+  .cv .cv-fill-1 {
+    fill: var(--c1);
+  }
+  .cv .cv-fill-2 {
+    fill: var(--c2);
+  }
+  .cv .cv-fill-3 {
+    fill: var(--c3);
+  }
+  .cv .cv-soft-1 {
+    fill: color-mix(in oklch, var(--c1) 18%, transparent);
+  }
+  .cv .cv-soft-2 {
+    fill: color-mix(in oklch, var(--c2) 18%, transparent);
+  }
+  .cv .cv-stroke-1 {
+    fill: none;
+    stroke: var(--c1);
+    stroke-width: 3;
+  }
+  .cv .cv-stroke-2 {
+    fill: none;
+    stroke: var(--c2);
+    stroke-width: 3;
+  }
+  .cv .cv-dashed {
+    stroke-dasharray: 10 10;
+  }
+  .cv .cv-glow {
+    filter: drop-shadow(0 0 18px color-mix(in oklch, var(--c1) 70%, transparent));
+  }
+  .cv-chip rect {
+    fill: oklch(0.18 0.03 var(--h1) / 0.88);
+    stroke: rgb(255 255 255 / 0.18);
+    stroke-width: 2;
+  }
+  .cv-chip text {
+    fill: rgb(255 255 255 / 0.85);
+  }
+  .cv-chip.is-accent rect {
+    fill: color-mix(in oklch, var(--c1) 22%, oklch(0.18 0.03 var(--h1)));
+    stroke: var(--c1);
+  }
+  .cv-chip.is-accent text {
+    fill: oklch(0.94 0.05 var(--h1));
+  }
+
+  /* Motion. Every keyframe's resting frame (0%) is a finished composition, so a
+     paused cover still looks complete. */
+  .cv .cv-a {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .cv .cv-float {
+    animation: cv-float 6s ease-in-out infinite;
+  }
+  .cv .cv-pulse {
+    animation: cv-pulse 3.2s ease-in-out infinite;
+  }
+  .cv .cv-blink {
+    animation: cv-blink 1.1s steps(1) infinite;
+  }
+  .cv .cv-flow {
+    stroke-dasharray: 10 12;
+    animation: cv-flow 1.6s linear infinite;
+  }
+  .cv .cv-drift {
+    animation: cv-drift 9s linear infinite;
+  }
+  .cv .cv-nudge {
+    animation: cv-nudge 3s ease-in-out infinite;
+  }
+  .cv .cv-toggle {
+    animation: cv-toggle 4s ease-in-out infinite;
+  }
+  .cv .cv-gauge {
+    stroke-dashoffset: var(--off);
+    animation: cv-gauge 7s ease-in-out infinite;
+  }
+  .cv .cv-scan {
+    animation: cv-scan 8.4s steps(7, jump-end) infinite;
+  }
+  .cv .cv-morph {
+    transform-box: fill-box;
+    transform-origin: 0 0;
+    animation: cv-morph 6s ease-in-out infinite;
+  }
+  @keyframes cv-float {
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+  @keyframes cv-pulse {
+    50% {
+      opacity: 0.45;
+    }
+  }
+  @keyframes cv-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+  @keyframes cv-flow {
+    to {
+      stroke-dashoffset: -44;
+    }
+  }
+  @keyframes cv-drift {
+    to {
+      transform: translateX(-200px);
+    }
+  }
+  @keyframes cv-nudge {
+    50% {
+      transform: translateX(14px);
+    }
+  }
+  @keyframes cv-toggle {
+    0%,
+    40%,
+    100% {
+      transform: none;
+    }
+    50%,
+    90% {
+      transform: translateX(38px);
+    }
+  }
+  @keyframes cv-gauge {
+    0%,
+    50%,
+    100% {
+      stroke-dashoffset: var(--off);
+    }
+    68% {
+      stroke-dashoffset: 100;
+    }
+  }
+  @keyframes cv-scan {
+    to {
+      transform: translateX(1008px);
+    }
+  }
+  @keyframes cv-morph {
+    0%,
+    15%,
+    100% {
+      transform: none;
+    }
+    45%,
+    70% {
+      transform: translate(615px, -10px) scale(2.867, 2.1);
+    }
+  }
+
+  /* Cards: paused until hovered or focused. Must come after the animation rules. */
+  .cv:not([data-animate]) * {
+    animation-play-state: paused;
+  }
+  .group:hover .cv *,
+  .group:focus-within .cv * {
+    animation-play-state: running;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .cv * {
+      animation: none !important;
+    }
+  }
+</style>

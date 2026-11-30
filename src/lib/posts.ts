@@ -50,6 +50,7 @@ export function toPost(entry: PostEntry, authors: Map<string, Author>): Post {
     draft: data.draft,
     cover: data.cover,
     coverAlt: data.coverAlt,
+    illustration: data.illustration,
     coverHue: data.coverHue,
   };
 }

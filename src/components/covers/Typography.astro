@@ -1,0 +1,91 @@
+---
+/** Typography: a type specimen with its metric lines, and a text column showing measure and rhythm. */
+import Bars from './parts/Bars.astro';
+
+const metricLines = [
+  { y: 378, label: 'cap height' },
+  { y: 482, label: 'x-height' },
+];
+const baseline = 640;
+const lineGap = 40;
+const paragraph = [340, 326, 338, 300, 334, 318, 190];
+const textX = 960;
+const textY = 340;
+const caretX = textX + paragraph[paragraph.length - 1] + 8;
+const caretY = textY + (paragraph.length - 1) * lineGap - 8;
+---
+
+<!-- Specimen -->
+<text class="cv-serif" x="330" y={baseline} font-size="380">
+  Aa
+</text>
+{metricLines.map((line, i) => (
+  <g>
+    <path
+      class="cv-stroke-2 cv-flow"
+      style={`stroke-width:2;opacity:.75;animation-delay:${i * 0.4}s`}
+      d={`M300 ${line.y}H830`}
+    />
+    <text class="cv-mono cv-muted" x="845" y={line.y} dominant-baseline="central" font-size="20">
+      {line.label}
+    </text>
+  </g>
+))}
+<path class="cv-stroke-1" d={`M300 ${baseline}H830`}></path>
+<text class="cv-mono cv-text-1" x="845" y={baseline} dominant-baseline="central" font-size="20">
+  baseline
+</text>
+
+<!-- Measure -->
+<rect class="cv-bar-strong" x={textX} y="214" width="250" height="26" rx="13"></rect>
+<path
+  class="cv-line"
+  style="stroke:rgb(255 255 255/.5)"
+  d={`M${textX} 300H1300M${textX} 288V312M1300 288V312`}
+></path>
+<rect class="cv-panel" x="1062" y="282" width="136" height="36" rx="18" style="stroke:none"></rect>
+<text
+  class="cv-mono"
+  x="1130"
+  y="300"
+  text-anchor="middle"
+  dominant-baseline="central"
+  font-size="20"
+>
+  66ch
+</text>
+
+<!-- Paragraph with even rhythm -->
+<Bars x={textX} y={textY} widths={paragraph} gap={lineGap} />
+<rect class="cv-fill-1 cv-blink" x={caretX} y={caretY} width="4" height="28" rx="2"></rect>
+
+<!-- Line-height annotation -->
+<path
+  class="cv-line"
+  style="stroke:var(--c1)"
+  d={`M1322 ${textY + 6}V${textY + lineGap + 6}M1314 ${textY + 6}H1330M1314 ${textY + lineGap + 6}H1330`}
+></path>
+<text
+  class="cv-mono cv-text-1"
+  x="1342"
+  y={textY + lineGap / 2 + 6}
+  dominant-baseline="central"
+  font-size="20"
+>
+  1.6
+</text>
+
+<!-- Type scale -->
+<text class="cv-mono cv-muted" x={textX} y="690" font-size="20">
+  scale ×1.25
+</text>
+{[16, 20, 25, 31, 39].map((size, i, all) => (
+  <text
+    x={textX + 160 + all.slice(0, i).reduce((sum, s) => sum + s * 1.6 + 18, 0)}
+    y="690"
+    font-size={size}
+    font-weight="600"
+  >
+    Aa
+  </text>
+))}

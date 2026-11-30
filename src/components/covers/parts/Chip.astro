@@ -1,0 +1,26 @@
+---
+/** Pill label with monospace text, sized from the text length. */
+interface Props {
+  x: number;
+  y: number;
+  text: string;
+  size?: number;
+  accent?: boolean;
+  /** Treat `x` as the chip's horizontal center. */
+  center?: boolean;
+  class?: string;
+}
+
+const { x, y, text, size = 22, accent = false, center = false, class: className } = Astro.props;
+const padX = Math.round(size * 0.8);
+const height = Math.round(size * 1.8);
+const width = Math.round(text.length * size * 0.6 + padX * 2);
+const left = center ? x - width / 2 : x;
+---
+
+<g class:list={['cv-chip', accent && 'is-accent', className]}>
+  <rect x={left} y={y} width={width} height={height} rx={height / 2}></rect>
+  <text x={left + padX} y={y + height / 2} dominant-baseline="central" font-size={size}>
+    {text}
+  </text>
+</g>

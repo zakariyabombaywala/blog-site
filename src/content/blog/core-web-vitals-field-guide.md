@@ -4,6 +4,8 @@ description: 'Measure what matters: practical fixes for LCP, INP and CLS that mo
 pubDate: 2026-10-12
 author: zakariya
 tags: [Performance]
+illustration: web-vitals
+coverAlt: 'Three gauges showing good field values for LCP, INP and CLS'
 coverHue: 330
 ---
 

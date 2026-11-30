@@ -1,0 +1,117 @@
+---
+/** Modern CSS layout: a container-query card grid with subgrid rows, plus the CSS behind it. */
+import Bars from './parts/Bars.astro';
+import Chip from './parts/Chip.astro';
+
+const cols = [350, 550, 750];
+const rows = [236, 476];
+/** The highlighted card (top middle) is the one matched by `.card:has(img)`. */
+const isMatch = (c: number, r: number) => c === 1 && r === 0;
+
+const code: { indent?: number; parts: [string, string][] }[] = [
+  {
+    parts: [
+      ['cv-text-1', '.grid'],
+      ['', ' {'],
+    ],
+  },
+  {
+    indent: 1,
+    parts: [
+      ['', 'display: '],
+      ['cv-text-2', 'grid'],
+      ['', ';'],
+    ],
+  },
+  {
+    indent: 1,
+    parts: [
+      ['', 'grid-template-rows: '],
+      ['cv-text-2', 'subgrid'],
+      ['', ';'],
+    ],
+  },
+  { parts: [['', '}']] },
+  {
+    parts: [
+      ['cv-text-1', '@container'],
+      ['', ' (width > 40rem) {'],
+    ],
+  },
+  {
+    indent: 1,
+    parts: [
+      ['cv-text-1', '.card'],
+      ['', ' { … }'],
+    ],
+  },
+  { parts: [['', '}']] },
+  {
+    parts: [
+      ['cv-text-1', '.card:has(img)'],
+      ['', ' { … }'],
+    ],
+  },
+];
+---
+
+<!-- Query container -->
+<rect
+  class="cv-surface cv-stroke-1 cv-dashed"
+  x="320"
+  y="196"
+  width="640"
+  height="540"
+  rx="24"
+></rect>
+<Chip x={340} y={177} text="@container" accent />
+<g class="cv-a cv-nudge">
+  <rect class="cv-fill-1" x="950" y="426" width="20" height="80" rx="10"></rect>
+</g>
+
+<!-- Cards -->
+{rows.map((y, r) =>
+  cols.map((x, c) => (
+    <g class:list={[isMatch(c, r) && 'cv-a cv-pulse']}>
+      <rect
+        class:list={['cv-surface', isMatch(c, r) && 'cv-stroke-1 cv-glow']}
+        x={x}
+        y={y}
+        width="180"
+        height="220"
+        rx="16"
+      />
+      <rect
+        class:list={isMatch(c, r) ? 'cv-soft-1' : 'cv-surface-2'}
+        x={x + 14}
+        y={y + 14}
+        width="152"
+        height="80"
+        rx="10"
+      />
+      {isMatch(c, r) && <circle class="cv-fill-2" cx={x + 140} cy={y + 40} r="12" />}
+      <Bars x={x + 14} y={y + 110} widths={[120, 140, 96]} gap={22} height={10} />
+      <rect class="cv-bar-strong" x={x + 14} y={y + 182} width="70" height="22" rx="11" />
+    </g>
+  )),
+)}
+
+<!-- Subgrid row lines shared by every card -->
+{rows
+  .flatMap((y) => [y + 104, y + 176])
+  .map((y) => (
+    <path class="cv-stroke-2 cv-flow" style="stroke-width:2;opacity:.7" d={`M336 ${y}H944`} />
+  ))}
+
+<!-- The CSS -->
+<rect class="cv-panel" x="1010" y="236" width="480" height="440" rx="24"></rect>
+{[0, 1, 2].map((i) => (
+  <circle class="cv-dot" cx={1040 + i * 24} cy={264} r="7" />
+))}
+{code.map((line, i) => (
+  <text class="cv-mono" x={1040 + (line.indent ?? 0) * 26} y={326 + i * 42} font-size="22">
+    {line.parts.map(([cls, text]) => (
+      <tspan class={cls || undefined}>{text}</tspan>
+    ))}
+  </text>
+))}

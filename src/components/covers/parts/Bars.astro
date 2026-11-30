@@ -1,0 +1,17 @@
+---
+/** Placeholder text lines. */
+interface Props {
+  x: number;
+  y: number;
+  widths: number[];
+  gap?: number;
+  height?: number;
+  class?: string;
+}
+
+const { x, y, widths, gap = 28, height = 12, class: className = 'cv-bar' } = Astro.props;
+---
+
+{widths.map((width, i) => (
+  <rect class={className} x={x} y={y + i * gap} width={width} height={height} rx={height / 2} />
+))}

@@ -4,6 +4,8 @@ description: Measure, rhythm and scale — the timeless rules behind text that i
 pubDate: 2026-09-30
 author: zakariya
 tags: [Design, CSS]
+illustration: typography
+coverAlt: 'A serif type specimen with cap height, x-height and baseline lines beside a text column showing measure and line height'
 coverHue: 55
 ---
 

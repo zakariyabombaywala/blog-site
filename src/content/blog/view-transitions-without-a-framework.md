@@ -4,6 +4,8 @@ description: Native page transitions are here. A walkthrough of the API and how 
 pubDate: 2026-09-15
 author: zakariya
 tags: [Astro, Animation]
+illustration: view-transitions
+coverAlt: 'A thumbnail on a list page morphing into the hero image of a detail page'
 coverHue: 230
 ---
 

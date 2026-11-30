@@ -1,5 +1,6 @@
 import type { ImageMetadata } from 'astro';
 import type { IconName } from '@/components/ui/icons';
+import type { CoverIllustrationName } from '@/components/covers/names';
 
 export interface NavItem {
   label: string;
@@ -37,6 +38,7 @@ export interface Post {
   draft: boolean;
   cover?: ImageMetadata;
   coverAlt?: string;
+  illustration?: CoverIllustrationName;
   /** Hue (0–360) for the generated gradient cover when there is no image. */
   coverHue: number;
 }

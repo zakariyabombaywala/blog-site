@@ -1,0 +1,74 @@
+---
+/** Core Web Vitals: three field-data gauges, all in the "good" range. */
+import Chip from './parts/Chip.astro';
+
+const metrics = [
+  { short: 'LCP', name: 'Largest Contentful Paint', value: '1.8s', fill: 72 },
+  { short: 'INP', name: 'Interaction to Next Paint', value: '96ms', fill: 48 },
+  { short: 'CLS', name: 'Cumulative Layout Shift', value: '0.03', fill: 30 },
+].map((metric, i) => ({ ...metric, x: 265 + i * 370 }));
+
+const y = 222;
+const arc = (cx: number, cy: number, r: number) =>
+  `M${cx - r} ${cy}A${r} ${r} 0 0 1 ${cx + r} ${cy}`;
+---
+
+<Chip x={800} y={136} text="Field data · 75th percentile" accent center />
+
+{metrics.map((m, i) => {
+  const cx = m.x + 165;
+  const cy = y + 220;
+  return (
+    <g>
+      <rect class="cv-surface" x={m.x} y={y} width="330" height="420" rx="28" />
+      <path
+        d={arc(cx, cy, 112)}
+        fill="none"
+        stroke="rgb(255 255 255 / .1)"
+        stroke-width="22"
+        stroke-linecap="round"
+      />
+      <path
+        class="cv-gauge"
+        d={arc(cx, cy, 112)}
+        pathLength="100"
+        fill="none"
+        stroke="var(--cv-good)"
+        stroke-width="22"
+        stroke-linecap="round"
+        stroke-dasharray="100 100"
+        style={`--off:${100 - m.fill};animation-delay:${i * 0.6}s`}
+      />
+      <text x={cx} y={cy - 16} text-anchor="middle" font-size="62" font-weight="700">
+        {m.value}
+      </text>
+      <text x={cx} y={y + 296} text-anchor="middle" font-size="34" font-weight="700">
+        {m.short}
+      </text>
+      <text class="cv-muted" x={cx} y={y + 332} text-anchor="middle" font-size="20">
+        {m.name}
+      </text>
+      <rect
+        x={cx - 58}
+        y={y + 356}
+        width="116"
+        height="38"
+        rx="19"
+        fill="oklch(0.8 0.17 150 / .16)"
+      />
+      <circle cx={cx - 30} cy={y + 375} r="6" fill="var(--cv-good)" />
+      <text
+        x={cx + 8}
+        y={y + 375}
+        text-anchor="middle"
+        dominant-baseline="central"
+        font-size="20"
+        font-weight="600"
+        fill="var(--cv-good)"
+        style="fill:var(--cv-good)"
+      >
+        Good
+      </text>
+    </g>
+  );
+})}

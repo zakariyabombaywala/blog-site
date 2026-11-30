@@ -1,0 +1,96 @@
+---
+/**
+ * OKLCH palettes: three hues stepped through the same lightness values. Every column
+ * looks equally light, which is the whole point. Swatch colors are real oklch() values.
+ */
+import Chip from './parts/Chip.astro';
+
+const lightness = [0.96, 0.88, 0.79, 0.7, 0.6, 0.5, 0.4];
+const chroma = [0.03, 0.07, 0.11, 0.14, 0.15, 0.14, 0.12];
+const hues = [25, 150, 265];
+const x0 = 303;
+const step = 144;
+const rowY = [226, 336, 446];
+---
+
+<Chip x={x0} y={148} text="oklch(L C H)" size={24} accent />
+<text
+  class="cv-muted"
+  x="1297"
+  y="171"
+  text-anchor="end"
+  dominant-baseline="central"
+  font-size="22"
+>
+  Same L, same perceived lightness
+</text>
+
+<!-- Swatches -->
+{hues.map((h, r) => (
+  <g>
+    <text
+      class="cv-mono cv-muted"
+      x={x0 - 18}
+      y={rowY[r] + 48}
+      text-anchor="end"
+      dominant-baseline="central"
+      font-size="20"
+    >
+      {`${h}°`}
+    </text>
+    {lightness.map((l, c) => (
+      <rect
+        x={x0 + c * step}
+        y={rowY[r]}
+        width="130"
+        height="96"
+        rx="16"
+        style={`fill:oklch(${l} ${chroma[c]} ${h})`}
+      />
+    ))}
+  </g>
+))}
+{lightness.map((l, c) => (
+  <text class="cv-mono cv-muted" x={x0 + c * step + 65} y="576" text-anchor="middle" font-size="20">
+    {`L ${l.toFixed(2)}`}
+  </text>
+))}
+
+<!-- Column scanner: steps across the ramp -->
+<g class="cv-scan">
+  <rect
+    x={x0 - 7}
+    y="214"
+    width="144"
+    height="342"
+    rx="22"
+    fill="none"
+    stroke="rgb(255 255 255 / .85)"
+    stroke-width="3"
+  ></rect>
+</g>
+
+<!-- Contrast checks -->
+<rect x={x0} y="614" width="480" height="112" rx="20" style="fill:oklch(0.4 0.12 265)"></rect>
+<text class="cv-serif" x={x0 + 34} y="694" font-size="64" style="fill:#fff">
+  Aa
+</text>
+<text x={x0 + 130} y="660" font-size="22" style="fill:#fff">
+  White on L 0.40
+</text>
+<text class="cv-mono" x={x0 + 130} y="694" font-size="20" style="fill:rgb(255 255 255/.75)">
+  9.4 : 1
+</text>
+<Chip x={x0 + 360} y={651} text="AAA ✓" size={20} />
+
+<rect x="817" y="614" width="480" height="112" rx="20" style="fill:oklch(0.88 0.07 150)"></rect>
+<text class="cv-serif" x="851" y="694" font-size="64" style="fill:oklch(0.36 0.06 150)">
+  Aa
+</text>
+<text x="947" y="660" font-size="22" style="fill:oklch(0.36 0.06 150)">
+  L 0.36 on L 0.88
+</text>
+<text class="cv-mono" x="947" y="694" font-size="20" style="fill:oklch(0.36 0.06 150)">
+  7.5 : 1
+</text>
+<Chip x={1177} y={651} text="AAA ✓" size={20} />

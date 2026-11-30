@@ -5,6 +5,7 @@
 import { defineCollection, reference } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { COVER_ILLUSTRATIONS } from './components/covers/names';
 
 const blog = defineCollection({
   // Each file in src/content/blog becomes an entry; its id (file name) is the URL slug.
@@ -21,10 +22,12 @@ const blog = defineCollection({
       featured: z.boolean().default(false),
       /** Drafts render in `pnpm dev` but are excluded from production builds. */
       draft: z.boolean().default(false),
+      /** Animated topic illustration (src/components/covers) used when there is no `cover` image. */
+      illustration: z.enum(COVER_ILLUSTRATIONS).optional(),
       /** Optional cover image, path relative to the post file. */
       cover: image().optional(),
       coverAlt: z.string().optional(),
-      /** Hue (0–360) for the generated gradient cover when no image is set. */
+      /** Hue (0–360) that tints the illustration or generated gradient cover. */
       coverHue: z.number().int().min(0).max(360).default(260),
     }),
 });

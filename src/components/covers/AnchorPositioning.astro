@@ -1,0 +1,76 @@
+---
+/** CSS anchor positioning: a tooltip tethered to its anchor, with a flipped fallback position. */
+import Bars from './parts/Bars.astro';
+import Chip from './parts/Chip.astro';
+---
+
+<!-- Fallback position (used when there is no room above) -->
+<rect
+  x="560"
+  y="668"
+  width="480"
+  height="100"
+  rx="22"
+  fill="none"
+  stroke="rgb(255 255 255 / .25)"
+  stroke-width="2"
+  stroke-dasharray="10 10"
+></rect>
+<text
+  class="cv-mono cv-muted"
+  x="800"
+  y="718"
+  text-anchor="middle"
+  dominant-baseline="central"
+  font-size="22"
+>
+  @position-try: flip-block
+</text>
+
+<!-- Tether -->
+<path class="cv-stroke-1 cv-flow" style="stroke-width:3" d="M800 500V556"></path>
+<path class="cv-line" d="M602 598H650" style="stroke:rgb(255 255 255/.35)"></path>
+
+<!-- Anchor -->
+<rect class="cv-surface-2 cv-stroke-1" x="650" y="560" width="300" height="76" rx="38"></rect>
+<text
+  x="800"
+  y="598"
+  text-anchor="middle"
+  dominant-baseline="central"
+  font-size="28"
+  font-weight="600"
+>
+  Hover me
+</text>
+<Chip x={330} y={578} text="anchor-name: --btn" />
+
+<!-- Tooltip -->
+<g class="cv-a cv-float">
+  <g class="cv-glow">
+    <rect
+      class="cv-panel"
+      x="540"
+      y="290"
+      width="520"
+      height="180"
+      rx="22"
+      style="stroke:var(--c1)"
+    ></rect>
+    <path class="cv-panel" d="M780 469L800 494L820 469" style="stroke:var(--c1)"></path>
+    <rect x="781" y="464" width="38" height="8" style="fill:oklch(0.2 0.03 var(--h1))"></rect>
+  </g>
+  <text class="cv-mono" x="574" y="344" font-size="22">
+    <tspan>position-anchor: </tspan>
+    <tspan class="cv-text-1">--btn</tspan>
+    <tspan>;</tspan>
+  </text>
+  <text class="cv-mono" x="574" y="384" font-size="22">
+    <tspan>position-area: </tspan>
+    <tspan class="cv-text-2">top</tspan>
+    <tspan>;</tspan>
+  </text>
+  <Bars x={574} y={420} widths={[300]} />
+</g>
+
+<Chip x={1260} y={150} text="No JavaScript" size={24} accent center />
