@@ -2,46 +2,64 @@
   {
     "id": "web-development",
     "name": "Web Development",
-    "description": "Practical guides to building fast, modern websites: frameworks, CSS, performance and the platform."
+    "description": "Practical guides to building fast, modern websites: frameworks, CSS, performance and the platform.",
+    "illustration": "css-layout",
+    "hue": 230
   },
   {
     "id": "design",
     "name": "Design",
-    "description": "Typography, color, design systems and the details that make interfaces a pleasure to use."
+    "description": "Typography, color, design systems and the details that make interfaces a pleasure to use.",
+    "illustration": "design-system",
+    "hue": 300
   },
   {
     "id": "ai",
     "name": "AI",
-    "description": "How artificial intelligence works, the tools worth using and what it means for work and life."
+    "description": "How artificial intelligence works, the tools worth using and what it means for work and life.",
+    "illustration": "ai",
+    "hue": 265
   },
   {
     "id": "technology",
     "name": "Technology",
-    "description": "Gadgets, software and the tech trends shaping how we live and work."
+    "description": "Gadgets, software and the tech trends shaping how we live and work.",
+    "illustration": "technology",
+    "hue": 200
   },
   {
     "id": "business",
     "name": "Business",
-    "description": "Startups, freelancing, marketing and the ideas that help small businesses grow."
+    "description": "Startups, freelancing, marketing and the ideas that help small businesses grow.",
+    "illustration": "business",
+    "hue": 150
   },
   {
     "id": "productivity",
     "name": "Productivity",
-    "description": "Habits, tools and workflows for getting more done with less stress."
+    "description": "Habits, tools and workflows for getting more done with less stress.",
+    "illustration": "productivity",
+    "hue": 35
   },
   {
     "id": "finance",
     "name": "Finance",
-    "description": "Clear explanations of money, saving and personal finance."
+    "description": "Clear explanations of money, saving and personal finance.",
+    "illustration": "finance",
+    "hue": 160
   },
   {
     "id": "health",
     "name": "Health",
-    "description": "Evidence-based reads on fitness, sleep, nutrition and wellbeing."
+    "description": "Evidence-based reads on fitness, sleep, nutrition and wellbeing.",
+    "illustration": "health",
+    "hue": 10
   },
   {
     "id": "lifestyle",
     "name": "Lifestyle",
-    "description": "Travel, home, culture and ideas for everyday life."
+    "description": "Travel, home, culture and ideas for everyday life.",
+    "illustration": "lifestyle",
+    "hue": 60
   }
 ]

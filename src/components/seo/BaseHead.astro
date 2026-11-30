@@ -1,6 +1,7 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import { OG_IMAGE_SIZE as OG_SIZE, SITE, THEME } from '@/config/site';
+import { siteSchema } from '@/lib/schema';
 import ThemeScript from './ThemeScript.astro';
 
 export interface Props {
@@ -16,6 +17,10 @@ export interface Props {
   tags?: string[];
   /** Keep the page out of search results (e.g. 404, drafts). */
   noindex?: boolean;
+  /** Article category, for `article:section`. */
+  section?: string;
+  /** Extra schema.org nodes for this page (JSON-LD), see src/lib/schema.ts. */
+  schema?: Record<string, unknown>[];
 }
 
 const {
@@ -29,12 +34,19 @@ const {
   author,
   tags = [],
   noindex = false,
+  section,
+  schema = [],
 } = Astro.props;
 
 const pageTitle = title ? `${title} · ${SITE.name}` : SITE.title;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const imageURL = new URL(image, Astro.site);
 const rssURL = new URL('/rss.xml', Astro.site);
+const site = Astro.site ?? new URL(Astro.url.origin);
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@graph': [...siteSchema(site), ...schema],
+});
 ---
 
 <meta charset="utf-8" />
@@ -44,7 +56,10 @@ const rssURL = new URL('/rss.xml', Astro.site);
 <title>{pageTitle}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonicalURL} />
-{noindex && <meta name="robots" content="noindex, follow" />}
+<meta
+  name="robots"
+  content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'}
+/>
 
 <!-- Both icons are generated from the brand mark (src/lib/brand.ts). -->
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -77,6 +92,7 @@ const rssURL = new URL('/rss.xml', Astro.site);
     {publishedAt && <meta property="article:published_time" content={publishedAt.toISOString()} />}
     {updatedAt && <meta property="article:modified_time" content={updatedAt.toISOString()} />}
     {author && <meta property="article:author" content={author} />}
+    {section && <meta property="article:section" content={section} />}
     {tags.map((tag) => (
       <meta property="article:tag" content={tag} />
     ))}
@@ -90,5 +106,6 @@ const rssURL = new URL('/rss.xml', Astro.site);
 <meta name="twitter:image" content={imageURL} />
 <meta name="twitter:image:alt" content={imageAlt} />
 
+<script is:inline type="application/ld+json" set:html={jsonLd} />
 <ThemeScript />
 <ClientRouter />

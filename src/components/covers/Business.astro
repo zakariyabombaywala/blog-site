@@ -1,0 +1,59 @@
+---
+/** Business: a growth dashboard with KPI cards. */
+import Bars from './parts/Bars.astro';
+
+const values = [120, 170, 150, 230, 280, 350];
+const baseY = 650;
+const x = (i: number) => 372 + i * 92;
+const trend = values.map((v, i) => `${i ? 'L' : 'M'}${x(i) + 26} ${baseY - v - 26}`).join('');
+const last = values.length - 1;
+---
+
+<rect class="cv-panel" x="300" y="190" width="640" height="520" rx="26"></rect>
+<Bars x={336} y={226} widths={[200]} class="cv-bar-strong" height={16} />
+{[0, 1, 2, 3].map((i) => (
+  <path class="cv-line" style="opacity:.6" d={`M336 ${330 + i * 80}H904`} />
+))}
+{values.map((v, i) => (
+  <g class:list={[i === last && 'cv-a cv-pulse']}>
+    <rect
+      class:list={i === last ? 'cv-fill-1 cv-glow' : 'cv-soft-1'}
+      x={x(i)}
+      y={baseY - v}
+      width="52"
+      height={v}
+      rx="10"
+    />
+  </g>
+))}
+<path class="cv-stroke-2" style="stroke-width:4" d={trend}></path>
+{values.map((v, i) => (
+  <circle class="cv-fill-2" cx={x(i) + 26} cy={baseY - v - 26} r="8" />
+))}
+
+<!-- KPI cards -->
+<g class="cv-a cv-float">
+  <rect class="cv-panel" x="990" y="190" width="320" height="160" rx="22"></rect>
+  <text class="cv-muted" x="1022" y="236" font-size="22">
+    Revenue
+  </text>
+  <text class="cv-text-1" x="1022" y="310" font-size="64" font-weight="700">
+    +24%
+  </text>
+</g>
+<rect class="cv-panel" x="990" y="380" width="320" height="150" rx="22"></rect>
+<text class="cv-muted" x="1022" y="424" font-size="22">
+  New clients
+</text>
+<text x="1022" y="494" font-size="56" font-weight="700">
+  128
+</text>
+<rect class="cv-panel" x="990" y="560" width="320" height="150" rx="22"></rect>
+<text class="cv-muted" x="1022" y="604" font-size="22">
+  Quarterly goal
+</text>
+<rect class="cv-surface-2" x="1022" y="636" width="256" height="18" rx="9"></rect>
+<rect class="cv-fill-1" x="1022" y="636" width="184" height="18" rx="9"></rect>
+<text class="cv-mono cv-muted" x="1278" y="684" text-anchor="end" font-size="20">
+  72%
+</text>

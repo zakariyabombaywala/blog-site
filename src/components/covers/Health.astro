@@ -1,0 +1,78 @@
+---
+/** Health: heart rate, daily activity and a week of sleep. */
+const beat = (x: number) =>
+  `L${x} 300L${x + 18} 300L${x + 30} 250L${x + 44} 350L${x + 58} 280L${x + 70} 300`;
+const ecg = `M330 300${[420, 640, 860, 1080].map(beat).join('')}L1270 300`;
+const sleep = [6.5, 7.2, 8, 6.8, 7.5, 8.3, 7.4];
+const rings = [
+  { r: 92, value: 78, color: 'var(--c1)' },
+  { r: 60, value: 56, color: 'var(--c2)' },
+];
+---
+
+<!-- Heart rate: a bright pulse travels along the trace -->
+<rect class="cv-panel" x="300" y="190" width="1000" height="200" rx="26"></rect>
+<path style="fill:none;stroke:rgb(255 255 255/.25);stroke-width:3" d={ecg}></path>
+<path
+  class="cv-trace"
+  style="fill:none;stroke:var(--c1);stroke-width:4;stroke-linecap:round;filter:drop-shadow(0 0 8px var(--c1))"
+  pathLength="100"
+  d={ecg}
+></path>
+<path
+  class="cv-fill-1"
+  d="M352 238c-10-7-17-12-17-20 0-6 4-10 9-10 4 0 6 2 8 5 2-3 4-5 8-5 5 0 9 4 9 10 0 8-7 13-17 20z"
+></path>
+<text x="1264" y="240" text-anchor="end" font-size="30" font-weight="700">
+  72 bpm
+</text>
+
+<!-- Activity -->
+<rect class="cv-panel" x="300" y="420" width="480" height="290" rx="26"></rect>
+<g transform="rotate(-90 440 565)">
+  {rings.map((ring) => (
+    <g>
+      <circle
+        cx="440"
+        cy="565"
+        r={ring.r}
+        fill="none"
+        stroke="rgb(255 255 255/.08)"
+        stroke-width="22"
+      />
+      <circle
+        cx="440"
+        cy="565"
+        r={ring.r}
+        fill="none"
+        pathLength="100"
+        stroke-width="22"
+        stroke-linecap="round"
+        stroke-dasharray={`${ring.value} 100`}
+        style={`stroke:${ring.color}`}
+      />
+    </g>
+  ))}
+</g>
+<text x="566" y="548" font-size="40" font-weight="700">
+  8,420
+</text>
+<text class="cv-muted" x="566" y="586" font-size="22">
+  steps today
+</text>
+
+<!-- Sleep -->
+<rect class="cv-panel" x="820" y="420" width="480" height="290" rx="26"></rect>
+<text class="cv-muted" x="856" y="466" font-size="22">
+  Sleep · 7h 24m avg
+</text>
+{sleep.map((h, i) => (
+  <rect
+    class:list={i === sleep.length - 1 ? 'cv-fill-3' : 'cv-soft-2'}
+    x={862 + i * 58}
+    y={670 - h * 20}
+    width="36"
+    height={h * 20}
+    rx="10"
+  />
+))}

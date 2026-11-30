@@ -7,12 +7,14 @@ interface Props {
   title: string;
   description?: string;
   eyebrow?: string;
+  /** Extra JSON-LD nodes (e.g. a breadcrumb), see src/lib/schema.ts. */
+  schema?: Record<string, unknown>[];
 }
 
-const { title, description, eyebrow } = Astro.props;
+const { title, description, eyebrow, schema } = Astro.props;
 ---
 
-<BaseLayout title={title} description={description}>
+<BaseLayout title={title} description={description} schema={schema}>
   <PageHeader title={title} description={description} eyebrow={eyebrow}>
     <slot name="header" />
   </PageHeader>

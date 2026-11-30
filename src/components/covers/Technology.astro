@@ -1,0 +1,56 @@
+---
+/** Technology: a laptop and a phone kept in sync through the cloud. */
+import Bars from './parts/Bars.astro';
+import Chip from './parts/Chip.astro';
+
+const bars = [90, 140, 120, 190, 160, 230];
+---
+
+<!-- Cloud -->
+<path
+  class="cv-fill-1 cv-glow"
+  style="opacity:.9"
+  d="M730 250h150a46 46 0 0 0 0-92 66 66 0 0 0-126-12 52 52 0 0 0-24 104z"
+></path>
+<path class="cv-stroke-1 cv-flow" style="stroke-width:3" d="M760 256Q700 300 680 330"></path>
+<path
+  class="cv-stroke-2 cv-flow"
+  style="stroke-width:3;animation-delay:.4s"
+  d="M860 256Q1050 270 1150 300"
+></path>
+<Chip x={1010} y={164} text="synced" accent />
+
+<!-- Laptop -->
+<rect class="cv-panel" x="400" y="330" width="560" height="340" rx="22"></rect>
+<rect class="cv-surface-2" x="428" y="358" width="504" height="284" rx="10"></rect>
+{bars.map((h, i) => (
+  <rect
+    class:list={i === bars.length - 1 ? 'cv-fill-1' : 'cv-soft-1'}
+    x={470 + i * 70}
+    y={612 - h}
+    width="44"
+    height={h}
+    rx="8"
+  />
+))}
+<Bars x={470} y={386} widths={[180, 120]} gap={24} class="cv-bar-strong" />
+<path class="cv-surface" d="M340 670H1020L980 708H380Z"></path>
+
+<!-- Phone -->
+<g class="cv-a cv-float">
+  <rect class="cv-panel" x="1090" y="300" width="200" height="400" rx="32"></rect>
+  <rect class="cv-bar" x="1160" y="318" width="60" height="10" rx="5"></rect>
+  {[0, 1, 2].flatMap((r) =>
+    [0, 1, 2].map((c) => (
+      <rect
+        class:list={(r + c) % 3 === 0 ? 'cv-fill-2' : 'cv-surface-2'}
+        x={1118 + c * 52}
+        y={360 + r * 60}
+        width="40"
+        height="40"
+        rx="12"
+      />
+    )),
+  )}
+  <Bars x={1118} y={560} widths={[144, 110, 130]} gap={26} />
+</g>

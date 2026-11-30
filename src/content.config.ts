@@ -30,7 +30,7 @@ const blog = defineCollection({
       cover: image().optional(),
       coverAlt: z.string().optional(),
       /** Hue (0–360) that tints the illustration or generated gradient cover. */
-      coverHue: z.number().int().min(0).max(360).default(260),
+      coverHue: z.number().int().min(0).max(360).optional(),
     }),
 });
 
@@ -63,6 +63,10 @@ const categories = defineCollection({
   schema: z.object({
     name: z.string(),
     description: z.string(),
+    /** Cover for posts in this category that set no `illustration` or `cover`. */
+    illustration: z.enum(COVER_ILLUSTRATIONS),
+    /** Default cover tint (0–360) for posts in this category that set no `coverHue`. */
+    hue: z.number().int().min(0).max(360),
   }),
 });
 

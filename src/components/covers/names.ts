@@ -11,6 +11,14 @@ export const COVER_ILLUSTRATIONS = [
   'view-transitions',
   'design-system',
   'anchor-positioning',
+  // Category defaults (categories.json `illustration`), used when a post sets none.
+  'ai',
+  'technology',
+  'business',
+  'productivity',
+  'finance',
+  'health',
+  'lifestyle',
 ] as const;
 
 export type CoverIllustrationName = (typeof COVER_ILLUSTRATIONS)[number];

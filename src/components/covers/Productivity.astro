@@ -1,0 +1,93 @@
+---
+/** Productivity: a checklist, a week planner, a clock and a focus timer. */
+const tasks = [
+  { w: 240, done: true },
+  { w: 200, done: true },
+  { w: 260, done: true },
+  { w: 180, done: false },
+  { w: 220, done: false },
+];
+const days = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+const cellClass = (n: number) =>
+  n % 5 === 1 ? 'cv-fill-2' : n % 3 === 0 ? 'cv-soft-1' : 'cv-surface-2';
+---
+
+<!-- Checklist -->
+<rect class="cv-panel" x="300" y="190" width="460" height="520" rx="26"></rect>
+<text x="336" y="246" font-size="28" font-weight="600">
+  Today
+</text>
+<rect class="cv-surface-2" x="336" y="270" width="388" height="10" rx="5"></rect>
+<rect class="cv-fill-1" x="336" y="270" width="233" height="10" rx="5"></rect>
+{tasks.map((t, i) => (
+  <g>
+    <rect
+      class:list={t.done ? 'cv-fill-1' : 'cv-surface-2'}
+      x="336"
+      y={320 + i * 74}
+      width="34"
+      height="34"
+      rx="10"
+    />
+    {t.done && (
+      <path
+        d={`M344 ${337 + i * 74}l7 7 12-14`}
+        fill="none"
+        stroke="oklch(0.2 0.03 var(--h1))"
+        stroke-width="4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      />
+    )}
+    <rect
+      class:list={t.done ? 'cv-bar' : 'cv-bar-strong'}
+      x="390"
+      y={331 + i * 74}
+      width={t.w}
+      height="12"
+      rx="6"
+    />
+  </g>
+))}
+
+<!-- Week planner -->
+<rect class="cv-panel" x="810" y="190" width="490" height="300" rx="26"></rect>
+{days.map((d, i) => (
+  <text class="cv-mono cv-muted" x={862 + i * 64} y="240" text-anchor="middle" font-size="20">
+    {d}
+  </text>
+))}
+{[0, 1, 2].flatMap((r) =>
+  days.map((_, c) => (
+    <rect
+      class={cellClass(r * 7 + c)}
+      x={838 + c * 64}
+      y={268 + r * 66}
+      width="48"
+      height="48"
+      rx="12"
+    />
+  )),
+)}
+
+<!-- Clock: the minute hand turns -->
+<rect class="cv-panel" x="810" y="520" width="230" height="190" rx="26"></rect>
+<circle class="cv-stroke-1" cx="925" cy="615" r="62"></circle>
+<path
+  style="fill:none;stroke:rgb(255 255 255/.8);stroke-width:5;stroke-linecap:round"
+  d="M925 615V578"
+></path>
+<path
+  class="cv-spin"
+  style="fill:none;stroke:var(--c2);stroke-width:4;stroke-linecap:round;transform-origin:925px 615px"
+  d="M925 615L962 615"
+></path>
+
+<!-- Focus timer -->
+<rect class="cv-panel" x="1070" y="520" width="230" height="190" rx="26"></rect>
+<text class="cv-muted" x="1185" y="572" text-anchor="middle" font-size="22">
+  Focus
+</text>
+<text class="cv-mono" x="1185" y="650" text-anchor="middle" font-size="54" font-weight="700">
+  25:00
+</text>

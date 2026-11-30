@@ -10,7 +10,14 @@
  * visitors who prefer reduced motion.
  */
 import type { CoverIllustrationName } from './names';
+import Ai from './Ai.astro';
 import AnchorPositioning from './AnchorPositioning.astro';
+import Business from './Business.astro';
+import Finance from './Finance.astro';
+import Health from './Health.astro';
+import Lifestyle from './Lifestyle.astro';
+import Productivity from './Productivity.astro';
+import Technology from './Technology.astro';
 import CssLayout from './CssLayout.astro';
 import DesignSystem from './DesignSystem.astro';
 import Islands from './Islands.astro';
@@ -28,6 +35,13 @@ const ARTWORK = {
   'view-transitions': ViewTransitions,
   'design-system': DesignSystem,
   'anchor-positioning': AnchorPositioning,
+  ai: Ai,
+  technology: Technology,
+  business: Business,
+  productivity: Productivity,
+  finance: Finance,
+  health: Health,
+  lifestyle: Lifestyle,
 } satisfies Record<CoverIllustrationName, unknown>;
 
 interface Props {
@@ -219,6 +233,13 @@ const Artwork = ARTWORK[name];
   .cv .cv-scan {
     animation: cv-scan 8.4s steps(7, jump-end) infinite;
   }
+  .cv .cv-spin {
+    animation: cv-spin 12s linear infinite;
+  }
+  .cv .cv-trace {
+    stroke-dasharray: 8 92;
+    animation: cv-trace 3.5s linear infinite;
+  }
   .cv .cv-morph {
     transform-box: fill-box;
     transform-origin: 0 0;
@@ -278,6 +299,19 @@ const Artwork = ARTWORK[name];
   @keyframes cv-scan {
     to {
       transform: translateX(1008px);
+    }
+  }
+  @keyframes cv-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes cv-trace {
+    from {
+      stroke-dashoffset: 100;
+    }
+    to {
+      stroke-dashoffset: 0;
     }
   }
   @keyframes cv-morph {

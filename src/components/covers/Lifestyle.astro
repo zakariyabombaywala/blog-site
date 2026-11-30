@@ -1,0 +1,53 @@
+---
+/** Lifestyle: a travel snapshot and a weekend route on a map. */
+import Chip from './parts/Chip.astro';
+
+const pin = (x: number, y: number) =>
+  `M${x} ${y}c-16-18-26-30-26-44a26 26 0 0 1 52 0c0 14-10 26-26 44z`;
+---
+
+<!-- Photo print -->
+<g transform="rotate(-5 590 430)">
+  <rect x="320" y="210" width="540" height="420" rx="22" style="fill:rgb(255 255 255/.92)"></rect>
+  <rect
+    x="344"
+    y="234"
+    width="492"
+    height="300"
+    rx="12"
+    style="fill:oklch(0.3 0.06 var(--h1))"
+  ></rect>
+  <circle class="cv-fill-3" cx="740" cy="310" r="38"></circle>
+  <path class="cv-fill-1" d="M344 534L480 380L560 460L640 400L836 534Z"></path>
+  <path class="cv-fill-2" style="opacity:.85" d="M344 534L420 470L520 534Z"></path>
+  <path
+    d="M470 300q10-10 20 0q10-10 20 0M530 270q8-8 16 0q8-8 16 0"
+    style="fill:none;stroke:#fff;stroke-width:3"
+  ></path>
+  <rect
+    x="370"
+    y="566"
+    width="220"
+    height="14"
+    rx="7"
+    style="fill:oklch(0.45 0.02 var(--h1))"
+  ></rect>
+</g>
+
+<!-- Map with a route -->
+<rect class="cv-panel" x="900" y="230" width="400" height="460" rx="26"></rect>
+<path
+  class="cv-soft-2"
+  d="M930 330q60-50 140-20t140 10q40 30 60 90v150q-80 40-160 10t-180 10z"
+></path>
+<path
+  class="cv-stroke-1 cv-flow"
+  style="stroke-width:4"
+  d="M990 590C1040 520 1000 460 1080 430S1200 380 1220 330"
+></path>
+<g class="cv-a cv-float">
+  <path class="cv-fill-2" d={pin(1220, 336)}></path>
+  <circle cx="1220" cy="292" r="9" style="fill:oklch(0.2 0.03 var(--h1))"></circle>
+</g>
+<circle class="cv-fill-1" cx="990" cy="590" r="12"></circle>
+<Chip x={1100} y={150} text="Weekend plan · 24°" accent center />

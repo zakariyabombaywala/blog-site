@@ -94,6 +94,19 @@ export const meta: PageMeta = {
 
 The Upwork link, pitch, services and process live in `HIRE` in `src/config/site.ts`. They feed the `/hire/` page, the call-to-action after every article and on the homepage (`src/components/hire/HireCTA.astro`), the sidebar card next to the table of contents (`HireCard.astro`), the author card's "Hire me" button, the footer credit and `llms.txt`. Change the text or link there and every placement updates.
 
+## Daily articles (automation)
+
+A scheduled Claude Code routine publishes two articles a day on trending topics. Its
+instructions live in [`automation/daily-articles.md`](automation/daily-articles.md): topic
+selection, research and sourcing rules, the writing style, and the quality gates. Every article
+must pass `pnpm check:articles <files>` (length, structure, internal and external links,
+duplicates, filler phrases, finance/health disclaimers), `pnpm check` and `pnpm build` before it
+is pushed to `main`, which deploys it.
+
+Each post also gets BlogPosting and BreadcrumbList structured data (`src/lib/schema.ts`) and,
+unless it names its own, its category's animated cover (`illustration` in
+`src/content/categories.json`).
+
 ## Search
 
 Search uses [Pagefind](https://pagefind.app). A small integration (`src/integrations/pagefind.ts`) indexes the built HTML after `pnpm build` and writes the index to `dist/pagefind/`. Only post content is indexed: `PostLayout.astro` marks the article with `data-pagefind-body` and leaves out navigation, cover, share links and the author card.

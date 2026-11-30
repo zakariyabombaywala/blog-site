@@ -26,6 +26,8 @@ export interface Category {
   id: string;
   name: string;
   description: string;
+  illustration: CoverIllustrationName;
+  hue: number;
 }
 
 export interface CategorySummary extends Category {

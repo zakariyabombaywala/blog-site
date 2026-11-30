@@ -1,0 +1,266 @@
+#!/usr/bin/env node
+/**
+ * Editorial quality gate for new articles. The daily publishing routine runs it before every
+ * push; anything reported as an ERROR must be fixed (or the article dropped).
+ *
+ *   pnpm check:articles src/content/blog/my-post.md [...more files]
+ *   pnpm check:articles --since origin/main     # every post added or changed since a git ref
+ *
+ * The content schema (src/content.config.ts) is still enforced separately by `pnpm check`
+ * and `pnpm build`; this script checks what a schema can't: length, structure, sourcing,
+ * links, duplicates and writing quality.
+ */
+import { execFileSync } from 'node:child_process';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { basename, extname, join } from 'node:path';
+import { parse as parseYaml } from 'yaml';
+
+const BLOG_DIR = 'src/content/blog';
+const categories = JSON.parse(readFileSync('src/content/categories.json', 'utf8'));
+const categoryIds = new Set(categories.map((c) => c.id));
+
+/** Phrases that read as machine-written filler. Matched case-insensitively. */
+const BANNED_PHRASES = [
+  'delve',
+  "in today's fast-paced",
+  'in today’s fast-paced',
+  'in the ever-evolving',
+  'ever-changing landscape',
+  "it's important to note",
+  'it’s important to note',
+  'it is important to note',
+  'in conclusion',
+  'in summary',
+  'unlock the power',
+  'unleash',
+  'harness the power',
+  'game-changer',
+  'game changer',
+  'navigate the complexities',
+  'tapestry',
+  'embark on',
+  'a testament to',
+  'elevate your',
+  'in the realm of',
+  'look no further',
+  'buckle up',
+  'without further ado',
+  'whether you’re a seasoned',
+  "whether you're a seasoned",
+  'revolutionize',
+  'as an ai',
+  'as a language model',
+];
+
+/** The byline is the publication, so the text must not claim personal, hands-on experience. */
+const FIRST_PERSON_EXPERIENCE = [
+  /\bI (?:tested|tried|used|bought|spent|visited|interviewed|personally)\b/i,
+  /\bin my (?:experience|testing|opinion)\b/i,
+  /\bwe (?:tested|tried|bought|spent \d)/i,
+  /\bmy (?:wife|husband|kids|friend|doctor|clients?)\b/i,
+];
+
+const YMYL_CATEGORIES = new Set(['finance', 'health']);
+const DISCLAIMER =
+  /not (?:financial|medical|investment|legal|professional) advice|consult (?:a|an|your) (?:qualified|licensed|doctor|professional|financial|healthcare)/i;
+
+// ---------------------------------------------------------------------------
+// Inputs
+// ---------------------------------------------------------------------------
+const args = process.argv.slice(2);
+let files = args.filter((a) => !a.startsWith('--'));
+const sinceIndex = args.indexOf('--since');
+if (sinceIndex !== -1) {
+  const ref = args[sinceIndex + 1] ?? 'origin/main';
+  files = execFileSync('git', ['diff', '--name-only', '--diff-filter=AM', ref, '--', BLOG_DIR], {
+    encoding: 'utf8',
+  })
+    .split('\n')
+    .concat(
+      execFileSync('git', ['ls-files', '--others', '--exclude-standard', BLOG_DIR], {
+        encoding: 'utf8',
+      }).split('\n'),
+    )
+    .filter((f) => /\.mdx?$/.test(f));
+  files = [...new Set(files)];
+}
+if (files.length === 0) {
+  console.log('No articles to check.');
+  process.exit(0);
+}
+
+// ---------------------------------------------------------------------------
+// Helpers
+// ---------------------------------------------------------------------------
+function readPost(file) {
+  const raw = readFileSync(file, 'utf8');
+  const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
+  if (!match) return { file, data: null, body: raw };
+  return { file, data: parseYaml(match[1]) ?? {}, body: match[2] };
+}
+
+const slugOf = (file) => basename(file, extname(file));
+const words = (text) =>
+  text
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/[#>*_`~|-]/g, ' ')
+    .split(/\s+/)
+    .filter(Boolean);
+const titleWords = (title) =>
+  new Set(
+    String(title)
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, ' ')
+      .split(/\s+/)
+      .filter((w) => w.length > 3),
+  );
+const similarity = (a, b) => {
+  const inter = [...a].filter((w) => b.has(w)).length;
+  return inter / Math.max(1, Math.min(a.size, b.size));
+};
+
+// Every existing post (for duplicate and internal-link checks).
+const allPosts = readdirSync(BLOG_DIR)
+  .filter((f) => /\.mdx?$/.test(f))
+  .map((f) => readPost(join(BLOG_DIR, f)))
+  .filter((p) => p.data);
+const knownPaths = new Set([
+  '/',
+  '/blog/',
+  '/categories/',
+  '/tags/',
+  '/about/',
+  '/hire/',
+  ...categories.map((c) => `/${c.id}/`),
+  ...allPosts.map((p) => `/${p.data.category}/${slugOf(p.file)}/`),
+]);
+
+// ---------------------------------------------------------------------------
+// Checks
+// ---------------------------------------------------------------------------
+let errorCount = 0;
+
+for (const file of files) {
+  const errors = [];
+  const warnings = [];
+  const error = (msg) => errors.push(msg);
+  const warn = (msg) => warnings.push(msg);
+
+  if (!existsSync(file)) {
+    console.log(`\n✖ ${file}\n  ERROR  file not found`);
+    errorCount++;
+    continue;
+  }
+  const post = readPost(file);
+  const { data, body } = post;
+  const slug = slugOf(file);
+
+  if (!data) {
+    error('missing frontmatter block');
+  } else {
+    // Frontmatter
+    const title = String(data.title ?? '');
+    const description = String(data.description ?? '');
+    if (title.length < 30 || title.length > 70)
+      error(`title is ${title.length} chars; keep it 30–70 so it is not cut off in Google`);
+    if (description.length < 110 || description.length > 165)
+      error(`description is ${description.length} chars; aim for 120–160`);
+    if (!categoryIds.has(data.category))
+      error(`category "${data.category}" is not in src/content/categories.json`);
+    if (!Array.isArray(data.tags) || data.tags.length < 2 || data.tags.length > 5)
+      error('use 2–5 tags');
+    if (data.draft) warn('draft: true — it will not be published');
+    if (!data.pubDate) error('missing pubDate');
+
+    // Slug and duplicates
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) error(`file name "${slug}" must be kebab-case`);
+    if (slug.length > 70) error(`file name is ${slug.length} chars; keep the slug under 70`);
+    if (/\b20\d\d\b/.test(slug) && !/\b20\d\d\b/.test(title))
+      warn('slug contains a year the title does not — slugs should stay evergreen');
+    const mine = titleWords(title);
+    for (const other of allPosts) {
+      if (other.file.replace(/\\/g, '/') === file.replace(/\\/g, '/')) continue;
+      if (slugOf(other.file) === slug) error(`slug "${slug}" already exists`);
+      const score = similarity(mine, titleWords(other.data.title));
+      if (score >= 0.75) error(`title is too close to an existing post: "${other.data.title}"`);
+      else if (score >= 0.5)
+        warn(`title overlaps with "${other.data.title}" — make sure the angle is different`);
+    }
+
+    // YMYL disclaimer
+    if (YMYL_CATEGORIES.has(data.category) && !DISCLAIMER.test(body))
+      error(
+        `${data.category} articles need a short "not ${data.category === 'health' ? 'medical' : 'financial'} advice" note`,
+      );
+  }
+
+  // Body length and structure
+  const count = words(body).length;
+  if (count < 1000) error(`only ${count} words; write at least 1,000 (1,200–1,800 is the target)`);
+  else if (count < 1200) warn(`${count} words; 1,200–1,800 is the target`);
+  if (count > 2600) warn(`${count} words; consider tightening`);
+  if (/^#\s/m.test(body))
+    error('do not use a level-1 heading (#) in the body; the title is the H1');
+  const h2 = (body.match(/^##\s/gm) ?? []).length;
+  if (h2 < 3) error(`only ${h2} sections (##); use at least 3 descriptive H2 headings`);
+
+  // Links
+  const links = [...body.matchAll(/\[[^\]]+\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g)].map((m) => m[1]);
+  const internal = links.filter((href) => href.startsWith('/'));
+  const external = links.filter(
+    (href) => /^https:\/\//.test(href) && !href.includes('quillyst.com'),
+  );
+  if (internal.length < 2)
+    error(`only ${internal.length} internal links; link 2–4 related Quillyst pages`);
+  for (const href of internal) {
+    const path = href.split('#')[0].replace(/\/?$/, '/');
+    if (!knownPaths.has(path)) error(`internal link ${href} does not match an existing page`);
+  }
+  if (external.length < 3)
+    error(`only ${external.length} external sources; cite at least 3 reputable https sources`);
+  if (links.some((href) => href.startsWith('http://'))) warn('use https links');
+
+  // Writing quality
+  const lower = body.toLowerCase();
+  for (const phrase of BANNED_PHRASES) {
+    if (lower.includes(phrase)) error(`filler phrase "${phrase}" — rewrite in plain words`);
+  }
+  for (const pattern of FIRST_PERSON_EXPERIENCE) {
+    const hit = body.match(pattern);
+    if (hit)
+      error(
+        `claims personal experience ("${hit[0]}"); the byline is the publication, so report, don't invent`,
+      );
+  }
+  const dashes = (body.match(/—/g) ?? []).length;
+  if (dashes > Math.max(4, Math.round(count / 300)))
+    warn(`${dashes} em dashes; vary punctuation so the prose does not read as generated`);
+  const sentences = body
+    .replace(/```[\s\S]*?```/g, '')
+    .split(/(?<=[.!?])\s+/)
+    .map((s) => words(s).length)
+    .filter((n) => n > 2);
+  if (sentences.length > 20) {
+    const mean = sentences.reduce((a, b) => a + b, 0) / sentences.length;
+    const sd = Math.sqrt(sentences.reduce((a, n) => a + (n - mean) ** 2, 0) / sentences.length);
+    if (sd < 5)
+      warn(`sentence lengths are very uniform (σ≈${sd.toFixed(1)}); mix short and long sentences`);
+    if (mean > 26) warn(`average sentence is ${mean.toFixed(0)} words; break long sentences up`);
+  }
+
+  // Report
+  const status = errors.length ? '✖' : '✔';
+  console.log(
+    `\n${status} ${file}  (${count} words, ${h2} sections, ${internal.length} internal / ${external.length} external links)`,
+  );
+  for (const msg of errors) console.log(`  ERROR  ${msg}`);
+  for (const msg of warnings) console.log(`  warn   ${msg}`);
+  errorCount += errors.length;
+}
+
+console.log(
+  errorCount ? `\n${errorCount} error(s). Fix them before publishing.` : '\nAll articles passed.',
+);
+process.exit(errorCount ? 1 : 0);

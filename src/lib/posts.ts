@@ -69,8 +69,8 @@ export function toPost(entry: PostEntry, { authors, categories }: Lookups): Post
     draft: data.draft,
     cover: data.cover,
     coverAlt: data.coverAlt,
-    illustration: data.illustration,
-    coverHue: data.coverHue,
+    illustration: data.illustration ?? (data.cover ? undefined : category.illustration),
+    coverHue: data.coverHue ?? category.hue,
   };
 }
 

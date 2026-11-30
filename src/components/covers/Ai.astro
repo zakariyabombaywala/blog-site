@@ -1,0 +1,65 @@
+---
+/** AI: a small neural network feeding a chat answer. */
+import Bars from './parts/Bars.astro';
+import Chip from './parts/Chip.astro';
+
+const layers = [
+  { x: 360, ys: [300, 410, 520, 630] },
+  { x: 590, ys: [250, 355, 465, 570, 675] },
+  { x: 820, ys: [360, 465, 570] },
+];
+const edges = layers.slice(0, -1).flatMap((layer, i) =>
+  layer.ys.flatMap((y1, a) =>
+    layers[i + 1]!.ys.map((y2, b) => ({
+      d: `M${layer.x} ${y1}L${layers[i + 1]!.x} ${y2}`,
+      hot: (a + b + i) % 4 === 0,
+    })),
+  ),
+);
+---
+
+<Chip x={590} y={140} text="prompt → model → answer" accent center />
+
+{edges.map((e, i) => (
+  <path
+    class:list={e.hot ? 'cv-stroke-1 cv-flow' : 'cv-line'}
+    style={e.hot ? `stroke-width:2.5;opacity:.8;animation-delay:${(i % 5) * 0.3}s` : undefined}
+    d={e.d}
+  />
+))}
+{layers.map((layer, l) =>
+  layer.ys.map((y, n) => (
+    <g class:list={[l === 2 && 'cv-a cv-pulse']} style={`animation-delay:${n * 0.5}s`}>
+      <circle
+        class:list={l === 2 ? 'cv-fill-1 cv-glow' : 'cv-panel'}
+        cx={layer.x}
+        cy={y}
+        r="24"
+        style={l === 2 ? undefined : 'stroke:var(--c1)'}
+      />
+    </g>
+  )),
+)}
+
+<!-- Chat answer -->
+<path class="cv-stroke-1 cv-flow" style="stroke-width:3" d="M846 465H930"></path>
+<rect class="cv-panel" x="940" y="250" width="400" height="430" rx="26"></rect>
+<rect class="cv-soft-2" x="1100" y="290" width="210" height="56" rx="20"></rect>
+<rect class="cv-bar-strong" x="1124" y="312" width="160" height="12" rx="6"></rect>
+<circle class="cv-fill-1" cx="990" cy="400" r="20"></circle>
+<path
+  d="M990 386l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"
+  style="fill:oklch(0.2 0.03 var(--h1))"
+></path>
+<Bars x={1024} y={388} widths={[280, 250, 270, 200]} gap={30} />
+<rect class="cv-soft-1" x="1024" y="520" width="286" height="110" rx="16"></rect>
+<Bars x={1046} y={546} widths={[220, 240, 150]} gap={24} class="cv-bar-strong" />
+{[0, 1, 2].map((i) => (
+  <circle
+    class="cv-fill-2 cv-blink"
+    cx={1000 + i * 22}
+    cy="652"
+    r="6"
+    style={`animation-delay:${i * 0.25}s`}
+  />
+))}

@@ -1,0 +1,76 @@
+---
+/** Personal finance: a 50/30/20 budget donut, compound growth and a savings goal. */
+
+const slices = [
+  { share: 50, start: 0, color: 'var(--c1)', label: 'Needs 50%' },
+  { share: 30, start: 50, color: 'var(--c2)', label: 'Wants 30%' },
+  { share: 20, start: 80, color: 'var(--c3)', label: 'Savings 20%' },
+];
+const growthY = (i: number) => 470 - (Math.pow(1.07, i * 3) - 1) * 32;
+const growth = Array.from(
+  { length: 11 },
+  (_, i) => `${i ? 'L' : 'M'}${900 + i * 36} ${growthY(i).toFixed(1)}`,
+).join('');
+---
+
+<!-- Budget donut -->
+<rect class="cv-panel" x="290" y="190" width="520" height="520" rx="26"></rect>
+<g transform="rotate(-90 550 420)">
+  <circle
+    cx="550"
+    cy="420"
+    r="140"
+    fill="none"
+    stroke="rgb(255 255 255/.08)"
+    stroke-width="54"
+  ></circle>
+  {slices.map((s) => (
+    <circle
+      cx="550"
+      cy="420"
+      r="140"
+      fill="none"
+      pathLength="100"
+      stroke-width="54"
+      stroke-dasharray={`${s.share - 1} ${101 - s.share}`}
+      stroke-dashoffset={-s.start}
+      style={`stroke:${s.color}`}
+    />
+  ))}
+</g>
+<text x="550" y="410" text-anchor="middle" font-size="26" font-weight="600">
+  Budget
+</text>
+<text class="cv-mono cv-muted" x="550" y="448" text-anchor="middle" font-size="22">
+  50/30/20
+</text>
+{slices.map((s, i) => (
+  <g>
+    <circle cx={340 + i * 160} cy="644" r="9" style={`fill:${s.color}`} />
+    <text class="cv-muted" x={356 + i * 160} y="644" dominant-baseline="central" font-size="19">
+      {s.label}
+    </text>
+  </g>
+))}
+
+<!-- Compound growth -->
+<rect class="cv-panel" x="860" y="190" width="460" height="320" rx="26"></rect>
+<text class="cv-muted" x="896" y="238" font-size="22">
+  Compound growth
+</text>
+<path class="cv-line" d="M900 470H1290"></path>
+<path class="cv-stroke-1" style="stroke-width:4" d={growth}></path>
+<g class="cv-a cv-pulse">
+  <circle class="cv-fill-1 cv-glow" cx="1260" cy={growthY(10)} r="10"></circle>
+</g>
+
+<!-- Savings goal -->
+<rect class="cv-panel" x="860" y="540" width="460" height="170" rx="26"></rect>
+<text class="cv-muted" x="896" y="590" font-size="22">
+  Emergency fund
+</text>
+<rect class="cv-surface-2" x="896" y="620" width="388" height="22" rx="11"></rect>
+<rect class="cv-fill-3" x="896" y="620" width="252" height="22" rx="11"></rect>
+<text class="cv-mono cv-muted" x="1284" y="680" text-anchor="end" font-size="20">
+  65% saved
+</text>

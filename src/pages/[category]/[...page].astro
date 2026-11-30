@@ -9,6 +9,7 @@ import Pagination from '@/components/blog/Pagination.astro';
 import { SITE } from '@/config/site';
 import { getActiveCategories, getPostsByCategory } from '@/lib/posts';
 import { RESERVED_TOP_LEVEL, type SitemapMetaFn } from '@/lib/routes';
+import { breadcrumbSchema } from '@/lib/schema';
 import type { CategorySummary, Post } from '@/types';
 
 export const getStaticPaths = (async ({ paginate }) => {
@@ -58,7 +59,20 @@ const title =
   page.currentPage === 1 ? category.name : `${category.name} — page ${page.currentPage}`;
 ---
 
-<PageLayout title={title} eyebrow="Category" description={category.description}>
+<PageLayout
+  title={title}
+  eyebrow="Category"
+  description={category.description}
+  schema={[
+    breadcrumbSchema(
+      [
+        { name: 'Home', path: '/' },
+        { name: category.name, path: `/${category.id}/` },
+      ],
+      Astro.site ?? new URL(Astro.url.origin),
+    ),
+  ]}
+>
   <div slot="header" class="mt-8">
     <TagList
       label="Categories"
