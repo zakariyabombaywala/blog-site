@@ -152,7 +152,7 @@ tags: [Tag One, Tag Two, Tag Three] # 2–5, Title Case, reuse existing tags whe
 1. Stage only the new article file (and nothing unrelated).
 2. Commit it with the message `Publish: <title>`.
 3. `git push origin main`. If the push is rejected, `git pull --rebase` and push again.
-4. Cloudflare deploys `main` automatically. The new pages, sitemap.xml, RSS, llms.txt and search
+4. Cloudflare deploys `main` automatically. The new pages, sitemaps.xml, RSS, llms.txt and search
    index all update from the build. There is nothing else to edit.
 5. **Live check.** Every minute for up to 10 minutes, request the live URL
    (`curl -s -o /dev/null -w "%{http_code}" https://quillyst.com/<category>/<slug>/`). A `200`

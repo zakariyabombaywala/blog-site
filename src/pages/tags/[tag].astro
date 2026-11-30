@@ -19,7 +19,7 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 /**
  * Listing metadata per topic. Topic archives stay in /sitemap and llms.txt but are left
- * out of sitemap.xml (`sitemap: false`): they only repeat posts that are listed already.
+ * out of sitemaps.xml (`sitemap: false`): they only repeat posts that are listed already.
  */
 export const sitemapMeta: SitemapMetaFn<Props> = async ({ props: { tag } }) => {
   const posts = await getPostsByTag(tag.slug);

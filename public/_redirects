@@ -1,0 +1,3 @@
+# Cloudflare static redirects (also applied in `pnpm dev` by src/integrations/redirects.ts).
+# Format: <from> <to> <status>
+/sitemap.xml /sitemaps.xml 301

@@ -1,5 +1,5 @@
 /**
- * XML sitemap for search engines, served at /sitemap.xml in dev and in builds.
+ * XML sitemap for search engines, served at /sitemaps.xml in dev and in builds.
  * Pages are discovered automatically (src/lib/routes.ts), so new pages appear here
  * without any registration.
  */

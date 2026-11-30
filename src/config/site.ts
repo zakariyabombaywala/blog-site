@@ -178,7 +178,7 @@ export const FOOTER_LINKS: { title: string; links: NavItem[] }[] = [
     links: [
       { label: 'RSS feed', href: '/rss.xml' },
       { label: 'Sitemap', href: '/sitemap/' },
-      { label: 'XML sitemap', href: '/sitemap.xml' },
+      { label: 'XML sitemap', href: '/sitemaps.xml' },
     ],
   },
 ];

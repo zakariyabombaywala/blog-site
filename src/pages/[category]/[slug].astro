@@ -17,7 +17,7 @@ export const getStaticPaths = (async () => {
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
-/** Listing metadata per post for /sitemap, /sitemap.xml and /llms.txt. Drafts are left out. */
+/** Listing metadata per post for /sitemap, /sitemaps.xml and /llms.txt. Drafts are left out. */
 export const sitemapMeta: SitemapMetaFn<Props> = ({ props: { post } }) => ({
   title: post.title,
   description: post.excerpt,

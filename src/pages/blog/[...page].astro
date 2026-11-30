@@ -21,7 +21,7 @@ interface Props {
 
 /**
  * Listing metadata per generated page. /blog is a main page; /blog/2, /blog/3 … are left
- * out of every listing (incl. sitemap.xml): their posts are already listed individually.
+ * out of every listing (incl. sitemaps.xml): their posts are already listed individually.
  */
 export const sitemapMeta: SitemapMetaFn<Props> = ({ props: { page } }) =>
   page.currentPage === 1

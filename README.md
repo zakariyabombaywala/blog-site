@@ -62,13 +62,19 @@ src/
 
 - **RSS:** `/rss.xml` lists every published post (`src/pages/rss.xml.ts`).
 - **Social cards:** each post gets a 1200×630 PNG at `/og/blog/<slug>.png`, and every other page uses `/og/default.png`. They're rendered at build time by `src/lib/og.ts` (satori + sharp), using the post's `coverHue`.
-- **Automatic listings:** `/sitemap` (a readable page), `/sitemap.xml`, `/llms.txt` and `/llms-full.txt` are generated from **automatic route discovery** in `src/lib/routes.ts`. All of them work in `pnpm dev` too.
+- **Automatic listings:** `/sitemap` (a readable page), `/sitemaps.xml`, `/llms.txt` and `/llms-full.txt` are generated from **automatic route discovery** in `src/lib/routes.ts`. All of them work in `pnpm dev` too.
 - **Robots:** `/robots.txt` is built from `ROBOTS` in `src/config/site.ts`. It points to the sitemap and llms.txt and uses `site` from `astro.config.mjs`, so set that to your real domain before deploying.
 - **Meta tags:** canonical URLs, Open Graph, Twitter/X cards and `article:*` tags come from `src/components/seo/BaseHead.astro`. The 404 page and drafts are marked `noindex`.
 
+### Redirects
+
+Permanent redirects live in `public/_redirects` (`<from> <to> 301`). Cloudflare serves them as
+real HTTP redirects, and `src/integrations/redirects.ts` applies the same rules in `pnpm dev`.
+For example, `/sitemap.xml` redirects to the XML sitemap at `/sitemaps.xml`.
+
 ## Adding pages
 
-Create a file in `src/pages`, and it appears in `/sitemap`, `/sitemap.xml` and `/llms.txt` automatically. No list to update.
+Create a file in `src/pages`, and it appears in `/sitemap`, `/sitemaps.xml` and `/llms.txt` automatically. No list to update.
 
 ```astro
 ---
@@ -79,15 +85,15 @@ export const meta: PageMeta = {
   title: 'Contact',
   description: 'How to reach us',
   order: 40, // position among the main pages
-  // index: false,   // keep it out of every listing (/sitemap, sitemap.xml, llms.txt)
-  // sitemap: false, // leave it out of sitemap.xml only
+  // index: false,   // keep it out of every listing (/sitemap, sitemaps.xml, llms.txt)
+  // sitemap: false, // leave it out of sitemaps.xml only
 };
 ---
 ```
 
 - **Dynamic routes** (`[slug].astro`) are expanded through their `getStaticPaths()`. Export `sitemapMeta` to describe each generated page (see `src/pages/blog/[slug].astro`).
 - **Skipped automatically:** `404`/`500`, files or folders starting with `_`, and draft posts.
-- **Not in `sitemap.xml`:** the Topics page and every topic page (`/tags/` and `/tags/<topic>/`, still listed in `/sitemap` and `llms.txt`), and paginated blog pages (`/blog/2/` and up, listed nowhere). Their posts are already listed individually.
+- **Not in `sitemaps.xml`:** the Topics page and every topic page (`/tags/` and `/tags/<topic>/`, still listed in `/sitemap` and `llms.txt`), and paginated blog pages (`/blog/2/` and up, listed nowhere). Their posts are already listed individually.
 - **Endpoints** such as `rss.xml.ts` are listed under "For machines" (in `/sitemap` and `llms.txt`) when they `export const meta = { title, description }`.
 
 ## Hire me / Upwork promotion

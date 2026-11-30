@@ -25,7 +25,7 @@ export const GET: APIRoute = ({ site }) => {
 
   const body = [
     ...groups,
-    `Sitemap: ${new URL('/sitemap.xml', base).href}`,
+    `Sitemap: ${new URL('/sitemaps.xml', base).href}`,
     `# LLM-friendly site summary: ${new URL('/llms.txt', base).href}`,
     '',
   ].join('\n\n');

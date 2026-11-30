@@ -3,9 +3,10 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import mdx from '@astrojs/mdx';
 import pagefind from './src/integrations/pagefind.ts';
+import redirects from './src/integrations/redirects.ts';
 
 /**
- * The public URL of the site, used for canonical links, sitemap.xml, RSS, robots.txt,
+ * The public URL of the site, used for canonical links, sitemaps.xml, RSS, robots.txt,
  * llms.txt and social images. Set SITE_URL in the hosting dashboard (or a local .env):
  *   SITE_URL=https://yourdomain.com
  * Changing domains is then a settings change, not a code change.
@@ -29,8 +30,8 @@ if (isBuild && !SITE_URL) {
 export default defineConfig({
   site: SITE_URL || 'http://localhost:4321',
   // pagefind runs last so it indexes the final HTML output.
-  // The sitemap is a route (src/pages/sitemap.xml.ts), so it also works in `pnpm dev`.
-  integrations: [mdx(), pagefind()],
+  // The sitemap is a route (src/pages/sitemaps.xml.ts), so it also works in `pnpm dev`.
+  integrations: [mdx(), pagefind(), redirects()],
   markdown: {
     shikiConfig: {
       // Dual themes: light is the default, `.dark` swaps to the dark palette (see global.css).

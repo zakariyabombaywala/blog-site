@@ -1,5 +1,5 @@
 /**
- * Automatic route discovery: the single source of truth for /sitemap, /sitemap.xml,
+ * Automatic route discovery: the single source of truth for /sitemap, /sitemaps.xml,
  * /llms.txt and robots.txt.
  *
  * Every page file in src/pages is found with import.meta.glob, so adding a page is all it
@@ -22,10 +22,10 @@ export interface PageMeta {
   title: string;
   description?: string;
   section?: RouteSection;
-  /** Set `false` to keep a page out of every listing: /sitemap, sitemap.xml and llms.txt. */
+  /** Set `false` to keep a page out of every listing: /sitemap, sitemaps.xml and llms.txt. */
   index?: boolean;
   /**
-   * Set `false` to leave a page out of sitemap.xml only (it stays in /sitemap and
+   * Set `false` to leave a page out of sitemaps.xml only (it stays in /sitemap and
    * llms.txt). Use it for thin listing pages such as topic archives.
    */
   sitemap?: boolean;
@@ -215,7 +215,7 @@ export function getSiteRoutes(): Promise<SiteRoute[]> {
   return (cached ??= discoverRoutes());
 }
 
-/** The subset of routes that belongs in sitemap.xml (skips `sitemap: false`). */
+/** The subset of routes that belongs in sitemaps.xml (skips `sitemap: false`). */
 export async function getXmlSitemapRoutes(): Promise<SiteRoute[]> {
   const routes = await getSiteRoutes();
   return routes.filter((route) => route.sitemap !== false);

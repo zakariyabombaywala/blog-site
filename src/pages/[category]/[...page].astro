@@ -41,7 +41,7 @@ interface Props {
 
 /**
  * Listing metadata. The first page of each category is listed everywhere (including
- * sitemap.xml); page 2+ only repeat posts that are listed already, so they are left out.
+ * sitemaps.xml); page 2+ only repeat posts that are listed already, so they are left out.
  */
 export const sitemapMeta: SitemapMetaFn<Props> = ({ props: { page, category } }) =>
   page.currentPage === 1
