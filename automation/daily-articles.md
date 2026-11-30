@@ -79,7 +79,7 @@ keyword-rich, hyphenated, no dates unless the year is the point. The live URL be
 
 ```yaml
 ---
-title: 'On-page H1 — clear and specific; can be more editorial than the SEO title'
+title: 'On-page H1: clear and specific; can be more editorial than the SEO title'
 description: 'On-page excerpt for cards and the article header; not the same as metaDescription.'
 metaTitle: '30–70 characters, primary keyword near the start, specific and honest (no clickbait)'
 metaDescription: '120–160 characters that answer "why read this" and include the keyword naturally.'
@@ -133,7 +133,10 @@ tags: [Tag One, Tag Two, Tag Three] # 2–5, Title Case, reuse existing tags whe
   experience", "we tried"). Report and analyse what the sources show.
 - Avoid filler and stock phrases. `scripts/check-articles.mjs` rejects the common ones ("delve",
   "in today's fast-paced world", "it's important to note", "in conclusion", "game-changer",
-  "unlock the power"…). Keep em dashes rare.
+  "unlock the power"…).
+- **Never use em dashes (—)** anywhere: title, descriptions, headings, body text or FAQ. Use a
+  comma, a colon, parentheses or a separate sentence instead. `pnpm check:articles` fails any
+  article that contains one. En dashes in number ranges such as "45–75" are fine.
 - No hype, no padding, no repeating the same point in different words.
 - **Finance and health articles**: general education only, no personal recommendations. End with
   a one-line note such as "This article is for general information and isn't financial advice."
@@ -181,7 +184,7 @@ pnpm log:publish add --run <run> --status <failed|skipped|error> --note "<what h
 
 `--sources` is the number of distinct external sources linked in the article. Keep notes to one
 short sentence. Then commit only those two log files with the message
-`Log: <YYYY-MM-DD> <run> — <status>` and push them (same branch rules as step 5).
+`Log: <YYYY-MM-DD> <run>: <status>` and push them (same branch rules as step 5).
 
 ## 7. Report
 

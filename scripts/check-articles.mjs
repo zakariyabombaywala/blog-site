@@ -169,6 +169,14 @@ for (const file of files) {
     if (!description) error('missing description (on-page excerpt)');
     if (!metaTitle) error('missing metaTitle (SEO <title>)');
     if (!metaDescription) error('missing metaDescription (SEO meta description)');
+    for (const [field, value] of Object.entries({
+      title,
+      description,
+      metaTitle,
+      metaDescription,
+    })) {
+      if (value.includes('—')) error(`${field} contains an em dash (—); rephrase without it`);
+    }
     if (metaTitle === title) error('metaTitle must differ from title');
     if (metaDescription === description) error('metaDescription must differ from description');
     if (metaTitle.length < 30 || metaTitle.length > 70)
@@ -247,9 +255,13 @@ for (const file of files) {
         `claims personal experience ("${hit[0]}"); the byline is the publication, so report, don't invent`,
       );
   }
-  const dashes = (body.match(/—/g) ?? []).length;
-  if (dashes > Math.max(4, Math.round(count / 300)))
-    warn(`${dashes} em dashes; vary punctuation so the prose does not read as generated`);
+  // House style: no em dashes anywhere in article text (code blocks and inline code excepted).
+  const prose = body.replace(/```[\s\S]*?```/g, ' ').replace(/`[^`\n]*`/g, ' ');
+  const emDashes = (prose.match(/—/g) ?? []).length;
+  if (emDashes)
+    error(
+      `${emDashes} em dash(es) (—) in the body; use a comma, colon, parentheses or a new sentence instead`,
+    );
   const sentences = body
     .replace(/```[\s\S]*?```/g, '')
     .split(/(?<=[.!?])\s+/)
