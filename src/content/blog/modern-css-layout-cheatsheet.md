@@ -1,6 +1,8 @@
 ---
-title: A modern CSS layout cheatsheet for 2026
+title: A Modern CSS Layout Cheatsheet for 2026
 description: 'Container queries, subgrid, :has() and the smaller layout features that now work in every major browser, with copy-ready examples and when to use each.'
+metaTitle: Modern CSS Layout Cheatsheet for Web Developers
+metaDescription: 'Keep essential CSS layout techniques within reach. Explore practical examples of Grid, Flexbox and responsive design to solve layout problems faster.'
 pubDate: 2026-11-02
 updatedDate: 2026-11-30
 author: zakariya
@@ -15,7 +17,7 @@ CSS layout has quietly become excellent. Features that needed JavaScript or frag
 
 A quick way to check whether a feature is safe to use is the [Baseline](https://web.dev/baseline) label that MDN and web.dev show on feature pages. "Widely available" means a feature has worked across the major browsers for at least 30 months.
 
-## Container queries: style by the space you're given
+## Container Queries: Style by the Space You're Given
 
 Media queries ask about the viewport. [Container queries](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries) ask about the component's own box, which is what matters when the same card can sit in a narrow sidebar or a wide grid. Size container queries have worked in Chrome, Safari and Firefox since early 2023.
 
@@ -39,7 +41,7 @@ Container query units are the bonus. `cqi` is 1% of the container's inline size,
 
 **Use it when** a component appears in more than one layout context. Keep media queries for page-level decisions such as when the navigation collapses.
 
-## Subgrid: line up nested content
+## Subgrid: Line Up Nested Content
 
 Cards in a row rarely have equal amounts of text, so titles, excerpts and buttons end up at different heights. [Subgrid](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout/Subgrid) lets a nested element reuse its parent's grid tracks, so every card's parts align across the row without fixed heights. Firefox has supported it since 2019, Safari since version 16 and Chrome since version 117 in 2023.
 
@@ -61,7 +63,7 @@ Each card spans three rows of the outer grid, then adopts those rows. If one car
 
 **Use it when** sibling components need their internal parts to line up. It also works for columns, which makes form labels and inputs align across nested fieldsets.
 
-## :has(): the parent selector
+## :has(): The Parent Selector
 
 For decades CSS could only style downwards. [`:has()`](https://developer.mozilla.org/en-US/docs/Web/CSS/:has) lets an element react to what it contains, and in December 2023 Firefox completed support across the major browsers.
 
@@ -86,7 +88,7 @@ The last example replaces a common snippet of JavaScript that toggled a class on
 
 **Use it when** a parent's style depends on its children or state. Keep selectors specific; a broad `:has()` on `body` that changes often can make style recalculation more expensive on large pages.
 
-## The smaller features that remove the most hacks
+## The Smaller Features that Remove the Most Hacks
 
 These don't get headlines, but they delete a lot of old code.
 
@@ -103,7 +105,7 @@ These don't get headlines, but they delete a lot of old code.
 
 [`text-wrap`](https://developer.mozilla.org/en-US/docs/Web/CSS/text-wrap) needs a note. `balance` evens out the line lengths of short blocks such as headings, and browsers limit how many lines it considers, so don't apply it to long paragraphs. `pretty` targets orphaned last words in body text. Both are progressive enhancements: browsers that don't support them simply wrap text normally.
 
-## Putting it together: a card that adapts anywhere
+## Putting It Together: A Card that Adapts Anywhere
 
 Here is a component that uses most of this cheatsheet at once.
 
@@ -139,7 +141,7 @@ Here is a component that uses most of this cheatsheet at once.
 
 The card aligns with its neighbours, switches to a side-by-side layout when its slot is wide enough, and only does so when it actually has an image. None of it needs JavaScript, which also keeps pages light, as covered in our guide to [Astro islands](/web-development/astro-islands-in-practice/).
 
-## Mistakes that cost the most time
+## Mistakes that Cost the Most Time
 
 **Querying the element you're styling.** An element can't be both the container and the thing its own container query styles. If `@container` rules seem to do nothing, check that `container-type` sits on a parent or wrapper, not on the card itself.
 
@@ -151,7 +153,7 @@ The card aligns with its neighbours, switches to a side-by-side layout when its 
 
 **Shipping a fallback nobody needs.** Old layout hacks often survive long after the features that replace them reach every browser. Before keeping a fallback, check the feature's Baseline status; if it has been widely available for years, the fallback is probably dead weight.
 
-## What to reach for first
+## What to Reach for First
 
 - **A component looks wrong in some places but not others:** container queries.
 - **Content in neighbouring cards doesn't line up:** subgrid.
@@ -163,14 +165,14 @@ Most layouts in 2026 need no layout JavaScript at all. When you find yourself wr
 
 ## FAQ
 
-### Do container queries replace media queries?
+### Do Container Queries Replace Media Queries?
 
 No. They answer different questions. Media queries are still the right tool for page-level layout, user preferences such as `prefers-reduced-motion`, and print styles. Container queries handle how a component responds to the space it's placed in.
 
-### Is subgrid safe to use without a fallback?
+### Is Subgrid Safe to Use Without a Fallback?
 
 For most audiences, yes. It has worked in Chrome, Safari and Firefox since 2023. Browsers without support treat `subgrid` as an invalid value and fall back to a normal grid, so cards still render, just without cross-card alignment.
 
-### Does `:has()` slow pages down?
+### Does `:has()` Slow Pages Down?
 
 In normal use, no. Browser engines optimise it heavily. Problems appear only with very broad selectors that browsers must re-check on every change in a large document, so scope `:has()` to components rather than the whole page where you can.

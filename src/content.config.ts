@@ -9,11 +9,17 @@ import { COVER_ILLUSTRATIONS } from './components/covers/names';
 
 const blog = defineCollection({
   // Each file in src/content/blog becomes an entry; its id (file name) is the URL slug.
-  loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: './src/content/blog' }),
+  loader: glob({ pattern: '**/[^_]*.md', base: './src/content/blog' }),
   schema: ({ image }) =>
     z.object({
+      /** On-page H1 and card title. */
       title: z.string().max(120),
+      /** On-page summary and card excerpt. */
       description: z.string().max(240),
+      /** `<title>` / Open Graph title — must differ from `title`. */
+      metaTitle: z.string().max(120),
+      /** Meta description — must differ from `description`. */
+      metaDescription: z.string().max(240),
       pubDate: z.coerce.date(),
       updatedDate: z.coerce.date().optional(),
       /** Author id from authors.json; omit it to publish as SITE.defaultAuthor (the site itself). */
@@ -62,7 +68,12 @@ const categories = defineCollection({
   loader: file('./src/content/categories.json'),
   schema: z.object({
     name: z.string(),
+    /** On-page category summary. */
     description: z.string(),
+    /** Optional `<title>` text; falls back to `name` when omitted. */
+    metaTitle: z.string().max(120).optional(),
+    /** Optional meta description; falls back to `description` when omitted. */
+    metaDescription: z.string().max(240).optional(),
     /** Cover for posts in this category that set no `illustration` or `cover`. */
     illustration: z.enum(COVER_ILLUSTRATIONS),
     /** Default cover tint (0–360) for posts in this category that set no `coverHue`. */

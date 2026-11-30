@@ -64,7 +64,7 @@ interface PageModule {
   getStaticPaths?: (options: unknown) => unknown;
 }
 
-const pageModules = import.meta.glob<PageModule>('/src/pages/**/*.{astro,md,mdx}');
+const pageModules = import.meta.glob<PageModule>('/src/pages/**/*.{astro,md}');
 const endpointModules = import.meta.glob<{ meta?: Omit<MachineFile, 'path'> }>(
   '/src/pages/**/*.{ts,js}',
 );
@@ -77,7 +77,7 @@ const EXCLUDED_PAGES = new Set(['404', '500']);
 const toSegments = (file: string) =>
   file
     .replace(/^\/src\/pages\//, '')
-    .replace(/\.(astro|mdx?|ts|js)$/, '')
+    .replace(/\.(astro|md|ts|js)$/, '')
     .split('/')
     .filter((segment, i, all) => !(segment === 'index' && i === all.length - 1));
 

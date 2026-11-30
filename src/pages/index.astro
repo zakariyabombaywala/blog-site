@@ -13,7 +13,8 @@ import type { PageMeta } from '@/lib/routes';
 /** Listing metadata for /sitemap, /sitemaps.xml and /llms.txt (see src/lib/routes.ts). */
 export const meta: PageMeta = {
   title: 'Home',
-  description: 'Featured and latest articles',
+  description:
+    'Stop wasting time figuring out what works. Get practical tech insights, proven development techniques, and clear guides to help you make smarter decisions.',
   lastModified: 'content',
   order: 0,
 };
@@ -39,7 +40,7 @@ const latest = posts.filter((post) => post.slug !== featured?.slug).slice(0, 6);
   <Section>
     <SectionHeader
       eyebrow="Latest"
-      title="Recently published"
+      title="Recently Published"
       description="Fresh writing on the ideas and trends worth knowing about."
       action={{ label: 'View all posts', href: '/blog/' }}
     />
@@ -49,7 +50,7 @@ const latest = posts.filter((post) => post.slug !== featured?.slug).slice(0, 6);
   <Section>
     <SectionHeader
       eyebrow="Explore"
-      title="Browse by category"
+      title="Browse by Category"
       action={{ label: 'All categories', href: '/categories/' }}
     />
     <TopicGrid

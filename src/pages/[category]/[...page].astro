@@ -46,23 +46,31 @@ interface Props {
 export const sitemapMeta: SitemapMetaFn<Props> = ({ props: { page, category } }) =>
   page.currentPage === 1
     ? {
-        title: category.name,
-        description: category.description,
+        title: category.metaTitle ?? category.name,
+        description: category.metaDescription ?? category.description,
         section: 'categories',
         count: category.count,
         lastModified: page.data[0] && (page.data[0].updatedAt ?? page.data[0].publishedAt),
       }
-    : { title: `${category.name} — page ${page.currentPage}`, index: false };
+    : { title: `${category.name} — Page ${page.currentPage}`, index: false };
 
 const { page, category, categories } = Astro.props;
 const title =
-  page.currentPage === 1 ? category.name : `${category.name} — page ${page.currentPage}`;
+  page.currentPage === 1 ? category.name : `${category.name} — Page ${page.currentPage}`;
+const metaTitle =
+  page.currentPage === 1
+    ? (category.metaTitle ?? category.name)
+    : `${category.name} — Page ${page.currentPage}`;
+const metaDescription =
+  page.currentPage === 1 ? (category.metaDescription ?? category.description) : undefined;
 ---
 
 <PageLayout
   title={title}
-  eyebrow="Category"
+  metaTitle={metaTitle}
   description={category.description}
+  metaDescription={metaDescription}
+  eyebrow="Category"
   schema={[
     breadcrumbSchema(
       [

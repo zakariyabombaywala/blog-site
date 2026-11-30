@@ -1,6 +1,8 @@
 ---
-title: View transitions without a framework
+title: View Transitions Without a Framework
 description: 'How the View Transitions API animates page changes on plain multi-page sites, when to use the CSS-only version or Astro, and the details to get right.'
+metaTitle: Build Smooth Page Transitions with Vanilla JavaScript
+metaDescription: 'Make website navigation feel more fluid without adding a heavy framework. Learn to use the View Transitions API for smoother page changes and better experiences.'
 pubDate: 2026-09-15
 updatedDate: 2026-11-30
 author: zakariya
@@ -15,14 +17,14 @@ Smooth transitions between pages used to be the exclusive territory of single-pa
 
 This guide explains how the API works, the two ways to use it on a content site (pure CSS, or Astro's router), and the details that separate a polished result from a distracting one.
 
-## Key takeaways
+## Key Takeaways
 
 - The browser captures before and after snapshots and cross-fades them by default. You customise the animation with CSS pseudo-elements.
 - On multi-page sites, a single CSS rule enables transitions between same-origin pages in supporting browsers. Other browsers simply navigate normally.
 - Give matching elements the same `view-transition-name` to morph them between pages, such as a thumbnail growing into a hero image.
 - Always respect `prefers-reduced-motion`, and keep transitions short.
 
-## How the API works
+## How the API Works
 
 When a transition starts, the browser takes a snapshot of the current state, updates the page, then takes a snapshot of the new state. It builds a tree of pseudo-elements from the two snapshots and animates them with ordinary CSS animations. The [MDN overview of the View Transition API](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API) and the [CSS specification](https://www.w3.org/TR/css-view-transitions-1/) describe the model in full.
 
@@ -34,7 +36,7 @@ The pseudo-elements you'll style most are:
 
 There are two flavours. **Same-document** transitions animate a change within one page; you trigger them with `document.startViewTransition()` around a DOM update. **Cross-document** transitions animate a normal navigation from one page to another, which is what most content sites want.
 
-## Option 1: cross-document transitions with CSS only
+## Option 1: Cross-Document Transitions with CSS Only
 
 For same-origin navigations, a single at-rule on both pages opts in. Chrome's guide to [cross-document view transitions](https://developer.chrome.com/docs/web-platform/view-transitions/cross-document) covers the details.
 
@@ -46,7 +48,7 @@ For same-origin navigations, a single at-rule on both pages opts in. Chrome's gu
 
 That's enough for a cross-fade between every page on the site. Browsers that don't support cross-document transitions ignore the rule and navigate as usual, so it's a safe progressive enhancement. Chromium-based browsers and Safari support it; check MDN's compatibility table for the current state in other browsers.
 
-### Custom animations
+### Custom Animations
 
 Override the default cross-fade by targeting the pseudo-elements:
 
@@ -76,7 +78,7 @@ Override the default cross-fade by targeting the pseudo-elements:
 
 Keep durations short. Around 150 to 300 ms feels responsive; longer transitions start to feel like waiting.
 
-## Shared elements: morphing between pages
+## Shared Elements: Morphing Between Pages
 
 The most striking effect is a shared element. Give an element on the old page and an element on the new page the same `view-transition-name`, and the browser animates its position and size from one to the other. A card's image can grow into the article's hero image, for example.
 
@@ -114,7 +116,7 @@ In templates, `transition:name` sets a shared element's name, `transition:animat
 <img src={cover} alt="" transition:name={`cover-${slug}`} />
 ```
 
-### Which option to choose
+### Which Option to Choose
 
 |                                   | CSS `@view-transition`            | Astro `ClientRouter`                                |
 | --------------------------------- | --------------------------------- | --------------------------------------------------- |
@@ -125,13 +127,13 @@ In templates, `transition:name` sets a shared element's name, `transition:animat
 
 If you only want cross-fades and shared elements, the CSS-only version is simpler and adds nothing to your JavaScript. Choose the router when you need persistent elements, such as an audio player that keeps playing, or consistent animations in browsers without native support.
 
-## Things to get right
+## Things to Get Right
 
-### Scripts with a client-side router
+### Scripts with a Client-Side Router
 
 With the ClientRouter, navigating no longer reloads the page, so module scripts that ran once on the first page don't run again. Re-initialise per-page behaviour by listening for the `astro:page-load` event, or attach listeners to `document` with event delegation so they keep working for swapped-in content. This catches almost everyone the first time.
 
-### Respect reduced motion
+### Respect Reduced Motion
 
 Some people get dizzy or nauseous from motion on screen. The [`prefers-reduced-motion` media query](https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion) tells you when a reader has asked for less of it. Turn off movement and keep at most a quick fade:
 
@@ -145,15 +147,15 @@ Some people get dizzy or nauseous from motion on screen. The [`prefers-reduced-m
 }
 ```
 
-### Keep performance in mind
+### Keep Performance in Mind
 
 The browser waits for the new page to be ready to render before animating, so a slow page makes the transition feel slow too. Transitions don't fix a sluggish site; they make a fast one feel polished. Our [Core Web Vitals guide](/web-development/core-web-vitals-field-guide/) covers getting the underlying page fast first. Light pages with little JavaScript, such as those built with [Astro islands](/web-development/astro-islands-in-practice/), make the best foundation.
 
-### Don't animate everything
+### Don't Animate Everything
 
 Use shared elements for the one or two things a reader is following, such as the item they clicked. If every element on the page moves at once, the effect turns into noise.
 
-## Debugging transitions
+## Debugging Transitions
 
 Transitions happen fast, which makes problems hard to see. A few techniques help:
 
@@ -162,7 +164,7 @@ Transitions happen fast, which makes problems hard to see. A few techniques help
 - **Opt elements out.** Set `view-transition-name: none` on an element that shouldn't be captured separately, such as a sticky header you want to stay still.
 - **Check stacking.** Named elements are lifted into the transition layer and drawn above the rest of the page, so overlapping parts can briefly appear in front of headers or menus. Naming the header too usually fixes it.
 
-## A rollout plan
+## A Rollout Plan
 
 1. Add `@view-transition { navigation: auto; }` to your global stylesheet and check the default cross-fade on a few page types.
 2. Add the reduced-motion rule before shipping anything else.
@@ -172,14 +174,14 @@ Transitions happen fast, which makes problems hard to see. A few techniques help
 
 ## FAQ
 
-### Do view transitions hurt SEO?
+### Do View Transitions Hurt SEO?
 
 No. With the CSS-only approach, pages load exactly as before and search engines see normal HTML. Astro's router also serves complete HTML for every URL, so crawlers aren't affected.
 
-### What happens in browsers without support?
+### What Happens in Browsers Without Support?
 
 With the CSS approach, navigation works as usual, just without animation. Astro's router can show a simulated animation or swap pages instantly, depending on its fallback setting.
 
-### Can I use view transitions in a single-page app too?
+### Can I Use View Transitions in a Single-Page App Too?
 
 Yes. Same-document transitions with `document.startViewTransition()` work in any framework. Chrome's [view transitions documentation](https://developer.chrome.com/docs/web-platform/view-transitions) includes examples for both kinds.

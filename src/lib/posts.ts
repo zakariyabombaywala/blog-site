@@ -59,6 +59,8 @@ export function toPost(entry: PostEntry, { authors, categories }: Lookups): Post
     url: getPostUrl(category.id, entry.id),
     title: data.title,
     excerpt: data.description,
+    metaTitle: data.metaTitle,
+    metaDescription: data.metaDescription,
     publishedAt: data.pubDate,
     updatedAt: data.updatedDate,
     readingTime: getReadingTime(entry.body ?? ''),

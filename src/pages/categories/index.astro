@@ -7,8 +7,9 @@ import type { PageMeta } from '@/lib/routes';
 
 /** Used for this page's <title> and for /sitemap, /sitemaps.xml and /llms.txt. */
 export const meta: PageMeta = {
-  title: 'Categories',
-  description: 'Every article belongs to one category. Pick a section to start reading.',
+  title: 'Find What You Need to Build Better Websites | Quillyst',
+  description:
+    'From writing cleaner code to creating better interfaces, explore focused topics that help you solve development challenges and improve your skills.',
   lastModified: 'content',
   order: 15,
 };
@@ -16,7 +17,13 @@ export const meta: PageMeta = {
 const categories = await getActiveCategories();
 ---
 
-<PageLayout title={meta.title} eyebrow="Explore" description={meta.description}>
+<PageLayout
+  title="Categories"
+  description="Every article belongs to one category. Pick a section to start reading."
+  metaTitle={meta.title}
+  metaDescription={meta.description}
+  eyebrow="Explore"
+>
   <Section>
     <TopicGrid
       icon="folder"

@@ -9,15 +9,22 @@ import { HIRE, SITE } from '@/config/site';
 
 /** Used for this page's <title> and for /sitemap, /sitemaps.xml and /llms.txt. */
 export const meta: PageMeta = {
-  title: `About ${SITE.name}`,
-  description: 'An independent publication for curious readers.',
+  title: `About ${SITE.name} | Understand the People and Mission Behind It`,
+  description:
+    'Meet the team behind Quillyst and discover our approach to making technology easier to understand through useful, well-researched articles and practical advice.',
   order: 30,
 };
 
 const authors = await getAuthors();
 ---
 
-<PageLayout title={meta.title} eyebrow="About" description={meta.description}>
+<PageLayout
+  title={`About ${SITE.name}`}
+  description="An independent publication for curious readers."
+  metaTitle={meta.title}
+  metaDescription={meta.description}
+  eyebrow="About"
+>
   <Section size="prose">
     <div class="prose-blog">
       <p>
@@ -37,7 +44,7 @@ const authors = await getAuthors();
   </Section>
 
   <Section size="prose" spacing="sm">
-    <SectionHeader title="Who writes here" eyebrow="Authors" />
+    <SectionHeader title="Who Writes Here" eyebrow="Authors" />
     <div class="space-y-4">
       {authors.map((author) => (
         <AuthorCard author={author} eyebrow={false} />

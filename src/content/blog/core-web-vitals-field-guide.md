@@ -1,6 +1,8 @@
 ---
-title: A field guide to Core Web Vitals
+title: A Field Guide to Core Web Vitals
 description: 'What LCP, INP and CLS measure, the thresholds Google uses, how to read real-user data, and the fixes that reliably improve each metric.'
+metaTitle: Fix Core Web Vitals and Build a Faster Website
+metaDescription: "Turn confusing performance metrics into actionable fixes. Learn how to measure Core Web Vitals, identify bottlenecks, and improve your website's performance."
 pubDate: 2026-10-12
 updatedDate: 2026-11-30
 author: zakariya
@@ -13,14 +15,14 @@ coverHue: 330
 
 Core Web Vitals are Google's three measurements of how a page feels to real visitors: how fast the main content appears, how quickly the page responds to input, and how much the layout jumps around. Lab tools such as Lighthouse are useful for debugging, but the numbers that count are field data collected from actual Chrome users. This guide explains what each metric measures, where the thresholds sit, and the fixes that move the real-world numbers.
 
-## Key takeaways
+## Key Takeaways
 
 - The three metrics are **Largest Contentful Paint (LCP)**, **Interaction to Next Paint (INP)** and **Cumulative Layout Shift (CLS)**.
 - A page passes when at least 75% of visits meet the "good" threshold for all three, measured separately for mobile and desktop.
 - Lab scores and field data often disagree. Fix problems you can see in the field first.
 - Good vitals help, but they don't outrank relevance. They work best as a tie-breaker between pages that answer a query equally well.
 
-## The thresholds at a glance
+## The Thresholds at a Glance
 
 | Metric | Measures                                            | Good     | Needs improvement | Poor     |
 | ------ | --------------------------------------------------- | -------- | ----------------- | -------- |
@@ -30,7 +32,7 @@ Core Web Vitals are Google's three measurements of how a page feels to real visi
 
 These come from Google's [Web Vitals overview](https://web.dev/articles/vitals). INP replaced First Input Delay as a Core Web Vital in March 2024, because FID only measured the delay before the first interaction and missed slow responses later in a visit.
 
-## Field data versus lab data
+## Field Data Versus Lab Data
 
 Field data comes from the [Chrome User Experience Report (CrUX)](https://developer.chrome.com/docs/crux), which aggregates anonymised measurements from Chrome users who have opted in. It reports a rolling 28-day window, so a fix takes up to four weeks to show fully in the numbers. Search Console's Core Web Vitals report uses the same data, grouped by similar URLs.
 
@@ -101,11 +103,11 @@ Google's guide to [optimising LCP](https://web.dev/articles/optimize-lcp) splits
 
 Google's guide to [optimising CLS](https://web.dev/articles/optimize-cls) lists the browser tools that highlight exactly which elements moved.
 
-## How much do vitals matter for rankings?
+## How Much Do Vitals Matter for Rankings?
 
 Google's documentation on [Core Web Vitals in Search](https://developers.google.com/search/docs/appearance/core-web-vitals) says its ranking systems use them as part of page experience, and it also says that good scores don't guarantee a top position. Relevance and content quality come first. In practice, treat vitals as a way to avoid losing close contests and, more importantly, as a measure of whether readers stay. Slow, jumpy pages lose visitors whatever their ranking.
 
-## A practical checklist
+## A Practical Checklist
 
 1. Open Search Console's Core Web Vitals report or the CrUX dashboard and note which metric fails, on which device type, for which group of URLs.
 2. Reproduce the problem in Chrome DevTools with CPU and network throttling, using the Performance panel to find the slow phase.
@@ -115,14 +117,14 @@ Google's documentation on [Core Web Vitals in Search](https://developers.google.
 
 ## FAQ
 
-### Why is my Lighthouse score green but Search Console shows failing URLs?
+### Why Is My Lighthouse Score Green but Search Console Shows Failing URLs?
 
 Lighthouse tests one load on one simulated device. Search Console uses 28 days of real visits, including slower phones and networks, and it includes INP, which a lab test can't measure. Trust the field data.
 
-### Do Core Web Vitals apply to desktop and mobile separately?
+### Do Core Web Vitals Apply to Desktop and Mobile Separately?
 
 Yes. CrUX and Search Console report each device type separately, and a page can pass on desktop while failing on mobile. Mobile usually fails first because of slower processors.
 
-### How long until a fix shows up?
+### How Long Until a Fix Shows Up?
 
 Field data uses a rolling 28-day window, so improvements appear gradually and fully after about four weeks. Your own web-vitals data shows the change immediately.

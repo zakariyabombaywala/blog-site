@@ -35,8 +35,8 @@ const url = new URL(Astro.url.pathname, Astro.site);
 ---
 
 <BaseLayout
-  title={post.title}
-  description={post.excerpt}
+  title={post.metaTitle}
+  description={post.metaDescription}
   type="article"
   publishedAt={post.publishedAt}
   updatedAt={post.updatedAt}
@@ -167,7 +167,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
   {related.length > 0 && (
     <Section class="mt-10 border-t border-line">
       <SectionHeader
-        title="Keep reading"
+        title="Keep Reading"
         eyebrow="Related"
         action={{ label: 'View all posts', href: '/blog/' }}
       />

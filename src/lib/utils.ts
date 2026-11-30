@@ -27,11 +27,10 @@ export function slugify(value: string): string {
 
 const WORDS_PER_MINUTE = 225;
 
-/** Estimated reading time in whole minutes (min 1) for a raw Markdown/MDX body. */
+/** Estimated reading time in whole minutes (min 1) for a raw Markdown body. */
 export function getReadingTime(markdown: string): number {
   const text = markdown
-    .replace(/^import .*$/gm, '') // MDX imports
-    .replace(/<[^>]+>/g, ' ') // HTML / component tags
+    .replace(/<[^>]+>/g, ' ') // HTML tags
     .replace(/[#>*_`~\-[\]()!|]/g, ' '); // Markdown syntax
   const words = text.split(/\s+/).filter(Boolean).length;
   return Math.max(1, Math.round(words / WORDS_PER_MINUTE));

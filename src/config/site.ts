@@ -7,14 +7,14 @@ import type { NavItem, SocialLink } from '@/types';
 
 export const SITE = {
   name: 'Quillyst',
-  title: 'Quillyst — Ideas, guides & stories worth your time',
+  title: 'Quillyst — Ideas, Guides & Stories Worth Your Time',
   description:
-    'Clear, well-researched articles on the ideas and trends shaping technology, work and everyday life.',
+    'Stop wasting time figuring out what works. Get practical tech insights, proven development techniques, and clear guides to help you make smarter decisions.',
   author: 'Quillyst',
   /** Author id (src/content/authors.json) used when a post's frontmatter has no `author`. */
   defaultAuthor: 'quillyst',
   /** Homepage headline; `accent` renders in the italic display font. Also on the default social image. */
-  headline: { text: 'Ideas, guides & stories', accent: 'worth your time.' },
+  headline: { text: 'Ideas, Guides & Stories', accent: 'Worth Your Time.' },
   locale: 'en-US',
   postsPerPage: 6,
 } as const;
@@ -77,19 +77,19 @@ export const HIRE = {
   services: [
     {
       icon: 'layout',
-      title: 'Figma to website',
+      title: 'Figma to Website',
       description:
         'Pixel-accurate, fully responsive builds in clean code that is easy to maintain.',
     },
     {
       icon: 'zap',
-      title: 'Astro websites',
+      title: 'Astro Websites',
       description:
         'Very fast sites with strong Core Web Vitals, including WordPress-to-Astro migrations.',
     },
     {
       icon: 'code',
-      title: 'React front-ends',
+      title: 'React Front-Ends',
       description: 'Component-based interfaces and interactive web apps.',
     },
     {
@@ -100,13 +100,13 @@ export const HIRE = {
     },
     {
       icon: 'plug',
-      title: 'Automation and integrations',
+      title: 'Automation and Integrations',
       description:
         'GoHighLevel funnels and CRM, Zapier, APIs and webhooks so repetitive tasks run on their own.',
     },
     {
       icon: 'sparkles',
-      title: 'Speed and SEO fixes',
+      title: 'Speed and SEO Fixes',
       description:
         'Faster load times, technical SEO, schema markup and conversion-focused landing pages.',
     },

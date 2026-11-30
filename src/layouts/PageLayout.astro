@@ -4,17 +4,30 @@ import BaseLayout from './BaseLayout.astro';
 import PageHeader from '@/components/layout/PageHeader.astro';
 
 interface Props {
+  /** Visible page heading. */
   title: string;
+  /** Visible summary under the heading. */
   description?: string;
+  /** `<title>` / Open Graph title; defaults to `title`. */
+  metaTitle?: string;
+  /** Meta description; defaults to `description`. */
+  metaDescription?: string;
   eyebrow?: string;
   /** Extra JSON-LD nodes (e.g. a breadcrumb), see src/lib/schema.ts. */
   schema?: Record<string, unknown>[];
 }
 
-const { title, description, eyebrow, schema } = Astro.props;
+const {
+  title,
+  description,
+  metaTitle = title,
+  metaDescription = description,
+  eyebrow,
+  schema,
+} = Astro.props;
 ---
 
-<BaseLayout title={title} description={description} schema={schema}>
+<BaseLayout title={metaTitle} description={metaDescription} schema={schema}>
   <PageHeader title={title} description={description} eyebrow={eyebrow}>
     <slot name="header" />
   </PageHeader>

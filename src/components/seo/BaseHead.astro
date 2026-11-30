@@ -38,7 +38,12 @@ const {
   schema = [],
 } = Astro.props;
 
-const pageTitle = title ? `${title} · ${SITE.name}` : SITE.title;
+// Keep an author-supplied brand in the title; otherwise append the site name.
+const pageTitle = !title
+  ? SITE.title
+  : title.includes(SITE.name)
+    ? title
+    : `${title} · ${SITE.name}`;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const imageURL = new URL(image, Astro.site);
 const rssURL = new URL('/rss.xml', Astro.site);

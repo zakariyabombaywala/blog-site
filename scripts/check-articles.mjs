@@ -81,7 +81,7 @@ if (sinceIndex !== -1) {
         encoding: 'utf8',
       }).split('\n'),
     )
-    .filter((f) => /\.mdx?$/.test(f));
+    .filter((f) => /\.md$/.test(f));
   files = [...new Set(files)];
 }
 if (files.length === 0) {
@@ -123,7 +123,7 @@ const similarity = (a, b) => {
 
 // Every existing post (for duplicate and internal-link checks).
 const allPosts = readdirSync(BLOG_DIR)
-  .filter((f) => /\.mdx?$/.test(f))
+  .filter((f) => /\.md$/.test(f))
   .map((f) => readPost(join(BLOG_DIR, f)))
   .filter((p) => p.data);
 const knownPaths = new Set([
@@ -160,13 +160,21 @@ for (const file of files) {
   if (!data) {
     error('missing frontmatter block');
   } else {
-    // Frontmatter
+    // Frontmatter — title/description are on-page; metaTitle/metaDescription are SEO.
     const title = String(data.title ?? '');
     const description = String(data.description ?? '');
-    if (title.length < 30 || title.length > 70)
-      error(`title is ${title.length} chars; keep it 30–70 so it is not cut off in Google`);
-    if (description.length < 110 || description.length > 165)
-      error(`description is ${description.length} chars; aim for 120–160`);
+    const metaTitle = String(data.metaTitle ?? '');
+    const metaDescription = String(data.metaDescription ?? '');
+    if (!title) error('missing title (on-page H1)');
+    if (!description) error('missing description (on-page excerpt)');
+    if (!metaTitle) error('missing metaTitle (SEO <title>)');
+    if (!metaDescription) error('missing metaDescription (SEO meta description)');
+    if (metaTitle === title) error('metaTitle must differ from title');
+    if (metaDescription === description) error('metaDescription must differ from description');
+    if (metaTitle.length < 30 || metaTitle.length > 70)
+      error(`metaTitle is ${metaTitle.length} chars; keep it 30–70 so it is not cut off in Google`);
+    if (metaDescription.length < 110 || metaDescription.length > 165)
+      error(`metaDescription is ${metaDescription.length} chars; aim for 120–160`);
     if (!categoryIds.has(data.category))
       error(`category "${data.category}" is not in src/content/categories.json`);
     if (!Array.isArray(data.tags) || data.tags.length < 2 || data.tags.length > 5)
@@ -177,16 +185,19 @@ for (const file of files) {
     // Slug and duplicates
     if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) error(`file name "${slug}" must be kebab-case`);
     if (slug.length > 70) error(`file name is ${slug.length} chars; keep the slug under 70`);
-    if (/\b20\d\d\b/.test(slug) && !/\b20\d\d\b/.test(title))
+    if (/\b20\d\d\b/.test(slug) && !/\b20\d\d\b/.test(title) && !/\b20\d\d\b/.test(metaTitle))
       warn('slug contains a year the title does not — slugs should stay evergreen');
-    const mine = titleWords(title);
+    const mine = titleWords(metaTitle);
     for (const other of allPosts) {
       if (other.file.replace(/\\/g, '/') === file.replace(/\\/g, '/')) continue;
       if (slugOf(other.file) === slug) error(`slug "${slug}" already exists`);
-      const score = similarity(mine, titleWords(other.data.title));
-      if (score >= 0.75) error(`title is too close to an existing post: "${other.data.title}"`);
+      const score = similarity(mine, titleWords(other.data.metaTitle ?? other.data.title));
+      if (score >= 0.75)
+        error(`metaTitle is too close to an existing post: "${other.data.metaTitle ?? other.data.title}"`);
       else if (score >= 0.5)
-        warn(`title overlaps with "${other.data.title}" — make sure the angle is different`);
+        warn(
+          `metaTitle overlaps with "${other.data.metaTitle ?? other.data.title}" — make sure the angle is different`,
+        );
     }
 
     // YMYL disclaimer

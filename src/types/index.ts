@@ -26,6 +26,10 @@ export interface Category {
   id: string;
   name: string;
   description: string;
+  /** Optional `<title>` text; falls back to `name` when omitted. */
+  metaTitle?: string;
+  /** Optional meta description; falls back to `description` when omitted. */
+  metaDescription?: string;
   illustration: CoverIllustrationName;
   hue: number;
 }
@@ -44,6 +48,10 @@ export interface Post {
   url: string;
   title: string;
   excerpt: string;
+  /** SEO `<title>` / Open Graph title. */
+  metaTitle: string;
+  /** SEO meta description. */
+  metaDescription: string;
   publishedAt: Date;
   updatedAt?: Date;
   readingTime: number;

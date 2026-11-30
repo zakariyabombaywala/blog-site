@@ -3,6 +3,8 @@
     "id": "web-development",
     "name": "Web Development",
     "description": "Practical guides to building fast, modern websites: frameworks, CSS, performance and the platform.",
+    "metaTitle": "Turn Your Web Development Knowledge Into Better Websites",
+    "metaDescription": "Go beyond basic tutorials. Find actionable web development blogs that help you write cleaner code, improve performance, and build websites that deliver.",
     "illustration": "css-layout",
     "hue": 230
   },
@@ -10,6 +12,8 @@
     "id": "design",
     "name": "Design",
     "description": "Typography, color, design systems and the details that make interfaces a pleasure to use.",
+    "metaTitle": "Create Stunning Website Designs Without the Guesswork | Quillyst",
+    "metaDescription": "Turn design ideas into interfaces people love to use. Design blogs on typography, color theory, and design systems to create consistent and accessible websites.",
     "illustration": "design-system",
     "hue": 300
   },

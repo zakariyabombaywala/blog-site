@@ -14,12 +14,8 @@ export const meta = {
 
 const isoDate = (date: Date) => date.toISOString().slice(0, 10);
 
-/** Drop MDX module syntax (imports/exports) that means nothing outside the build. */
-const cleanBody = (body: string) =>
-  body
-    .replace(/^(import|export)\s.+$/gm, '')
-    .replace(/\n{3,}/g, '\n\n')
-    .trim();
+/** Normalize blank lines in the raw Markdown body. */
+const cleanBody = (body: string) => body.replace(/\n{3,}/g, '\n\n').trim();
 
 export const GET: APIRoute = async ({ site }) => {
   const base = requireSite(site);

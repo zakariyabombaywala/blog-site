@@ -26,22 +26,37 @@ interface Props {
 export const sitemapMeta: SitemapMetaFn<Props> = ({ props: { page } }) =>
   page.currentPage === 1
     ? {
-        title: 'Blog',
-        description: 'Every article, newest first',
+        title: 'Read, Learn & Build Better Websites | Quillyst',
+        description:
+          'Learn how to build faster, more accessible, and better-designed websites with practical guides covering Astro, CSS, web performance, and modern development.',
         lastModified: 'content',
         order: 10,
       }
-    : { title: `Blog — page ${page.currentPage}`, index: false };
+    : { title: `Blog — Page ${page.currentPage}`, index: false };
 
 const { page } = Astro.props;
 const categories = await getActiveCategories();
-const title = page.currentPage === 1 ? 'All posts' : `All posts — page ${page.currentPage}`;
+const title = page.currentPage === 1 ? 'All Posts' : `All Posts — Page ${page.currentPage}`;
+const metaTitle =
+  page.currentPage === 1
+    ? 'Read, Learn & Build Better Websites | Quillyst'
+    : `Blog — Page ${page.currentPage}`;
+const description =
+  page.currentPage === 1
+    ? 'Articles, guides and deep dives across every topic we cover.'
+    : undefined;
+const metaDescription =
+  page.currentPage === 1
+    ? 'Learn how to build faster, more accessible, and better-designed websites with practical guides covering Astro, CSS, web performance, and modern development.'
+    : undefined;
 ---
 
 <PageLayout
   title={title}
+  description={description}
+  metaTitle={metaTitle}
+  metaDescription={metaDescription}
   eyebrow="The blog"
-  description="Articles, guides and deep dives across every topic we cover."
 >
   <div slot="header" class="mt-8">
     <TagList

@@ -1,6 +1,8 @@
 ---
-title: 'Post-quantum encryption: what it means for your site'
+title: 'Post-Quantum Encryption: What It Means for Your Site'
 description: 'Post-quantum encryption already protects most browser traffic. Here is what changed, what is still unfinished, and what site owners should check now.'
+metaTitle: Future-Proof Your Website Security with Post-Quantum Encryption
+metaDescription: 'Prepare your website for the next era of cybersecurity. Understand post-quantum encryption, the risks of future quantum attacks, and the steps you can take.'
 pubDate: 2026-11-30
 category: technology
 tags: [Security, Encryption, Web Standards]
@@ -8,13 +10,13 @@ tags: [Security, Encryption, Web Standards]
 
 Post-quantum encryption is no longer a research topic. If you use a current version of Chrome, Edge, Firefox or Safari, your browser probably already protects the keys it negotiates with HTTPS sites against a future quantum computer. The part that isn't finished yet is proving who a server is, and that's where the next few years of work sit.
 
-## Key takeaways
+## Key Takeaways
 
 - Post-quantum _key agreement_ is already the default in major browsers. Post-quantum _certificates_ are not.
 - The threat that justifies the rush is "harvest now, decrypt later": recording encrypted traffic today to read it once quantum computers can break current algorithms.
 - For most site owners, the job is to confirm your CDN or server supports the hybrid key exchange and to keep software current. You rarely need to write cryptography code.
 
-## What post-quantum encryption actually changes
+## What Post-Quantum Encryption Actually Changes
 
 HTTPS does two separate jobs. First, the browser and server agree on a secret key. Second, the server proves its identity with a certificate. Today both jobs rely on RSA or elliptic-curve math, which a large enough quantum computer could break.
 
@@ -28,7 +30,7 @@ Post-quantum cryptography replaces that math with algorithms believed to resist 
 
 NIST's Dustin Moody said administrators should "start integrating them into their systems immediately," and that there's "no need to wait for future standards." NIST also notes that some experts predict a quantum computer capable of breaking today's encryption "within a decade", which is a prediction, not a date.
 
-## Why "harvest now, decrypt later" drives the timeline
+## Why "Harvest Now, Decrypt Later" Drives the Timeline
 
 Nobody knows when a cryptographically relevant quantum computer will exist. Cloudflare's [State of the post-quantum Internet in 2025](https://blog.cloudflare.com/pq-2025/) points out that the largest number a quantum computer has factored without shortcuts is 15, and that it doesn't offer a firm date for the day RSA-2048 falls. It does cite a June 2025 paper by Craig Gidney estimating that RSA-2048 could be broken with fewer than a million qubits, down from an earlier estimate of about 20 million.
 
@@ -36,7 +38,7 @@ The uncertainty matters less than it seems, because of one asymmetry. An attacke
 
 That's why key agreement got fixed first. A session key protected by a post-quantum algorithm can't be unlocked retroactively, even if the old math eventually falls.
 
-## What's already live in browsers
+## What's Already Live in Browsers
 
 Browsers use a hybrid: the classical X25519 exchange combined with ML-KEM-768, known in TLS as X25519MLKEM768. If either half holds up, the session key stays safe. That hedge is deliberate, since ML-KEM is much newer than elliptic curves.
 
@@ -51,7 +53,7 @@ Chromium's [security quarterly updates](https://www.chromium.org/Home/chromium-s
 
 Server-side adoption lags. In the same Cloudflare report, 39% of the top 100,000 domains supported post-quantum key agreement in September 2025, up from 28% six months earlier. Connections from Cloudflare back to customer origin servers were far lower, at 3.7%. So the browser-to-CDN leg is mostly protected, while the CDN-to-origin leg often isn't.
 
-## The unfinished part: certificates
+## The Unfinished Part: Certificates
 
 Authentication is harder because post-quantum signatures are big. Cloudflare estimates that switching to ML-DSA-44 would add roughly 15 kB to a TLS handshake, and a first visit can involve five signatures and two public keys. Extra bytes on every new connection hurt performance, which is the same trade-off you weigh when [tuning Core Web Vitals](/web-development/core-web-vitals-field-guide/).
 
@@ -59,13 +61,13 @@ As of Cloudflare's support page, none of the major browsers verify ML-DSA signat
 
 Cloudflare expected the first post-quantum certificates in 2026, but doesn't expect broad availability and browser trust before 2027. Forged certificates only matter once a quantum computer exists, so this leg is less urgent than key agreement, but the migration is slower and the deadlines are real.
 
-## Deadlines that apply to organizations
+## Deadlines that Apply to Organizations
 
 Regulators have set dates. Cloudflare's summary lists NSA CNSA 2.0 at 2030 to 2033, the US federal government at 2035, Australia at 2030, the UK's NCSC at 2035, and the EU at 2030 and 2035 depending on the application. NIST published the final [NIST IR 8547, Transition to Post-Quantum Cryptography Standards](https://csrc.nist.gov/pubs/ir/8547/final) in October 2026. It describes how federal agencies will move away from quantum-vulnerable algorithms and supports Executive Order 14412 and OMB M-26-15.
 
 If you sell to government or regulated industries, expect procurement questions about your migration plan well before those deadlines.
 
-## What to do next
+## What to Do Next
 
 For a typical site, this is a short checklist rather than a project.
 
@@ -81,14 +83,14 @@ More explainers on the tools and trends behind the web live in [the Technology s
 
 ## FAQ
 
-### Is my browser already using post-quantum encryption?
+### Is My Browser Already Using Post-Quantum Encryption?
 
 If it's a recent version of Chrome, Edge, Firefox or Safari, very likely yes for sites whose servers support it. Support depends on both ends, so older servers still negotiate classical keys.
 
-### Does post-quantum encryption slow down websites?
+### Does Post-Quantum Encryption Slow Down Websites?
 
 The key exchange adds a small amount of data to the handshake, and Cloudflare treats it as the baseline for the web. The larger cost is expected from post-quantum signatures and certificates, which is why those are taking longer.
 
-### Can quantum computers break HTTPS today?
+### Can Quantum Computers Break HTTPS Today?
 
 No. The largest number factored by a quantum computer without shortcuts is 15, according to Cloudflare. The concern is future capability combined with traffic recorded now.

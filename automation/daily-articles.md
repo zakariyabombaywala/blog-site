@@ -79,13 +79,18 @@ keyword-rich, hyphenated, no dates unless the year is the point. The live URL be
 
 ```yaml
 ---
-title: '30–70 characters, primary keyword near the start, specific and honest (no clickbait)'
-description: '120–160 characters that answer "why read this" and include the keyword naturally.'
+title: 'On-page H1 — clear and specific; can be more editorial than the SEO title'
+description: 'On-page excerpt for cards and the article header; not the same as metaDescription.'
+metaTitle: '30–70 characters, primary keyword near the start, specific and honest (no clickbait)'
+metaDescription: '120–160 characters that answer "why read this" and include the keyword naturally.'
 pubDate: YYYY-MM-DD # today, IST
 category: <id from src/content/categories.json>
 tags: [Tag One, Tag Two, Tag Three] # 2–5, Title Case, reuse existing tags when they fit
 ---
 ```
+
+`title` / `description` are shown on the page. `metaTitle` / `metaDescription` go in
+`<title>` and the meta description tag. They must not be identical pairs.
 
 - Leave out `author`: posts are published under the **Quillyst** byline automatically.
 - Leave out `illustration`, `cover`, `coverAlt` and `coverHue` unless one of the topic

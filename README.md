@@ -2,7 +2,7 @@
 
 Source for [quillyst.com](https://quillyst.com).
 
-A modern blog built with [Astro](https://astro.build), Tailwind CSS v4 and MDX.
+A modern blog built with [Astro](https://astro.build), Tailwind CSS v4 and Markdown.
 
 ## Commands
 
@@ -17,14 +17,16 @@ A modern blog built with [Astro](https://astro.build), Tailwind CSS v4 and MDX.
 
 ## Writing a post
 
-Add a `.md` or `.mdx` file to `src/content/blog/`. The URL is the post's category followed by
+Add a `.md` file to `src/content/blog/`. The URL is the post's category followed by
 the file name (`my-post.md` in `web-development` → `/web-development/my-post/`). Frontmatter is
 validated by `src/content.config.ts`:
 
 ```yaml
 ---
-title: My new post # required, ≤ 120 chars
-description: One-sentence summary # required, ≤ 240 chars — used in cards and SEO
+title: My new post # required, ≤ 120 chars — on-page H1 and cards
+description: One-sentence summary # required, ≤ 240 chars — on-page excerpt and cards
+metaTitle: SEO title for search results # required, ≤ 120 chars — must differ from title
+metaDescription: SEO meta description # required, ≤ 240 chars — must differ from description
 pubDate: 2026-12-01 # required
 updatedDate: 2026-12-10 # optional
 author: zakariya # optional — an id from src/content/authors.json; omit to publish as Quillyst
@@ -43,14 +45,13 @@ Reading time and the table of contents are generated automatically.
 
 Categories live in `src/content/categories.json` (id = URL slug). A category gets its page at
 `/<id>/` as soon as it has a published post. Old `/blog/<post>/` links redirect to the new URL.
-In `.mdx` posts you can use `<Callout type="note | tip | warning" title="...">` without importing it.
 
 ## Project structure
 
 ```
 src/
-  components/   ui/ (primitives), layout/, blog/, sections/, seo/, mdx/
-  content/      blog posts (Markdown/MDX) and authors.json
+  components/   ui/ (primitives), layout/, blog/, sections/, seo/
+  content/      blog posts (Markdown) and authors.json
   layouts/      BaseLayout → PageLayout / PostLayout
   lib/          posts.ts (content queries), utils.ts
   config/       site.ts (name, navigation, social links)

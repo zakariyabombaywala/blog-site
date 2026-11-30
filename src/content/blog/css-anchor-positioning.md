@@ -1,6 +1,8 @@
 ---
-title: Tooltips and popovers with CSS anchor positioning
+title: Tooltips and Popovers with CSS Anchor Positioning
 description: Position floating UI relative to any element using only CSS — no positioning library required.
+metaTitle: Build Tooltips and Popovers with Pure CSS Anchor Positioning
+metaDescription: 'Skip the positioning library. Learn CSS anchor positioning to tether tooltips, menus and popovers to any element with less JavaScript.'
 pubDate: 2026-12-05
 author: zakariya
 category: web-development

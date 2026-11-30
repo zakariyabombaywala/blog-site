@@ -3,7 +3,6 @@
 import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 import { render } from 'astro:content';
 import PostLayout from '@/layouts/PostLayout.astro';
-import Callout from '@/components/mdx/Callout.astro';
 import { getPostsWithEntries, getRelatedPosts } from '@/lib/posts';
 import type { SitemapMetaFn } from '@/lib/routes';
 
@@ -19,8 +18,8 @@ type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 
 /** Listing metadata per post for /sitemap, /sitemaps.xml and /llms.txt. Drafts are left out. */
 export const sitemapMeta: SitemapMetaFn<Props> = ({ props: { post } }) => ({
-  title: post.title,
-  description: post.excerpt,
+  title: post.metaTitle,
+  description: post.metaDescription,
   section: 'posts',
   date: post.publishedAt,
   lastModified: post.updatedAt ?? post.publishedAt,
@@ -29,11 +28,8 @@ export const sitemapMeta: SitemapMetaFn<Props> = ({ props: { post } }) => ({
 
 const { entry, post } = Astro.props;
 const [{ Content, headings }, related] = await Promise.all([render(entry), getRelatedPosts(post)]);
-
-/** Components available in every MDX post without importing them. */
-const mdxComponents = { Callout };
 ---
 
 <PostLayout post={post} headings={headings} related={related}>
-  <Content components={mdxComponents} />
+  <Content />
 </PostLayout>
