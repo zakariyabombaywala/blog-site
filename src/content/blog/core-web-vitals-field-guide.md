@@ -26,9 +26,9 @@ Core Web Vitals are Google's three measurements of how a page feels to real visi
 
 | Metric | Measures                                            | Good     | Needs improvement | Poor     |
 | ------ | --------------------------------------------------- | -------- | ----------------- | -------- |
-| LCP    | When the largest visible element finishes rendering | ≤ 2.5 s  | 2.5 – 4 s         | > 4 s    |
-| INP    | How quickly the page responds to interactions       | ≤ 200 ms | 200 – 500 ms      | > 500 ms |
-| CLS    | How much visible content shifts unexpectedly        | ≤ 0.1    | 0.1 – 0.25        | > 0.25   |
+| LCP    | When the largest visible element finishes rendering | ≤ 2.5 s  | 2.5-4 s           | > 4 s    |
+| INP    | How quickly the page responds to interactions       | ≤ 200 ms | 200-500 ms        | > 500 ms |
+| CLS    | How much visible content shifts unexpectedly        | ≤ 0.1    | 0.1-0.25          | > 0.25   |
 
 These come from Google's [Web Vitals overview](https://web.dev/articles/vitals). INP replaced First Input Delay as a Core Web Vital in March 2024, because FID only measured the delay before the first interaction and missed slow responses later in a visit.
 

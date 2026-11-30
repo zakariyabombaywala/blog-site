@@ -54,7 +54,7 @@ The thresholds to check against, from the WCAG guidance on [minimum contrast](ht
 | ------------------------------------- | -------- | --------- |
 | Body text                             | 4.5:1    | 7:1       |
 | Large text (24 px, or 18.66 px bold)  | 3:1      | 4.5:1     |
-| UI components and meaningful graphics | 3:1      | —         |
+| UI components and meaningful graphics | 3:1      | -         |
 
 ## Building a Scale Step by Step
 

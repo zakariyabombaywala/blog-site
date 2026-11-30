@@ -110,7 +110,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
       </div>
       {post.draft && (
         <p class="mt-6 inline-block rounded-full bg-amber-500/15 px-3 py-1 text-xs font-semibold text-amber-600 dark:text-amber-400">
-          Draft — hidden in production builds
+          Draft: hidden in production builds
         </p>
       )}
       {post.updatedAt && (

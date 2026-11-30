@@ -17,7 +17,7 @@ Good typography is mostly invisible. Readers don't notice it; they just keep rea
 
 ## Key Takeaways
 
-- Keep body text to roughly 45–75 characters per line. In CSS, `max-width: 65ch` is a sensible default.
+- Keep body text to roughly 45-75 characters per line. In CSS, `max-width: 65ch` is a sensible default.
 - Use a line height around 1.5 for body text and tighter values for headings.
 - Size headings with a consistent ratio, and make the scale fluid with `clamp()`.
 - Size text in `rem`, leave room for users to change spacing, and load fonts in a way that doesn't shift the page.
