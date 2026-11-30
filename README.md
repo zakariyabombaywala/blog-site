@@ -96,7 +96,8 @@ The Upwork link, pitch, services and process live in `HIRE` in `src/config/site.
 
 ## Daily articles (automation)
 
-A scheduled Claude Code routine publishes two articles a day on trending topics. Its
+A scheduled Claude Code routine publishes two articles a day on trending topics, one per run at
+06:30 and 17:30 IST (01:00 and 12:00 UTC). Its
 instructions live in [`automation/daily-articles.md`](automation/daily-articles.md): topic
 selection, research and sourcing rules, the writing style, and the quality gates. Every article
 must pass `pnpm check:articles <files>` (length, structure, internal and external links,
