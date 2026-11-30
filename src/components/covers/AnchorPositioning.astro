@@ -2,6 +2,11 @@
 /** CSS anchor positioning: a tooltip tethered to its anchor, with a flipped fallback position. */
 import Bars from './parts/Bars.astro';
 import Chip from './parts/Chip.astro';
+
+const code = [
+  { y: 344, prop: 'position-anchor: ', cls: 'cv-text-1', value: '--btn' },
+  { y: 384, prop: 'position-area: ', cls: 'cv-text-2', value: 'top' },
+];
 ---
 
 <!-- Fallback position (used when there is no room above) -->
@@ -60,16 +65,11 @@ import Chip from './parts/Chip.astro';
     <path class="cv-panel" d="M780 469L800 494L820 469" style="stroke:var(--c1)"></path>
     <rect x="781" y="464" width="38" height="8" style="fill:oklch(0.2 0.03 var(--h1))"></rect>
   </g>
-  <text class="cv-mono" x="574" y="344" font-size="22">
-    <tspan>position-anchor: </tspan>
-    <tspan class="cv-text-1">--btn</tspan>
-    <tspan>;</tspan>
-  </text>
-  <text class="cv-mono" x="574" y="384" font-size="22">
-    <tspan>position-area: </tspan>
-    <tspan class="cv-text-2">top</tspan>
-    <tspan>;</tspan>
-  </text>
+  {code.map((line) => (
+    <text class="cv-mono" x="574" y={line.y} font-size="22">
+      {[<tspan>{line.prop}</tspan>, <tspan class={line.cls}>{line.value}</tspan>, <tspan>;</tspan>]}
+    </text>
+  ))}
   <Bars x={574} y={420} widths={[300]} />
 </g>
 
