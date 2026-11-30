@@ -104,6 +104,11 @@ must pass `pnpm check:articles <files>` (length, structure, internal and externa
 duplicates, filler phrases, finance/health disclaimers), `pnpm check` and `pnpm build` before it
 is pushed to `main`, which deploys it.
 
+Every run, including ones that publish nothing, is recorded with `pnpm log:publish` in
+`automation/publish-log.json`; the readable daily report is
+[`automation/PUBLISH_LOG.md`](automation/PUBLISH_LOG.md): articles published today, this week
+and in total, whether each one is live, and why any run skipped.
+
 Each post also gets BlogPosting and BreadcrumbList structured data (`src/lib/schema.ts`) and,
 unless it names its own, its category's animated cover (`illustration` in
 `src/content/categories.json`).

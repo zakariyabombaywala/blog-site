@@ -144,7 +144,8 @@ tags: [Tag One, Tag Two, Tag Three] # 2–5, Title Case, reuse existing tags whe
    - Does the opening answer the question right away? Is the title accurate?
 3. `pnpm format`, then `pnpm check` and `pnpm build`. Both must succeed.
 4. If the article still fails after two rounds of fixes, delete it and try the runner-up topic
-   once. If that fails too, publish nothing this run. Never push a failing build.
+   once. If that fails too, publish nothing this run. Never push a failing build. Still log the
+   run (step 6).
 
 ## 5. Publish
 
@@ -153,8 +154,31 @@ tags: [Tag One, Tag Two, Tag Three] # 2–5, Title Case, reuse existing tags whe
 3. `git push origin main`. If the push is rejected, `git pull --rebase` and push again.
 4. Cloudflare deploys `main` automatically. The new pages, sitemap.xml, RSS, llms.txt and search
    index all update from the build. There is nothing else to edit.
+5. **Live check.** Every minute for up to 10 minutes, request the live URL
+   (`curl -s -o /dev/null -w "%{http_code}" https://quillyst.com/<category>/<slug>/`). A `200`
+   means it is live. Record the result in step 6 (`yes` or `no`).
 
-## 6. Report
+## 6. Log the run (every run, whatever happened)
+
+Record the outcome with `pnpm log:publish add`. It appends to `automation/publish-log.json` and
+rebuilds the readable daily report `automation/PUBLISH_LOG.md`. Use the run name from step 0.
+
+```sh
+# Article pushed to main
+pnpm log:publish add --run <morning|evening> --status published --title "<title>"   --slug <slug> --category <category> --words <n> --sources <n> --live <yes|no>
+
+# Pushed to an articles/* branch because main was refused
+pnpm log:publish add --run <run> --status branch --title "<title>" --slug <slug>   --category <category> --words <n> --sources <n> --branch <branch> --note "<why>"
+
+# No article this run
+pnpm log:publish add --run <run> --status <failed|skipped|error> --note "<what happened>"
+```
+
+`--sources` is the number of distinct external sources linked in the article. Keep notes to one
+short sentence. Then commit only those two log files with the message
+`Log: <YYYY-MM-DD> <run> — <status>` and push them (same branch rules as step 5).
+
+## 7. Report
 
 End with a short summary: which run this was (morning or evening), the article's title,
 category, live URL (`https://quillyst.com/<category>/<slug>/`), word count and main sources.
