@@ -6,7 +6,8 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { SITE } from '@/config/site';
 import type { Author, Category, CategorySummary, Post, TagSummary } from '@/types';
-import { getReadingTime, slugify } from './utils';
+import { getReadingTime, getWordCount, slugify } from './utils';
+import { extractFaq } from './faq';
 
 export type PostEntry = CollectionEntry<'blog'>;
 
@@ -64,6 +65,8 @@ export function toPost(entry: PostEntry, { authors, categories }: Lookups): Post
     publishedAt: data.pubDate,
     updatedAt: data.updatedDate,
     readingTime: getReadingTime(entry.body ?? ''),
+    wordCount: getWordCount(entry.body ?? ''),
+    faq: extractFaq(entry.body ?? ''),
     category,
     tags: data.tags,
     author,

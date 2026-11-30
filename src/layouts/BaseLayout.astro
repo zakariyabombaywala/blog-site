@@ -10,6 +10,7 @@ import '@fontsource/instrument-serif/400-italic.css';
 import '@/styles/global.css';
 
 import BaseHead, { type Props as HeadProps } from '@/components/seo/BaseHead.astro';
+import GoogleTagManager from '@/components/seo/GoogleTagManager.astro';
 import Header from '@/components/layout/Header.astro';
 import Footer from '@/components/layout/Footer.astro';
 import SkipLink from '@/components/layout/SkipLink.astro';
@@ -25,10 +26,12 @@ const props = Astro.props;
 <!-- Default theme is rendered into the HTML so it also applies without JavaScript. -->
 <html lang={SITE.locale.split('-')[0]} class:list={[THEME.default === 'dark' && 'dark']}>
   <head>
+    <GoogleTagManager part="head" />
     <BaseHead {...props} />
     <slot name="head" />
   </head>
   <body class="flex min-h-dvh flex-col">
+    <GoogleTagManager part="body" />
     <SkipLink />
     <Header />
     <main id="main" class="flex-1">

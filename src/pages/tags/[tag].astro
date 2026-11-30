@@ -6,6 +6,7 @@ import PostGrid from '@/components/blog/PostGrid.astro';
 import TagList from '@/components/blog/TagList.astro';
 import { getAllTags, getPostsByTag } from '@/lib/posts';
 import type { SitemapMetaFn } from '@/lib/routes';
+import { collectionPageSchema } from '@/lib/schema';
 
 export const getStaticPaths = (async () => {
   const tags = await getAllTags();
@@ -34,12 +35,28 @@ export const sitemapMeta: SitemapMetaFn<Props> = async ({ props: { tag } }) => {
 
 const { tag, allTags } = Astro.props;
 const posts = await getPostsByTag(tag.slug);
+const site = Astro.site ?? new URL(Astro.url.origin);
+const description = `${tag.count} ${tag.count === 1 ? 'article' : 'articles'} filed under ${tag.name}.`;
 ---
 
 <PageLayout
   title={tag.name}
   eyebrow="Topic"
-  description={`${tag.count} ${tag.count === 1 ? 'article' : 'articles'} filed under ${tag.name}.`}
+  description={description}
+  schema={collectionPageSchema(
+    {
+      name: tag.name,
+      description,
+      path: `/tags/${tag.slug}/`,
+      items: posts.map((post) => ({ name: post.title, path: post.url })),
+      breadcrumb: [
+        { name: 'Home', path: '/' },
+        { name: 'Topics', path: '/tags/' },
+        { name: tag.name, path: `/tags/${tag.slug}/` },
+      ],
+    },
+    site,
+  )}
 >
   <div slot="header" class="mt-8">
     <TagList

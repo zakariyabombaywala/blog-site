@@ -1,6 +1,7 @@
 import type { ImageMetadata } from 'astro';
 import type { IconName } from '@/components/ui/icons';
 import type { CoverIllustrationName } from '@/components/covers/names';
+import type { FaqItem } from '@/lib/faq';
 
 export interface NavItem {
   label: string;
@@ -55,6 +56,9 @@ export interface Post {
   publishedAt: Date;
   updatedAt?: Date;
   readingTime: number;
+  wordCount: number;
+  /** Q&A pairs from the article's "## FAQ" section (src/lib/faq.ts). */
+  faq: FaqItem[];
   category: Category;
   tags: string[];
   author: Author;

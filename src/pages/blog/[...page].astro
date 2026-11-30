@@ -8,6 +8,7 @@ import Pagination from '@/components/blog/Pagination.astro';
 import { SITE } from '@/config/site';
 import { getActiveCategories, getAllPosts } from '@/lib/posts';
 import type { SitemapMetaFn } from '@/lib/routes';
+import { collectionPageSchema } from '@/lib/schema';
 import type { Post } from '@/types';
 
 /** Generates /blog, /blog/2, /blog/3 ... */
@@ -35,6 +36,7 @@ export const sitemapMeta: SitemapMetaFn<Props> = ({ props: { page } }) =>
     : { title: `Blog — Page ${page.currentPage}`, index: false };
 
 const { page } = Astro.props;
+const site = Astro.site ?? new URL(Astro.url.origin);
 const categories = await getActiveCategories();
 const title = page.currentPage === 1 ? 'All Posts' : `All Posts — Page ${page.currentPage}`;
 const metaTitle =
@@ -57,6 +59,19 @@ const metaDescription =
   metaTitle={metaTitle}
   metaDescription={metaDescription}
   eyebrow="The blog"
+  schema={collectionPageSchema(
+    {
+      name: metaTitle,
+      description: metaDescription,
+      path: Astro.url.pathname,
+      items: page.data.map((post) => ({ name: post.title, path: post.url })),
+      breadcrumb: [
+        { name: 'Home', path: '/' },
+        { name: 'Blog', path: '/blog/' },
+      ],
+    },
+    site,
+  )}
 >
   <div slot="header" class="mt-8">
     <TagList

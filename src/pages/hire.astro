@@ -9,6 +9,7 @@ import HireCTA from '@/components/hire/HireCTA.astro';
 import { HIRE, SITE } from '@/config/site';
 import { getAllPosts } from '@/lib/posts';
 import type { PageMeta } from '@/lib/routes';
+import { profilePageSchema } from '@/lib/schema';
 
 /** Used for this page's <title> and for /sitemap, /sitemaps.xml and /llms.txt. */
 export const meta: PageMeta = {
@@ -19,6 +20,7 @@ export const meta: PageMeta = {
 };
 
 const articles = (await getAllPosts()).filter((post) => post.author.id === HIRE.authorId);
+const site = Astro.site ?? new URL(Astro.url.origin);
 ---
 
 <PageLayout
@@ -27,6 +29,7 @@ const articles = (await getAllPosts()).filter((post) => post.author.id === HIRE.
   metaTitle={meta.title}
   metaDescription={meta.description}
   eyebrow="Work with me"
+  schema={profilePageSchema('/hire/', `Hire ${HIRE.name}`, site)}
 >
   <div slot="header" class="mt-8 flex flex-wrap gap-3">
     <Button href={HIRE.upworkUrl} target="_blank" rel="noopener" size="lg">

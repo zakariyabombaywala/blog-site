@@ -193,7 +193,9 @@ for (const file of files) {
       if (slugOf(other.file) === slug) error(`slug "${slug}" already exists`);
       const score = similarity(mine, titleWords(other.data.metaTitle ?? other.data.title));
       if (score >= 0.75)
-        error(`metaTitle is too close to an existing post: "${other.data.metaTitle ?? other.data.title}"`);
+        error(
+          `metaTitle is too close to an existing post: "${other.data.metaTitle ?? other.data.title}"`,
+        );
       else if (score >= 0.5)
         warn(
           `metaTitle overlaps with "${other.data.metaTitle ?? other.data.title}" — make sure the angle is different`,

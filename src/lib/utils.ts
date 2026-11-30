@@ -27,13 +27,17 @@ export function slugify(value: string): string {
 
 const WORDS_PER_MINUTE = 225;
 
-/** Estimated reading time in whole minutes (min 1) for a raw Markdown body. */
-export function getReadingTime(markdown: string): number {
+/** Approximate word count of a raw Markdown body. */
+export function getWordCount(markdown: string): number {
   const text = markdown
     .replace(/<[^>]+>/g, ' ') // HTML tags
     .replace(/[#>*_`~\-[\]()!|]/g, ' '); // Markdown syntax
-  const words = text.split(/\s+/).filter(Boolean).length;
-  return Math.max(1, Math.round(words / WORDS_PER_MINUTE));
+  return text.split(/\s+/).filter(Boolean).length;
+}
+
+/** Estimated reading time in whole minutes (min 1) for a raw Markdown body. */
+export function getReadingTime(markdown: string): number {
+  return Math.max(1, Math.round(getWordCount(markdown) / WORDS_PER_MINUTE));
 }
 
 export function getInitials(name: string): string {
