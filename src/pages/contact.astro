@@ -1,0 +1,113 @@
+---
+import PageLayout from '@/layouts/PageLayout.astro';
+import Section from '@/components/ui/Section.astro';
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { HIRE, LEGAL, SITE, SOCIAL_LINKS } from '@/config/site';
+import type { PageMeta } from '@/lib/routes';
+
+/** Used for this page's <title> and for /sitemap, /sitemaps.xml and /llms.txt. */
+export const meta: PageMeta = {
+  title: 'Contact',
+  description: `How to reach ${SITE.name}: corrections, privacy requests, partnerships and freelance projects.`,
+  order: 35,
+};
+
+const mail = `mailto:${LEGAL.email}`;
+const reasons = [
+  {
+    title: 'Corrections and feedback',
+    text: 'Spotted an error or out-of-date information in an article? Send the link and what needs fixing.',
+  },
+  {
+    title: 'Privacy requests',
+    text: 'Ask about, correct or delete information we hold about you. We reply within 30 days.',
+  },
+  {
+    title: 'Partnerships and advertising',
+    text: 'Sponsorships, affiliate partnerships and advertising enquiries.',
+  },
+];
+const linkedin = SOCIAL_LINKS.find((link) => link.icon === 'linkedin');
+---
+
+<PageLayout
+  title="Contact"
+  description={`Questions, corrections or ideas? Here's how to reach ${SITE.name}.`}
+  metaTitle={`Contact ${SITE.name}`}
+  metaDescription={meta.description}
+  eyebrow="Get in touch"
+>
+  <div slot="header" class="mt-8 flex flex-wrap gap-3">
+    <Button href={mail} size="lg">
+      <Icon name="mail" size={18} />
+      {LEGAL.email}
+    </Button>
+  </div>
+
+  <Section size="prose" spacing="sm">
+    <p class="text-lg text-pretty text-muted">
+      The best way to reach us is by email at{' '}
+      <a href={mail} class="font-medium text-fg underline decoration-accent underline-offset-4">
+        {LEGAL.email}
+      </a>
+      . We read every message and usually reply within a few business days.
+    </p>
+
+    <ul class="mt-10 space-y-4">
+      {reasons.map((reason) => (
+        <li class="rounded-2xl border border-line bg-surface p-6">
+          <h2 class="font-semibold">{reason.title}</h2>
+          <p class="mt-1.5 text-sm leading-relaxed text-muted">{reason.text}</p>
+        </li>
+      ))}
+      <li class="rounded-2xl border border-line bg-surface p-6">
+        <h2 class="font-semibold">Freelance web development</h2>
+        <p class="mt-1.5 text-sm leading-relaxed text-muted">
+          Need a fast React, Astro or WordPress site? {HIRE.name} takes on projects through Upwork.
+        </p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          <Button href="/hire/" size="sm">
+            See services
+          </Button>
+          <Button
+            href={HIRE.upworkUrl}
+            target="_blank"
+            rel="noopener"
+            size="sm"
+            variant="secondary"
+          >
+            Upwork <Icon name="arrow-up-right" size={14} />
+          </Button>
+          {linkedin && (
+            <Button
+              href={linkedin.href}
+              target="_blank"
+              rel="noopener"
+              size="sm"
+              variant="secondary"
+            >
+              LinkedIn <Icon name="arrow-up-right" size={14} />
+            </Button>
+          )}
+        </div>
+      </li>
+    </ul>
+
+    <p class="mt-10 text-sm text-muted">
+      {SITE.name} is operated by {LEGAL.operator}, {LEGAL.country}. See our{' '}
+      <a href="/privacy-policy/" class="underline underline-offset-4 hover:text-fg">
+        Privacy Policy
+      </a>
+      ,{' '}
+      <a href="/terms/" class="underline underline-offset-4 hover:text-fg">
+        Terms of Use
+      </a>{' '}
+      and{' '}
+      <a href="/disclaimer/" class="underline underline-offset-4 hover:text-fg">
+        Disclaimer
+      </a>
+      .
+    </p>
+  </Section>
+</PageLayout>

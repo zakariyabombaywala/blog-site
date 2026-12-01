@@ -164,6 +164,20 @@ export const HIRE = {
   [key: string]: unknown;
 };
 
+/**
+ * Legal pages (/privacy-policy/, /terms/, /disclaimer/, /contact/). Update `updated` whenever
+ * a policy changes; the pages show it and pass it to the sitemap.
+ */
+export const LEGAL = {
+  operator: HIRE.name,
+  country: 'India',
+  /** Public contact address. Forward it to your inbox with Cloudflare Email Routing. */
+  email: 'contact@quillyst.com',
+  updated: '2026-12-01',
+  /** GA4 data retention, as set in GA4 → Admin → Data collection → Data retention. */
+  analyticsRetention: '14 months',
+} as const;
+
 export const SOCIAL_LINKS: SocialLink[] = [
   { label: 'Upwork', href: HIRE.upworkUrl, icon: 'briefcase' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/zakariya-bombaywala/', icon: 'linkedin' },
@@ -180,6 +194,15 @@ export const FOOTER_LINKS: { title: string; links: NavItem[] }[] = [
       { label: 'Topics', href: '/tags/' },
       { label: 'About', href: '/about/' },
       { label: 'Hire me', href: '/hire/' },
+    ],
+  },
+  {
+    title: 'Legal',
+    links: [
+      { label: 'Privacy Policy', href: '/privacy-policy/' },
+      { label: 'Terms of Use', href: '/terms/' },
+      { label: 'Disclaimer', href: '/disclaimer/' },
+      { label: 'Contact', href: '/contact/' },
     ],
   },
   {

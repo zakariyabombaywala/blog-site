@@ -1,0 +1,264 @@
+---
+import LegalLayout from '@/layouts/LegalLayout.astro';
+import { LEGAL, SITE } from '@/config/site';
+import type { PageMeta } from '@/lib/routes';
+
+/** Used for this page's <title> and for /sitemap, /sitemaps.xml and /llms.txt. */
+export const meta: PageMeta = {
+  title: 'Privacy Policy',
+  description: `How ${SITE.name} collects, uses and protects information, including cookies, analytics and advertising.`,
+  lastModified: new Date(LEGAL.updated),
+  order: 80,
+};
+
+const mail = `mailto:${LEGAL.email}`;
+---
+
+<LegalLayout
+  title="Privacy Policy"
+  description={`How ${SITE.name} handles your information, in plain language.`}
+  metaTitle={`Privacy Policy | ${SITE.name}`}
+  metaDescription={meta.description}
+>
+  <p>
+    This Privacy Policy explains what information {SITE.name} (“we”, “us”) collects when you visit
+    <a href="/">quillyst.com</a> (the “Site”), how we use it, who we share it with and the choices
+    you have. We keep data collection to a minimum: the Site has no user accounts, no comments and
+    no forms that store personal details.
+  </p>
+
+  <h2 id="who-we-are">Who we are</h2>
+  <p>
+    {SITE.name} is an independent online publication operated by {LEGAL.operator}, based in{' '}
+    {LEGAL.country}. For any privacy question or request, email <a href={mail}>{LEGAL.email}</a>.
+  </p>
+
+  <h2 id="information-we-collect">Information we collect</h2>
+
+  <h3>Information you give us</h3>
+  <p>
+    If you email us, we receive your email address, your name if you include it, and the contents of
+    your message. We use this only to reply and to keep a record of the conversation.
+  </p>
+
+  <h3>Information collected automatically</h3>
+  <ul>
+    <li>
+      <strong>Analytics.</strong> We use Google Analytics 4, loaded through Google Tag Manager, to
+      understand how the Site is used. It records pages viewed, how you arrived (for example from a
+      search engine), approximate location at city or country level, device and browser type, and
+      interactions such as scrolling, site searches and clicks on links to other websites. Google
+      Analytics 4 does not log or store full IP addresses. We do not use it to identify you.
+    </li>
+    <li>
+      <strong>Hosting and security.</strong> The Site is delivered by Cloudflare. To serve pages and
+      protect the Site against attacks and abuse, Cloudflare processes technical data such as your
+      IP address, browser user agent and the pages requested.
+    </li>
+    <li>
+      <strong>Advertising.</strong> If advertising is shown on the Site, Google AdSense and its
+      partners may collect information as described in the <a href="#advertising">advertising</a>
+      section below.
+    </li>
+  </ul>
+
+  <h3>Information stored only on your device</h3>
+  <ul>
+    <li>
+      <strong>Theme preference.</strong> If you switch between light and dark mode, your choice is
+      saved in your browser’s local storage. It never leaves your device.
+    </li>
+    <li>
+      <strong>Site search.</strong> Search runs entirely in your browser. Your search terms are not
+      sent to us, although Google Analytics may record that a search took place.
+    </li>
+  </ul>
+
+  <h2 id="cookies">Cookies</h2>
+  <p>
+    Cookies are small text files stored by your browser. The Site itself sets no cookies, but the
+    services we use may set the following:
+  </p>
+  <table>
+    <thead>
+      <tr>
+        <th>Cookie</th>
+        <th>Set by</th>
+        <th>Purpose</th>
+        <th>Duration</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+          <code>_ga</code>, <code>_ga_*</code>
+        </td>
+        <td>Google Analytics</td>
+        <td>Distinguishes visitors and sessions for statistics</td>
+        <td>Up to 2 years</td>
+      </tr>
+      <tr>
+        <td>
+          <code>__cf_bm</code>
+        </td>
+        <td>Cloudflare</td>
+        <td>Bot protection (strictly necessary)</td>
+        <td>30 minutes</td>
+      </tr>
+      <tr>
+        <td>
+          Advertising cookies such as <code>__gads</code>, <code>__gpi</code> and <code>IDE</code>
+        </td>
+        <td>Google and its advertising partners</td>
+        <td>Serving, measuring and, where permitted, personalising ads</td>
+        <td>Up to 13 months</td>
+      </tr>
+    </tbody>
+  </table>
+  <p>
+    You can block or delete cookies in your browser settings. The Site still works without them,
+    although analytics and ad personalisation will not.
+  </p>
+  <p>
+    <strong>Visitors in the European Economic Area, the United Kingdom and Switzerland:</strong>
+    analytics and advertising cookies are turned off by default using Google Consent Mode. In that
+    state Google Analytics receives only anonymous signals without cookies, and ads are not
+    personalised. If we show a consent message, these cookies are used only after you agree, and you
+    can change your choice at any time.
+  </p>
+
+  <h2 id="advertising">Advertising</h2>
+  <p>We may display advertisements served by Google AdSense. In that case:</p>
+  <ul>
+    <li>
+      Third-party vendors, including Google, use cookies to serve ads based on your prior visits to
+      this website or other websites.
+    </li>
+    <li>
+      Google’s use of advertising cookies enables it and its partners to serve ads to you based on
+      your visits to this Site and/or other sites on the internet.
+    </li>
+    <li>
+      You may opt out of personalised advertising by visiting Google’s{' '}
+      <a href="https://adssettings.google.com" rel="noopener">
+        Ads Settings
+      </a>
+      . You can also opt out of some third-party vendors’ use of cookies for personalised
+      advertising at{' '}
+      <a href="https://www.aboutads.info/choices/" rel="noopener">
+        www.aboutads.info
+      </a>
+      , or, in the EEA and UK, at{' '}
+      <a href="https://www.youronlinechoices.eu/" rel="noopener">
+        www.youronlinechoices.eu
+      </a>
+      .
+    </li>
+  </ul>
+  <p>
+    Read more in{' '}
+    <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">
+      how Google uses information from sites or apps that use its services
+    </a>
+    .
+  </p>
+
+  <h2 id="affiliate-links">Affiliate links</h2>
+  <p>
+    Some articles may contain affiliate links. If you click one, the merchant may set a cookie to
+    record that you came from {SITE.name}, so that we can earn a commission if you buy something.
+    That data is handled under the merchant’s own privacy policy. See our{' '}
+    <a href="/disclaimer/">Disclaimer</a> for more.
+  </p>
+
+  <h2 id="how-we-use-information">How we use information</h2>
+  <ul>
+    <li>To deliver the Site and keep it secure.</li>
+    <li>To understand which content is useful and improve it.</li>
+    <li>To show advertising that helps keep the Site free.</li>
+    <li>To reply to your messages and handle your requests.</li>
+    <li>To meet legal obligations.</li>
+  </ul>
+  <p>
+    Where the EU or UK General Data Protection Regulation applies, we rely on our legitimate
+    interests to run and secure the Site and to answer messages, and on your consent for analytics
+    and advertising cookies where consent is required.
+  </p>
+
+  <h2 id="sharing">Who we share information with</h2>
+  <p>
+    We do not sell your personal information. We share it only with service providers that help us
+    run the Site, under their own terms and privacy policies:
+  </p>
+  <ul>
+    <li>
+      <strong>Google</strong> (Analytics, Tag Manager and, if enabled, AdSense):{' '}
+      <a href="https://policies.google.com/privacy" rel="noopener">
+        Google Privacy Policy
+      </a>
+    </li>
+    <li>
+      <strong>Cloudflare</strong> (hosting, security and email forwarding):{' '}
+      <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">
+        Cloudflare Privacy Policy
+      </a>
+    </li>
+  </ul>
+  <p>
+    These providers may process data outside your country, including in the United States, using
+    safeguards such as standard contractual clauses. We may also disclose information if required by
+    law.
+  </p>
+
+  <h2 id="retention">How long we keep information</h2>
+  <ul>
+    <li>
+      Google Analytics data is kept for {LEGAL.analyticsRetention}, then deleted automatically.
+    </li>
+    <li>Emails are kept only as long as needed to handle your message and any follow-up.</li>
+    <li>Cloudflare keeps technical logs for short periods according to its own policy.</li>
+  </ul>
+
+  <h2 id="your-rights">Your rights</h2>
+  <p>Depending on where you live, you may have the right to:</p>
+  <ul>
+    <li>access the personal information we hold about you, or receive a copy of it;</li>
+    <li>ask us to correct or delete it;</li>
+    <li>object to or restrict how we use it;</li>
+    <li>withdraw consent at any time, without affecting earlier processing.</li>
+  </ul>
+  <p>
+    These rights include those under the EU and UK GDPR, California privacy law and India’s Digital
+    Personal Data Protection Act. California residents can opt out of personalised advertising using
+    the options in the <a href="#advertising">advertising</a> section. To make a request, email{' '}
+    <a href={mail}>{LEGAL.email}</a>; we will reply within 30 days. You also have the right to
+    complain to your local data protection authority.
+  </p>
+
+  <h2 id="children">Children’s privacy</h2>
+  <p>
+    The Site is intended for a general adult audience and is not directed at children under 13 (or
+    under 16 in the EEA and UK). We do not knowingly collect personal information from children. If
+    you believe a child has sent us personal information, contact us and we will delete it.
+  </p>
+
+  <h2 id="security">Security</h2>
+  <p>
+    The Site is served only over encrypted HTTPS connections, and we limit access to the accounts
+    that hold analytics data. No method of transmission or storage is completely secure, but we take
+    reasonable steps to protect information.
+  </p>
+
+  <h2 id="changes">Changes to this policy</h2>
+  <p>
+    We may update this policy when our practices or the law change. The “Last updated” date at the
+    top shows when it last changed. Significant changes will be highlighted on the Site.
+  </p>
+
+  <h2 id="contact">Contact</h2>
+  <p>
+    Questions about this policy or your data: <a href={mail}>{LEGAL.email}</a>. See also our{' '}
+    <a href="/terms/">Terms of Use</a>, <a href="/disclaimer/">Disclaimer</a> and{' '}
+    <a href="/contact/">Contact</a> page.
+  </p>
+</LegalLayout>

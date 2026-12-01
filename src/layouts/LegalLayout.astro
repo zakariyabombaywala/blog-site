@@ -1,0 +1,34 @@
+---
+/** Shared shell for policy pages: page header, "Last updated" line and readable prose. */
+import PageLayout from './PageLayout.astro';
+import Section from '@/components/ui/Section.astro';
+import { LEGAL } from '@/config/site';
+import { formatDate } from '@/lib/utils';
+
+interface Props {
+  title: string;
+  description: string;
+  metaTitle?: string;
+  metaDescription?: string;
+}
+
+const { title, description, metaTitle, metaDescription } = Astro.props;
+const updated = new Date(LEGAL.updated);
+---
+
+<PageLayout
+  title={title}
+  description={description}
+  metaTitle={metaTitle}
+  metaDescription={metaDescription}
+  eyebrow="Legal"
+>
+  <Section size="prose" spacing="sm">
+    <p class="mb-8 text-sm text-muted">
+      Last updated <time datetime={LEGAL.updated}>{formatDate(updated)}</time>
+    </p>
+    <div class="prose-blog">
+      <slot />
+    </div>
+  </Section>
+</PageLayout>

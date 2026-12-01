@@ -1,0 +1,105 @@
+---
+import LegalLayout from '@/layouts/LegalLayout.astro';
+import { LEGAL, SITE } from '@/config/site';
+import type { PageMeta } from '@/lib/routes';
+
+/** Used for this page's <title> and for /sitemap, /sitemaps.xml and /llms.txt. */
+export const meta: PageMeta = {
+  title: 'Disclaimer',
+  description: `How ${SITE.name} content should be used, how articles are produced, and how affiliate links and advertising work.`,
+  lastModified: new Date(LEGAL.updated),
+  order: 82,
+};
+
+const mail = `mailto:${LEGAL.email}`;
+---
+
+<LegalLayout
+  title="Disclaimer"
+  description="What our content is, how it's made, and how the site earns money."
+  metaTitle={`Disclaimer and Affiliate Disclosure | ${SITE.name}`}
+  metaDescription={meta.description}
+>
+  <h2 id="general-information">General information only</h2>
+  <p>
+    Everything published on {SITE.name} is for general information and education. It is not
+    professional advice. Articles about money, health, law or technology choices cannot account for
+    your personal circumstances, so check important decisions with a qualified professional before
+    acting on them.
+  </p>
+  <ul>
+    <li>
+      <strong>Financial content</strong> is not investment, tax or financial advice, and nothing on
+      the Site is a recommendation to buy or sell any financial product.
+    </li>
+    <li>
+      <strong>Health content</strong> is not medical advice and is no substitute for a doctor or
+      other qualified healthcare provider.
+    </li>
+    <li>
+      <strong>Technical content</strong>, including code examples, is provided as is. Test it before
+      using it in production.
+    </li>
+  </ul>
+
+  <h2 id="accuracy">Accuracy and updates</h2>
+  <p>
+    We research every article, cite our sources and date time-sensitive facts. Technology, prices,
+    rules and research change quickly, though, so some information may become out of date after
+    publication. When we update an article, the date is shown at the top. If you spot an error,
+    email <a href={mail}>{LEGAL.email}</a> and we will review and correct it.
+  </p>
+
+  <h2 id="how-articles-are-made">How articles are produced</h2>
+  <p>
+    {SITE.name} uses software tools, including AI, to help research and draft articles. Before
+    publication, every article is checked against the sources it cites and our editorial standards:
+    factual claims must link to reputable sources, and we do not publish invented quotes, statistics
+    or personal experiences. Articles credited to a named author reflect that author’s expertise.
+  </p>
+
+  <h2 id="affiliate-disclosure">Affiliate disclosure</h2>
+  <p>
+    Some articles contain affiliate links. If you click one and buy something, we may earn a
+    commission at no extra cost to you. Affiliate relationships never decide what we write about or
+    how we rate a product, and we only recommend things we believe are worth your attention.
+    Articles with affiliate links say so near the top.
+  </p>
+  <p>
+    Where we take part in the Amazon Services LLC Associates Program, the following applies: as an
+    Amazon Associate, {SITE.name} earns from qualifying purchases.
+  </p>
+
+  <h2 id="advertising">Advertising</h2>
+  <p>
+    The Site may show advertisements served by Google AdSense and other networks. Ads are selected
+    by the networks, not by us, and their appearance is not an endorsement. See our{' '}
+    <a href="/privacy-policy/#advertising">Privacy Policy</a> for how advertising cookies work and
+    how to opt out of personalised ads.
+  </p>
+
+  <h2 id="freelance">Freelance services</h2>
+  <p>
+    The Site is designed and built by {LEGAL.operator}, who also offers freelance web development
+    through the <a href="/hire/">Hire me</a> page. Articles may mention this. We point it out
+    wherever it is relevant, so you always know when we are promoting our own services.
+  </p>
+
+  <h2 id="external-links">External links</h2>
+  <p>
+    We link to other websites as sources and further reading. We are not responsible for their
+    content, and a link is not an endorsement of everything on that site.
+  </p>
+
+  <h2 id="views">Views and opinions</h2>
+  <p>
+    Opinions expressed in articles are those of {SITE.name} and its authors at the time of writing,
+    not of any company or product mentioned.
+  </p>
+
+  <h2 id="contact">Questions</h2>
+  <p>
+    Email <a href={mail}>{LEGAL.email}</a>. See also our{' '}
+    <a href="/privacy-policy/">Privacy Policy</a> and <a href="/terms/">Terms of Use</a>.
+  </p>
+</LegalLayout>

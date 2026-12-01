@@ -13,8 +13,8 @@ const year = new Date().getFullYear();
     <NewsletterCTA />
   </Container>
 
-  <Container class="grid gap-12 py-16 md:grid-cols-[1.5fr_repeat(2,1fr)]">
-    <div class="max-w-sm">
+  <Container class="grid gap-12 py-16 sm:grid-cols-3 lg:grid-cols-[1.5fr_repeat(3,1fr)]">
+    <div class="max-w-sm sm:col-span-3 lg:col-span-1">
       <Logo />
       <p class="mt-4 text-sm leading-relaxed text-muted">{SITE.description}</p>
       <ul class="mt-6 flex gap-2">
