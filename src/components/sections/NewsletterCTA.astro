@@ -30,7 +30,19 @@ import Button from '@/components/ui/Button.astro';
     </div>
 
     <!-- TODO (newsletter phase): connect to an email provider endpoint. -->
-    <form data-newsletter-form class="flex flex-col gap-3 sm:flex-row" novalidate>
+    <form
+      data-newsletter-form
+      action="/api/subscribe"
+      method="post"
+      class="flex flex-col gap-3 sm:flex-row"
+      novalidate
+    >
+      <!-- Honeypot: hidden from people, filled in by bots. -->
+      <div class="hidden" aria-hidden="true">
+        <label>
+          Company <input type="text" name="company" tabindex="-1" autocomplete="off" />
+        </label>
+      </div>
       <label for="newsletter-email" class="sr-only">
         Email address
       </label>
@@ -49,20 +61,53 @@ import Button from '@/components/ui/Button.astro';
     </form>
   </div>
   <p data-newsletter-status class="mt-4 min-h-5 text-sm text-muted" aria-live="polite"></p>
+  <p class="mt-1 text-xs text-muted">
+    By subscribing you agree to receive our newsletter. We store only your email address. See our{' '}
+    <a href="/privacy-policy/#newsletter" class="underline underline-offset-2 hover:text-fg">
+      Privacy Policy
+    </a>
+    .
+  </p>
 </div>
 
 <script>
-  document.addEventListener('submit', (event) => {
+  const MESSAGES: Record<string, string> = {
+    subscribed: "You're subscribed. Thanks for joining!",
+    already_subscribed: "You're already on the list. Thanks!",
+    invalid_email: 'Please enter a valid email address.',
+  };
+
+  document.addEventListener('submit', async (event) => {
     const form = (event.target as HTMLElement).closest<HTMLFormElement>('[data-newsletter-form]');
     if (!form) return;
     event.preventDefault();
 
     const status = form.parentElement?.parentElement?.querySelector('[data-newsletter-status]');
     const email = form.querySelector<HTMLInputElement>('input[type="email"]');
-    if (!status || !email) return;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    if (!status || !email || !button) return;
 
-    status.textContent = email.checkValidity()
-      ? 'Subscriptions open soon — the signup backend arrives in a later phase.'
-      : 'Please enter a valid email address.';
+    if (!email.checkValidity()) {
+      status.textContent = MESSAGES.invalid_email!;
+      email.focus();
+      return;
+    }
+
+    button.disabled = true;
+    status.textContent = 'Subscribing…';
+    try {
+      const response = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+      const result = (await response.json().catch(() => ({}))) as {
+        status?: string;
+        error?: string;
+      };
+      const key = result.status ?? result.error ?? '';
+      status.textContent = MESSAGES[key] ?? 'Something went wrong. Please try again in a moment.';
+      if (response.ok) form.reset();
+    } catch {
+      status.textContent = 'Network error. Please check your connection and try again.';
+    } finally {
+      button.disabled = false;
+    }
   });
 </script>

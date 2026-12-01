@@ -27,3 +27,6 @@ pnpm-debug.log*
 .claude/
 .env.*
 !.env.example
+
+# wrangler local dev state (local D1, simulated emails)
+.wrangler/

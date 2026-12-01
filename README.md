@@ -120,6 +120,18 @@ Each post also gets BlogPosting and BreadcrumbList structured data (`src/lib/sch
 unless it names its own, its category's animated cover (`illustration` in
 `src/content/categories.json`).
 
+## Newsletter signups
+
+The newsletter form posts to `/api/subscribe`, handled by a small Worker (`worker/index.js`).
+`wrangler.jsonc` routes only `/api/*` to it; every page is still served as a static asset.
+
+- Signups are stored in the Cloudflare D1 database `quillyst-newsletter` (table `subscribers`).
+- Each new signup emails a notice to the address in the `NOTIFY_TO` secret (Worker → Settings →
+  Variables and secrets). It must be a verified destination address in Email Routing.
+- Test locally: `pnpm build`, then `npx wrangler dev`. It uses a local copy of the database.
+- See the list: `npx wrangler d1 execute quillyst-newsletter --remote --command "SELECT * FROM subscribers"`
+- Export for a newsletter service: `npx wrangler d1 export quillyst-newsletter --remote --output subscribers.sql`
+
 ## Search
 
 Search uses [Pagefind](https://pagefind.app). A small integration (`src/integrations/pagefind.ts`) indexes the built HTML after `pnpm build` and writes the index to `dist/pagefind/`. Only post content is indexed: `PostLayout.astro` marks the article with `data-pagefind-body` and leaves out navigation, cover, share links and the author card.
