@@ -137,6 +137,19 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <!-- Body + TOC -->
     <Container class="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-16">
       <div class="mx-auto w-full max-w-prose min-w-0">
+        {post.hasAffiliateLinks && (
+          <p
+            class="mb-8 rounded-xl border border-line bg-surface px-4 py-3 text-sm leading-relaxed text-muted"
+            data-pagefind-ignore
+          >
+            This article contains affiliate links. If you buy through them, we may earn a commission
+            at no extra cost to you. As an Amazon Associate, {SITE.name} earns from qualifying
+            purchases.{' '}
+            <a href="/disclaimer/#affiliate-disclosure" class="underline underline-offset-2">
+              Learn more
+            </a>
+          </p>
+        )}
         <div class="prose-blog">
           <slot />
         </div>

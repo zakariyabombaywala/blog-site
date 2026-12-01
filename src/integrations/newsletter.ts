@@ -1,0 +1,124 @@
+/**
+ * Local stand-in for the Cloudflare Worker newsletter endpoint (`worker/index.js`).
+ *
+ * In production, `/api/subscribe` is handled by the Worker (see wrangler.jsonc).
+ * `pnpm dev` never runs that Worker, so without this middleware the form gets a 404.
+ * Signups land in `.data/subscribers.json` (gitignored) instead of D1.
+ */
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import type { AstroIntegration } from 'astro';
+import type { IncomingMessage, ServerResponse } from 'node:http';
+
+const EMAIL_RE = /^[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}$/i;
+
+interface Subscriber {
+  email: string;
+  created_at: string;
+  source: string | null;
+}
+
+function json(res: ServerResponse, body: unknown, status = 200) {
+  res.statusCode = status;
+  res.setHeader('content-type', 'application/json; charset=utf-8');
+  res.setHeader('cache-control', 'no-store');
+  res.end(JSON.stringify(body));
+}
+
+function readBody(req: IncomingMessage): Promise<{ email: string; honeypot: string }> {
+  return new Promise((resolve, reject) => {
+    const chunks: Buffer[] = [];
+    req.on('data', (chunk: Buffer) => chunks.push(chunk));
+    req.on('end', () => {
+      const raw = Buffer.concat(chunks).toString('utf8');
+      const type = req.headers['content-type'] ?? '';
+      try {
+        if (type.includes('application/json')) {
+          const data = JSON.parse(raw || '{}') as { email?: string; company?: string };
+          resolve({ email: String(data.email ?? ''), honeypot: String(data.company ?? '') });
+          return;
+        }
+        const params = new URLSearchParams(raw);
+        resolve({
+          email: String(params.get('email') ?? ''),
+          honeypot: String(params.get('company') ?? ''),
+        });
+      } catch (err) {
+        reject(err);
+      }
+    });
+    req.on('error', reject);
+  });
+}
+
+function loadSubscribers(file: string): Subscriber[] {
+  if (!existsSync(file)) return [];
+  try {
+    return JSON.parse(readFileSync(file, 'utf8')) as Subscriber[];
+  } catch {
+    return [];
+  }
+}
+
+function saveSubscribers(file: string, rows: Subscriber[]) {
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, `${JSON.stringify(rows, null, 2)}\n`, 'utf8');
+}
+
+export default function newsletterIntegration(): AstroIntegration {
+  let root = process.cwd();
+
+  return {
+    name: 'site:newsletter',
+    hooks: {
+      'astro:config:done': ({ config }) => {
+        root = fileURLToPath(config.root);
+      },
+
+      'astro:server:setup': ({ server, logger }) => {
+        const store = join(root, '.data', 'subscribers.json');
+
+        server.middlewares.use(async (req, res, next) => {
+          const path = (req.url ?? '/').split('?')[0];
+          if (path !== '/api/subscribe' && path !== '/api/subscribe/') return next();
+
+          if (req.method !== 'POST') {
+            return json(res, { ok: false, error: 'method_not_allowed' }, 405);
+          }
+
+          try {
+            const { email: rawEmail, honeypot } = await readBody(req);
+            if (honeypot) return json(res, { ok: true, status: 'subscribed' });
+
+            const email = rawEmail.trim().toLowerCase();
+            if (email.length > 254 || !EMAIL_RE.test(email)) {
+              return json(res, { ok: false, error: 'invalid_email' }, 400);
+            }
+
+            const referer = req.headers.referer;
+            let source: string | null = null;
+            try {
+              source = referer ? new URL(referer).pathname : null;
+            } catch {
+              source = null;
+            }
+
+            const rows = loadSubscribers(store);
+            if (rows.some((row) => row.email === email)) {
+              return json(res, { ok: true, status: 'already_subscribed' });
+            }
+
+            rows.push({ email, created_at: new Date().toISOString(), source });
+            saveSubscribers(store, rows);
+            logger.info(`Newsletter signup (local): ${email}`);
+            return json(res, { ok: true, status: 'subscribed' });
+          } catch (err) {
+            logger.error(`Newsletter signup failed: ${err}`);
+            return json(res, { ok: false, error: 'server_error' }, 500);
+          }
+        });
+      },
+    },
+  };
+}

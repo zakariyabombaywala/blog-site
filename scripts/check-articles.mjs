@@ -230,8 +230,12 @@ for (const file of files) {
   // Links
   const links = [...body.matchAll(/\[[^\]]+\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g)].map((m) => m[1]);
   const internal = links.filter((href) => href.startsWith('/'));
+  const isAffiliate = (href) =>
+    /^https?:\/\/(?:www\.)?(?:amazon\.[a-z.]+|amzn\.[a-z]+)\//i.test(href);
+  const affiliate = links.filter(isAffiliate);
+  // Affiliate links are not sources, so they don't count towards the source minimum.
   const external = links.filter(
-    (href) => /^https:\/\//.test(href) && !href.includes('quillyst.com'),
+    (href) => /^https:\/\//.test(href) && !href.includes('quillyst.com') && !isAffiliate(href),
   );
   if (internal.length < 2)
     error(`only ${internal.length} internal links; link 2–4 related Quillyst pages`);
@@ -242,6 +246,34 @@ for (const file of files) {
   if (external.length < 3)
     error(`only ${external.length} external sources; cite at least 3 reputable https sources`);
   if (links.some((href) => href.startsWith('http://'))) warn('use https links');
+
+  // Affiliate (Amazon) links: see "Affiliate links" in automation/daily-articles.md.
+  if (affiliate.length) {
+    if (data && YMYL_CATEGORIES.has(data.category))
+      error(`no affiliate links in ${data.category} articles`);
+    if (affiliate.length > 6)
+      error(`${affiliate.length} Amazon links; recommend at most 6 products per article`);
+    for (const href of affiliate) {
+      const ok =
+        /^https:\/\/www\.amazon\.in\/dp\/[A-Z0-9]{10}\/?(?:\?.*)?$/.test(href) ||
+        /^https:\/\/amzn\.to\/\w+$/.test(href);
+      if (!ok)
+        error(
+          `Amazon link ${href} must be https://www.amazon.in/dp/<ASIN> (the tag is added automatically)`,
+        );
+      if (/[?&]tag=(?!quillyst-21\b)/.test(href))
+        error(`Amazon link ${href} uses someone else's tag`);
+    }
+    const priced = body.match(/(?:₹|\bRs\.?|\bINR)\s?\d[\d,]*/);
+    if (priced)
+      error(
+        `mentions a price ("${priced[0]}") in an article with Amazon links; Amazon forbids static prices`,
+      );
+    const rated = body.match(/\b[0-5](?:\.\d)?\s?(?:out of 5|\/\s?5|stars?)\b/i);
+    if (rated) error(`mentions a star rating ("${rated[0]}"); do not copy Amazon ratings`);
+    if (/best[- ]?seller|lowest price|best price|deal of the day/i.test(body))
+      error('avoid sales claims such as "bestseller", "lowest price" or "deal"');
+  }
 
   // Writing quality
   const lower = body.toLowerCase();

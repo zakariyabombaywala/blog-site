@@ -8,6 +8,7 @@ import { SITE } from '@/config/site';
 import type { Author, Category, CategorySummary, Post, TagSummary } from '@/types';
 import { getReadingTime, getWordCount, slugify } from './utils';
 import { extractFaq } from './faq';
+import { AFFILIATE_LINK_RE } from './affiliate.mjs';
 
 export type PostEntry = CollectionEntry<'blog'>;
 
@@ -67,6 +68,7 @@ export function toPost(entry: PostEntry, { authors, categories }: Lookups): Post
     readingTime: getReadingTime(entry.body ?? ''),
     wordCount: getWordCount(entry.body ?? ''),
     faq: extractFaq(entry.body ?? ''),
+    hasAffiliateLinks: AFFILIATE_LINK_RE.test(entry.body ?? ''),
     category,
     tags: data.tags,
     author,

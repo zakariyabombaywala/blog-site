@@ -120,6 +120,28 @@ tags: [Tag One, Tag Two, Tag Three] # 2–5, Title Case, reuse existing tags whe
 - **At least 3 external links** to the sources you used, placed inline on descriptive anchor
   text ("according to [Google's announcement](https://...)"), never "click here".
 
+### Affiliate links (Amazon.in)
+
+Quillyst is in the Amazon Associates program (tracking ID `quillyst-21`). Product
+recommendations are optional and must help the reader; they never replace the article.
+
+- **When:** only if the reader is likely choosing or buying something (how to choose a monitor,
+  a home-office setup, tools for designers) and only in Web Development, Design, AI, Technology,
+  Productivity or Business. **Never** in Finance or Health, and never in news-only articles.
+  Roughly one article in three at most. Every two or three days, prefer a trending topic with
+  buying intent when one is genuinely trending, so readers have something useful to buy.
+- **Link format:** `https://www.amazon.in/dp/<ASIN>` only. The tracking tag and
+  `rel="sponsored"` are added automatically at build time, so never add `tag=` yourself and
+  never use another tag. The disclosure line at the top of the article is also automatic.
+- **Verify every product:** find it on amazon.in, open the product page with WebFetch and
+  confirm the title matches what you describe. If you cannot confirm a product exists, do not
+  link it.
+- **2–6 products** at most, in a section such as `## Products worth considering`, each with
+  one or two honest sentences on who it suits, based on the manufacturer's specifications or a
+  cited review.
+- **Never** state prices, discounts or star ratings, never say "bestseller", "lowest price" or
+  "deal", and never claim to have tested or used a product. The checker rejects these.
+
 ### Voice: write like a knowledgeable human editor
 
 - Plain, specific, confident. Short paragraphs (1–4 sentences). Mix short and long sentences.

@@ -59,6 +59,8 @@ export interface Post {
   wordCount: number;
   /** Q&A pairs from the article's "## FAQ" section (src/lib/faq.ts). */
   faq: FaqItem[];
+  /** True when the article links to Amazon (or another affiliate programme). */
+  hasAffiliateLinks: boolean;
   category: Category;
   tags: string[];
   author: Author;

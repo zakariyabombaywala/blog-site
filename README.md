@@ -120,6 +120,15 @@ Each post also gets BlogPosting and BreadcrumbList structured data (`src/lib/sch
 unless it names its own, its category's animated cover (`illustration` in
 `src/content/categories.json`).
 
+## Affiliate links (Amazon Associates)
+
+Link products in articles as plain `https://www.amazon.in/dp/<ASIN>` URLs. After every build,
+`src/integrations/affiliate-links.ts` adds the tracking tag (`AFFILIATE.amazonTag` in
+`src/config/site.ts`) and `rel="sponsored nofollow noopener"`. Articles with Amazon links show
+an affiliate disclosure automatically, and the footer carries Amazon's required statement.
+`pnpm check:articles` rejects prices, star ratings, sales claims, wrong link formats and
+affiliate links in Finance or Health articles.
+
 ## Newsletter signups
 
 The newsletter form posts to `/api/subscribe`, handled by a small Worker (`worker/index.js`).
@@ -128,7 +137,9 @@ The newsletter form posts to `/api/subscribe`, handled by a small Worker (`worke
 - Signups are stored in the Cloudflare D1 database `quillyst-newsletter` (table `subscribers`).
 - Each new signup emails a notice to the address in the `NOTIFY_TO` secret (Worker → Settings →
   Variables and secrets). It must be a verified destination address in Email Routing.
-- Test locally: `pnpm build`, then `npx wrangler dev`. It uses a local copy of the database.
+- In `pnpm dev`, a local middleware handles the same endpoint and stores signups in
+  `.data/subscribers.json` (gitignored). For a full Worker + D1 test: `pnpm build`, then
+  `npx wrangler dev`.
 - See the list: `npx wrangler d1 execute quillyst-newsletter --remote --command "SELECT * FROM subscribers"`
 - Export for a newsletter service: `npx wrangler d1 export quillyst-newsletter --remote --output subscribers.sql`
 

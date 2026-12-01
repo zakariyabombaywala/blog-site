@@ -30,3 +30,6 @@ pnpm-debug.log*
 
 # wrangler local dev state (local D1, simulated emails)
 .wrangler/
+
+# local newsletter signups from `pnpm dev` (production uses D1 via the Worker)
+.data/

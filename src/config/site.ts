@@ -178,6 +178,14 @@ export const LEGAL = {
   analyticsRetention: '14 months',
 } as const;
 
+/**
+ * Affiliate programmes. Amazon links in articles get this tag automatically at build time
+ * (src/lib/affiliate.mjs), plus rel="sponsored" and a disclosure at the top of the article.
+ */
+export const AFFILIATE = {
+  amazonTag: 'quillyst-21',
+} as const;
+
 export const SOCIAL_LINKS: SocialLink[] = [
   { label: 'Upwork', href: HIRE.upworkUrl, icon: 'briefcase' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/zakariya-bombaywala/', icon: 'linkedin' },

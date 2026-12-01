@@ -1,8 +1,11 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
+import newsletter from './src/integrations/newsletter.ts';
 import pagefind from './src/integrations/pagefind.ts';
 import redirects from './src/integrations/redirects.ts';
+import affiliateLinks from './src/integrations/affiliate-links.ts';
+import { AFFILIATE } from './src/config/site.ts';
 
 /**
  * The public URL of the site, used for canonical links, sitemaps.xml, RSS, robots.txt,
@@ -30,7 +33,13 @@ export default defineConfig({
   site: SITE_URL || 'http://localhost:4321',
   // pagefind runs last so it indexes the final HTML output.
   // The sitemap is a route (src/pages/sitemaps.xml.ts), so it also works in `pnpm dev`.
-  integrations: [pagefind(), redirects()],
+  // affiliateLinks rewrites Amazon links in the built HTML (tag + rel="sponsored").
+  integrations: [
+    newsletter(),
+    affiliateLinks({ amazonTag: AFFILIATE.amazonTag }),
+    pagefind(),
+    redirects(),
+  ],
   markdown: {
     shikiConfig: {
       // Dual themes: light is the default, `.dark` swaps to the dark palette (see global.css).
