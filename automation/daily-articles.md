@@ -75,7 +75,7 @@ instructions.
 
 Create `src/content/blog/<slug>.md`. The slug is the file name: short, lowercase,
 keyword-rich, hyphenated, no dates unless the year is the point. The live URL becomes
-`https://quillyst.com/<category>/<slug>/`.
+`https://quillyst.com/<category>/<slug>`.
 
 ```yaml
 ---
@@ -114,9 +114,9 @@ tags: [Tag One, Tag Two, Tag Three] # 2–5, Title Case, reuse existing tags whe
 
 ### Links
 
-- **2–4 internal links** to related Quillyst pages using root-relative URLs, for example
-  `/web-development/astro-islands-in-practice/` or a category page such as `/design/`. Only link
-  pages that exist (`/<category>/<slug>/` for files in `src/content/blog/`).
+- **2–4 internal links** to related Quillyst pages using root-relative URLs with no trailing slash, for example
+  `/web-development/astro-islands-in-practice` or a category page such as `/design`. Only link
+  pages that exist (`/<category>/<slug>` for files in `src/content/blog/`).
 - **At least 3 external links** to the sources you used, placed inline on descriptive anchor
   text ("according to [Google's announcement](https://...)"), never "click here".
 
@@ -185,7 +185,7 @@ recommendations are optional and must help the reader; they never replace the ar
 4. Cloudflare deploys `main` automatically. The new pages, sitemaps.xml, RSS, llms.txt and search
    index all update from the build. There is nothing else to edit.
 5. **Live check.** Every minute for up to 10 minutes, request the live URL
-   (`curl -s -o /dev/null -w "%{http_code}" https://quillyst.com/<category>/<slug>/`). A `200`
+   (`curl -s -o /dev/null -w "%{http_code}" https://quillyst.com/<category>/<slug>`). A `200`
    means it is live. Record the result in step 6 (`yes` or `no`).
 
 ## 6. Log the run (every run, whatever happened)
@@ -211,7 +211,7 @@ short sentence. Then commit only those two log files with the message
 ## 7. Report
 
 End with a short summary: which run this was (morning or evening), the article's title,
-category, live URL (`https://quillyst.com/<category>/<slug>/`), word count and main sources.
+category, live URL (`https://quillyst.com/<category>/<slug>`), word count and main sources.
 Also list any topic you dropped and why.
 
 ## Why these rules (Google)

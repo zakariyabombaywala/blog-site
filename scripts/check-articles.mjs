@@ -240,7 +240,7 @@ for (const file of files) {
   if (internal.length < 2)
     error(`only ${internal.length} internal links; link 2–4 related Quillyst pages`);
   for (const href of internal) {
-    const path = href.split('#')[0].replace(/\/?$/, '/');
+    const path = href.split('#')[0].replace(/\/+$/, '') || '/';
     if (!knownPaths.has(path)) error(`internal link ${href} does not match an existing page`);
   }
   if (external.length < 3)
