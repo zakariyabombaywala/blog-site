@@ -52,15 +52,6 @@ export const ROBOTS: {
 /** Dimensions of generated social cards (src/lib/og.ts). */
 export const OG_IMAGE_SIZE = { width: 1200, height: 630 } as const;
 
-/**
- * Analytics. The Google Tag Manager container loads on every page in production builds
- * (src/components/seo/GoogleTagManager.astro); configure GA4 and other tags inside GTM.
- * Set `gtmId` to '' to turn it off.
- */
-export const ANALYTICS = {
-  gtmId: 'GTM-TM88SNCQ',
-} as const;
-
 export const NAV_ITEMS: NavItem[] = [
   { label: 'Home', href: '/' },
   { label: 'Blog', href: '/blog/' },

@@ -158,7 +158,9 @@ The site is fully static. `wrangler.jsonc` tells Cloudflare to serve `dist/` and
 
 1. In the Cloudflare dashboard, open **Workers & Pages → Create application → Import a repository** and pick this GitHub repo.
 2. Set the **build command** to `pnpm build` and the **deploy command** to `npx wrangler deploy`.
-3. Under **Variables**, add `SITE_URL` set to your public URL (the `*.workers.dev` address at first, then your domain).
+3. Under **Build variables and secrets**, add:
+   - `SITE_URL` — your public URL (e.g. `https://quillyst.com`)
+   - `PUBLIC_GTM_ID` — your Google Tag Manager container ID (e.g. `GTM-XXXXXXX`)
 4. Save and deploy. Every push to `main` now redeploys automatically.
 
 To add a custom domain later, go to **Worker → Settings → Domains & Routes → Add custom domain**, then update `SITE_URL` and redeploy.
