@@ -1,0 +1,68 @@
+---
+/**
+ * Third-party analytics scripts (GTM today). Same pattern as parkingmd-astro:
+ * IDs come from `astro:env/client`; knobs live in `thirdparty.config.ts`.
+ *
+ * Set `PUBLIC_GTM_ID` in Cloudflare Build variables (not in a local .env).
+ * Optional `PUBLIC_GTM_HOST` for a server-side GTM endpoint.
+ *
+ * With Astro ClientRouter, keep GA4 “Page changes based on browser history events”
+ * on, or use a History Change trigger in GTM.
+ */
+import { PUBLIC_GTM_HOST, PUBLIC_GTM_ID } from 'astro:env/client';
+import thirdPartyConfig from '@/config/thirdparty.config';
+
+interface Props {
+  /** When false, skip all third-party analytics (e.g. sensitive routes). */
+  enabled?: boolean;
+}
+
+const { enabled = true } = Astro.props;
+
+const gtmId = PUBLIC_GTM_ID?.trim() || '';
+const gtmHost = PUBLIC_GTM_HOST?.trim() || 'www.googletagmanager.com';
+const showGtm = enabled && Boolean(gtmId);
+const consentRegions = [...thirdPartyConfig.gtm.consentDeniedRegions];
+const consentWait = thirdPartyConfig.gtm.consentWaitForUpdateMs;
+---
+
+{
+  showGtm && (
+    <script is:inline define:vars={{ gtmId, gtmHost, consentRegions, consentWait }}>
+      // Guard: ClientRouter can re-run inline head scripts; load GTM once per tab.
+      if (!window.__gtmLoaded) {
+        window.__gtmLoaded = true;
+
+        window.dataLayer = window.dataLayer || [];
+        function gtag() {
+          window.dataLayer.push(arguments);
+        }
+        gtag('consent', 'default', {
+          ad_storage: 'denied',
+          ad_user_data: 'denied',
+          ad_personalization: 'denied',
+          analytics_storage: 'denied',
+          region: consentRegions,
+          wait_for_update: consentWait,
+        });
+        gtag('consent', 'default', {
+          ad_storage: 'granted',
+          ad_user_data: 'granted',
+          ad_personalization: 'granted',
+          analytics_storage: 'granted',
+        });
+
+        (function (w, d, s, l, i) {
+          w[l] = w[l] || [];
+          w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+          var f = d.getElementsByTagName(s)[0],
+            j = d.createElement(s),
+            dl = l != 'dataLayer' ? '&l=' + l : '';
+          j.async = true;
+          j.src = 'https://' + gtmHost + '/gtm.js?id=' + i + dl;
+          f.parentNode.insertBefore(j, f);
+        })(window, document, 'script', 'dataLayer', gtmId);
+      }
+    </script>
+  )
+}

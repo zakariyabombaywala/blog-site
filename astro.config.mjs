@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
+import { defineConfig, envField } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import newsletter from './src/integrations/newsletter.ts';
 import pagefind from './src/integrations/pagefind.ts';
@@ -31,6 +31,18 @@ if (isBuild && !SITE_URL) {
 // https://astro.build/config
 export default defineConfig({
   site: SITE_URL || 'http://localhost:4321',
+  env: {
+    schema: {
+      // GTM — same pattern as parkingmd-astro. Set in Cloudflare Build variables.
+      PUBLIC_GTM_ID: envField.string({ context: 'client', access: 'public', optional: true }),
+      PUBLIC_GTM_HOST: envField.string({
+        context: 'client',
+        access: 'public',
+        optional: true,
+        default: 'www.googletagmanager.com',
+      }),
+    },
+  },
   // pagefind runs last so it indexes the final HTML output.
   // The sitemap is a route (src/pages/sitemaps.xml.ts), so it also works in `pnpm dev`.
   // affiliateLinks rewrites Amazon links in the built HTML (tag + rel="sponsored").
