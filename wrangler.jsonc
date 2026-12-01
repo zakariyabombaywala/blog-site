@@ -27,4 +27,7 @@
   // Email Routing: new-signup notices go to the verified address in the NOTIFY_TO secret
   // (set it in the dashboard: Worker → Settings → Variables and secrets).
   "send_email": [{ "name": "SEND_EMAIL" }],
+  // Secrets (set with `wrangler secret put <NAME>`, not in this file):
+  //   BUTTONDOWN_API_KEY  — Buttondown API token for /api/subscribe
+  //   NOTIFY_TO           — optional address for new-signup notices
 }

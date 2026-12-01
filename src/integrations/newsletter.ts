@@ -2,8 +2,10 @@
  * Local stand-in for the Cloudflare Worker newsletter endpoint (`worker/index.js`).
  *
  * In production, `/api/subscribe` is handled by the Worker (see wrangler.jsonc).
- * `pnpm dev` never runs that Worker, so without this middleware the form gets a 404.
- * Signups land in `.data/subscribers.json` (gitignored) instead of D1.
+ * `pnpm:dev` never runs that Worker, so without this middleware the form gets a 404.
+ *
+ * Prefer Buttondown when `BUTTONDOWN_API_KEY` is in the environment; otherwise store
+ * signups in `.data/subscribers.json` (gitignored).
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -12,6 +14,7 @@ import type { AstroIntegration } from 'astro';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 
 const EMAIL_RE = /^[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}$/i;
+const BUTTONDOWN_URL = 'https://api.buttondown.com/v1/subscribers';
 
 interface Subscriber {
   email: string;
@@ -66,6 +69,30 @@ function saveSubscribers(file: string, rows: Subscriber[]) {
   writeFileSync(file, `${JSON.stringify(rows, null, 2)}\n`, 'utf8');
 }
 
+async function subscribeButtondown(
+  apiKey: string,
+  email: string,
+  source: string | null,
+): Promise<'subscribed' | 'already_subscribed'> {
+  const response = await fetch(BUTTONDOWN_URL, {
+    method: 'POST',
+    headers: {
+      Authorization: `Token ${apiKey}`,
+      'Content-Type': 'application/json',
+      'X-Buttondown-Collision-Behavior': 'add',
+    },
+    body: JSON.stringify({
+      email_address: email,
+      ...(source ? { metadata: { source }, referrer_url: source } : {}),
+    }),
+  });
+
+  if (response.status === 201) return 'subscribed';
+  if (response.status === 200 || response.status === 400) return 'already_subscribed';
+  const text = await response.text().catch(() => '');
+  throw new Error(`Buttondown ${response.status}: ${text}`);
+}
+
 export default function newsletterIntegration(): AstroIntegration {
   let root = process.cwd();
 
@@ -104,6 +131,13 @@ export default function newsletterIntegration(): AstroIntegration {
               source = null;
             }
 
+            const apiKey = process.env.BUTTONDOWN_API_KEY?.trim();
+            if (apiKey) {
+              const status = await subscribeButtondown(apiKey, email, source);
+              logger.info(`Newsletter signup (Buttondown): ${email} → ${status}`);
+              return json(res, { ok: true, status });
+            }
+
             const rows = loadSubscribers(store);
             if (rows.some((row) => row.email === email)) {
               return json(res, { ok: true, status: 'already_subscribed' });
@@ -111,7 +145,7 @@ export default function newsletterIntegration(): AstroIntegration {
 
             rows.push({ email, created_at: new Date().toISOString(), source });
             saveSubscribers(store, rows);
-            logger.info(`Newsletter signup (local): ${email}`);
+            logger.info(`Newsletter signup (local file): ${email}`);
             return json(res, { ok: true, status: 'subscribed' });
           } catch (err) {
             logger.error(`Newsletter signup failed: ${err}`);

@@ -134,14 +134,16 @@ affiliate links in Finance or Health articles.
 The newsletter form posts to `/api/subscribe`, handled by a small Worker (`worker/index.js`).
 `wrangler.jsonc` routes only `/api/*` to it; every page is still served as a static asset.
 
-- Signups are stored in the Cloudflare D1 database `quillyst-newsletter` (table `subscribers`).
-- Each new signup emails a notice to the address in the `NOTIFY_TO` secret (Worker → Settings →
-  Variables and secrets). It must be a verified destination address in Email Routing.
-- In `pnpm dev`, a local middleware handles the same endpoint and stores signups in
-  `.data/subscribers.json` (gitignored). For a full Worker + D1 test: `pnpm build`, then
-  `npx wrangler dev`.
-- See the list: `npx wrangler d1 execute quillyst-newsletter --remote --command "SELECT * FROM subscribers"`
-- Export for a newsletter service: `npx wrangler d1 export quillyst-newsletter --remote --output subscribers.sql`
+- **Buttondown** is the mailing list: subscribers are created via their API (double opt-in
+  confirmation email), and you write/send issues from the Buttondown dashboard.
+- Set the API key as a Worker secret: `npx wrangler secret put BUTTONDOWN_API_KEY`
+  (create a key at Buttondown → Settings → API). For `pnpm dev`, put the same value in `.env`.
+- A backup copy is also stored in the Cloudflare D1 database `quillyst-newsletter`.
+- Optional: each new signup emails a notice to the address in the `NOTIFY_TO` secret
+  (Worker → Settings → Variables and secrets; must be a verified Email Routing destination).
+- In `pnpm dev`, a local middleware handles the same endpoint (Buttondown if the key is set,
+  otherwise `.data/subscribers.json`). Full Worker test: `pnpm build`, then `npx wrangler dev`.
+- D1 backup list: `npx wrangler d1 execute quillyst-newsletter --remote --command "SELECT * FROM subscribers"`
 
 ## Search
 
