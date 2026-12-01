@@ -8,7 +8,7 @@
  * Per page type, passed through the `schema` prop of the layouts:
  * - Articles: BlogPosting + BreadcrumbList, and FAQPage when the article has a FAQ section
  * - Blog, category, topic and categories pages: CollectionPage with an ItemList + BreadcrumbList
- * - /hire/: ProfilePage about the Person; /about/: AboutPage about the Organization
+ * - /hire: ProfilePage about the Person; /about: AboutPage about the Organization
  *
  * Validate changes at https://search.google.com/test/rich-results and https://validator.schema.org.
  */
@@ -20,7 +20,7 @@ type Node = Record<string, unknown>;
 const abs = (path: string, site: URL) => new URL(path, site).href;
 const orgId = (site: URL) => abs('/#organization', site);
 const websiteId = (site: URL) => abs('/#website', site);
-const personId = (site: URL) => abs('/hire/#person', site);
+const personId = (site: URL) => abs('/hire#person', site);
 
 /** Profiles that identify the person elsewhere on the web. */
 const personProfiles = () => [
@@ -64,7 +64,7 @@ export function siteSchema(site: URL): Node[] {
       name: HIRE.name,
       jobTitle: HIRE.role,
       description: HIRE.summary,
-      url: abs('/hire/', site),
+      url: abs('/hire', site),
       image: abs(HIRE.photo, site),
       sameAs: personProfiles(),
       knowsAbout: [...HIRE.stack],
@@ -81,7 +81,7 @@ function authorRef(author: Author, site: URL): Node {
     '@type': 'Person',
     name: author.name,
     jobTitle: author.role,
-    url: abs('/about/', site),
+    url: abs('/about', site),
     ...(author.avatar && { image: abs(author.avatar, site) }),
     sameAs: Object.values(author.links).filter(Boolean),
   };
@@ -171,7 +171,7 @@ export function postSchema(post: Post, site: URL): Node[] {
     breadcrumbSchema(
       [
         { name: 'Home', path: '/' },
-        { name: post.category.name, path: `/${post.category.id}/` },
+        { name: post.category.name, path: `/${post.category.id}` },
         { name: post.title, path: post.url },
       ],
       site,
@@ -193,7 +193,7 @@ export function postSchema(post: Post, site: URL): Node[] {
   return nodes;
 }
 
-/** /hire/: a profile page whose main subject is the Person, including the services offered. */
+/** /hire: a profile page whose main subject is the Person, including the services offered. */
 export function profilePageSchema(path: string, name: string, site: URL): Node[] {
   const url = abs(path, site);
   return [
@@ -231,7 +231,7 @@ export function profilePageSchema(path: string, name: string, site: URL): Node[]
   ];
 }
 
-/** /about/: describes the publication. */
+/** /about: describes the publication. */
 export function aboutPageSchema(path: string, name: string, site: URL): Node[] {
   const url = abs(path, site);
   return [

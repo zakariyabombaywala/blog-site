@@ -54,14 +54,14 @@ export const OG_IMAGE_SIZE = { width: 1200, height: 630 } as const;
 
 export const NAV_ITEMS: NavItem[] = [
   { label: 'Home', href: '/' },
-  { label: 'Blog', href: '/blog/' },
-  { label: 'Categories', href: '/categories/' },
-  { label: 'About', href: '/about/' },
-  { label: 'Hire me', href: '/hire/' },
+  { label: 'Blog', href: '/blog' },
+  { label: 'Categories', href: '/categories' },
+  { label: 'About', href: '/about' },
+  { label: 'Hire me', href: '/hire' },
 ];
 
 /**
- * Freelance promotion. The /hire/ page, the article call-to-action, the sidebar card and the
+ * Freelance promotion. The /hire page, the article call-to-action, the sidebar card and the
  * author card all read from here, so the Upwork link and pitch live in one place.
  */
 export const HIRE = {
@@ -156,7 +156,7 @@ export const HIRE = {
 };
 
 /**
- * Legal pages (/privacy-policy/, /terms/, /disclaimer/, /contact/). Update `updated` whenever
+ * Legal pages (/privacy-policy, /terms, /disclaimer, /contact). Update `updated` whenever
  * a policy changes; the pages show it and pass it to the sitemap.
  */
 export const LEGAL = {
@@ -188,27 +188,27 @@ export const FOOTER_LINKS: { title: string; links: NavItem[] }[] = [
   {
     title: 'Explore',
     links: [
-      { label: 'All posts', href: '/blog/' },
-      { label: 'Categories', href: '/categories/' },
-      { label: 'Topics', href: '/tags/' },
-      { label: 'About', href: '/about/' },
-      { label: 'Hire me', href: '/hire/' },
+      { label: 'All posts', href: '/blog' },
+      { label: 'Categories', href: '/categories' },
+      { label: 'Topics', href: '/tags' },
+      { label: 'About', href: '/about' },
+      { label: 'Hire me', href: '/hire' },
     ],
   },
   {
     title: 'Legal',
     links: [
-      { label: 'Privacy Policy', href: '/privacy-policy/' },
-      { label: 'Terms of Use', href: '/terms/' },
-      { label: 'Disclaimer', href: '/disclaimer/' },
-      { label: 'Contact', href: '/contact/' },
+      { label: 'Privacy Policy', href: '/privacy-policy' },
+      { label: 'Terms of Use', href: '/terms' },
+      { label: 'Disclaimer', href: '/disclaimer' },
+      { label: 'Contact', href: '/contact' },
     ],
   },
   {
     title: 'Resources',
     links: [
       { label: 'RSS feed', href: '/rss.xml' },
-      { label: 'Sitemap', href: '/sitemap/' },
+      { label: 'Sitemap', href: '/sitemap' },
       { label: 'XML sitemap', href: '/sitemaps.xml' },
     ],
   },

@@ -116,7 +116,7 @@ Dark themes usually need the scale mirrored: light text on dark surfaces. Becaus
 }
 ```
 
-Two adjustments help. Lower chroma slightly for large dark surfaces, since saturated dark backgrounds feel heavy, and raise the lightness of accent colors a step or two so they still stand out against the dark background. This is much easier when components use semantic tokens such as `--surface` and `--text` instead of raw color names, an approach covered in [building a design system that lasts](/design/building-a-design-system-that-lasts/).
+Two adjustments help. Lower chroma slightly for large dark surfaces, since saturated dark backgrounds feel heavy, and raise the lightness of accent colors a step or two so they still stand out against the dark background. This is much easier when components use semantic tokens such as `--surface` and `--text` instead of raw color names, an approach covered in [building a design system that lasts](/design/building-a-design-system-that-lasts).
 
 ## Common Mistakes
 
@@ -137,7 +137,7 @@ A palette that passes on day one can drift as people add colors. Three habits ke
 
 ## Where to Go Next
 
-Color is one part of readable interfaces. Line length, size and spacing matter just as much, and our guide to [typography for the web](/design/typography-for-the-web/) covers those. If you're turning this palette into code, start by defining the lightness stops as tokens, generate each hue from them, and add a contrast check to your review process so new colors can't slip below the thresholds.
+Color is one part of readable interfaces. Line length, size and spacing matter just as much, and our guide to [typography for the web](/design/typography-for-the-web) covers those. If you're turning this palette into code, start by defining the lightness stops as tokens, generate each hue from them, and add a contrast check to your review process so new colors can't slip below the thresholds.
 
 ## FAQ
 

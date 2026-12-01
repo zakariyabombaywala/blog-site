@@ -128,13 +128,13 @@ const allPosts = readdirSync(BLOG_DIR)
   .filter((p) => p.data);
 const knownPaths = new Set([
   '/',
-  '/blog/',
-  '/categories/',
-  '/tags/',
-  '/about/',
-  '/hire/',
-  ...categories.map((c) => `/${c.id}/`),
-  ...allPosts.map((p) => `/${p.data.category}/${slugOf(p.file)}/`),
+  '/blog',
+  '/categories',
+  '/tags',
+  '/about',
+  '/hire',
+  ...categories.map((c) => `/${c.id}`),
+  ...allPosts.map((p) => `/${p.data.category}/${slugOf(p.file)}`),
 ]);
 
 // ---------------------------------------------------------------------------

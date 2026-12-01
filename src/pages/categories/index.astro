@@ -29,11 +29,11 @@ const site = Astro.site ?? new URL(Astro.url.origin);
     {
       name: meta.title,
       description: meta.description,
-      path: '/categories/',
-      items: categories.map((c) => ({ name: c.name, path: `/${c.id}/` })),
+      path: '/categories',
+      items: categories.map((c) => ({ name: c.name, path: `/${c.id}` })),
       breadcrumb: [
         { name: 'Home', path: '/' },
-        { name: 'Categories', path: '/categories/' },
+        { name: 'Categories', path: '/categories' },
       ],
     },
     site,
@@ -44,7 +44,7 @@ const site = Astro.site ?? new URL(Astro.url.origin);
       icon="folder"
       items={categories.map((c) => ({
         name: c.name,
-        href: `/${c.id}/`,
+        href: `/${c.id}`,
         count: c.count,
         description: c.description,
       }))}

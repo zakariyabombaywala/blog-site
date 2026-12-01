@@ -79,7 +79,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
             <Icon name="chevron-right" size={14} />
           </li>
           <li>
-            <a href="/blog/" class="hover:text-fg">
+            <a href="/blog" class="hover:text-fg">
               Blog
             </a>
           </li>
@@ -87,14 +87,14 @@ const url = new URL(Astro.url.pathname, Astro.site);
             <Icon name="chevron-right" size={14} />
           </li>
           <li>
-            <a href={`/${post.category.id}/`} class="font-medium text-fg hover:text-accent">
+            <a href={`/${post.category.id}`} class="font-medium text-fg hover:text-accent">
               {post.category.name}
             </a>
           </li>
         </ol>
       </nav>
       <div class="mb-5 flex flex-wrap justify-center gap-2" data-pagefind-ignore>
-        <Badge label={post.category.name} href={`/${post.category.id}/`} />
+        <Badge label={post.category.name} href={`/${post.category.id}`} />
       </div>
       <h1
         data-pagefind-meta="title"
@@ -145,7 +145,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
             This article contains affiliate links. If you buy through them, we may earn a commission
             at no extra cost to you. As an Amazon Associate, {SITE.name} earns from qualifying
             purchases.{' '}
-            <a href="/disclaimer/#affiliate-disclosure" class="underline underline-offset-2">
+            <a href="/disclaimer#affiliate-disclosure" class="underline underline-offset-2">
               Learn more
             </a>
           </p>
@@ -158,7 +158,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
           <div class="flex flex-wrap items-center justify-between gap-4">
             <div class="flex flex-wrap gap-2">
               {post.tags.map((tag) => (
-                <Badge label={`#${tag}`} href={`/tags/${slugify(tag)}/`} variant="outline" />
+                <Badge label={`#${tag}`} href={`/tags/${slugify(tag)}`} variant="outline" />
               ))}
             </div>
             <ShareLinks title={post.title} url={url} />
@@ -182,7 +182,7 @@ const url = new URL(Astro.url.pathname, Astro.site);
       <SectionHeader
         title="Keep Reading"
         eyebrow="Related"
-        action={{ label: 'View all posts', href: '/blog/' }}
+        action={{ label: 'View all posts', href: '/blog' }}
       />
       <PostGrid posts={related} />
     </Section>

@@ -40,7 +40,7 @@ export interface PageMeta {
 }
 
 export interface SiteRoute extends Omit<PageMeta, 'lastModified'> {
-  /** Site-relative path with a trailing slash, e.g. `/web-development/my-post/`. */
+  /** Site-relative path without a trailing slash, e.g. `/web-development/my-post`. */
   path: string;
   section: RouteSection;
   lastModified?: Date;
@@ -84,7 +84,7 @@ const toSegments = (file: string) =>
 const isDynamic = (segments: string[]) => segments.some((s) => s.includes('['));
 const isPrivate = (segments: string[]) => segments.some((s) => s.startsWith('_'));
 
-/** Fill a route pattern with params: ['blog','[slug]'] + {slug:'x'} → '/blog/x/'. */
+/** Fill a route pattern with params: ['blog','[slug]'] + {slug:'x'} → '/blog/x'. */
 function toPath(segments: string[], params: Params = {}): string {
   const parts = segments.flatMap((segment) => {
     const rest = segment.match(/^\[\.\.\.(\w+)\]$/);
@@ -95,7 +95,7 @@ function toPath(segments: string[], params: Params = {}): string {
     return [segment.replace(/\[(\w+)\]/g, (_, key: string) => String(params[key] ?? ''))];
   });
   const joined = parts.filter(Boolean).join('/');
-  return joined ? `/${joined}/` : '/';
+  return joined ? `/${joined}` : '/';
 }
 
 const titleFromSegments = (segments: string[]) => {

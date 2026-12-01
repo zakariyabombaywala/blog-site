@@ -173,7 +173,7 @@ if (command === 'add') {
     ...(flags.category && { category: flags.category }),
     ...(flags.slug &&
       flags.category && {
-        url: flags.status === 'published' ? `${SITE}/${flags.category}/${flags.slug}/` : undefined,
+        url: flags.status === 'published' ? `${SITE}/${flags.category}/${flags.slug}` : undefined,
       }),
     ...(flags.words && { words: Number(flags.words) }),
     ...(flags.sources && { sources: Number(flags.sources) }),

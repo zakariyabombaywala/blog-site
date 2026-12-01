@@ -13,8 +13,8 @@
     "run_worker_first": ["/api/*"],
     // Serve our custom 404 page (dist/404.html) with a 404 status for unknown URLs.
     "not_found_handling": "404-page",
-    // /blog/post → /blog/post/ to match the trailing-slash URLs in sitemaps.xml and canonicals.
-    "html_handling": "force-trailing-slash",
+    // /blog/post/ → /blog/post so canonical URLs (and sitemaps) stay without a trailing slash.
+    "html_handling": "drop-trailing-slash",
   },
   // Newsletter subscribers (table `subscribers`, created on first signup).
   "d1_databases": [

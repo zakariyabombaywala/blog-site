@@ -29,7 +29,7 @@ const site = Astro.site ?? new URL(Astro.url.origin);
   metaTitle={meta.title}
   metaDescription={meta.description}
   eyebrow="Work with me"
-  schema={profilePageSchema('/hire/', `Hire ${HIRE.name}`, site)}
+  schema={profilePageSchema('/hire', `Hire ${HIRE.name}`, site)}
 >
   <div slot="header" class="mt-8 flex flex-wrap gap-3">
     <Button href={HIRE.upworkUrl} target="_blank" rel="noopener" size="lg">
@@ -123,7 +123,7 @@ const site = Astro.site ?? new URL(Astro.url.origin);
         eyebrow="Writing"
         title="Articles I've Written"
         description="Front-end techniques I use in client projects."
-        action={{ label: 'View all posts', href: '/blog/' }}
+        action={{ label: 'View all posts', href: '/blog' }}
       />
       <PostGrid posts={articles.slice(0, 3)} />
     </Section>

@@ -25,7 +25,7 @@ const { postCount, categoryCount, authors } = Astro.props;
 
   <Container class="pt-20 pb-16 text-center sm:pt-28 sm:pb-24">
     <a
-      href="/blog/"
+      href="/blog"
       class="mx-auto mb-8 inline-flex animate-fade-up items-center gap-2 rounded-full border border-line bg-surface/70 py-1 pr-3 pl-1 text-xs font-medium backdrop-blur transition-colors hover:border-accent/50"
     >
       <span class="rounded-full bg-accent px-2 py-0.5 text-accent-fg">New</span>
@@ -43,10 +43,10 @@ const { postCount, categoryCount, authors } = Astro.props;
     </p>
 
     <div class="mt-10 flex animate-fade-up flex-wrap items-center justify-center gap-3 [animation-delay:240ms]">
-      <Button href="/blog/" size="lg">
+      <Button href="/blog" size="lg">
         Start reading <Icon name="arrow-right" size={18} />
       </Button>
-      <Button href="/categories/" variant="secondary" size="lg">
+      <Button href="/categories" variant="secondary" size="lg">
         Browse categories
       </Button>
     </div>

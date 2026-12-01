@@ -67,7 +67,7 @@ const metaDescription =
       items: page.data.map((post) => ({ name: post.title, path: post.url })),
       breadcrumb: [
         { name: 'Home', path: '/' },
-        { name: 'Blog', path: '/blog/' },
+        { name: 'Blog', path: '/blog' },
       ],
     },
     site,
@@ -76,8 +76,8 @@ const metaDescription =
   <div slot="header" class="mt-8">
     <TagList
       label="Categories"
-      items={categories.map((c) => ({ name: c.name, href: `/${c.id}/`, count: c.count }))}
-      allHref="/blog/"
+      items={categories.map((c) => ({ name: c.name, href: `/${c.id}`, count: c.count }))}
+      allHref="/blog"
     />
   </div>
 

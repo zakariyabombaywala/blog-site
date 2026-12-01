@@ -139,7 +139,7 @@ Here is a component that uses most of this cheatsheet at once.
 }
 ```
 
-The card aligns with its neighbours, switches to a side-by-side layout when its slot is wide enough, and only does so when it actually has an image. None of it needs JavaScript, which also keeps pages light, as covered in our guide to [Astro islands](/web-development/astro-islands-in-practice/).
+The card aligns with its neighbours, switches to a side-by-side layout when its slot is wide enough, and only does so when it actually has an image. None of it needs JavaScript, which also keeps pages light, as covered in our guide to [Astro islands](/web-development/astro-islands-in-practice).
 
 ## Mistakes that Cost the Most Time
 
@@ -158,8 +158,8 @@ The card aligns with its neighbours, switches to a side-by-side layout when its 
 - **A component looks wrong in some places but not others:** container queries.
 - **Content in neighbouring cards doesn't line up:** subgrid.
 - **You're toggling classes with JavaScript to reflect state:** try `:has()`.
-- **You're maintaining a spacing or radius scale by hand:** move it into design tokens, as described in [building a design system that lasts](/design/building-a-design-system-that-lasts/).
-- **Headings break awkwardly:** `text-wrap: balance`, and see [typography for the web](/design/typography-for-the-web/) for line length and rhythm.
+- **You're maintaining a spacing or radius scale by hand:** move it into design tokens, as described in [building a design system that lasts](/design/building-a-design-system-that-lasts).
+- **Headings break awkwardly:** `text-wrap: balance`, and see [typography for the web](/design/typography-for-the-web) for line length and rhythm.
 
 Most layouts in 2026 need no layout JavaScript at all. When you find yourself writing some, it's worth checking whether one of these features has already solved the problem.
 

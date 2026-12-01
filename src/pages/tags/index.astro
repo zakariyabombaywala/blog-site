@@ -23,7 +23,7 @@ const topics = await getAllTags();
 <PageLayout title={meta.title} eyebrow="Explore" description={meta.description}>
   <Section>
     <TopicGrid
-      items={topics.map((t) => ({ name: t.name, href: `/tags/${t.slug}/`, count: t.count }))}
+      items={topics.map((t) => ({ name: t.name, href: `/tags/${t.slug}`, count: t.count }))}
     />
   </Section>
 </PageLayout>

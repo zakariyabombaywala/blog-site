@@ -31,6 +31,8 @@ if (isBuild && !SITE_URL) {
 // https://astro.build/config
 export default defineConfig({
   site: SITE_URL || 'http://localhost:4321',
+  // Canonical URLs omit the trailing slash; Cloudflare `drop-trailing-slash` redirects /path/ → /path.
+  trailingSlash: 'never',
   env: {
     schema: {
       // GTM / PostHog — same pattern as parkingmd-astro. Set in Cloudflare Build variables.

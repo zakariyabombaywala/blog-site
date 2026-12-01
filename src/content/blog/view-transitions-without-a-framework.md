@@ -149,7 +149,7 @@ Some people get dizzy or nauseous from motion on screen. The [`prefers-reduced-m
 
 ### Keep Performance in Mind
 
-The browser waits for the new page to be ready to render before animating, so a slow page makes the transition feel slow too. Transitions don't fix a sluggish site; they make a fast one feel polished. Our [Core Web Vitals guide](/web-development/core-web-vitals-field-guide/) covers getting the underlying page fast first. Light pages with little JavaScript, such as those built with [Astro islands](/web-development/astro-islands-in-practice/), make the best foundation.
+The browser waits for the new page to be ready to render before animating, so a slow page makes the transition feel slow too. Transitions don't fix a sluggish site; they make a fast one feel polished. Our [Core Web Vitals guide](/web-development/core-web-vitals-field-guide) covers getting the underlying page fast first. Light pages with little JavaScript, such as those built with [Astro islands](/web-development/astro-islands-in-practice), make the best foundation.
 
 ### Don't Animate Everything
 

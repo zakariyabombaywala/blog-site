@@ -28,8 +28,8 @@ export async function getCategories(): Promise<Category[]> {
   return entries.map(({ id, data }) => ({ id, ...data }));
 }
 
-/** Canonical article path: /<category>/<slug>/. */
-export const getPostUrl = (categoryId: string, slug: string) => `/${categoryId}/${slug}/`;
+/** Canonical article path: /<category>/<slug>. */
+export const getPostUrl = (categoryId: string, slug: string) => `/${categoryId}/${slug}`;
 
 /** Raw entries (newest first) — needed where the body must be rendered. */
 export async function getPostEntries(): Promise<PostEntry[]> {

@@ -41,7 +41,7 @@ export const GET: APIRoute = async ({ site }) => {
         ? `${SITE.name} publishes articles in ${categories.map((c) => c.title).join(', ')}. Article URLs follow /<category>/<article>/.`
         : `${SITE.name} publishes articles for curious readers.`,
       authorList && `Articles are written by ${authorList}.`,
-      `${SITE.name} is designed and built by ${HIRE.name} (${HIRE.role}), who is available for freelance React, Astro and WordPress work: ${url('/hire/')} or ${HIRE.upworkUrl}.`,
+      `${SITE.name} is designed and built by ${HIRE.name} (${HIRE.role}), who is available for freelance React, Astro and WordPress work: ${url('/hire')} or ${HIRE.upworkUrl}.`,
       `The complete text of every article is available as Markdown at ${url('/llms-full.txt')}.`,
     ]
       .filter(Boolean)

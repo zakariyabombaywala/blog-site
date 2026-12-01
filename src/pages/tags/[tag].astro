@@ -47,12 +47,12 @@ const description = `${tag.count} ${tag.count === 1 ? 'article' : 'articles'} fi
     {
       name: tag.name,
       description,
-      path: `/tags/${tag.slug}/`,
+      path: `/tags/${tag.slug}`,
       items: posts.map((post) => ({ name: post.title, path: post.url })),
       breadcrumb: [
         { name: 'Home', path: '/' },
-        { name: 'Topics', path: '/tags/' },
-        { name: tag.name, path: `/tags/${tag.slug}/` },
+        { name: 'Topics', path: '/tags' },
+        { name: tag.name, path: `/tags/${tag.slug}` },
       ],
     },
     site,
@@ -61,8 +61,8 @@ const description = `${tag.count} ${tag.count === 1 ? 'article' : 'articles'} fi
   <div slot="header" class="mt-8">
     <TagList
       label="Topics"
-      items={allTags.map((t) => ({ name: t.name, href: `/tags/${t.slug}/`, count: t.count }))}
-      activeHref={`/tags/${tag.slug}/`}
+      items={allTags.map((t) => ({ name: t.name, href: `/tags/${t.slug}`, count: t.count }))}
+      activeHref={`/tags/${tag.slug}`}
     />
   </div>
 

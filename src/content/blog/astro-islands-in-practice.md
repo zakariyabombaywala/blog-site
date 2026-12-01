@@ -101,9 +101,9 @@ Islands aren't free of costs; the costs just move.
 
 ## Measuring the Difference
 
-Islands show up most clearly in interaction responsiveness and load metrics. Less JavaScript on the main thread usually means a better Interaction to Next Paint and a faster Largest Contentful Paint, two of the [Core Web Vitals](/web-development/core-web-vitals-field-guide/) Google uses as page experience signals. Compare your JavaScript transfer size before and after moving a page to islands, then watch the field data over the following weeks rather than relying on a single lab run.
+Islands show up most clearly in interaction responsiveness and load metrics. Less JavaScript on the main thread usually means a better Interaction to Next Paint and a faster Largest Contentful Paint, two of the [Core Web Vitals](/web-development/core-web-vitals-field-guide) Google uses as page experience signals. Compare your JavaScript transfer size before and after moving a page to islands, then watch the field data over the following weeks rather than relying on a single lab run.
 
-If you also want smooth page changes without a single-page app, islands pair well with native [view transitions](/web-development/view-transitions-without-a-framework/).
+If you also want smooth page changes without a single-page app, islands pair well with native [view transitions](/web-development/view-transitions-without-a-framework).
 
 ## What to Do Next
 

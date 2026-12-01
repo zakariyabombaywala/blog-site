@@ -56,7 +56,7 @@ Item 8 is the one that matters most to you today. The states are asking for that
 
 ## How to protect your own chats
 
-You can't control a company's finances, but you can control what sits on its servers. Chatbot data is rarely the kind of thing you'd want a stranger reading, and it travels with the company in a sale. Strong encryption in transit helps (our [post-quantum encryption explainer](/technology/post-quantum-encryption-explained/) covers where that is heading), but it doesn't protect data the service itself holds in readable form.
+You can't control a company's finances, but you can control what sits on its servers. Chatbot data is rarely the kind of thing you'd want a stranger reading, and it travels with the company in a sale. Strong encryption in transit helps (our [post-quantum encryption explainer](/technology/post-quantum-encryption-explained) covers where that is heading), but it doesn't protect data the service itself holds in readable form.
 
 Practical steps for any AI service:
 
@@ -69,7 +69,7 @@ Practical steps for any AI service:
 
 ## What to watch next
 
-The next steps are the court's decisions on the sale process and whether a consumer privacy ombudsman is appointed. For other AI companies, the case sets a reference point: regulators now treat chat logs, not just account details, as sensitive data that needs a plan when a company changes hands. More of our coverage of the tools and the trade-offs is on the [AI page](/ai/).
+The next steps are the court's decisions on the sale process and whether a consumer privacy ombudsman is appointed. For other AI companies, the case sets a reference point: regulators now treat chat logs, not just account details, as sensitive data that needs a plan when a company changes hands. More of our coverage of the tools and the trade-offs is on the [AI page](/ai).
 
 ## FAQ
 

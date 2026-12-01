@@ -61,7 +61,7 @@ Most mature systems separate tokens into layers. Google's Material Design, for e
 }
 ```
 
-Dark mode and themes then become a matter of remapping semantic tokens; no component changes at all. Building the color scales themselves is covered in [accessible color palettes with OKLCH](/design/accessible-color-with-oklch/), and type tokens in [typography for the web](/design/typography-for-the-web/).
+Dark mode and themes then become a matter of remapping semantic tokens; no component changes at all. Building the color scales themselves is covered in [accessible color palettes with OKLCH](/design/accessible-color-with-oklch), and type tokens in [typography for the web](/design/typography-for-the-web).
 
 > **Tip: Rule of thumb.** If a token name tells you what it **looks like**, it is a primitive. If it tells you where it is **used**, it is semantic. Components should only ever reference semantic tokens.
 
@@ -78,7 +78,7 @@ It's tempting to design every component up front. Resist it. A handful of well-m
 
 Brad Frost's [atomic design](https://bradfrost.com/blog/post/atomic-web-design/) describes the same idea as building from small pieces (atoms) into larger ones. Whatever you call the layers, the principle holds: large components should be assembled from small ones, not built from scratch with their own one-off styles.
 
-Modern CSS makes these primitives simpler than they used to be. Container queries let a card adapt to wherever it's placed, and subgrid keeps card contents aligned without fixed heights; see the [modern CSS layout cheatsheet](/web-development/modern-css-layout-cheatsheet/).
+Modern CSS makes these primitives simpler than they used to be. Container queries let a card adapt to wherever it's placed, and subgrid keeps card contents aligned without fixed heights; see the [modern CSS layout cheatsheet](/web-development/modern-css-layout-cheatsheet).
 
 ### Accessibility Belongs in the Primitive
 
@@ -127,7 +127,7 @@ Systems that are maintained get used, and systems that are used get better, beca
 3. Rebuild your two most used components, usually the button and the form field, on those tokens, with full accessibility.
 4. Write a one-page doc for each and publish a first version with a changelog.
 
-If you'd rather have help building a token-based system and component library on React, Astro or WordPress, that's the kind of front-end work I take on; see [what I can build for you](/hire/).
+If you'd rather have help building a token-based system and component library on React, Astro or WordPress, that's the kind of front-end work I take on; see [what I can build for you](/hire).
 
 ## FAQ
 

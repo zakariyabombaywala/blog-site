@@ -55,7 +55,7 @@ Server-side adoption lags. In the same Cloudflare report, 39% of the top 100,000
 
 ## The Unfinished Part: Certificates
 
-Authentication is harder because post-quantum signatures are big. Cloudflare estimates that switching to ML-DSA-44 would add roughly 15 kB to a TLS handshake, and a first visit can involve five signatures and two public keys. Extra bytes on every new connection hurt performance, which is the same trade-off you weigh when [tuning Core Web Vitals](/web-development/core-web-vitals-field-guide/).
+Authentication is harder because post-quantum signatures are big. Cloudflare estimates that switching to ML-DSA-44 would add roughly 15 kB to a TLS handshake, and a first visit can involve five signatures and two public keys. Extra bytes on every new connection hurt performance, which is the same trade-off you weigh when [tuning Core Web Vitals](/web-development/core-web-vitals-field-guide).
 
 As of Cloudflare's support page, none of the major browsers verify ML-DSA signatures yet. Chrome says it isn't planning to add standard post-quantum X.509 certificates to its public root store. It's working instead on Merkle Tree Certificates in the IETF, an approach that Cloudflare says could replace most signatures with a proof under 800 bytes.
 
@@ -74,12 +74,12 @@ For a typical site, this is a short checklist rather than a project.
 1. **Check your edge.** If you sit behind a CDN, look in its documentation for X25519MLKEM768 support. Cloudflare lists it as supported. If you run your own TLS terminator, update to a version of your TLS library with ML-KEM support.
 2. **Check the origin leg.** Traffic between your CDN and your server is often still classical. Ask your hosting provider or update your reverse proxy.
 3. **Keep software current.** Cloudflare's advice is that enabling post-quantum key agreement usually needs only a software update on both ends.
-4. **Automate certificates.** Make sure issuance is automated and you can install more than one certificate, so you can adopt new types without a scramble. Static sites built with tools like [Astro](/web-development/astro-islands-in-practice/) usually inherit all of this from their host.
+4. **Automate certificates.** Make sure issuance is automated and you can install more than one certificate, so you can adopt new types without a scramble. Static sites built with tools like [Astro](/web-development/astro-islands-in-practice) usually inherit all of this from their host.
 5. **Make an inventory, but don't wait on it.** List where you use RSA or elliptic-curve cryptography: VPNs, APIs, signed tokens, backups. Cloudflare's guidance is to start the migration without letting the inventory delay it.
 
 If you're building something that must stay secret for a decade, such as archived records, treat harvest-now-decrypt-later as a present risk and prioritize key agreement everywhere you control it.
 
-More explainers on the tools and trends behind the web live in [the Technology section](/technology/).
+More explainers on the tools and trends behind the web live in [the Technology section](/technology).
 
 ## FAQ
 

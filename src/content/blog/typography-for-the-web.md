@@ -93,14 +93,14 @@ Set font sizes in `rem`, not `px`. A `rem` follows the root font size, which res
 
 **Pick for the job.** Body text needs a typeface with a generous x-height and clear letter shapes at small sizes. Display faces with delicate details belong in headlines.
 
-**Load without layout shifts.** When a web font loads after the fallback font has rendered, text can reflow and push content around, which counts against [Cumulative Layout Shift](/web-development/core-web-vitals-field-guide/). Two techniques help:
+**Load without layout shifts.** When a web font loads after the fallback font has rendered, text can reflow and push content around, which counts against [Cumulative Layout Shift](/web-development/core-web-vitals-field-guide). Two techniques help:
 
 - `font-display: swap` shows fallback text immediately; `optional` uses the web font only if it arrives quickly, which avoids swaps entirely on slow connections.
 - Match the fallback's proportions with `size-adjust` in an `@font-face` rule, or [`font-size-adjust`](https://developer.mozilla.org/en-US/docs/Web/CSS/font-size-adjust), so both fonts take up similar space.
 
 ## Contrast and Weight
 
-Text needs enough contrast to read comfortably, at least 4.5:1 for body text under WCAG. Very high contrast, such as pure black on pure white, is technically fine but can feel harsh on bright screens; a very dark grey on an off-white still passes easily and is gentler over long reads. Our guide to [accessible color with OKLCH](/design/accessible-color-with-oklch/) covers building a palette that meets these ratios.
+Text needs enough contrast to read comfortably, at least 4.5:1 for body text under WCAG. Very high contrast, such as pure black on pure white, is technically fine but can feel harsh on bright screens; a very dark grey on an off-white still passes easily and is gentler over long reads. Our guide to [accessible color with OKLCH](/design/accessible-color-with-oklch) covers building a palette that meets these ratios.
 
 Weight matters as much as color. Thin weights (300 and below) lose contrast at small sizes, especially on low-resolution screens. Keep body text at 400 or above and use weight, not only size, to set headings apart.
 
@@ -135,7 +135,7 @@ h3 {
 }
 ```
 
-It's short on purpose. Most good typography comes from restraint: a sensible measure, comfortable spacing, a clear scale and well-loaded fonts. If you're building these values into reusable tokens, see [building a design system that lasts](/design/building-a-design-system-that-lasts/).
+It's short on purpose. Most good typography comes from restraint: a sensible measure, comfortable spacing, a clear scale and well-loaded fonts. If you're building these values into reusable tokens, see [building a design system that lasts](/design/building-a-design-system-that-lasts).
 
 ## Common Mistakes
 

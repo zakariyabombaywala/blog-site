@@ -87,7 +87,7 @@ Google's guide to [optimising LCP](https://web.dev/articles/optimize-lcp) splits
 - **Break up long tasks.** Any task that runs longer than 50 ms blocks input. Split work into chunks and give control back to the browser between them, using `scheduler.yield()` where the browser supports it and `setTimeout` as a fallback. Google's guide to [optimising INP](https://web.dev/articles/optimize-inp) covers the patterns.
 - **Do the visible part first.** Update the UI the user asked for, then defer analytics calls and other non-urgent work until after the next paint.
 - **Audit third-party scripts.** Tag managers, chat widgets and ad scripts often run long tasks you didn't write. Load them later, or not at all on pages that don't need them.
-- **Ship less JavaScript.** The cheapest main-thread work is the work you never send. Architectures that hydrate only interactive parts, such as [Astro islands](/web-development/astro-islands-in-practice/), keep INP low by default.
+- **Ship less JavaScript.** The cheapest main-thread work is the work you never send. Architectures that hydrate only interactive parts, such as [Astro islands](/web-development/astro-islands-in-practice), keep INP low by default.
 - **Keep the DOM reasonable.** Very large pages make every style recalculation and layout more expensive, which shows up in the presentation delay.
 
 ## Cumulative Layout Shift
@@ -98,7 +98,7 @@ Google's guide to [optimising LCP](https://web.dev/articles/optimize-lcp) splits
 
 - **Reserve space for media.** Always set `width` and `height` attributes, or an `aspect-ratio` in CSS, on images, videos and iframes. The browser can then hold the right space before the file arrives.
 - **Reserve space for late content.** Cookie banners, ads and embeds that push content down are the most common culprits. Give their containers a minimum height, or overlay them instead of inserting them above content.
-- **Tame web fonts.** A fallback font with different metrics causes text to reflow when the web font loads. Size-adjusted fallbacks or `font-display: optional` remove most of the shift; see [typography for the web](/design/typography-for-the-web/) for more on fonts.
+- **Tame web fonts.** A fallback font with different metrics causes text to reflow when the web font loads. Size-adjusted fallbacks or `font-display: optional` remove most of the shift; see [typography for the web](/design/typography-for-the-web) for more on fonts.
 - **Animate with transforms.** Moving elements with `transform` doesn't trigger layout shifts; animating `top`, `height` or `margin` does.
 
 Google's guide to [optimising CLS](https://web.dev/articles/optimize-cls) lists the browser tools that highlight exactly which elements moved.

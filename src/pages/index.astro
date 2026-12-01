@@ -42,7 +42,7 @@ const latest = posts.filter((post) => post.slug !== featured?.slug).slice(0, 6);
       eyebrow="Latest"
       title="Recently Published"
       description="Fresh writing on the ideas and trends worth knowing about."
-      action={{ label: 'View all posts', href: '/blog/' }}
+      action={{ label: 'View all posts', href: '/blog' }}
     />
     <PostGrid posts={latest} />
   </Section>
@@ -51,13 +51,13 @@ const latest = posts.filter((post) => post.slug !== featured?.slug).slice(0, 6);
     <SectionHeader
       eyebrow="Explore"
       title="Browse by Category"
-      action={{ label: 'All categories', href: '/categories/' }}
+      action={{ label: 'All categories', href: '/categories' }}
     />
     <TopicGrid
       icon="folder"
       items={categories.map((c) => ({
         name: c.name,
-        href: `/${c.id}/`,
+        href: `/${c.id}`,
         count: c.count,
         description: c.description,
       }))}
