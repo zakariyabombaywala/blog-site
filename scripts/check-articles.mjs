@@ -126,6 +126,10 @@ const allPosts = readdirSync(BLOG_DIR)
   .filter((f) => /\.md$/.test(f))
   .map((f) => readPost(join(BLOG_DIR, f)))
   .filter((p) => p.data);
+// Sites that publish competing blogs or aggregated content: never link them.
+const COMPETITOR_HOSTS =
+  /(^|\.)(medium\.com|dev\.to|hashnode\.dev|substack\.com|css-tricks\.com|smashingmagazine\.com|freecodecamp\.org|geeksforgeeks\.org|w3schools\.com|hackernoon\.com|towardsdatascience\.com|blogspot\.com|wordpress\.com)$/i;
+
 const knownPaths = new Set([
   '/',
   '/blog',
@@ -237,14 +241,37 @@ for (const file of files) {
   const external = links.filter(
     (href) => /^https:\/\//.test(href) && !href.includes('quillyst.com') && !isAffiliate(href),
   );
-  if (internal.length < 2)
-    error(`only ${internal.length} internal links; link 2–4 related Quillyst pages`);
+  if (internal.length < 3 || internal.length > 4)
+    error(`${internal.length} internal links; link 3–4 related Quillyst pages`);
   for (const href of internal) {
     const path = href.split('#')[0].replace(/\/+$/, '') || '/';
     if (!knownPaths.has(path)) error(`internal link ${href} does not match an existing page`);
   }
-  if (external.length < 3)
-    error(`only ${external.length} external sources; cite at least 3 reputable https sources`);
+  if (external.length < 2 || external.length > 3)
+    error(`${external.length} external links; use 2–3 authoritative sources (max 3)`);
+  for (const href of external) {
+    let host = '';
+    try {
+      host = new URL(href).hostname.replace(/^www\./, '');
+    } catch {}
+    if (COMPETITOR_HOSTS.test(host))
+      error(`external link ${href} points to a competitor or content site; cite primary sources`);
+  }
+  // New posts (from 2026-12-02) need their own cover: an explicit coverHue no other post uses.
+  if (data && String(data.pubDate) >= '2026-12-02') {
+    if (typeof data.coverHue !== 'number') error('set coverHue (0–360) so the cover is unique');
+    else if (
+      allPosts.some(
+        (o) =>
+          slugOf(o.file) !== slug &&
+          o.data.coverHue === data.coverHue &&
+          (o.data.illustration ?? o.data.category) === (data.illustration ?? data.category),
+      )
+    )
+      error(
+        `another post already uses coverHue ${data.coverHue} with this illustration; pick a different hue`,
+      );
+  }
   if (links.some((href) => href.startsWith('http://'))) warn('use https links');
 
   // Affiliate (Amazon) links: see "Affiliate links" in automation/daily-articles.md.

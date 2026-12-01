@@ -93,9 +93,10 @@ tags: [Tag One, Tag Two, Tag Three] # 2–5, Title Case, reuse existing tags whe
 `<title>` and the meta description tag. They must not be identical pairs.
 
 - Leave out `author`: posts are published under the **Quillyst** byline automatically.
-- Leave out `illustration`, `cover`, `coverAlt` and `coverHue` unless one of the topic
-  illustrations in `src/components/covers/names.ts` clearly matches the subject. Without them
-  the post gets its category's animated cover.
+- **Every article needs its own cover.** Set `coverHue` (0–360) to a value no other post uses
+  with the same illustration (check existing posts; the checker enforces this), and set
+  `illustration` to a topic illustration from `src/components/covers/names.ts` when one clearly
+  matches. Skip `cover` and `coverAlt` unless you have a real image file.
 - Never set `featured` or `draft`.
 
 ### Structure
@@ -114,11 +115,17 @@ tags: [Tag One, Tag Two, Tag Three] # 2–5, Title Case, reuse existing tags whe
 
 ### Links
 
-- **2–4 internal links** to related Quillyst pages using root-relative URLs with no trailing slash, for example
+- **3–4 internal links** to related Quillyst pages using root-relative URLs with no trailing slash, for example
   `/web-development/astro-islands-in-practice` or a category page such as `/design`. Only link
   pages that exist (`/<category>/<slug>` for files in `src/content/blog/`).
-- **At least 3 external links** to the sources you used, placed inline on descriptive anchor
-  text ("according to [Google's announcement](https://...)"), never "click here".
+- **2–3 external links, never more than 3**, to the best sources you used, placed inline on
+  descriptive anchor text ("according to [Google's announcement](https://...)"), never "click
+  here". Link only authoritative sources: government sites (.gov and equivalents), standards
+  bodies and non-profits (.org), universities (.edu), and the official site, docs or newsroom of
+  the company or product being discussed. **Never link a competitor or other blog/content site**
+  (Medium, dev.to, Substack, CSS-Tricks, Smashing Magazine, GeeksforGeeks and similar). You
+  still read 4+ sources in research; cite only the strongest 2–3. Amazon affiliate links do not
+  count towards this limit.
 
 ### Affiliate links (Amazon.in)
 
@@ -128,7 +135,8 @@ recommendations are optional and must help the reader; they never replace the ar
 - **When:** only if the reader is likely choosing or buying something (how to choose a monitor,
   a home-office setup, tools for designers) and only in Web Development, Design, AI, Technology,
   Productivity or Business. **Never** in Finance or Health, and never in news-only articles.
-  Roughly one article in three at most. Every two or three days, prefer a trending topic with
+  Add them in **every article where a real product fits the topic** (not just one in three); skip
+  only when nothing relevant can be verified. Prefer a trending topic with
   buying intent when one is genuinely trending, so readers have something useful to buy.
 - **Link format:** `https://www.amazon.in/dp/<ASIN>` only. The tracking tag and
   `rel="sponsored"` are added automatically at build time, so never add `tag=` yourself and
