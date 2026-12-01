@@ -70,43 +70,58 @@ import Button from '@/components/ui/Button.astro';
 </div>
 
 <script>
+  /**
+   * Capture-phase listener so we beat Astro's ClientRouter, which otherwise
+   * intercepts the POST and navigates the tab to /api/subscribe.
+   */
   const MESSAGES: Record<string, string> = {
     subscribed: "You're subscribed. Thanks for joining!",
     already_subscribed: "You're already on the list. Thanks!",
     invalid_email: 'Please enter a valid email address.',
   };
 
-  document.addEventListener('submit', async (event) => {
-    const form = (event.target as HTMLElement).closest<HTMLFormElement>('[data-newsletter-form]');
-    if (!form) return;
-    event.preventDefault();
+  const w = window as Window & { __newsletterSubmitBound?: boolean };
+  if (!w.__newsletterSubmitBound) {
+    w.__newsletterSubmitBound = true;
+    document.addEventListener(
+      'submit',
+      async (event) => {
+        const form = (event.target as HTMLElement | null)?.closest?.('[data-newsletter-form]');
+        if (!(form instanceof HTMLFormElement)) return;
 
-    const status = form.parentElement?.parentElement?.querySelector('[data-newsletter-status]');
-    const email = form.querySelector<HTMLInputElement>('input[type="email"]');
-    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
-    if (!status || !email || !button) return;
+        event.preventDefault();
+        event.stopPropagation();
 
-    if (!email.checkValidity()) {
-      status.textContent = MESSAGES.invalid_email!;
-      email.focus();
-      return;
-    }
+        const root = form.closest('#newsletter');
+        const status = root?.querySelector('[data-newsletter-status]');
+        const email = form.querySelector<HTMLInputElement>('input[type="email"]');
+        const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+        if (!(status instanceof HTMLElement) || !email || !button) return;
 
-    button.disabled = true;
-    status.textContent = 'Subscribing…';
-    try {
-      const response = await fetch(form.action, { method: 'POST', body: new FormData(form) });
-      const result = (await response.json().catch(() => ({}))) as {
-        status?: string;
-        error?: string;
-      };
-      const key = result.status ?? result.error ?? '';
-      status.textContent = MESSAGES[key] ?? 'Something went wrong. Please try again in a moment.';
-      if (response.ok) form.reset();
-    } catch {
-      status.textContent = 'Network error. Please check your connection and try again.';
-    } finally {
-      button.disabled = false;
-    }
-  });
+        if (!email.checkValidity()) {
+          status.textContent = MESSAGES.invalid_email!;
+          email.focus();
+          return;
+        }
+
+        button.disabled = true;
+        status.textContent = 'Subscribing…';
+        try {
+          const response = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+          const result = (await response.json().catch(() => ({}))) as {
+            status?: string;
+            error?: string;
+          };
+          const key = result.status ?? result.error ?? '';
+          status.textContent = MESSAGES[key] ?? 'Something went wrong. Please try again in a moment.';
+          if (response.ok) form.reset();
+        } catch {
+          status.textContent = 'Network error. Please check your connection and try again.';
+        } finally {
+          button.disabled = false;
+        }
+      },
+      true,
+    );
+  }
 </script>
