@@ -32,5 +32,19 @@
     "status": "error",
     "live": "n/a",
     "note": "check:articles rejects every internal link (script still expects trailing slashes after commit e1c954e), so no article could pass the gate."
+  },
+  {
+    "date": "2026-12-01",
+    "time": "17:45",
+    "run": "evening",
+    "status": "published",
+    "title": "Best Buy Is Selling 4K Blu-rays Again: Are Discs Worth Owning in 2026?",
+    "slug": "best-buy-4k-blu-ray-return",
+    "category": "technology",
+    "url": "https://quillyst.com/technology/best-buy-4k-blu-ray-return",
+    "words": 1259,
+    "sources": 5,
+    "live": "yes",
+    "note": "Republished after the checker fix."
   }
 ]
