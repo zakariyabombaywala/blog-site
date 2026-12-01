@@ -24,5 +24,13 @@
     "words": 1369,
     "sources": 5,
     "live": "yes"
+  },
+  {
+    "date": "2026-12-01",
+    "time": "17:36",
+    "run": "evening",
+    "status": "error",
+    "live": "n/a",
+    "note": "check:articles rejects every internal link (script still expects trailing slashes after commit e1c954e), so no article could pass the gate."
   }
 ]
