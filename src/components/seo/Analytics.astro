@@ -1,15 +1,15 @@
 ---
 /**
- * Third-party analytics scripts (GTM today). Same pattern as parkingmd-astro:
- * IDs come from `astro:env/client`; knobs live in `thirdparty.config.ts`.
+ * Third-party analytics (GTM + PostHog). Same pattern as parkingmd-astro:
+ * keys come from `astro:env/client`; knobs live in `thirdparty.config.ts`.
  *
- * Set `PUBLIC_GTM_ID` in Cloudflare Build variables (not in a local .env).
- * Optional `PUBLIC_GTM_HOST` for a server-side GTM endpoint.
+ * Set in Cloudflare Build variables (prefer not committing keys to a local .env):
+ *   PUBLIC_GTM_ID, PUBLIC_GTM_HOST, PUBLIC_POSTHOG_KEY, PUBLIC_POSTHOG_HOST
  *
- * With Astro ClientRouter, keep GA4 “Page changes based on browser history events”
- * on, or use a History Change trigger in GTM.
+ * ClientRouter: PostHog re-captures `$pageview` on `astro:page-load`. For GTM/GA4,
+ * keep “Page changes based on browser history events” on.
  */
-import { PUBLIC_GTM_HOST, PUBLIC_GTM_ID } from 'astro:env/client';
+import { PUBLIC_GTM_HOST, PUBLIC_GTM_ID, PUBLIC_POSTHOG_HOST, PUBLIC_POSTHOG_KEY } from 'astro:env/client';
 import thirdPartyConfig from '@/config/thirdparty.config';
 
 interface Props {
@@ -24,6 +24,14 @@ const gtmHost = PUBLIC_GTM_HOST?.trim() || 'www.googletagmanager.com';
 const showGtm = enabled && Boolean(gtmId);
 const consentRegions = [...thirdPartyConfig.gtm.consentDeniedRegions];
 const consentWait = thirdPartyConfig.gtm.consentWaitForUpdateMs;
+
+const posthogKey = PUBLIC_POSTHOG_KEY?.trim() || '';
+const posthogHost = PUBLIC_POSTHOG_HOST?.trim() || 'https://us.i.posthog.com';
+const showPosthog = enabled && Boolean(posthogKey);
+const posthogOptionsJson = JSON.stringify({
+  api_host: posthogHost,
+  ...thirdPartyConfig.posthog.options,
+});
 ---
 
 {
@@ -63,6 +71,41 @@ const consentWait = thirdPartyConfig.gtm.consentWaitForUpdateMs;
           f.parentNode.insertBefore(j, f);
         })(window, document, 'script', 'dataLayer', gtmId);
       }
+    </script>
+  )
+}
+
+{
+  showPosthog && (
+    <script
+      is:inline
+      data-cfasync="false"
+      define:vars={{ posthogKey, posthogOptionsJson }}
+    >
+      (function () {
+        if (window.__posthogLoaded) return;
+        window.__posthogLoaded = true;
+
+        /* eslint-disable -- vendor (PostHog) snippet */
+        !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init be ys Ss me gs ws capture Ne calculateEventProperties xs register register_once register_for_session unregister unregister_for_session Rs getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSurveysLoaded onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey canRenderSurveyAsync identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty Is ks createPersonProfile Ps bs opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing $s debug Es getPageViewId captureTraceFeedback captureTraceMetric".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+        /* eslint-enable */
+
+        window.posthog.init(posthogKey, JSON.parse(posthogOptionsJson));
+
+        // ClientRouter swaps pages without a full reload — record each view.
+        var firstLoad = true;
+        document.addEventListener('astro:page-load', function () {
+          if (firstLoad) {
+            firstLoad = false;
+            return;
+          }
+          try {
+            window.posthog.capture('$pageview');
+          } catch (e) {
+            /* analytics must never break navigation */
+          }
+        });
+      })();
     </script>
   )
 }

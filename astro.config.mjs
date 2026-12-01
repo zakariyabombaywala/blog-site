@@ -33,13 +33,20 @@ export default defineConfig({
   site: SITE_URL || 'http://localhost:4321',
   env: {
     schema: {
-      // GTM — same pattern as parkingmd-astro. Set in Cloudflare Build variables.
+      // GTM / PostHog — same pattern as parkingmd-astro. Set in Cloudflare Build variables.
       PUBLIC_GTM_ID: envField.string({ context: 'client', access: 'public', optional: true }),
       PUBLIC_GTM_HOST: envField.string({
         context: 'client',
         access: 'public',
         optional: true,
         default: 'www.googletagmanager.com',
+      }),
+      PUBLIC_POSTHOG_KEY: envField.string({ context: 'client', access: 'public', optional: true }),
+      PUBLIC_POSTHOG_HOST: envField.string({
+        context: 'client',
+        access: 'public',
+        optional: true,
+        default: 'https://us.i.posthog.com',
       }),
     },
   },

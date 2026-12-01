@@ -161,6 +161,8 @@ The site is fully static. `wrangler.jsonc` tells Cloudflare to serve `dist/` and
 3. Under **Build variables and secrets**, add:
    - `SITE_URL` — your public URL (e.g. `https://quillyst.com`)
    - `PUBLIC_GTM_ID` — your Google Tag Manager container ID (e.g. `GTM-XXXXXXX`)
+   - `PUBLIC_POSTHOG_KEY` — PostHog project API key (`phc_…`)
+   - `PUBLIC_POSTHOG_HOST` — optional; defaults to `https://us.i.posthog.com`
    - `PUBLIC_GTM_HOST` — optional; defaults to `www.googletagmanager.com` (sGTM host if you use one)
 4. Save and deploy. Every push to `main` now redeploys automatically.
 

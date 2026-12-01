@@ -1,9 +1,9 @@
 /**
  * IDs and load-timing knobs for third-party scripts.
  *
- * GTM lives in env vars (`PUBLIC_GTM_ID`, `PUBLIC_GTM_HOST` in astro.config.mjs) so the
- * container can change per environment without editing the repo. Stable product knobs
- * for other vendors can live here when you add them.
+ * GTM / PostHog project keys live in env vars (`PUBLIC_GTM_*`, `PUBLIC_POSTHOG_*` in
+ * astro.config.mjs) so they can change per environment without editing the repo.
+ * Stable product knobs live here.
  *
  * Loaded by `src/components/seo/Analytics.astro`.
  */
@@ -49,6 +49,20 @@ const thirdPartyConfig = {
       'CH',
     ] as const,
     consentWaitForUpdateMs: 500,
+  },
+
+  /**
+   * PostHog init options (key + api_host come from env). Session replay stays off;
+   * enable later in PostHog / by flipping `disable_session_recording` if needed.
+   */
+  posthog: {
+    options: {
+      person_profiles: 'identified_only',
+      capture_pageview: true,
+      capture_pageleave: true,
+      autocapture: true,
+      disable_session_recording: true,
+    } as Record<string, unknown>,
   },
 } as const;
 
