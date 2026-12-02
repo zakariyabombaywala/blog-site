@@ -59,5 +59,18 @@
     "words": 1602,
     "sources": 3,
     "live": "yes"
+  },
+  {
+    "date": "2026-12-02",
+    "time": "17:37",
+    "run": "evening",
+    "status": "published",
+    "title": "ty 1.0 Is Out: Should You Switch Your Python Type Checker?",
+    "slug": "ty-1-0-python-type-checker",
+    "category": "technology",
+    "url": "https://quillyst.com/technology/ty-1-0-python-type-checker",
+    "words": 1311,
+    "sources": 3,
+    "live": "yes"
   }
 ]
