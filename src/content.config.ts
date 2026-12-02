@@ -82,6 +82,8 @@ const categories = defineCollection({
     illustration: z.enum(COVER_ILLUSTRATIONS),
     /** Default cover tint (0–360) for posts in this category that set no `coverHue`. */
     hue: z.number().int().min(0).max(360),
+    /** Include this category in the publishing routine's rotation (scripts/next-category.mjs). */
+    active: z.boolean().default(true),
   }),
 });
 

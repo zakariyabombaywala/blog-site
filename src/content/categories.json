@@ -6,7 +6,8 @@
     "metaTitle": "Turn Your Web Development Knowledge Into Better Websites",
     "metaDescription": "Go beyond basic tutorials. Find actionable web development blogs that help you write cleaner code, improve performance, and build websites that deliver.",
     "illustration": "css-layout",
-    "hue": 230
+    "hue": 230,
+    "active": true
   },
   {
     "id": "design",
@@ -15,55 +16,63 @@
     "metaTitle": "Create Stunning Website Designs Without the Guesswork | Quillyst",
     "metaDescription": "Turn design ideas into interfaces people love to use. Design blogs on typography, color theory, and design systems to create consistent and accessible websites.",
     "illustration": "design-system",
-    "hue": 300
+    "hue": 300,
+    "active": true
   },
   {
     "id": "ai",
     "name": "AI",
     "description": "How artificial intelligence works, the tools worth using and what it means for work and life.",
     "illustration": "ai",
-    "hue": 265
+    "hue": 265,
+    "active": true
   },
   {
     "id": "technology",
     "name": "Technology",
     "description": "Gadgets, software and the tech trends shaping how we live and work.",
     "illustration": "technology",
-    "hue": 200
+    "hue": 200,
+    "active": true
   },
   {
     "id": "business",
     "name": "Business",
     "description": "Startups, freelancing, marketing and the ideas that help small businesses grow.",
     "illustration": "business",
-    "hue": 150
+    "hue": 150,
+    "active": true
   },
   {
     "id": "productivity",
     "name": "Productivity",
     "description": "Habits, tools and workflows for getting more done with less stress.",
     "illustration": "productivity",
-    "hue": 35
+    "hue": 35,
+    "active": true
   },
   {
     "id": "finance",
     "name": "Finance",
     "description": "Clear explanations of money, saving and personal finance.",
     "illustration": "finance",
-    "hue": 160
+    "hue": 160,
+    "active": true
   },
   {
     "id": "health",
     "name": "Health",
     "description": "Evidence-based reads on fitness, sleep, nutrition and wellbeing.",
     "illustration": "health",
-    "hue": 10
+    "hue": 10,
+    "active": true
   },
   {
     "id": "lifestyle",
     "name": "Lifestyle",
     "description": "Travel, home, culture and ideas for everyday life.",
     "illustration": "lifestyle",
-    "hue": 60
+    "hue": 60,
+    "active": true
   }
 ]

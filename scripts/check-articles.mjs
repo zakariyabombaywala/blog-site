@@ -187,6 +187,10 @@ for (const file of files) {
       error(`metaTitle is ${metaTitle.length} chars; keep it 30–70 so it is not cut off in Google`);
     if (metaDescription.length < 110 || metaDescription.length > 165)
       error(`metaDescription is ${metaDescription.length} chars; aim for 120–160`);
+    const coverAlt = String(data.coverAlt ?? '');
+    if (!coverAlt) error('missing coverAlt (required): describe the cover and name the topic');
+    else if (coverAlt.length > 240)
+      error(`coverAlt is ${coverAlt.length} chars; keep it under 240`);
     if (!categoryIds.has(data.category))
       error(`category "${data.category}" is not in src/content/categories.json`);
     if (!Array.isArray(data.tags) || data.tags.length < 2 || data.tags.length > 5)

@@ -6,6 +6,7 @@ metaDescription: 'ty 1.0 is a stable, Rust-based Python type checker from Astral
 pubDate: 2026-12-02
 category: technology
 tags: [Python, Developer Tools, Type Checking, Open Source]
+coverAlt: 'Technology illustration of a laptop and phone kept in sync through the cloud, for an article on the ty 1.0 Python type checker'
 coverHue: 85
 ---
 

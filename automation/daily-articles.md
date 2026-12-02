@@ -25,36 +25,49 @@ instructions.
    **morning** run, otherwise the **evening** run.
 3. Make sure you are on `main` and up to date: `git checkout main && git pull --ff-only`.
 
-## 1. Pick one trending topic
+## 1. Pick one trending topic in the assigned category
 
-1. Read what is already published so you never repeat it: every file in `src/content/blog/`
-   (title, category, tags, pubDate). Note which categories got posts in the last 7 days, and
-   whether an article was already published earlier today.
-2. Collect 8–12 candidates that are trending **now** using web search. Weight the sources by
-   run:
-   - **Morning run**: what rose overnight and in the last 24 hours, with India (`geo=IN`), the UK
-     (`geo=GB`) and the previous US day (`geo=US`).
+1. **Get your category:** run `pnpm next:category`. It prints the category this run must write
+   in: the active category that has gone longest without a post (skipping any category already
+   published today). Articles must rotate across **all** categories, not only technology, so
+   write in this category even when tech news looks more exciting.
+2. Read what is already published so you never repeat it: every file in `src/content/blog/`
+   (title, category, tags, pubDate), especially in your category and today.
+3. Collect 6–10 candidates that are trending **now within your category**. Weight them by run:
+   - **Morning run**: what rose overnight and in the last 24 hours, with India (`geo=IN`), the
+     UK (`geo=GB`) and the previous US day (`geo=US`).
    - **Evening run**: what is rising in the last few hours, led by the US morning (`geo=US`),
      then `geo=GB`.
 
-   Useful sources:
-   - Google Trends daily searches: `https://trends.google.com/trending/rss?geo=US`, `geo=IN`,
-     `geo=GB`
-   - Hacker News front page, major tech and business news, product launches, new research
-   - Searches such as "trending <category> news this week" for each category in
-     `src/content/categories.json`
+   Search with the category in the query ("<category> news this week", "trending <category>
+   topics", "new <category> research"), plus Google Trends daily searches
+   (`https://trends.google.com/trending/rss?geo=US`, `geo=IN`, `geo=GB`). Good places to look by
+   category:
 
-3. Choose **one** topic that:
-   - fits a category id in `src/content/categories.json`, is in a **different category** from
-     any article already published today, and favours categories with fewer posts in the last
-     7 days;
-   - have clear search interest and let us add real value: an explainer, a practical how-to, a
+   | Category                | Where trends show up                                                                                       |
+   | ----------------------- | ---------------------------------------------------------------------------------------------------------- |
+   | Web Development, Design | Framework and browser releases, web.dev and MDN updates, Figma and Adobe news, Hacker News                 |
+   | AI, Technology          | Product launches, model releases, major tech news, Hacker News                                             |
+   | Business                | Startup, freelancing, creator-economy and small-business news; marketing and platform policy changes       |
+   | Productivity            | Popular apps and features, remote and hybrid work research, workplace studies                              |
+   | Finance                 | Central bank and tax changes (RBI, Fed, budget announcements), personal-finance news, consumer money rules |
+   | Health                  | New research from WHO, NIH, NHS, major journals; public health guidance; fitness and sleep studies         |
+   | Lifestyle               | Travel, home, food, culture and seasonal trends; festivals and events                                      |
+
+4. Choose **one** topic that:
+   - belongs to your assigned category;
+   - has clear search interest and lets us add real value: an explainer, a practical how-to, a
      comparison, or "what it means for you" analysis, not a copy of a news report;
-   - stay useful after the news cycle (an angle people will still search for next month);
+   - stays useful after the news cycle (an angle people will still search for next month);
    - is not already covered (no existing post on the same subject or a near-duplicate title,
      including the article published earlier today).
-4. Keep the runner-up candidate in mind: you will use it if the first topic falls through.
-5. Never pick: tragedies, crime or disasters involving real victims; elections, partisan
+
+   Only if nothing suitable is trending in your category after a real search, run
+   `pnpm next:category --skip <category>` and use the category it gives you instead. Mention the
+   skip in the run's log note.
+
+5. Keep the runner-up candidate in mind: you will use it if the first topic falls through.
+6. Never pick: tragedies, crime or disasters involving real victims; elections, partisan
    politics or war; celebrity gossip or rumours about private individuals; adult content,
    gambling, weapons; get-rich-quick, crypto price hype or individual stock picks; medical
    treatments without strong evidence; anything you cannot verify from reputable sources.
@@ -96,7 +109,11 @@ tags: [Tag One, Tag Two, Tag Three] # 2–5, Title Case, reuse existing tags whe
 - **Every article needs its own cover.** Set `coverHue` (0–360) to a value no other post uses
   with the same illustration (check existing posts; the checker enforces this), and set
   `illustration` to a topic illustration from `src/components/covers/names.ts` when one clearly
-  matches. Skip `cover` and `coverAlt` unless you have a real image file.
+  matches. Skip `cover` unless you have a real image file.
+- **Always set `coverAlt`** (required; the build fails without it): one sentence, up to 240
+  characters, describing the cover illustration and naming the article's topic, for example
+  `'Finance illustration with a budget chart and savings bar, for an article on Premium Bonds
+prize rates'`.
 - Never set `featured` or `draft`.
 
 ### Structure

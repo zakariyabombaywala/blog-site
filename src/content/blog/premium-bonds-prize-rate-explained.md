@@ -7,6 +7,7 @@ pubDate: 2026-12-02
 category: finance
 tags: [Savings, Premium Bonds, UK Personal Finance, Interest Rates]
 illustration: finance
+coverAlt: 'Finance illustration with a 50/30/20 budget chart, a compound growth curve and a savings goal bar, for an article on Premium Bonds prize rates'
 coverHue: 120
 ---
 
