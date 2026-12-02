@@ -6,6 +6,7 @@ metaDescription: 'Prepare your website for the next era of cybersecurity. Unders
 pubDate: 2026-11-30
 category: technology
 tags: [Security, Encryption, Web Standards]
+coverAlt: 'A laptop and phone kept in sync through the cloud, suggesting connected devices that rely on modern encryption'
 ---
 
 Post-quantum encryption is no longer a research topic. If you use a current version of Chrome, Edge, Firefox or Safari, your browser probably already protects the keys it negotiates with HTTPS sites against a future quantum computer. The part that isn't finished yet is proving who a server is, and that's where the next few years of work sit.

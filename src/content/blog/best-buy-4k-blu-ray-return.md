@@ -6,6 +6,7 @@ metaDescription: 'Best Buy is selling 4K Blu-rays again after exiting discs in 2
 pubDate: 2026-12-01
 category: technology
 tags: [Home Theater, Streaming, Physical Media, 4K]
+coverAlt: 'A laptop and phone synced through the cloud, standing in for the tech around home entertainment and physical media'
 ---
 
 Best Buy, the US chain that said it would stop selling DVDs and Blu-rays in early 2024, now sells 4K Ultra HD discs again. The comeback is small and its future is unconfirmed, but it lands at a moment when many viewers are asking what they actually own when they press "buy" on a streaming service.

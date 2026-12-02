@@ -50,6 +50,12 @@ export default defineConfig({
         optional: true,
         default: 'https://us.i.posthog.com',
       }),
+      // Google Search Console HTML-tag verification (Settings → Ownership verification).
+      PUBLIC_GOOGLE_SITE_VERIFICATION: envField.string({
+        context: 'client',
+        access: 'public',
+        optional: true,
+      }),
     },
   },
   // pagefind runs last so it indexes the final HTML output.

@@ -1,10 +1,13 @@
 ---
 import { ClientRouter } from 'astro:transitions';
+import { PUBLIC_GOOGLE_SITE_VERIFICATION } from 'astro:env/client';
 import { OG_IMAGE_SIZE as OG_SIZE, SITE, THEME } from '@/config/site';
 import { siteSchema } from '@/lib/schema';
 import ThemeScript from './ThemeScript.astro';
 import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
 import serifItalicLatin from '@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2?url';
+
+const googleSiteVerification = PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() || '';
 
 export interface Props {
   title?: string;
@@ -67,6 +70,9 @@ const jsonLd = JSON.stringify({
   name="robots"
   content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'}
 />
+{googleSiteVerification && (
+  <meta name="google-site-verification" content={googleSiteVerification} />
+)}
 
 <!-- All icons are generated from the brand mark (src/lib/brand.ts). -->
 <link rel="icon" href="/favicon.ico" sizes="48x48" />

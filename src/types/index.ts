@@ -67,7 +67,8 @@ export interface Post {
   featured: boolean;
   draft: boolean;
   cover?: ImageMetadata;
-  coverAlt?: string;
+  /** Descriptive alt for the article cover (required in frontmatter). */
+  coverAlt: string;
   illustration?: CoverIllustrationName;
   /** Hue (0–360) for the generated gradient cover when there is no image. */
   coverHue: number;

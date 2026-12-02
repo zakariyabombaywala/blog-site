@@ -28,7 +28,7 @@ description: One-sentence summary # required, ≤ 240 chars — on-page excerpt 
 metaTitle: SEO title for search results # required, ≤ 120 chars — must differ from title
 metaDescription: SEO meta description # required, ≤ 240 chars — must differ from description
 pubDate: 2026-12-01 # required
-updatedDate: 2026-12-10 # optional
+updatedDate: 2026-12-10 # optional — set when you meaningfully revise a published post
 author: zakariya # optional — an id from src/content/authors.json; omit to publish as Quillyst
 category: web-development # required — an id from src/content/categories.json (also the URL)
 tags: [CSS, Performance] # required, at least one — topic pages under /tags/
@@ -36,12 +36,12 @@ featured: false # optional — the newest featured post is shown on the home pag
 draft: false # optional — drafts show in `pnpm dev` only
 illustration: islands # optional — animated cover from src/components/covers/names.ts
 cover: ../../assets/blog/my-cover.jpg # optional — photo cover, wins over illustration
-coverAlt: Description of the cover # optional
+coverAlt: Description of the cover # required — alt text for the cover (photo, illustration, or category fallback)
 coverHue: 200 # optional — tint (0–360) for the illustration or gradient cover
 ---
 ```
 
-Reading time and the table of contents are generated automatically.
+Reading time and the table of contents are generated automatically. Prefer descriptive `coverAlt` text (what the image shows and how it relates to the article), and bump `updatedDate` when you refresh older posts so Google can treat them as current.
 
 Categories live in `src/content/categories.json` (id = URL slug). A category gets its page at
 `/<id>/` as soon as it has a published post. Old `/blog/<post>/` links redirect to the new URL.
@@ -66,6 +66,7 @@ src/
 - **Automatic listings:** `/sitemap` (a readable page), `/sitemaps.xml`, `/llms.txt` and `/llms-full.txt` are generated from **automatic route discovery** in `src/lib/routes.ts`. All of them work in `pnpm dev` too.
 - **Robots:** `/robots.txt` is built from `ROBOTS` in `src/config/site.ts`. It points to the sitemap and llms.txt and uses `site` from `astro.config.mjs`, so set that to your real domain before deploying.
 - **Meta tags:** canonical URLs, Open Graph, Twitter/X cards and `article:*` tags come from `src/components/seo/BaseHead.astro`. The 404 page and drafts are marked `noindex`.
+- **Search Console:** set `PUBLIC_GOOGLE_SITE_VERIFICATION` (Cloudflare Build vars or `.env`) to the HTML-tag token from [Google Search Console](https://search.google.com/search-console). After verifying the property, submit `https://quillyst.com/sitemaps.xml`, then use URL Inspection when you want to see how Google renders a page.
 
 ### Redirects
 

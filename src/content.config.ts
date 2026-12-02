@@ -34,7 +34,11 @@ const blog = defineCollection({
       illustration: z.enum(COVER_ILLUSTRATIONS).optional(),
       /** Optional cover image, path relative to the post file. */
       cover: image().optional(),
-      coverAlt: z.string().optional(),
+      /**
+       * Descriptive alt text for the article cover (photo, illustration, or category fallback).
+       * Required so Google and assistive tech can understand the image in context.
+       */
+      coverAlt: z.string().min(1).max(240),
       /** Hue (0–360) that tints the illustration or generated gradient cover. */
       coverHue: z.number().int().min(0).max(360).optional(),
     }),

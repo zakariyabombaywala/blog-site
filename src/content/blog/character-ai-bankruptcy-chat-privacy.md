@@ -6,6 +6,7 @@ metaDescription: 'Character.AI’s bankruptcy raises a question every chatbot us
 pubDate: 2026-12-01
 category: ai
 tags: [AI Privacy, Chatbots, Data Privacy]
+coverAlt: 'A small neural network feeding a chat answer, representing AI chatbot conversations and the data they create'
 ---
 
 When an AI company fails, its assets get sold, and for a chatbot service the most valuable asset may be the conversations. That is the question at the center of the Character.AI bankruptcy, where a bipartisan group of state attorneys general is asking the court to protect users' private chats before any sale goes through. Whatever you use, the case is a useful prompt to check what you've told a chatbot and who could end up holding it.
