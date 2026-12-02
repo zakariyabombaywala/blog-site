@@ -46,5 +46,31 @@
     "sources": 5,
     "live": "yes",
     "note": "Republished after the checker fix."
+  },
+  {
+    "date": "2026-12-02",
+    "time": "06:38",
+    "run": "morning",
+    "status": "published",
+    "title": "Premium Bonds in December 2026: What the 4.35% Prize Rate Really Means",
+    "slug": "premium-bonds-prize-rate-explained",
+    "category": "finance",
+    "url": "https://quillyst.com/finance/premium-bonds-prize-rate-explained",
+    "words": 1602,
+    "sources": 3,
+    "live": "yes"
+  },
+  {
+    "date": "2026-12-02",
+    "time": "17:37",
+    "run": "evening",
+    "status": "published",
+    "title": "ty 1.0 Is Out: Should You Switch Your Python Type Checker?",
+    "slug": "ty-1-0-python-type-checker",
+    "category": "technology",
+    "url": "https://quillyst.com/technology/ty-1-0-python-type-checker",
+    "words": 1311,
+    "sources": 3,
+    "live": "yes"
   }
 ]
