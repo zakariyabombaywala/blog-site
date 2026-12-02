@@ -13,7 +13,8 @@ interface Props {
 const { currentPage, lastPage, basePath } = Astro.props;
 
 /** Strip trailing slashes so links match canonical URLs (no redirect on the host). */
-const withoutSlash = (url: string) => (url.length > 1 && url.endsWith('/') ? url.slice(0, -1) : url);
+const withoutSlash = (url: string) =>
+  url.length > 1 && url.endsWith('/') ? url.slice(0, -1) : url;
 const base = withoutSlash(basePath);
 const pageUrl = (page: number) => withoutSlash(page === 1 ? base : `${base}/${page}`);
 const prevUrl = Astro.props.prevUrl && withoutSlash(Astro.props.prevUrl);

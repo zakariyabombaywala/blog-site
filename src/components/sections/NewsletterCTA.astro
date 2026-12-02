@@ -113,7 +113,8 @@ import Button from '@/components/ui/Button.astro';
             error?: string;
           };
           const key = result.status ?? result.error ?? '';
-          status.textContent = MESSAGES[key] ?? 'Something went wrong. Please try again in a moment.';
+          status.textContent =
+            MESSAGES[key] ?? 'Something went wrong. Please try again in a moment.';
           if (response.ok) form.reset();
         } catch {
           status.textContent = 'Network error. Please check your connection and try again.';

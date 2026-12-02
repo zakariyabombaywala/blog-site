@@ -106,7 +106,10 @@ async function subscribeButtondown(apiKey, email, source) {
     // Collision / already on the list (add header may still return 200 on merge).
     const body = await response.json().catch(() => ({}));
     const code = String(body?.code ?? body?.detail ?? '');
-    if (response.status === 200 || /already|exists|collision|email/i.test(code + JSON.stringify(body))) {
+    if (
+      response.status === 200 ||
+      /already|exists|collision|email/i.test(code + JSON.stringify(body))
+    ) {
       return 'already_subscribed';
     }
     if (response.status === 400) {
@@ -161,11 +164,11 @@ async function subscribe(request, env, ctx) {
 
   try {
     const status = await subscribeButtondown(apiKey, email, source);
-    ctx.waitUntil(
-      storeLocal(env, email, source, country).catch((err) => console.error('d1', err)),
-    );
+    ctx.waitUntil(storeLocal(env, email, source, country).catch((err) => console.error('d1', err)));
     if (status === 'subscribed') {
-      ctx.waitUntil(notify(env, email, source, country).catch((err) => console.error('notify', err)));
+      ctx.waitUntil(
+        notify(env, email, source, country).catch((err) => console.error('notify', err)),
+      );
     }
     return json({ ok: true, status });
   } catch (err) {

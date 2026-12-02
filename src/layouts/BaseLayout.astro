@@ -38,19 +38,17 @@ const gtmHost = PUBLIC_GTM_HOST?.trim() || 'www.googletagmanager.com';
     {showAnalytics && <Analytics />}
   </head>
   <body class="flex min-h-dvh flex-col">
-    {
-      showAnalytics && gtmId && (
-        <noscript>
-          <iframe
-            src={`https://${gtmHost}/ns.html?id=${gtmId}`}
-            height="0"
-            width="0"
-            style="display:none;visibility:hidden"
-            title="Google Tag Manager"
-          />
-        </noscript>
-      )
-    }
+    {showAnalytics && gtmId && (
+      <noscript>
+        <iframe
+          src={`https://${gtmHost}/ns.html?id=${gtmId}`}
+          height="0"
+          width="0"
+          style="display:none;visibility:hidden"
+          title="Google Tag Manager"
+        />
+      </noscript>
+    )}
     <SkipLink />
     <Header />
     <main id="main" class="flex-1">
