@@ -10,9 +10,11 @@ interface Props {
   description: string;
   metaTitle?: string;
   metaDescription?: string;
+  /** Keep the page out of search results (Terms and Disclaimer; Privacy stays indexed). */
+  noindex?: boolean;
 }
 
-const { title, description, metaTitle, metaDescription } = Astro.props;
+const { title, description, metaTitle, metaDescription, noindex = false } = Astro.props;
 const updated = new Date(LEGAL.updated);
 ---
 
@@ -22,6 +24,7 @@ const updated = new Date(LEGAL.updated);
   metaTitle={metaTitle}
   metaDescription={metaDescription}
   eyebrow="Legal"
+  noindex={noindex}
 >
   <Section size="prose" spacing="sm">
     <p class="mb-8 text-sm text-muted">

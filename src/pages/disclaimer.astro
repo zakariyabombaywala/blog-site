@@ -9,12 +9,15 @@ export const meta: PageMeta = {
   description: `How ${SITE.name} content should be used, how articles are produced, and how affiliate links and advertising work.`,
   lastModified: new Date(LEGAL.updated),
   order: 82,
+  // Utility page: listed on /sitemap but kept out of sitemaps.xml and search results.
+  sitemap: false,
 };
 
 const mail = `mailto:${LEGAL.email}`;
 ---
 
 <LegalLayout
+  noindex
   title="Disclaimer"
   description="What our content is, how it's made, and how the site earns money."
   metaTitle={`Disclaimer and Affiliate Disclosure | ${SITE.name}`}

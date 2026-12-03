@@ -7,7 +7,11 @@
     "metaDescription": "Go beyond basic tutorials. Find actionable web development blogs that help you write cleaner code, improve performance, and build websites that deliver.",
     "illustration": "css-layout",
     "hue": 230,
-    "active": true
+    "active": true,
+    "intro": [
+      "Web Development covers the practical side of building websites that load fast and hold up in production. You'll find guides to modern CSS layout, JavaScript frameworks such as Astro and React, performance work measured by Core Web Vitals, and browser features that replace old workarounds.",
+      "Articles are written for working developers, freelancers and curious beginners who want explanations they can apply the same day, with code examples, links to the official documentation and clear notes on browser support. Guides are updated when frameworks and browsers change, so the advice stays current."
+    ]
   },
   {
     "id": "design",
@@ -17,7 +21,11 @@
     "metaDescription": "Turn design ideas into interfaces people love to use. Design blogs on typography, color theory, and design systems to create consistent and accessible websites.",
     "illustration": "design-system",
     "hue": 300,
-    "active": true
+    "active": true,
+    "intro": [
+      "Design is about the decisions that make interfaces easy to read and use. This section explains typography, color and contrast, layout, and the design systems that keep a product consistent as it grows.",
+      "It is written for designers, front-end developers and founders who want practical rules rather than trends: how to build an accessible color palette, how long a line of text should be, how to name design tokens and when a component library is worth the effort. Each article links to the standards and research behind its advice, such as the WCAG accessibility guidelines."
+    ]
   },
   {
     "id": "ai",
@@ -25,7 +33,11 @@
     "description": "How artificial intelligence works, the tools worth using and what it means for work and life.",
     "illustration": "ai",
     "hue": 265,
-    "active": true
+    "active": true,
+    "intro": [
+      "AI covers how artificial intelligence tools work, what they are good and bad at, and how they change everyday work. Articles explain new models and features in plain language, compare tools you might actually use, and look at privacy, safety and policy questions as they come up.",
+      "The section is for professionals, students and small business owners who want to use AI sensibly without the hype. Every claim links to the company announcement, research paper or reporting it comes from, so you can judge the evidence yourself."
+    ]
   },
   {
     "id": "technology",
@@ -33,7 +45,11 @@
     "description": "Gadgets, software and the tech trends shaping how we live and work.",
     "illustration": "technology",
     "hue": 200,
-    "active": true
+    "active": true,
+    "intro": [
+      "Technology follows the software, devices and online services that shape how we live and work, from security and privacy updates to developer tools and consumer gadgets. Articles focus on what a change means for you and what, if anything, you should do about it.",
+      "Expect explainers on news that matters beyond the headline, practical how-to guides and fair comparisons of the options. Sources are linked throughout, and time-sensitive details are dated so you know when the information was current."
+    ]
   },
   {
     "id": "business",
@@ -41,7 +57,11 @@
     "description": "Startups, freelancing, marketing and the ideas that help small businesses grow.",
     "illustration": "business",
     "hue": 150,
-    "active": true
+    "active": true,
+    "intro": [
+      "Business is for freelancers, founders and small teams. It covers starting and running a small business, finding and keeping clients, marketing, pricing, and the platform and policy changes that affect how independent professionals earn a living.",
+      "Articles turn new rules, research and market changes into practical next steps, explain the trade-offs between options, and link to official guidance where regulation is involved. Nothing here is legal or tax advice, so check decisions that affect your business with a qualified professional."
+    ]
   },
   {
     "id": "productivity",
@@ -49,7 +69,11 @@
     "description": "Habits, tools and workflows for getting more done with less stress.",
     "illustration": "productivity",
     "hue": 35,
-    "active": true
+    "active": true,
+    "intro": [
+      "Productivity looks at how to get meaningful work done with less stress: habits, focus, planning, remote and hybrid work, and the apps and workflows that support them. It draws on workplace research and well-documented tools rather than quick hacks.",
+      "Articles explain what the evidence says, show how to put it into practice and suggest small changes you can test in your own routine. They are written for knowledge workers, students and freelancers who want a calmer, more effective working day."
+    ]
   },
   {
     "id": "finance",
@@ -57,7 +81,11 @@
     "description": "Clear explanations of money, saving and personal finance.",
     "illustration": "finance",
     "hue": 160,
-    "active": true
+    "active": true,
+    "intro": [
+      "Finance explains personal money topics in clear language: saving, interest rates, budgeting, taxes, investing basics and the policy changes that affect household finances. Where rules differ between countries such as India, the UK and the US, articles say which one a figure applies to.",
+      "Everything here is general education, not financial advice, and no article recommends a specific investment. Articles link to official sources such as central banks, tax authorities and regulators, and are dated, because rates and rules change often. Talk to a qualified adviser before making decisions about your own money."
+    ]
   },
   {
     "id": "health",
@@ -65,7 +93,11 @@
     "description": "Evidence-based reads on fitness, sleep, nutrition and wellbeing.",
     "illustration": "health",
     "hue": 10,
-    "active": true
+    "active": true,
+    "intro": [
+      "Health offers evidence-based reading on sleep, fitness, nutrition, mental wellbeing and new medical research, explained for non-specialists. Articles focus on what large studies and health authorities actually say, and on the limits of that evidence.",
+      "Each article links to its sources, such as the World Health Organization, national health services and peer-reviewed journals. Nothing here is medical advice or a substitute for a doctor: if a topic affects your own health, talk to a qualified healthcare professional."
+    ]
   },
   {
     "id": "lifestyle",
@@ -73,6 +105,10 @@
     "description": "Travel, home, culture and ideas for everyday life.",
     "illustration": "lifestyle",
     "hue": 60,
-    "active": true
+    "active": true,
+    "intro": [
+      "Lifestyle is about everyday life outside work: travel, home, food, culture, festivals and the seasonal trends people are talking about. Articles mix practical planning advice with context on why a trend is happening and whether it is worth your time and money.",
+      "Expect clear guides, useful checklists and honest comparisons, with sources linked for facts such as travel rules, prices and dates, which are noted as current at the time of writing."
+    ]
   }
 ]

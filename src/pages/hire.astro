@@ -6,10 +6,10 @@ import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
 import PostGrid from '@/components/blog/PostGrid.astro';
 import HireCTA from '@/components/hire/HireCTA.astro';
-import { HIRE, SITE } from '@/config/site';
+import { HIRE, LEGAL, SITE, SOCIAL_LINKS } from '@/config/site';
 import { getAllPosts } from '@/lib/posts';
 import type { PageMeta } from '@/lib/routes';
-import { profilePageSchema } from '@/lib/schema';
+import { faqPageSchema, profilePageSchema } from '@/lib/schema';
 
 /** Used for this page's <title> and for /sitemap, /sitemaps.xml and /llms.txt. */
 export const meta: PageMeta = {
@@ -21,6 +21,57 @@ export const meta: PageMeta = {
 
 const articles = (await getAllPosts()).filter((post) => post.author.id === HIRE.authorId);
 const site = Astro.site ?? new URL(Astro.url.origin);
+const linkedin = SOCIAL_LINKS.find((link) => link.icon === 'linkedin');
+
+/** Career summary, from the CV and Upwork profile. */
+const experience = [
+  {
+    role: 'Front-End Tech Lead',
+    where: 'EnactOn Technologies',
+    when: 'Oct 2026 – present',
+    text: 'Leads front-end delivery across React, Astro and WordPress projects: technical decisions, code review and mentoring developers.',
+  },
+  {
+    role: 'Front-End Developer',
+    where: 'EnactOn Technologies',
+    when: 'Jun 2024 – Sep 2026',
+    text: 'Built and launched marketing websites in WordPress, React and Astro, including Astro sites tuned for Core Web Vitals, with on-page SEO, custom WordPress themes and plugin work.',
+  },
+  {
+    role: 'Freelance web developer',
+    where: 'Upwork',
+    when: 'Ongoing',
+    text: 'Figma-to-website builds, WordPress-to-Astro migrations, speed fixes and CRM automations for clients worldwide.',
+  },
+];
+
+const faq = [
+  {
+    question: 'How much does a website cost?',
+    answer:
+      'It depends on the number of pages, the design and any integrations. After reviewing your design or brief, I send a fixed quote or an hourly estimate through Upwork before any work starts, so the cost is clear up front.',
+  },
+  {
+    question: 'How long does a project take?',
+    answer:
+      'A landing page usually takes a few days and a multi-page site a few weeks. You get a timeline with the quote, and previews along the way so you can check progress.',
+  },
+  {
+    question: 'Can you move my WordPress site to Astro without losing SEO?',
+    answer:
+      'Yes. I keep your URLs or add permanent redirects, carry over titles, descriptions and structured data, and check the new site in Search Console after launch, so rankings are protected while the site gets much faster.',
+  },
+  {
+    question: 'Which time zones do you work with?',
+    answer:
+      'I am based in India (IST) and work with clients in the US, UK, EU and Australia, with overlapping hours for calls and quick replies to messages.',
+  },
+  {
+    question: 'Do you help after launch?',
+    answer:
+      'Yes. Fixes, content updates and new features after launch can be arranged as hourly or ongoing work, agreed through Upwork.',
+  },
+];
 ---
 
 <PageLayout
@@ -29,7 +80,10 @@ const site = Astro.site ?? new URL(Astro.url.origin);
   metaTitle={meta.title}
   metaDescription={meta.description}
   eyebrow="Work with me"
-  schema={profilePageSchema('/hire', `Hire ${HIRE.name}`, site)}
+  schema={[
+    ...profilePageSchema('/hire', `Hire ${HIRE.name}`, site),
+    faqPageSchema(faq, '/hire', site),
+  ]}
 >
   <div slot="header" class="mt-8 flex flex-wrap gap-3">
     <Button href={HIRE.upworkUrl} target="_blank" rel="noopener" size="lg">
@@ -115,6 +169,94 @@ const site = Astro.site ?? new URL(Astro.url.origin);
         <li class="rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm">{tool}</li>
       ))}
     </ul>
+  </Section>
+
+  <Section spacing="sm">
+    <SectionHeader eyebrow="Experience" title="Background" />
+    <ol class="space-y-4">
+      {experience.map((item) => (
+        <li class="rounded-2xl border border-line bg-surface p-6">
+          <p class="flex flex-wrap items-baseline justify-between gap-2">
+            <span class="font-semibold">
+              {item.role} <span class="font-normal text-muted">· {item.where}</span>
+            </span>
+            <span class="text-sm text-muted">{item.when}</span>
+          </p>
+          <p class="mt-2 text-sm leading-relaxed text-muted">{item.text}</p>
+        </li>
+      ))}
+    </ol>
+  </Section>
+
+  <Section spacing="sm">
+    <SectionHeader eyebrow="Selected work" title="Projects You Can Check" />
+    <div class="grid gap-4 md:grid-cols-2">
+      <div class="rounded-2xl border border-line bg-surface p-6">
+        <h3 class="font-semibold">{SITE.name} (this site)</h3>
+        <p class="mt-2 text-sm leading-relaxed text-muted">
+          Designed and built from scratch with Astro and Tailwind CSS: static pages served from
+          Cloudflare, animated SVG cover illustrations, instant site search, structured data for
+          Google, automatic sitemaps and RSS, and a newsletter signup running on a Cloudflare
+          Worker.
+        </p>
+        <a href="/" class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent">
+          Explore the site <Icon name="arrow-right" size={14} />
+        </a>
+      </div>
+      <div class="rounded-2xl border border-line bg-surface p-6">
+        <h3 class="font-semibold">Client websites</h3>
+        <p class="mt-2 text-sm leading-relaxed text-muted">
+          My Upwork portfolio shows live client sites built in WordPress, React and Astro, including
+          WordPress-to-Astro migrations, with screenshots and links to each project.
+        </p>
+        <a
+          href={HIRE.upworkUrl}
+          target="_blank"
+          rel="noopener"
+          class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent"
+        >
+          View the portfolio on Upwork <Icon name="arrow-up-right" size={14} />
+        </a>
+      </div>
+    </div>
+  </Section>
+
+  <Section size="prose" spacing="sm">
+    <SectionHeader eyebrow="FAQ" title="Questions Clients Ask" />
+    <div class="space-y-3">
+      {faq.map((item) => (
+        <details class="group rounded-2xl border border-line bg-surface p-5">
+          <summary class="cursor-pointer list-none font-semibold">{item.question}</summary>
+          <p class="mt-3 text-sm leading-relaxed text-muted">{item.answer}</p>
+        </details>
+      ))}
+    </div>
+  </Section>
+
+  <Section size="prose" spacing="sm">
+    <SectionHeader eyebrow="Contact" title="Start a Project" />
+    <p class="text-muted">
+      The quickest way to start is a message on Upwork with your design, current site or a short
+      brief. You can also email{' '}
+      <a href={`mailto:${LEGAL.email}`} class="text-fg underline underline-offset-4">
+        {LEGAL.email}
+      </a>
+      {linkedin && (
+        <>
+          {' '}
+          or connect on{' '}
+          <a
+            href={linkedin.href}
+            target="_blank"
+            rel="noopener"
+            class="text-fg underline underline-offset-4"
+          >
+            LinkedIn
+          </a>
+        </>
+      )}
+      .
+    </p>
   </Section>
 
   {articles.length > 0 && (

@@ -81,6 +81,24 @@ const metaDescription =
     />
   </div>
 
+  {page.currentPage === 1 && (
+    <Section size="prose" spacing="sm">
+      <div class="prose-blog">
+        <p>
+          This is the full archive of {SITE.name} articles, newest first. {SITE.name} publishes
+          practical, well-researched guides across{' '}
+          <a href="/categories">{categories.length} sections</a>, from web development, design, AI
+          and technology to business, productivity, personal finance, health and lifestyle.
+        </p>
+        <p>
+          Every article links to the sources behind it, shows when it was published and is updated
+          when the facts change. Use the category links above to browse one section, search with
+          Ctrl K, or start with the latest posts below. New articles are added twice a day.
+        </p>
+      </div>
+    </Section>
+  )}
+
   <Section>
     <PostGrid posts={page.data} />
     <Pagination

@@ -33,6 +33,8 @@ export interface Category {
   metaDescription?: string;
   illustration: CoverIllustrationName;
   hue: number;
+  /** Paragraphs introducing the category on its page. */
+  intro: string[];
 }
 
 export interface CategorySummary extends Category {

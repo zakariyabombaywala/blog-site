@@ -84,6 +84,8 @@ const categories = defineCollection({
     hue: z.number().int().min(0).max(360),
     /** Include this category in the publishing routine's rotation (scripts/next-category.mjs). */
     active: z.boolean().default(true),
+    /** Written introduction shown on the category page (one string per paragraph). */
+    intro: z.array(z.string()).default([]),
   }),
 });
 

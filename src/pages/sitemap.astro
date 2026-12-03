@@ -15,6 +15,8 @@ export const meta: PageMeta = {
   description: 'Every page, category, article and topic on the site in one place.',
   lastModified: 'content',
   order: 90,
+  // Utility page: listed on /sitemap but kept out of sitemaps.xml and search results.
+  sitemap: false,
 };
 
 const [{ pages, categories, posts, topics }, machineFiles] = await Promise.all([
@@ -29,7 +31,7 @@ const heading = 'mb-5 flex items-center gap-2 text-sm font-semibold tracking-wid
 const count = 'rounded-full bg-surface-2 px-2 py-0.5 text-xs font-medium text-muted tabular-nums';
 ---
 
-<PageLayout title={meta.title} eyebrow="Navigate" description={meta.description}>
+<PageLayout title={meta.title} eyebrow="Navigate" description={meta.description} noindex>
   <Section>
     <div class="grid gap-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-20">
       <!-- Pages, topics and machine-readable files -->

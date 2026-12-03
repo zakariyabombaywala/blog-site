@@ -20,7 +20,7 @@ export const meta: PageMeta = {
 const topics = await getAllTags();
 ---
 
-<PageLayout title={meta.title} eyebrow="Explore" description={meta.description}>
+<PageLayout title={meta.title} eyebrow="Explore" description={meta.description} noindex>
   <Section>
     <TopicGrid
       items={topics.map((t) => ({ name: t.name, href: `/tags/${t.slug}`, count: t.count }))}

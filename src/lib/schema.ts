@@ -253,3 +253,20 @@ export function aboutPageSchema(path: string, name: string, site: URL): Node[] {
     ),
   ];
 }
+
+/** FAQPage for a page's visible question-and-answer section. */
+export function faqPageSchema(
+  items: { question: string; answer: string }[],
+  path: string,
+  site: URL,
+): Node {
+  return {
+    '@type': 'FAQPage',
+    '@id': `${abs(path, site)}#faq`,
+    mainEntity: items.map((item) => ({
+      '@type': 'Question',
+      name: item.question,
+      acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+  };
+}

@@ -95,6 +95,16 @@ const metaDescription =
     />
   </div>
 
+  {page.currentPage === 1 && category.intro.length > 0 && (
+    <Section size="prose" spacing="sm">
+      <div class="prose-blog">
+        {category.intro.map((paragraph) => (
+          <p>{paragraph}</p>
+        ))}
+      </div>
+    </Section>
+  )}
+
   <Section>
     <PostGrid posts={page.data} />
     <Pagination
