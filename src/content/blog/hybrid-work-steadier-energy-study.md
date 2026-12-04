@@ -52,7 +52,7 @@ So treat it as a good, specific clue rather than a verdict on remote work.
 
 ## How it fits the stronger evidence
 
-The best causal evidence on hybrid work comes from a randomized trial at Trip.com, published in _Nature_ as [Hybrid working from home improves retention without damaging performance](https://www.nature.com/articles/s41586-024-08340-5) by Nicholas Bloom, Ruobing Han and James Liang. It covered 1,612 employees over six months in 2021 and 2022. Those with odd-numbered birthdays could work from home two days a week, while the control group stayed in the office five days.
+The best causal evidence on hybrid work comes from a randomized trial at Trip.com, published in _Nature_ as [Hybrid working from home improves retention without damaging performance](https://www.nature.com/articles/s41586-024-07500-2) by Nicholas Bloom, Ruobing Han and James Liang. It covered 1,612 employees over six months in 2021 and 2022. Those with odd-numbered birthdays could work from home two days a week, while the control group stayed in the office five days.
 
 The results:
 

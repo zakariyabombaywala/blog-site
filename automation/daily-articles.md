@@ -198,7 +198,8 @@ recommendations are optional and must help the reader; they never replace the ar
    - Is anything vague, repetitive or generic? Rewrite it with specifics or cut it.
    - Does the opening answer the question right away? Is the title accurate?
 3. `pnpm format`, then `pnpm check` and `pnpm build`. Both must succeed.
-4. If the article still fails after two rounds of fixes, delete it and try the runner-up topic
+4. `pnpm check:links <your new files>` (after the build). Every internal link must resolve to a built page (category pages exist only once the category has a post, so never link an empty category such as `/lifestyle`) and every external link must load. Fix or remove any BROKEN link; a 403 warning means a site blocks bots, so open it with WebFetch to confirm it is real.
+5. If the article still fails after two rounds of fixes, delete it and try the runner-up topic
    once. If that fails too, publish nothing this run. Never push a failing build. Still log the
    run (step 6).
 
