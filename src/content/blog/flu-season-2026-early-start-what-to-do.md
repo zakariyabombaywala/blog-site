@@ -113,7 +113,7 @@ The CDC says to get medical care right away for any of these. The lists below ar
 2. **Plan around the higher-risk people** in your circle. If a newborn, an older relative or someone with a chronic condition will be at a gathering, vaccinate beforehand and keep sick guests home.
 3. **Use the everyday basics the CDC lists:** wash hands often, cover coughs and sneezes, avoid touching your eyes, nose and mouth, and bring in fresh air or gather outdoors when you can. A mask is an optional extra precaution.
 4. **Have a sick-day plan at work and home.** Staying home for at least 24 hours after fever ends is easier if cover is arranged in advance. Our look at [working from home and energy levels](/productivity/hybrid-work-steadier-energy-study) is a useful read if you are weighing how to work through a milder illness without pushing too hard.
-5. **Stock the basics:** a thermometer, fluids, and a clear idea of who to call. For more evidence-based reads, see the [Health section](/health), or browse [Lifestyle](/lifestyle) for seasonal habits that support winter wellbeing.
+5. **Stock the basics:** a thermometer, fluids, and a clear idea of who to call. For more evidence-based reads, see the [Health section](/health), or the [Productivity section](/productivity) for ways to plan work around a sick week.
 
 ## FAQ
 
