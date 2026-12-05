@@ -124,5 +124,18 @@
     "words": 1216,
     "sources": 3,
     "live": "yes"
+  },
+  {
+    "date": "2026-12-05",
+    "time": "06:37",
+    "run": "morning",
+    "status": "published",
+    "title": "CSS Scroll-Driven Animations Are Now in Every Major Browser: How to Use Them Safely",
+    "slug": "css-scroll-driven-animations-baseline",
+    "category": "web-development",
+    "url": "https://quillyst.com/web-development/css-scroll-driven-animations-baseline",
+    "words": 1473,
+    "sources": 3,
+    "live": "yes"
   }
 ]
