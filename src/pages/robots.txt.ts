@@ -15,9 +15,10 @@ export const meta = {
 export const GET: APIRoute = ({ site }) => {
   const base = requireSite(site);
 
-  const groups = ROBOTS.rules.map(({ userAgent, allow = [], disallow = [] }) =>
+  const groups = ROBOTS.rules.map(({ userAgent, comment, allow = [], disallow = [] }) =>
     [
-      `User-agent: ${userAgent}`,
+      ...(comment ? [`# ${comment}`] : []),
+      ...[userAgent].flat().map((agent) => `User-agent: ${agent}`),
       ...allow.map((path) => `Allow: ${path}`),
       ...disallow.map((path) => `Disallow: ${path}`),
     ].join('\n'),

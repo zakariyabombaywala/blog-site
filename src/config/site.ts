@@ -36,15 +36,46 @@ export const THEME = {
  * Crawler rules for /robots.txt. Add a group to block a specific bot, e.g.
  * `{ userAgent: 'GPTBot', disallow: ['/'] }`.
  */
+/** Paths no crawler needs: site-search index files and the API (newsletter signups). */
+const ROBOTS_DISALLOW = ['/pagefind/', '/api/'];
+
+/**
+ * Crawler rules for /robots.txt. A crawler that matches a named group follows only that
+ * group and ignores `*`, so every group repeats ROBOTS_DISALLOW.
+ *
+ * Never disallow /_astro/: it holds the CSS, JavaScript, fonts and images Google needs to
+ * render pages. Pages leave search with a `noindex` meta tag instead (see src/pages/robots.txt.ts).
+ */
 export const ROBOTS: {
-  rules: { userAgent: string; allow?: string[]; disallow?: string[] }[];
+  rules: {
+    userAgent: string | string[];
+    comment?: string;
+    allow?: string[];
+    disallow?: string[];
+  }[];
 } = {
   rules: [
     {
       userAgent: '*',
       allow: ['/'],
-      // Search index fragments aren't pages; keep them out of search results.
-      disallow: ['/pagefind/'],
+      disallow: ROBOTS_DISALLOW,
+    },
+    {
+      comment: 'AI assistants and AI search: allowed, so they can read and cite our articles',
+      userAgent: [
+        'GPTBot',
+        'OAI-SearchBot',
+        'ChatGPT-User',
+        'ClaudeBot',
+        'Claude-SearchBot',
+        'Claude-User',
+        'PerplexityBot',
+        'Perplexity-User',
+        'Google-Extended',
+        'Applebot-Extended',
+      ],
+      allow: ['/'],
+      disallow: ROBOTS_DISALLOW,
     },
   ],
 };
