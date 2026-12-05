@@ -36,8 +36,8 @@ export const THEME = {
  * Crawler rules for /robots.txt. Add a group to block a specific bot, e.g.
  * `{ userAgent: 'GPTBot', disallow: ['/'] }`.
  */
-/** Paths no crawler needs: site-search index files and the API (newsletter signups). */
-const ROBOTS_DISALLOW = ['/pagefind/', '/api/'];
+/** Paths no crawler needs: the API (newsletter signups). */
+const ROBOTS_DISALLOW = ['/api/'];
 
 /**
  * Crawler rules for /robots.txt. A crawler that matches a named group follows only that
