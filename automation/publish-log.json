@@ -150,5 +150,18 @@
     "words": 1459,
     "sources": 3,
     "live": "yes"
+  },
+  {
+    "date": "2026-12-06",
+    "time": "06:37",
+    "run": "morning",
+    "status": "published",
+    "title": "AI Models Found Weaknesses in Internet Cryptography: What It Means and What to Do",
+    "slug": "ai-found-cryptography-weaknesses-what-to-do",
+    "category": "ai",
+    "url": "https://quillyst.com/ai/ai-found-cryptography-weaknesses-what-to-do",
+    "words": 1574,
+    "sources": 3,
+    "live": "yes"
   }
 ]
