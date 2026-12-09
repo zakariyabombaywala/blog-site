@@ -52,8 +52,8 @@ const thirdPartyConfig = {
   },
 
   /**
-   * PostHog init options (key + api_host come from env). Session replay stays off;
-   * enable later in PostHog / by flipping `disable_session_recording` if needed.
+   * PostHog init options (key + api_host come from env).
+   * Session replay also needs “Record user sessions” on in PostHog project settings.
    */
   posthog: {
     options: {
@@ -61,7 +61,7 @@ const thirdPartyConfig = {
       capture_pageview: true,
       capture_pageleave: true,
       autocapture: true,
-      disable_session_recording: true,
+      disable_session_recording: false,
     } as Record<string, unknown>,
   },
 } as const;
