@@ -67,6 +67,8 @@ src/
 - **Robots:** `/robots.txt` is built from `ROBOTS` in `src/config/site.ts`. It points to the sitemap and llms.txt and uses `site` from `astro.config.mjs`, so set that to your real domain before deploying.
 - **Meta tags:** canonical URLs, Open Graph, Twitter/X cards and `article:*` tags come from `src/components/seo/BaseHead.astro`. The 404 page and drafts are marked `noindex`.
 - **Search Console:** set `PUBLIC_GOOGLE_SITE_VERIFICATION` (Cloudflare Build vars or `.env`) to the HTML-tag token from [Google Search Console](https://search.google.com/search-console). After verifying the property, submit `https://quillyst.com/sitemaps.xml`, then use URL Inspection when you want to see how Google renders a page.
+- **Categories:** homepage and `/categories` only list sections with at least `SITE.minListedCategoryPosts` (3) articles. Thinner category archives stay live but are `noindex` and out of the XML sitemap until they grow.
+- **AdSense / EU CMP:** set `PUBLIC_ADSENSE_CLIENT=ca-pub-…` in Build vars, then in AdSense open **Privacy & messaging → European regulations** and publish a Google-certified consent message before serving ads in the EEA/UK/CH.
 
 ### Redirects
 

@@ -28,8 +28,18 @@ const { author } = post;
   )}
   <span class="inline-flex items-center gap-1.5">
     <Icon name="calendar" size={14} />
-    <time datetime={post.publishedAt.toISOString()}>{formatDate(post.publishedAt)}</time>
+    <time datetime={post.publishedAt.toISOString()}>
+      Published {formatDate(post.publishedAt)}
+    </time>
   </span>
+  {post.updatedAt && (
+    <span class="inline-flex items-center gap-1.5">
+      <Icon name="calendar" size={14} />
+      <time datetime={post.updatedAt.toISOString()}>
+        Updated {formatDate(post.updatedAt)}
+      </time>
+    </span>
+  )}
   <span class="inline-flex items-center gap-1.5">
     <Icon name="clock" size={14} />
     {post.readingTime} min read

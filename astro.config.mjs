@@ -56,6 +56,12 @@ export default defineConfig({
         access: 'public',
         optional: true,
       }),
+      // AdSense publisher id (ca-pub-…). Loads adsbygoogle.js so Privacy & Messaging CMP can run.
+      PUBLIC_ADSENSE_CLIENT: envField.string({
+        context: 'client',
+        access: 'public',
+        optional: true,
+      }),
     },
   },
   // pagefind runs last so it indexes the final HTML output.

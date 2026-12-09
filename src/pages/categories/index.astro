@@ -2,7 +2,7 @@
 import PageLayout from '@/layouts/PageLayout.astro';
 import Section from '@/components/ui/Section.astro';
 import TopicGrid from '@/components/sections/TopicGrid.astro';
-import { getActiveCategories } from '@/lib/posts';
+import { getListedCategories } from '@/lib/posts';
 import type { PageMeta } from '@/lib/routes';
 import { collectionPageSchema } from '@/lib/schema';
 
@@ -15,13 +15,13 @@ export const meta: PageMeta = {
   order: 15,
 };
 
-const categories = await getActiveCategories();
+const categories = await getListedCategories();
 const site = Astro.site ?? new URL(Astro.url.origin);
 ---
 
 <PageLayout
   title="Categories"
-  description="Every article belongs to one category. Pick a section to start reading."
+  description="Browse the sections with enough articles to explore. Newer topics appear here once they have a few posts."
   metaTitle={meta.title}
   metaDescription={meta.description}
   eyebrow="Explore"

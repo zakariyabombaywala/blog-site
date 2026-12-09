@@ -138,7 +138,7 @@ export async function getPostsByTag(tagSlug: string): Promise<Post[]> {
   return posts.filter((post) => post.tags.some((tag) => slugify(tag) === tagSlug));
 }
 
-/** Categories that have at least one visible post, biggest first. */
+/** Categories that have at least one visible post, biggest first (for archive routes). */
 export async function getActiveCategories(): Promise<CategorySummary[]> {
   const [categories, posts] = await Promise.all([getCategories(), getAllPosts()]);
   return categories
@@ -148,6 +148,17 @@ export async function getActiveCategories(): Promise<CategorySummary[]> {
     }))
     .filter((category) => category.count > 0)
     .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+}
+
+/**
+ * Categories shown on the homepage and /categories. Hides thin archives so navigation
+ * never points reviewers at single-post “under construction” hubs.
+ */
+export async function getListedCategories(): Promise<CategorySummary[]> {
+  const categories = await getActiveCategories();
+  return categories.filter(
+    (category) => category.active && category.count >= SITE.minListedCategoryPosts,
+  );
 }
 
 export async function getPostsByCategory(categoryId: string): Promise<Post[]> {

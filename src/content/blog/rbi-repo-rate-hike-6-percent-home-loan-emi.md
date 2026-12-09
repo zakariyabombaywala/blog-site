@@ -4,6 +4,7 @@ description: 'The Reserve Bank of India raised the repo rate by 50 basis points 
 metaTitle: 'RBI Repo Rate Hike to 6%: Home Loan EMI Impact Explained'
 metaDescription: 'RBI raised the repo rate 50 bps to 6% on 4 December 2026. See how much your home loan EMI or tenure may change, with worked examples and steps to take.'
 pubDate: 2026-12-06
+updatedDate: 2026-12-09
 category: finance
 tags: [RBI, Repo Rate, Home Loans, Interest Rates]
 illustration: finance

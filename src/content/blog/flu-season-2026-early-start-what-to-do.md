@@ -4,6 +4,7 @@ description: 'US flu activity is running ahead of schedule, driven almost entire
 metaTitle: 'Early Flu Season 2026: CDC Data and What to Do Now'
 metaDescription: 'Flu season 2026-27 is rising early in the US, led by H1N1. See what CDC data shows, who is at higher risk, and when vaccines and antivirals still help.'
 pubDate: 2026-12-04
+updatedDate: 2026-12-09
 category: health
 tags: [Flu, Vaccines, Public Health, Seasonal Illness]
 illustration: health

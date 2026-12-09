@@ -17,6 +17,12 @@ export const SITE = {
   headline: { text: 'Ideas, Guides & Stories', accent: 'Worth Your Time.' },
   locale: 'en-US',
   postsPerPage: 6,
+  /**
+   * Category hubs (homepage + /categories) only list sections with at least this many
+   * published posts. Thinner archives stay reachable by URL but are noindex’d so AdSense
+   * / Search reviewers don’t land on near-empty “under construction” category pages.
+   */
+  minListedCategoryPosts: 3,
 } as const;
 
 /**
@@ -195,7 +201,7 @@ export const LEGAL = {
   country: 'India',
   /** Public contact address. Forward it to your inbox with Cloudflare Email Routing. */
   email: 'contact@quillyst.com',
-  updated: '2026-12-01',
+  updated: '2026-12-09',
   /** GA4 data retention, as set in GA4 → Admin → Data collection → Data retention. */
   analyticsRetention: '14 months',
 } as const;

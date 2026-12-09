@@ -32,6 +32,8 @@ interface Props {
 const { post, headings, related } = Astro.props;
 const { author } = post;
 const url = new URL(Astro.url.pathname, Astro.site);
+const ymylCategory = post.category.id === 'finance' || post.category.id === 'health';
+const ymylLabel = post.category.id === 'health' ? 'medical' : 'financial';
 ---
 
 <BaseLayout
@@ -113,11 +115,6 @@ const url = new URL(Astro.url.pathname, Astro.site);
           Draft: hidden in production builds
         </p>
       )}
-      {post.updatedAt && (
-        <p class="mt-4 text-xs text-muted" data-pagefind-ignore>
-          Updated <time datetime={post.updatedAt.toISOString()}>{formatDate(post.updatedAt)}</time>
-        </p>
-      )}
     </Container>
 
     <!-- Cover -->
@@ -137,6 +134,24 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <!-- Body + TOC -->
     <Container class="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-16">
       <div class="mx-auto w-full max-w-prose min-w-0">
+        {ymylCategory && (
+          <p
+            class="mb-8 rounded-xl border border-line bg-surface px-4 py-3 text-sm leading-relaxed text-muted"
+            data-pagefind-ignore
+          >
+            This article is for general information only and is not {ymylLabel} advice. It does not
+            replace a qualified professional. We cite sources in the article and review claims
+            against them before publishing.{' '}
+            <a href="/disclaimer#how-articles-are-made" class="underline underline-offset-2">
+              How we produce articles
+            </a>
+            {' · '}
+            <a href="/disclaimer#general-information" class="underline underline-offset-2">
+              Full disclaimer
+            </a>
+            .
+          </p>
+        )}
         {post.hasAffiliateLinks && (
           <p
             class="mb-8 rounded-xl border border-line bg-surface px-4 py-3 text-sm leading-relaxed text-muted"

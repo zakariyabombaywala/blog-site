@@ -1,0 +1,27 @@
+---
+/**
+ * Loads the AdSense script when PUBLIC_ADSENSE_CLIENT is set (ca-pub-…).
+ * Required for Google Privacy & Messaging (EU/UK/CH CMP) to appear once you
+ * enable European regulations inside the AdSense dashboard — even before ads
+ * are approved.
+ *
+ * Set in Cloudflare Build variables (prefer not committing the pub id):
+ *   PUBLIC_ADSENSE_CLIENT=ca-pub-xxxxxxxxxxxxxxxx
+ */
+import { PUBLIC_ADSENSE_CLIENT } from 'astro:env/client';
+
+const client = PUBLIC_ADSENSE_CLIENT?.trim() || '';
+const enabled = Boolean(client);
+---
+
+{
+  enabled && (
+    <script
+      is:inline
+      async
+      src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}`}
+      crossorigin="anonymous"
+      data-ad-client={client}
+    />
+  )
+}

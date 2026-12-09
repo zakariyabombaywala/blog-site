@@ -7,7 +7,7 @@ import SectionHeader from '@/components/ui/SectionHeader.astro';
 import FeaturedPost from '@/components/blog/FeaturedPost.astro';
 import PostGrid from '@/components/blog/PostGrid.astro';
 import HireCTA from '@/components/hire/HireCTA.astro';
-import { getActiveCategories, getAllPosts, getAuthors, getFeaturedPost } from '@/lib/posts';
+import { getAllPosts, getAuthors, getFeaturedPost, getListedCategories } from '@/lib/posts';
 import type { PageMeta } from '@/lib/routes';
 
 /** Listing metadata for /sitemap, /sitemaps.xml and /llms.txt (see src/lib/routes.ts). */
@@ -22,7 +22,7 @@ export const meta: PageMeta = {
 const [posts, featured, categories, authors] = await Promise.all([
   getAllPosts(),
   getFeaturedPost(),
-  getActiveCategories(),
+  getListedCategories(),
   getAuthors(),
 ]);
 const latest = posts.filter((post) => post.slug !== featured?.slug).slice(0, 6);

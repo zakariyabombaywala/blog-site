@@ -4,6 +4,7 @@ description: 'COVID is rising in 47 states just as flu surges. Here is what is k
 metaTitle: 'Perijove COVID Variant (PJ.2.1): Symptoms and What to Do'
 metaDescription: 'What we know about the PJ.2.1 "Perijove" COVID variant: how fast it is spreading, symptoms, whether vaccines still help, and when to treat or test.'
 pubDate: 2026-12-08
+updatedDate: 2026-12-09
 category: health
 tags: [COVID-19, Public Health, Seasonal Illness, Vaccines]
 illustration: health

@@ -7,13 +7,13 @@ import PostGrid from '@/components/blog/PostGrid.astro';
 import TagList from '@/components/blog/TagList.astro';
 import Pagination from '@/components/blog/Pagination.astro';
 import { SITE } from '@/config/site';
-import { getActiveCategories, getPostsByCategory } from '@/lib/posts';
+import { getActiveCategories, getListedCategories, getPostsByCategory } from '@/lib/posts';
 import { RESERVED_TOP_LEVEL, type SitemapMetaFn } from '@/lib/routes';
 import { collectionPageSchema } from '@/lib/schema';
 import type { CategorySummary, Post } from '@/types';
 
 export const getStaticPaths = (async ({ paginate }) => {
-  const categories = await getActiveCategories();
+  const [categories, listed] = await Promise.all([getActiveCategories(), getListedCategories()]);
   const clash = categories.find((category) => RESERVED_TOP_LEVEL.has(category.id));
   if (clash) {
     throw new Error(
@@ -25,7 +25,7 @@ export const getStaticPaths = (async ({ paginate }) => {
     categories.map(async (category) =>
       paginate(await getPostsByCategory(category.id), {
         params: { category: category.id },
-        props: { category, categories },
+        props: { category, categories: listed },
         pageSize: SITE.postsPerPage,
       }),
     ),
@@ -40,22 +40,34 @@ interface Props {
 }
 
 /**
- * Listing metadata. The first page of each category is listed everywhere (including
- * sitemaps.xml); page 2+ only repeat posts that are listed already, so they are left out.
+ * Listing metadata. First pages of categories with enough posts are listed in sitemaps.xml.
+ * Thin category hubs (under SITE.minListedCategoryPosts) are noindex and kept out of the sitemap.
+ * Page 2+ only repeat posts that are listed already, so they are left out.
  */
-export const sitemapMeta: SitemapMetaFn<Props> = ({ props: { page, category } }) =>
-  page.currentPage === 1
-    ? {
-        title: category.metaTitle ?? category.name,
-        description: category.metaDescription ?? category.description,
-        section: 'categories',
-        count: category.count,
-        lastModified: page.data[0] && (page.data[0].updatedAt ?? page.data[0].publishedAt),
-      }
-    : { title: `${category.name} — Page ${page.currentPage}`, index: false };
+export const sitemapMeta: SitemapMetaFn<Props> = ({ props: { page, category } }) => {
+  const thin = category.count < SITE.minListedCategoryPosts;
+  if (page.currentPage !== 1 || thin) {
+    return {
+      title:
+        page.currentPage === 1
+          ? (category.metaTitle ?? category.name)
+          : `${category.name} — Page ${page.currentPage}`,
+      index: false,
+      sitemap: false,
+    };
+  }
+  return {
+    title: category.metaTitle ?? category.name,
+    description: category.metaDescription ?? category.description,
+    section: 'categories',
+    count: category.count,
+    lastModified: page.data[0] && (page.data[0].updatedAt ?? page.data[0].publishedAt),
+  };
+};
 
 const { page, category, categories } = Astro.props;
 const site = Astro.site ?? new URL(Astro.url.origin);
+const thinCategory = category.count < SITE.minListedCategoryPosts;
 const title =
   page.currentPage === 1 ? category.name : `${category.name} — Page ${page.currentPage}`;
 const metaTitle =
@@ -64,6 +76,13 @@ const metaTitle =
     : `${category.name} — Page ${page.currentPage}`;
 const metaDescription =
   page.currentPage === 1 ? (category.metaDescription ?? category.description) : undefined;
+const navCategories =
+  categories.some((c) => c.id === category.id) || !thinCategory
+    ? categories
+    : [
+        ...categories,
+        category,
+      ].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 ---
 
 <PageLayout
@@ -72,6 +91,7 @@ const metaDescription =
   description={category.description}
   metaDescription={metaDescription}
   eyebrow="Category"
+  noindex={thinCategory || page.currentPage > 1}
   schema={collectionPageSchema(
     {
       name: metaTitle,
@@ -89,7 +109,7 @@ const metaDescription =
   <div slot="header" class="mt-8">
     <TagList
       label="Categories"
-      items={categories.map((c) => ({ name: c.name, href: `/${c.id}`, count: c.count }))}
+      items={navCategories.map((c) => ({ name: c.name, href: `/${c.id}`, count: c.count }))}
       activeHref={`/${category.id}`}
       allHref="/blog"
     />

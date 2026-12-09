@@ -4,6 +4,7 @@ description: 'NS&I just paid out £503 million in its December draw. Here is how
 metaTitle: 'Premium Bonds Prize Rate 4.35%: How Odds and Returns Work'
 metaDescription: 'NS&I Premium Bonds pay a 4.35% prize fund rate in December 2026. See what the 21,000 to 1 odds mean for your holding and how they compare with savings accounts.'
 pubDate: 2026-12-02
+updatedDate: 2026-12-09
 category: finance
 tags: [Savings, Premium Bonds, UK Personal Finance, Interest Rates]
 illustration: finance

@@ -33,6 +33,8 @@ export interface Category {
   metaDescription?: string;
   illustration: CoverIllustrationName;
   hue: number;
+  /** When false, excluded from category hubs even if it has posts. */
+  active: boolean;
   /** Paragraphs introducing the category on its page. */
   intro: string[];
 }
