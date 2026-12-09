@@ -57,7 +57,8 @@ const thirdPartyConfig = {
    */
   posthog: {
     options: {
-      person_profiles: 'identified_only',
+      // Create a Person for every visitor (needed for profile views in Activity).
+      person_profiles: 'always',
       capture_pageview: true,
       capture_pageleave: true,
       autocapture: true,
