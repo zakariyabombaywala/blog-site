@@ -241,5 +241,18 @@
     "words": 1247,
     "sources": 3,
     "live": "yes"
+  },
+  {
+    "date": "2026-12-09",
+    "time": "17:37",
+    "run": "evening",
+    "status": "published",
+    "title": "JPEG XL Now Works in Chrome and Firefox: How to Use It Safely",
+    "slug": "jpeg-xl-browser-support-how-to-use",
+    "category": "web-development",
+    "url": "https://quillyst.com/web-development/jpeg-xl-browser-support-how-to-use",
+    "words": 1207,
+    "sources": 3,
+    "live": "yes"
   }
 ]
