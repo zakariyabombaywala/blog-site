@@ -34,14 +34,14 @@ category: web-development # required — an id from src/content/categories.json 
 tags: [CSS, Performance] # required, at least one — topic pages under /tags/
 featured: false # optional — the newest featured post is shown on the home page
 draft: false # optional — drafts show in `pnpm dev` only
-illustration: islands # optional — animated cover from src/components/covers/names.ts
-cover: ../../assets/blog/my-cover.jpg # optional — photo cover, wins over illustration
-coverAlt: Description of the cover # required — alt text for the cover (photo, illustration, or category fallback)
-coverHue: 200 # optional — tint (0–360) for the illustration or gradient cover
+cover: ../../assets/blog/my-post.jpg # required for new posts — unique realistic photo in src/assets/blog/
+coverAlt: Description of the photo # required — what the image shows + the topic
+illustration: islands # legacy only — animated SVG covers; do not use on new posts (they repeat)
+coverHue: 200 # legacy only — tint for illustration/gradient when there is no photo
 ---
 ```
 
-Reading time and the table of contents are generated automatically. Prefer descriptive `coverAlt` text (what the image shows and how it relates to the article), and bump `updatedDate` when you refresh older posts so Google can treat them as current.
+Reading time and the table of contents are generated automatically. **New posts must use a unique realistic photo** (`cover` + file under `src/assets/blog/`), not a shared topic illustration. Prefer descriptive `coverAlt`, and bump `updatedDate` when you refresh older posts so Google can treat them as current. Daily publishing skills live in `automation/skills/`.
 
 Categories live in `src/content/categories.json` (id = URL slug). A category gets its page at
 `/<id>/` as soon as it has a published post. Old `/blog/<post>/` links redirect to the new URL.

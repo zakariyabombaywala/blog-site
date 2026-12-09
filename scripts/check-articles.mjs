@@ -12,7 +12,7 @@
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { basename, extname, join } from 'node:path';
+import { basename, dirname, extname, join, normalize } from 'node:path';
 import { parse as parseYaml } from 'yaml';
 
 const BLOG_DIR = 'src/content/blog';
@@ -261,8 +261,36 @@ for (const file of files) {
     if (COMPETITOR_HOSTS.test(host))
       error(`external link ${href} points to a competitor or content site; cite primary sources`);
   }
-  // New posts (from 2026-12-02) need their own cover: an explicit coverHue no other post uses.
-  if (data && String(data.pubDate) >= '2026-12-02') {
+  // New posts need a unique realistic photo cover (illustrations repeat across the site).
+  // cover in frontmatter is a relative path string before Astro resolves it.
+  if (data && String(data.pubDate) >= '2026-12-09') {
+    const coverPath = typeof data.cover === 'string' ? data.cover.trim() : '';
+    if (!coverPath) {
+      error(
+        'set cover to a unique photo at ../../assets/blog/<slug>.jpg (or .webp); illustrations are not allowed for new posts',
+      );
+    } else {
+      if (data.illustration) {
+        error('remove illustration when cover is set; new posts use realistic photos only');
+      }
+      const coverFile = normalize(join(dirname(file), coverPath));
+      if (!existsSync(coverFile)) {
+        error(`cover file not found: ${coverPath} (expected under src/assets/blog/)`);
+      }
+      const coverBase = basename(coverPath);
+      for (const other of allPosts) {
+        if (slugOf(other.file) === slug) continue;
+        const otherCover = typeof other.data.cover === 'string' ? other.data.cover : '';
+        if (otherCover && basename(otherCover) === coverBase) {
+          error(`cover file "${coverBase}" is already used by another post; pick a unique image`);
+        }
+      }
+      if (!/assets\/blog\//.test(coverPath.replace(/\\/g, '/'))) {
+        warn('cover should live under src/assets/blog/ for consistent asset management');
+      }
+    }
+  } else if (data && String(data.pubDate) >= '2026-12-02') {
+    // Legacy window: unique coverHue + illustration still accepted.
     if (typeof data.coverHue !== 'number') error('set coverHue (0–360) so the cover is unique');
     else if (
       allPosts.some(
