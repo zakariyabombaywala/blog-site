@@ -10,19 +10,24 @@ Quillyst publishes **twice a day, one article per run**. Full instructions live 
 ## How to run
 
 1. Load skill **`quillyst-daily-publish`** (`automation/skills/quillyst-daily-publish/SKILL.md`).
-2. Follow its pipeline in order. For each step, load that step’s skill before acting:
+2. Follow its pipeline in this order: **pick → research → write → cover-image → monetize →
+   seo-check → gates → publish**. For each step, load that step’s skill before acting.
 
-| Step | Skill folder |
-| ---- | ------------ |
-| Orchestrate | `quillyst-daily-publish` |
-| Pick topic | `quillyst-pick-topic` |
-| Research | `quillyst-research` |
-| Write | `quillyst-write-post` |
-| Cover photo | `quillyst-cover-image` |
-| Monetize | `quillyst-monetize` |
-| SEO audit | `quillyst-seo-check` + `quillyst-seo-checklist` |
-| Automate checks | `quillyst-quality-gates` |
-| Ship + log | `quillyst-publish` |
+> **Scheduled cloud runs:** the skills are not installed there. "Load a skill" means: open
+> `automation/skills/<skill-folder>/SKILL.md` with the Read tool and follow it exactly, one step
+> at a time, before starting that step.
+
+| Step            | Skill folder                                    |
+| --------------- | ----------------------------------------------- |
+| Orchestrate     | `quillyst-daily-publish`                        |
+| Pick topic      | `quillyst-pick-topic`                           |
+| Research        | `quillyst-research`                             |
+| Write           | `quillyst-write-post`                           |
+| Cover photo     | `quillyst-cover-image`                          |
+| Monetize        | `quillyst-monetize`                             |
+| SEO audit       | `quillyst-seo-check` + `quillyst-seo-checklist` |
+| Automate checks | `quillyst-quality-gates`                        |
+| Ship + log      | `quillyst-publish`                              |
 
 ## Covers (important)
 

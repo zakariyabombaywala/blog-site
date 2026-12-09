@@ -14,11 +14,13 @@ Site generates automatically for every post: canonical URL, Open Graph, Twitter 
 ## Must pass (every article)
 
 ### Discovery and crawl
+
 - [ ] URL is clean: `/<category>/<slug>` (no trailing slash); slug kebab-case, ≤70 chars, keyword-rich
 - [ ] Not blocked: never `draft: true` for publish; never put content under `/pagefind/`
 - [ ] One indexable URL for this topic (no near-duplicate title/metaTitle vs existing posts)
 
 ### Titles and snippets
+
 - [ ] `title` = on-page H1 (clear, specific)
 - [ ] `metaTitle` = SEO title, **30–70 chars**, primary keyword near the start, **≠ title**
 - [ ] `description` = on-page excerpt
@@ -26,6 +28,7 @@ Site generates automatically for every post: canonical URL, Open Graph, Twitter 
 - [ ] No em dashes (`—`) in title, descriptions, headings, or body
 
 ### Content quality (Google people-first)
+
 - [ ] Original analysis / how-to / “what it means”, not a rewrite of one news post
 - [ ] Opening answers the query in 2–3 sentences
 - [ ] ≥3 descriptive `##` headings; no `#` in body (title is H1)
@@ -34,25 +37,30 @@ Site generates automatically for every post: canonical URL, Open Graph, Twitter 
 - [ ] Search intent matches primary keyword + 3–5 related phrases used naturally (no stuffing)
 
 ### Links
+
 - [ ] 3–4 internal links to real Quillyst paths (root-relative, no trailing slash)
 - [ ] 2–3 external links to authoritative sources only (.gov, standards, official docs/newsrooms, major primaries)
 - [ ] No competitor/blog farms (Medium, dev.to, Substack, CSS-Tricks, Smashing, GeeksforGeeks, etc.)
 - [ ] Descriptive anchor text (never “click here”)
 
 ### Images
+
 - [ ] New posts: local realistic **photo** via `cover: ../../assets/blog/<slug>.jpg` (or `.webp`) — not a repeating topic `illustration`
 - [ ] Image file is unique (not shared with another post)
 - [ ] `coverAlt` required: describes **this photo** and names the topic (≤240 chars)
 - [ ] Do not hotlink remote image URLs in frontmatter
 
 ### Structured / on-page extras
+
 - [ ] Optional `## FAQ` with 2–4 real search questions (powers FAQ schema)
 - [ ] Finance/health: short “not financial/medical advice” disclaimer
 
 ### Trust and spam avoidance
+
 - [ ] No scaled thin pages; one strong article per run
 - [ ] Affiliate links only via monetize skill rules (disclosure is automatic on site)
 - [ ] No keyword stuffing, doorway pages, or copied content
 
 ## Out of skill scope (site already handles)
+
 Canonical, `robots` meta, OG/Twitter, JSON-LD Organization/WebSite/BlogPosting, sitemap, RSS, llms.txt — do not hand-edit those in the markdown file.

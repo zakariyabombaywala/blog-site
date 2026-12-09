@@ -9,9 +9,11 @@ description: >-
 # Quillyst pick topic
 
 ## Goal
+
 One topic that can rank (search demand + durable angle) and can earn (buying intent when category allows).
 
 ## Steps
+
 1. `pnpm install --frozen-lockfile` if needed. On `main`: `git pull --ff-only`.
 2. Today’s date = Asia/Kolkata `YYYY-MM-DD`. Run = **morning** if UTC hour &lt; 06, else **evening**.
 3. Category: `pnpm next:category` (must write in that category). Only if nothing workable: `pnpm next:category --skip <id>`.
@@ -26,4 +28,5 @@ One topic that can rank (search demand + durable angle) and can earn (buying int
 7. Keep a runner-up. Never pick: tragedies/crime victims, elections/war, celebrity gossip, adult/gambling/weapons, get-rich-quick/crypto hype/stock picks, weak medical claims, unverifiable topics.
 
 ## Output
+
 Hand off: `{ run, category, topic, primaryKeyword, whyItCanRank, runnerUp }`.

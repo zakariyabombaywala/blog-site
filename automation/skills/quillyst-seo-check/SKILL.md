@@ -9,9 +9,11 @@ description: >-
 # Quillyst SEO check
 
 ## When
+
 After `quillyst-write-post` and `quillyst-monetize`. Run again if the article changes before push.
 
 ## Steps
+
 1. Read and follow **`quillyst-seo-checklist`** in full against the draft file.
 2. Confirm a unique realistic `cover` photo exists (from `quillyst-cover-image`); fail if only `illustration` is set.
 3. Read the draft frontmatter + body. Tick every must-pass item mentally; fix failures in the file.
@@ -24,5 +26,6 @@ After `quillyst-write-post` and `quillyst-monetize`. Run again if the article ch
    - **FAIL** → list concrete fixes, edit the file, re-check until PASS
 
 ## Do not
+
 - Skip this skill because “the checker will catch it” (SEO intent and uniqueness need human/agent judgment)
 - Change site-wide SEO components unless the user asked
