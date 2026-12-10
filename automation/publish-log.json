@@ -254,5 +254,18 @@
     "words": 1207,
     "sources": 3,
     "live": "yes"
+  },
+  {
+    "date": "2026-12-10",
+    "time": "06:38",
+    "run": "morning",
+    "status": "published",
+    "title": "Design Tokens Now Have a Stable Format: What the DTCG 2025.10 Spec Means for Your Design System",
+    "slug": "design-tokens-w3c-stable-format-guide",
+    "category": "design",
+    "url": "https://quillyst.com/design/design-tokens-w3c-stable-format-guide",
+    "words": 1214,
+    "sources": 3,
+    "live": "yes"
   }
 ]
