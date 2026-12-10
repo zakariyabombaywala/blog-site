@@ -6,6 +6,9 @@
  *
  * Prefer Buttondown when `BUTTONDOWN_API_KEY` is in the environment; otherwise store
  * signups in `.data/subscribers.json` (gitignored).
+ *
+ * Also stands in for `/api/lead` (the /lp/hire form): leads are validated the same way
+ * as the Worker and saved to `.data/leads.json`.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -51,6 +54,15 @@ function readBody(req: IncomingMessage): Promise<{ email: string; honeypot: stri
         reject(err);
       }
     });
+    req.on('error', reject);
+  });
+}
+
+function readRaw(req: IncomingMessage): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const chunks: Buffer[] = [];
+    req.on('data', (chunk: Buffer) => chunks.push(chunk));
+    req.on('end', () => resolve(Buffer.concat(chunks).toString('utf8')));
     req.on('error', reject);
   });
 }
@@ -105,6 +117,37 @@ export default function newsletterIntegration(): AstroIntegration {
 
       'astro:server:setup': ({ server, logger }) => {
         const store = join(root, '.data', 'subscribers.json');
+
+        const leadStore = join(root, '.data', 'leads.json');
+        server.middlewares.use(async (req, res, next) => {
+          const path = (req.url ?? '/').split('?')[0];
+          if (path !== '/api/lead' && path !== '/api/lead/') return next();
+          if (req.method !== 'POST') {
+            return json(res, { ok: false, error: 'method_not_allowed' }, 405);
+          }
+          try {
+            const raw = await readRaw(req);
+            const data = JSON.parse(raw || '{}') as Record<string, unknown>;
+            if (data.company) return json(res, { ok: true });
+            // Same validation as production (worker/index.js).
+            const { parseLead } = (await import('../../worker/lead.js')) as {
+              parseLead: (d: unknown) => { lead?: Record<string, unknown>; error?: string };
+            };
+            const { lead, error } = parseLead(data);
+            if (error) return json(res, { ok: false, error }, 400);
+            const rows = existsSync(leadStore)
+              ? (JSON.parse(readFileSync(leadStore, 'utf8')) as unknown[])
+              : [];
+            rows.push({ ...lead, created_at: new Date().toISOString() });
+            mkdirSync(dirname(leadStore), { recursive: true });
+            writeFileSync(leadStore, `${JSON.stringify(rows, null, 2)}\n`, 'utf8');
+            logger.info(`New lead (local file): ${String(lead?.email)}`);
+            return json(res, { ok: true });
+          } catch (err) {
+            logger.error(`Lead failed: ${err}`);
+            return json(res, { ok: false, error: 'server_error' }, 500);
+          }
+        });
 
         server.middlewares.use(async (req, res, next) => {
           const path = (req.url ?? '/').split('?')[0];

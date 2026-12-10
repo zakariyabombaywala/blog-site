@@ -22,9 +22,25 @@ import { PUBLIC_GTM_HOST, PUBLIC_GTM_ID } from 'astro:env/client';
 type Props = HeadProps & {
   /** Third-party tracking (GTM). Defaults on; set false on sensitive routes. */
   showAnalytics?: boolean;
+  /** AdSense script (auto ads). Set false on pages where ads would hurt, e.g. ad landing pages. */
+  showAds?: boolean;
+  /**
+   * Drop the site header, footer and search dialog so the page can render its own
+   * focused chrome (used by paid-ad landing pages under /lp).
+   */
+  minimal?: boolean;
+  /** Ignore the visitor's saved theme and always render this one (ad landing pages). */
+  forceTheme?: 'light' | 'dark';
 };
 
-const { showAnalytics = true, ...headProps } = Astro.props;
+const {
+  showAnalytics = true,
+  showAds = true,
+  minimal = false,
+  forceTheme,
+  ...headProps
+} = Astro.props;
+const theme = forceTheme ?? THEME.default;
 
 const gtmId = PUBLIC_GTM_ID?.trim() || '';
 const gtmHost = PUBLIC_GTM_HOST?.trim() || 'www.googletagmanager.com';
@@ -32,12 +48,16 @@ const gtmHost = PUBLIC_GTM_HOST?.trim() || 'www.googletagmanager.com';
 
 <!doctype html>
 <!-- Default theme is rendered into the HTML so it also applies without JavaScript. -->
-<html lang={SITE.locale.split('-')[0]} class:list={[THEME.default === 'dark' && 'dark']}>
+<html
+  lang={SITE.locale.split('-')[0]}
+  class:list={[theme === 'dark' && 'dark']}
+  data-force-theme={forceTheme}
+>
   <head>
     <BaseHead {...headProps} />
     <slot name="head" />
     {showAnalytics && <Analytics />}
-    <AdSense />
+    {showAds && <AdSense />}
   </head>
   <body class="flex min-h-dvh flex-col">
     {showAnalytics && gtmId && (
@@ -52,11 +72,11 @@ const gtmHost = PUBLIC_GTM_HOST?.trim() || 'www.googletagmanager.com';
       </noscript>
     )}
     <SkipLink />
-    <Header />
+    {!minimal && <Header />}
     <main id="main" class="flex-1">
       <slot />
     </main>
-    <Footer />
-    <SearchDialog />
+    {!minimal && <Footer />}
+    {!minimal && <SearchDialog />}
   </body>
 </html>

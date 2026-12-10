@@ -7,8 +7,14 @@
  *   - also stores the address in D1 (`DB`) as a local backup
  *   - emails a notice to NOTIFY_TO via the SEND_EMAIL binding (optional)
  *   - `company` is a hidden honeypot field: bots fill it, people never see it
+ *
+ * POST /api/lead  JSON from the /lp/hire form { name, email, link?, needs[], budget?,
+ *                 timeline?, message?, company (honeypot), utm_*, gclid }
+ *   - stores the lead in D1 (`leads` table)
+ *   - emails it to NOTIFY_TO via SEND_EMAIL so it can be answered quickly
  */
 import { EmailMessage } from 'cloudflare:email';
+import { leadText, parseLead } from './lead.js';
 
 const SITE = 'Quillyst';
 const FROM = 'newsletter@quillyst.com';
@@ -177,6 +183,77 @@ async function subscribe(request, env, ctx) {
   }
 }
 
+const LEAD_SCHEMA = `CREATE TABLE IF NOT EXISTS leads (
+  id TEXT PRIMARY KEY,
+  created_at TEXT NOT NULL,
+  name TEXT NOT NULL,
+  email TEXT NOT NULL,
+  link TEXT,
+  needs TEXT,
+  budget TEXT,
+  timeline TEXT,
+  message TEXT,
+  utm_source TEXT,
+  utm_medium TEXT,
+  utm_campaign TEXT,
+  gclid TEXT,
+  country TEXT
+)`;
+
+async function createLead(request, env, ctx) {
+  if (request.method !== 'POST') return json({ ok: false, error: 'method_not_allowed' }, 405);
+  const data = await request.json().catch(() => null);
+  if (!data || typeof data !== 'object') return json({ ok: false, error: 'bad_request' }, 400);
+  // Pretend success to bots so they don't retry.
+  if (data.company) return json({ ok: true });
+
+  const { lead, error } = parseLead(data);
+  if (error) return json({ ok: false, error }, 400);
+  if (!env.DB && !(env.SEND_EMAIL && env.NOTIFY_TO)) {
+    return json({ ok: false, error: 'not_configured' }, 503);
+  }
+
+  const country = request.cf?.country ?? null;
+  if (env.DB) {
+    await env.DB.prepare(LEAD_SCHEMA).run();
+    await env.DB.prepare(
+      `INSERT INTO leads (id, created_at, name, email, link, needs, budget, timeline, message,
+        utm_source, utm_medium, utm_campaign, gclid, country)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    )
+      .bind(
+        crypto.randomUUID(),
+        new Date().toISOString(),
+        lead.name,
+        lead.email,
+        lead.link,
+        lead.needs.join(','),
+        lead.budget,
+        lead.timeline,
+        lead.message,
+        lead.utm_source,
+        lead.utm_medium,
+        lead.utm_campaign,
+        lead.gclid,
+        country,
+      )
+      .run();
+  }
+  if (env.SEND_EMAIL && env.NOTIFY_TO) {
+    const raw = buildMessage(
+      env.NOTIFY_TO,
+      `New lead: ${lead.name} (${lead.needs.join(', ')})`,
+      leadText(lead, country),
+    );
+    ctx.waitUntil(
+      env.SEND_EMAIL.send(new EmailMessage(FROM, env.NOTIFY_TO, raw)).catch((err) =>
+        console.error('lead notify', err),
+      ),
+    );
+  }
+  return json({ ok: true });
+}
+
 export default {
   /** @param {Request} request */
   async fetch(request, env, ctx) {
@@ -184,6 +261,9 @@ export default {
     try {
       if (pathname === '/api/subscribe' || pathname === '/api/subscribe/') {
         return await subscribe(request, env, ctx);
+      }
+      if (pathname === '/api/lead' || pathname === '/api/lead/') {
+        return await createLead(request, env, ctx);
       }
       if (pathname.startsWith('/api/')) return json({ ok: false, error: 'not_found' }, 404);
       return env.ASSETS.fetch(request);

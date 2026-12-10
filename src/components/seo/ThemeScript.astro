@@ -1,7 +1,8 @@
 ---
 /**
  * Runs before first paint so the page never flashes the wrong theme.
- * Order of precedence: the visitor's saved choice, then THEME.default (src/config/site.ts).
+ * Order of precedence: a page's forced theme (`data-force-theme` on <html>, set by
+ * BaseLayout's forceTheme prop), the visitor's saved choice, then THEME.default.
  * Re-applied after every ClientRouter swap so the new document keeps the theme.
  */
 import { THEME } from '@/config/site';
@@ -12,6 +13,8 @@ const defaultTheme = THEME.default;
 <script is:inline define:vars={{ defaultTheme }}>
   (() => {
     const getTheme = () => {
+      const forced = document.documentElement.dataset.forceTheme;
+      if (forced === 'light' || forced === 'dark') return forced;
       try {
         const stored = localStorage.getItem('theme');
         if (stored === 'light' || stored === 'dark') return stored;

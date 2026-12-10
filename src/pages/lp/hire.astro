@@ -1,0 +1,1238 @@
+---
+/**
+ * Paid-ads landing page for hiring Muhammad Zakariya. Matches the Figma design
+ * "Quillyst – Hire Landing Page (Ads)", page "v2 – Conversion". Built for ad traffic:
+ * - noindex and kept out of every sitemap (it would compete with /hire in search),
+ * - no site header, footer, search or AdSense, so the only actions are the CTAs,
+ * - primary conversion is the lead form (POST /api/lead), secondary is any Upwork click,
+ * - every CTA pushes `lp_cta_click` to the GTM dataLayer; a successful form sends `lp_lead`.
+ *
+ * Point ads at /lp/hire?utm_source=google&utm_medium=cpc&utm_campaign=<name>.
+ * Deep link a package with ?package=landing|website|migration.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Icon from '@/components/ui/Icon.astro';
+import type { IconName } from '@/components/ui/icons';
+import { HIRE, LEGAL, SITE } from '@/config/site';
+import type { PageMeta } from '@/lib/routes';
+
+export const meta: PageMeta = {
+  title: `Hire ${HIRE.name} (ad landing page)`,
+  // Ad landing page: never listed in /sitemap, sitemaps.xml or llms.txt.
+  index: false,
+};
+
+const upwork = HIRE.upworkUrl;
+
+/** Real numbers from the Upwork profile. Update them there first, then here. */
+const stats = [
+  { value: '9', label: 'live client sites shipped' },
+  { value: '4', label: 'WordPress → Astro migrations' },
+  { value: '2+ yrs', label: 'shipping as a team lead' },
+  { value: 'ID ✓', label: 'verified on Upwork' },
+];
+
+/**
+ * Real client reviews, copied word for word from the Upwork profile. The review block
+ * hides itself while this list is empty: never add invented or paraphrased reviews.
+ */
+const reviews: { quote: string; client: string; detail: string }[] = [];
+
+const pains = [
+  {
+    title: 'Your design looked amazing in Figma. The live site doesn’t.',
+    body: 'Spacing drifts, fonts shift and layouts break on Safari or phones, so the brand you paid for never reaches visitors.',
+  },
+  {
+    title: 'Pages load slowly, so visitors leave before your offer.',
+    body: 'Heavy themes and plugins drag down speed and Core Web Vitals, which hurts both conversions and Google rankings.',
+  },
+  {
+    title: 'Leads land in an inbox and go cold.',
+    body: 'Form entries sit in email instead of your CRM, so nobody follows up while the prospect is still interested.',
+  },
+];
+
+const outcomes = [
+  {
+    title: 'Pixel-perfect on every screen',
+    body: 'Your Figma, matched in Chrome, Safari and Firefox on desktop, tablet and phone.',
+  },
+  {
+    title: 'Fast pages that rank',
+    body: 'Speed, Core Web Vitals, schema and clean URLs built in from day one.',
+  },
+  {
+    title: 'Every lead lands in your CRM',
+    body: 'Forms connected to GoHighLevel, Zapier or your tools, with instant follow-up.',
+  },
+];
+
+const packages = [
+  {
+    id: 'landing',
+    tag: 'Launch',
+    title: 'Landing Page',
+    description: 'One high-converting page from your Figma, built for ad and campaign traffic.',
+    items: [
+      'Pixel-perfect, responsive build',
+      'Form connected to your CRM',
+      'Speed + on-page SEO setup',
+      'Analytics and conversion tracking',
+    ],
+    featured: false,
+  },
+  {
+    id: 'website',
+    tag: 'Grow',
+    title: 'Business Website',
+    description:
+      'A multi-page site your team can edit, built to rank and turn visitors into leads.',
+    items: [
+      '5–15 pages in React, Astro or WordPress',
+      'Editable sections, no developer needed',
+      'Technical SEO, schema and sitemaps',
+      'CRM + automations (GHL, Zapier)',
+    ],
+    featured: true,
+  },
+  {
+    id: 'migration',
+    tag: 'Move',
+    title: 'WordPress → Astro',
+    description: 'Keep your content and rankings, lose the slow theme and plugin bloat.',
+    items: [
+      'URLs kept or 301-redirected',
+      'Titles, meta and schema carried over',
+      'Static, very fast pages on Cloudflare',
+      'Search Console checked after launch',
+    ],
+    featured: false,
+  },
+];
+
+/** Chips in the form; ids match package ids so package buttons can pre-select them. */
+const needs = [
+  { id: 'landing', label: 'Landing page' },
+  { id: 'website', label: 'Business website' },
+  { id: 'migration', label: 'WordPress → Astro' },
+  { id: 'automation', label: 'CRM / automation' },
+  { id: 'speed', label: 'Speed fix' },
+];
+
+type Mark = 'yes' | 'some' | 'no';
+const compare: { feature: string; me: Mark; agency: Mark; budget: Mark }[] = [
+  { feature: 'One point of contact, design to launch', me: 'yes', agency: 'some', budget: 'yes' },
+  { feature: 'Pixel-perfect match to your Figma', me: 'yes', agency: 'yes', budget: 'some' },
+  { feature: 'Speed, SEO and schema built in', me: 'yes', agency: 'some', budget: 'no' },
+  { feature: 'CRM and automation setup included', me: 'yes', agency: 'some', budget: 'no' },
+  { feature: 'Fixed quote before any work starts', me: 'yes', agency: 'yes', budget: 'some' },
+  { feature: 'Tech-lead code quality and review', me: 'yes', agency: 'yes', budget: 'no' },
+];
+const markIcon: Record<Mark, IconName> = { yes: 'check', some: 'alert', no: 'close' };
+const markClass: Record<Mark, string> = {
+  yes: 'text-emerald-600 dark:text-emerald-400',
+  some: 'text-amber-600 dark:text-amber-400',
+  no: 'text-red-600 dark:text-red-400',
+};
+const markLabel: Record<Mark, string> = { yes: 'Yes', some: 'Sometimes', no: 'Usually not' };
+
+const steps = [
+  {
+    when: 'Step 1 · Today',
+    title: 'Free project plan',
+    body: 'Send your Figma file or site. I reply with scope, stack, timeline and a fixed quote.',
+  },
+  {
+    when: 'Step 2 · Day 1',
+    title: 'Kick-off',
+    body: 'We confirm the plan and the first milestone. Payment is held in Upwork escrow.',
+  },
+  {
+    when: 'Step 3 · Build',
+    title: 'Previews as I go',
+    body: 'You see working previews every few days and give feedback in one place.',
+  },
+  {
+    when: 'Step 4 · Launch',
+    title: 'Live and handed over',
+    body: 'Tested on real devices, deployed, and walked through so your team can edit it.',
+  },
+];
+
+const guarantees: { icon: IconName; title: string; body: string }[] = [
+  {
+    icon: 'file-check',
+    title: 'Fixed quote, in writing',
+    body: 'You know the full price before any work starts.',
+  },
+  {
+    icon: 'lock',
+    title: 'Milestone payments in escrow',
+    body: 'Funds are released through Upwork only when you approve.',
+  },
+  { icon: 'key', title: 'You own everything', body: 'All code, files and accounts are yours.' },
+];
+
+const faq = [
+  {
+    q: 'How much does a website cost?',
+    a: 'It depends on pages, design and integrations. After a free review you get a fixed quote in writing before any work starts.',
+  },
+  {
+    q: 'How long does it take?',
+    a: 'A landing page usually takes a few days and a multi-page site a few weeks. Your plan includes a timeline with milestones.',
+  },
+  {
+    q: 'Do I have to use Upwork?',
+    a: 'No. Start with the form or email. If you go ahead, running the contract through Upwork keeps your payments protected in escrow.',
+  },
+  {
+    q: 'Can you move my WordPress site to Astro without losing SEO?',
+    a: 'Yes. URLs are kept or 301-redirected, titles, descriptions and schema carry over, and I check Search Console after launch.',
+  },
+  {
+    q: 'What do you need from me to start?',
+    a: 'Your Figma file or current site, brand assets, and access to any tools you want connected (CRM, hosting, domain).',
+  },
+  {
+    q: 'Which time zones do you work with?',
+    a: 'I’m in India (IST) and work with clients in the US, UK, EU and Australia, with overlapping hours for calls.',
+  },
+];
+
+const container = 'mx-auto w-full max-w-[1200px] px-5 sm:px-8';
+const eyebrow = 'font-mono text-xs font-medium tracking-[0.08em] uppercase';
+const h2 =
+  'font-display text-[34px] leading-[1.1] tracking-[-0.01em] text-balance sm:text-5xl sm:leading-[1.06]';
+const btn =
+  'inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold whitespace-nowrap transition-all duration-200 active:scale-[0.98] focus-visible:ring-4 focus-visible:ring-ring focus-visible:outline-none';
+const btnPrimary = `${btn} bg-accent text-accent-fg shadow-[0_10px_24px_-8px_var(--ring)] hover:-translate-y-0.5 hover:brightness-110`;
+const btnLight = `${btn} bg-white text-zinc-950 hover:bg-zinc-100`;
+const btnGhostDark = `${btn} border border-white/40 text-white hover:bg-white/10`;
+const ink = 'bg-[#0b0d13] text-white';
+---
+
+<BaseLayout
+  noindex
+  minimal
+  forceTheme="light"
+  showAds={false}
+  title={`Hire a Figma to Website Developer | ${HIRE.name}`}
+  description="Pixel-perfect React, Astro and WordPress sites built from your Figma design, connected to your CRM. Free project plan and fixed quote before work starts."
+>
+  <!-- Sticky nav: transparent over the dark hero, solid once you scroll (data-scrolled). -->
+  <header
+    id="lp-nav"
+    class="fixed inset-x-0 top-0 z-50 transition-colors duration-300 data-[scrolled]:border-b data-[scrolled]:border-white/10 data-[scrolled]:bg-[#0b0d13]/90 data-[scrolled]:backdrop-blur"
+  >
+    <div class={`${container} flex h-[72px] items-center justify-between gap-4 text-white`}>
+      <a href="#top" class="flex items-center gap-3" aria-label={`${HIRE.name}, back to top`}>
+        <span
+          class="grid size-[38px] place-items-center rounded-[11px] bg-gradient-to-br from-[#575eec] to-[#8b5cf6] text-[13px] font-semibold"
+          aria-hidden="true"
+        >
+          MZ
+        </span>
+        <span class="leading-tight">
+          <span class="block text-[15px] font-semibold">{HIRE.name}</span>
+          <span class="hidden text-[13px] text-zinc-400 sm:block">{HIRE.role}</span>
+        </span>
+      </a>
+      <nav class="flex items-center gap-8" aria-label="Page sections">
+        <a href="#packages" class="hidden text-sm text-zinc-300 hover:text-white lg:inline">
+          Packages
+        </a>
+        <a href="#work" class="hidden text-sm text-zinc-300 hover:text-white lg:inline">
+          Work
+        </a>
+        <a href="#process" class="hidden text-sm text-zinc-300 hover:text-white lg:inline">
+          Process
+        </a>
+        <a href="#faq" class="hidden text-sm text-zinc-300 hover:text-white lg:inline">
+          FAQ
+        </a>
+        <a href="#plan" data-cta="nav_plan" class={`${btnPrimary} h-10 px-5 text-sm`}>
+          Get a free plan
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="top" class={`relative overflow-hidden ${ink} pt-[120px] pb-16 sm:pt-[140px]`}>
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0">
+      <div class="absolute -top-48 right-[-10%] size-[620px] rounded-full bg-[#575eec]/55 blur-[160px]"></div>
+      <div class="absolute top-64 right-[-6%] size-[420px] rounded-full bg-[#8b5cf6]/35 blur-[160px]"></div>
+      <div class="absolute top-[420px] -left-40 size-[420px] rounded-full bg-[#575eec]/20 blur-[160px]"></div>
+    </div>
+
+    <div
+      class={`${container} relative grid items-center gap-14 lg:grid-cols-[1fr_520px] lg:gap-16`}
+    >
+      <div>
+        <p class="inline-flex items-center gap-2.5 rounded-full bg-white/5 py-1.5 pr-4 pl-1.5 text-[13px] ring-1 ring-white/10">
+          <span class={`${eyebrow} rounded-full bg-emerald-500 px-2 py-0.5 text-white`}>Open</span>
+          Booking new projects · replies within a few hours
+        </p>
+        <h1 class="mt-7 font-display text-[46px] leading-[1.02] tracking-[-0.02em] text-balance sm:text-[64px] lg:text-[76px] lg:leading-none">
+          Turn your Figma design into a website that{' '}
+          <em class="text-[#9aa6ff]">brings in leads.</em>
+        </h1>
+        <p class="mt-7 max-w-[600px] text-base leading-relaxed text-zinc-400 sm:text-[19px]">
+          Pixel-perfect React, Astro and WordPress builds that load fast, rank well and send every
+          enquiry straight into your CRM. Built by a front-end tech lead, not a template shop.
+        </p>
+        <div class="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
+          <a href="#plan" data-cta="hero_plan" class={btnPrimary}>
+            Get my free project plan <Icon name="arrow-right" size={18} />
+          </a>
+          <a href={upwork} target="_blank" rel="noopener" data-cta="hero_upwork" class={btnLight}>
+            Hire me on Upwork <Icon name="arrow-up-right" size={18} />
+          </a>
+        </div>
+        <ul class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-zinc-400">
+          <li class="flex items-center gap-1.5">
+            <Icon name="check" size={16} class="text-[#9aa6ff]" /> Free plan + fixed quote
+          </li>
+          <li class="flex items-center gap-1.5">
+            <Icon name="check" size={16} class="text-[#9aa6ff]" /> No call needed
+          </li>
+          <li class="flex items-center gap-1.5">
+            <Icon name="shield" size={16} class="text-[#9aa6ff]" /> Paid via Upwork escrow
+          </li>
+        </ul>
+      </div>
+
+      <!-- Visual: browser mock + toasts (decorative) -->
+      <div
+        class="relative mx-auto hidden h-[480px] w-full max-w-[520px] lg:block"
+        aria-hidden="true"
+      >
+        <div class="absolute top-5 left-10 w-[440px] overflow-hidden rounded-[18px] bg-white shadow-[0_40px_80px_-20px_rgb(0_0_0/0.6)]">
+          <div class="flex items-center gap-1.5 bg-[#f1f3f7] px-4 py-3">
+            <span class="size-2.5 rounded-full bg-[#ff5f57]"></span>
+            <span class="size-2.5 rounded-full bg-[#febc2e]"></span>
+            <span class="size-2.5 rounded-full bg-[#28c840]"></span>
+            <span class="ml-3 flex-1 rounded-md bg-white px-3 py-1 text-xs text-zinc-500">
+              yourbrand.com
+            </span>
+          </div>
+          <div class="space-y-3.5 p-7">
+            <div class="h-2.5 w-24 rounded bg-[#575eec]/90"></div>
+            <div class="h-5 w-[85%] rounded bg-zinc-900"></div>
+            <div class="h-5 w-[65%] rounded bg-zinc-900"></div>
+            <div class="h-2.5 w-[75%] rounded bg-zinc-200"></div>
+            <div class="h-2.5 w-[60%] rounded bg-zinc-200"></div>
+            <div class="flex gap-2.5 pt-1">
+              <div class="h-9 w-28 rounded-full bg-[#575eec]"></div>
+              <div class="h-9 w-24 rounded-full bg-zinc-200"></div>
+            </div>
+            <div class="grid grid-cols-3 gap-3 pt-1">
+              <div class="h-20 rounded-xl bg-[#f1f3f7]"></div>
+              <div class="h-20 rounded-xl bg-[#f1f3f7]"></div>
+              <div class="h-20 rounded-xl bg-[#f1f3f7]"></div>
+            </div>
+          </div>
+        </div>
+        <div class="lp-float absolute top-[180px] left-0 flex items-center gap-3 rounded-2xl border border-zinc-200 bg-white px-3.5 py-3 text-zinc-900 shadow-[0_18px_40px_-10px_rgb(0_0_0/0.45)]">
+          <span class="grid size-8 place-items-center rounded-[10px] bg-[#575eec]/15 text-[#575eec]">
+            <Icon name="layout" size={18} />
+          </span>
+          <span class="leading-tight">
+            <span class="block text-[15px] font-semibold">Matches your Figma 1:1</span>
+            <span class="text-[13px] text-zinc-500">Desktop · tablet · phone</span>
+          </span>
+        </div>
+        <div class="lp-float absolute right-0 bottom-6 flex items-center gap-3 rounded-2xl border border-zinc-200 bg-white px-3.5 py-3 text-zinc-900 shadow-[0_18px_40px_-10px_rgb(0_0_0/0.45)] [animation-delay:1.2s]">
+          <span class="grid size-8 place-items-center rounded-[10px] bg-emerald-500/15 text-emerald-600">
+            <Icon name="check" size={18} />
+          </span>
+          <span class="leading-tight">
+            <span class="block text-[15px] font-semibold">New lead synced to your CRM</span>
+            <span class="text-[13px] text-zinc-500">GoHighLevel · just now</span>
+          </span>
+        </div>
+        <div class="absolute top-0 right-2 flex items-center gap-2.5 rounded-full bg-[#171a23] py-2 pr-4 pl-2 ring-1 ring-white/15">
+          <img
+            src={HIRE.photo}
+            alt=""
+            width="34"
+            height="34"
+            class="size-[34px] rounded-full object-cover"
+          />
+          <span class="text-[13px] leading-tight">
+            <span class="block font-medium">Built by Muhammad</span>
+            <span class="text-zinc-400">{HIRE.role}</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <dl
+      class={`${container} relative mt-14 grid grid-cols-2 gap-y-8 border-t border-white/10 pt-9 sm:grid-cols-4`}
+    >
+      {stats.map((s) => (
+        <div>
+          <dt class="sr-only">{s.label}</dt>
+          <dd class="font-display text-[40px] leading-none sm:text-[44px]">{s.value}</dd>
+          <dd class="mt-1.5 text-[13px] text-zinc-400">{s.label}</dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <!-- Stack strip -->
+  <section class="border-b border-line bg-surface py-6" aria-label="Tools I build with">
+    <div class={`${container} flex flex-wrap items-center gap-x-8 gap-y-2.5 lg:justify-between`}>
+      <p class={`${eyebrow} text-muted`}>I build with</p>
+      {[
+        'React',
+        'Astro',
+        'WordPress',
+        'Tailwind',
+        'Elementor',
+        'GoHighLevel',
+        'Zapier',
+        'Figma',
+      ].map((s) => (
+        <span class="text-[17px] font-semibold">{s}</span>
+      ))}
+    </div>
+  </section>
+
+  <!-- Problem → outcome -->
+  <section class="bg-bg py-16 sm:py-28">
+    <div class={container}>
+      <p class={`${eyebrow} text-accent`}>Sound familiar?</p>
+      <h2 class={`${h2} mt-4 max-w-[820px]`}>
+        Most websites look fine and quietly lose you customers.
+      </h2>
+      <p class="mt-4 max-w-[680px] text-base leading-relaxed text-muted sm:text-[19px]">
+        If any of these sound like your site, you’re paying for traffic that never turns into
+        enquiries.
+      </p>
+      <ul class="mt-10 grid gap-4 sm:mt-14 md:grid-cols-3 md:gap-6">
+        {pains.map((p) => (
+          <li class="rounded-[20px] border border-line bg-surface p-7">
+            <span class="grid size-9 place-items-center rounded-full bg-red-500/10 text-red-600 dark:text-red-400">
+              <Icon name="close" size={18} />
+            </span>
+            <h3 class="mt-4 text-xl leading-snug font-semibold">{p.title}</h3>
+            <p class="mt-3 leading-relaxed text-muted">{p.body}</p>
+          </li>
+        ))}
+      </ul>
+      <div class="mt-6 rounded-[28px] bg-gradient-to-br from-[#575eec] to-[#7b4de6] p-8 text-white sm:p-11">
+        <p class="flex items-center gap-3.5 font-display text-[28px] leading-tight sm:text-[34px]">
+          <Icon name="arrow-right" size={24} /> Here’s what changes when we work together
+        </p>
+        <ul class="mt-8 grid gap-7 md:grid-cols-3">
+          {outcomes.map((o) => (
+            <li>
+              <p class="flex items-center gap-2.5 text-[17px] font-semibold">
+                <Icon name="check" size={20} /> {o.title}
+              </p>
+              <p class="mt-2 text-sm leading-relaxed text-white/85">{o.body}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Packages -->
+  <section id="packages" class="scroll-mt-20 bg-surface-2 py-16 sm:py-28">
+    <div class={`${container} text-center`}>
+      <p class={`${eyebrow} text-accent`}>Packages</p>
+      <h2 class={`${h2} mx-auto mt-4 max-w-[820px]`}>Pick what you need. Get a fixed quote.</h2>
+      <p class="mx-auto mt-4 max-w-[680px] text-base leading-relaxed text-muted sm:text-[19px]">
+        Every project starts with a free review of your design or site, then a written plan and a
+        fixed price. No hourly surprises.
+      </p>
+      <ul class="mt-10 grid items-center gap-5 text-left sm:mt-14 lg:grid-cols-3 lg:gap-6">
+        {packages.map((p) => (
+          <li
+            class:list={[
+              'flex flex-col rounded-3xl p-8',
+              p.featured
+                ? 'bg-[#0b0d13] text-white shadow-[0_24px_60px_-12px_rgb(87_94_236/0.4)] lg:py-11'
+                : 'border border-line bg-surface',
+            ]}
+          >
+            <div class="flex items-center justify-between">
+              <p class:list={[eyebrow, p.featured ? 'text-[#9aa6ff]' : 'text-accent']}>{p.tag}</p>
+              {p.featured && (
+                <span class="rounded-full bg-accent px-2.5 py-1 text-[13px] font-medium text-accent-fg">
+                  Most requested
+                </span>
+              )}
+            </div>
+            <h3 class="mt-5 font-display text-[34px] leading-tight">{p.title}</h3>
+            <p class:list={['mt-3 leading-relaxed', p.featured ? 'text-zinc-400' : 'text-muted']}>
+              {p.description}
+            </p>
+            <hr class:list={['my-6', p.featured ? 'border-white/10' : 'border-line']} />
+            <ul class="space-y-3 text-sm">
+              {p.items.map((item) => (
+                <li class="flex gap-2.5">
+                  <Icon
+                    name="check"
+                    size={18}
+                    class:list={[p.featured ? 'text-[#9aa6ff]' : 'text-accent']}
+                  />
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <a
+              href="#plan"
+              data-cta={`package_${p.id}`}
+              data-package={p.id}
+              class:list={[
+                'mt-8',
+                p.featured
+                  ? btnPrimary
+                  : `${btn} border border-line bg-surface text-fg hover:border-accent hover:text-accent`,
+              ]}
+            >
+              Get a quote for this <Icon name="arrow-right" size={16} />
+            </a>
+            <p
+              class:list={[
+                'mt-3 text-center text-[13px]',
+                p.featured ? 'text-zinc-400' : 'text-muted',
+              ]}
+            >
+              Fixed quote after a free review
+            </p>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-10 text-muted">
+        Need something else? Automations, speed fixes and ongoing support are available too.
+        <a href="#plan" data-cta="packages_other" class="font-semibold text-accent hover:underline">
+          Ask in the form →
+        </a>
+      </p>
+    </div>
+  </section>
+
+  <!-- Work / proof -->
+  <section id="work" class="scroll-mt-20 bg-bg py-16 sm:py-28">
+    <div class={container}>
+      <p class={`${eyebrow} text-accent`}>Proof, not promises</p>
+      <h2 class={`${h2} mt-4 max-w-[820px]`}>See the kind of work you’ll get.</h2>
+      <p class="mt-4 max-w-[680px] text-base leading-relaxed text-muted sm:text-[19px]">
+        Nine live client sites are on my Upwork portfolio. Here’s one you can inspect right now.
+      </p>
+      <div
+        class={`mt-10 grid items-center gap-10 rounded-[28px] ${ink} p-8 sm:mt-14 sm:p-12 lg:grid-cols-[1fr_520px]`}
+      >
+        <div>
+          <p class={`${eyebrow} text-[#9aa6ff]`}>Case study · quillyst.com</p>
+          <h3 class="mt-4 font-display text-[30px] leading-tight sm:text-[34px]">
+            A fast, automated publishing site, designed and built end to end.
+          </h3>
+          <ul class="mt-6 space-y-3">
+            {[
+              'Static Astro pages served from Cloudflare’s edge',
+              'Schema markup, sitemaps, RSS and clean URLs for SEO',
+              'Newsletter signups stored in Cloudflare D1, no third-party form tool',
+              'Automated publishing pipeline with built-in quality checks',
+            ].map((t) => (
+              <li class="flex gap-2.5">
+                <Icon name="check" size={18} class="mt-0.5 text-[#9aa6ff]" />
+                {t}
+              </li>
+            ))}
+          </ul>
+          <div class="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+            <a href="/" target="_blank" rel="noopener" data-cta="work_site" class={btnLight}>
+              Visit quillyst.com <Icon name="arrow-up-right" size={18} />
+            </a>
+            <a
+              href={upwork}
+              target="_blank"
+              rel="noopener"
+              data-cta="work_upwork"
+              class="inline-flex items-center gap-1.5 text-[15px] font-semibold text-[#9aa6ff] hover:underline"
+            >
+              See all 9 client sites on Upwork <Icon name="arrow-up-right" size={16} />
+            </a>
+          </div>
+        </div>
+        <a
+          href="/"
+          target="_blank"
+          rel="noopener"
+          data-cta="work_preview"
+          class="group block overflow-hidden rounded-[18px] bg-white ring-1 ring-white/10"
+          aria-label="Open quillyst.com in a new tab"
+        >
+          <div class="flex items-center gap-1.5 bg-[#f1f3f7] px-4 py-3">
+            <span class="size-2.5 rounded-full bg-[#ff5f57]"></span>
+            <span class="size-2.5 rounded-full bg-[#febc2e]"></span>
+            <span class="size-2.5 rounded-full bg-[#28c840]"></span>
+            <span class="ml-3 flex-1 rounded-md bg-white px-3 py-1 text-xs text-zinc-500">
+              quillyst.com
+            </span>
+          </div>
+          <img
+            src="/og/default.png"
+            alt="Quillyst home page preview"
+            width="1200"
+            height="630"
+            loading="lazy"
+            class="aspect-[1200/630] w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+          />
+        </a>
+      </div>
+      {reviews.length > 0 && (
+        <ul class="mt-6 grid gap-6 md:grid-cols-2">
+          {reviews.map((r) => (
+            <li class="rounded-[20px] border border-line bg-surface p-7">
+              <p class="text-accent" aria-label="5 out of 5 stars">
+                ★★★★★
+              </p>
+              <blockquote class="mt-3 text-xl leading-snug font-semibold">“{r.quote}”</blockquote>
+              <p class="mt-3 text-sm text-muted">
+                {r.client} · {r.detail}
+              </p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </section>
+
+  <!-- Compare -->
+  <section class="bg-surface-2 py-16 sm:py-28">
+    <div class={container}>
+      <div class="text-center">
+        <p class={`${eyebrow} text-accent`}>Why hire me</p>
+        <h2 class={`${h2} mx-auto mt-4 max-w-[820px]`}>
+          The care of an agency, without the agency overhead.
+        </h2>
+      </div>
+      <div class="mx-auto mt-10 max-w-[1000px] overflow-x-auto rounded-3xl border border-line bg-surface sm:mt-14">
+        <table class="w-full min-w-[640px] text-left">
+          <thead class="bg-bg text-sm">
+            <tr>
+              <th scope="col" class="px-6 py-5 font-medium text-muted">
+                What you get
+              </th>
+              <th scope="col" class="w-40 px-4 py-5 text-center font-semibold text-accent">
+                Muhammad
+              </th>
+              <th scope="col" class="w-40 px-4 py-5 text-center font-medium text-muted">
+                Typical agency
+              </th>
+              <th scope="col" class="w-40 px-4 py-5 text-center font-medium text-muted">
+                Budget freelancer
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {compare.map((row) => (
+              <tr class="border-t border-line">
+                <th scope="row" class="px-6 py-4 font-normal">
+                  {row.feature}
+                </th>
+                {(['me', 'agency', 'budget'] as const).map((col) => (
+                  <td class="px-4 py-4 text-center">
+                    <Icon
+                      name={markIcon[row[col]]}
+                      size={20}
+                      label={markLabel[row[col]]}
+                      class:list={['inline', col === 'me' ? 'text-accent' : markClass[row[col]]]}
+                    />
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-5 flex flex-wrap justify-center gap-5 text-[13px] text-muted">
+        <span class="flex items-center gap-1.5">
+          <Icon name="check" size={16} class={markClass.yes} /> Yes
+        </span>
+        <span class="flex items-center gap-1.5">
+          <Icon name="alert" size={16} class={markClass.some} /> Sometimes / extra cost
+        </span>
+        <span class="flex items-center gap-1.5">
+          <Icon name="close" size={16} class={markClass.no} /> Usually not
+        </span>
+      </p>
+    </div>
+  </section>
+
+  <!-- Process + guarantees -->
+  <section id="process" class="scroll-mt-20 bg-bg py-16 sm:py-28">
+    <div class={container}>
+      <p class={`${eyebrow} text-accent`}>How it works</p>
+      <h2 class={`${h2} mt-4 max-w-[820px]`}>From first message to live site, in four steps.</h2>
+      <ol class="mt-10 grid gap-8 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4">
+        {steps.map((s) => (
+          <li class="border-t-2 border-accent pt-5">
+            <p class={`${eyebrow} text-accent`}>{s.when}</p>
+            <h3 class="mt-2.5 text-xl font-semibold">{s.title}</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-muted">{s.body}</p>
+          </li>
+        ))}
+      </ol>
+      <ul class="mt-12 grid gap-4 md:grid-cols-3 md:gap-6">
+        {guarantees.map((g) => (
+          <li class="flex gap-4 rounded-[18px] border border-line bg-surface p-6">
+            <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent">
+              <Icon name={g.icon} size={22} />
+            </span>
+            <span>
+              <span class="block text-[17px] font-semibold">{g.title}</span>
+              <span class="mt-1 block text-sm text-muted">{g.body}</span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Lead form (primary conversion) -->
+  <section id="plan" class={`relative scroll-mt-16 overflow-hidden ${ink} py-16 sm:py-28`}>
+    <div
+      aria-hidden="true"
+      class="pointer-events-none absolute top-1/2 -left-40 size-[560px] rounded-full bg-[#575eec]/40 blur-[180px]"
+    ></div>
+    <div
+      class={`${container} relative grid items-center gap-12 lg:grid-cols-[1fr_560px] lg:gap-16`}
+    >
+      <div>
+        <p class={`${eyebrow} text-[#9aa6ff]`}>Free project plan</p>
+        <h2 class={`${h2} mt-4 max-w-[520px]`}>Get your free project plan and fixed quote.</h2>
+        <p class="mt-5 max-w-[520px] text-base leading-relaxed text-zinc-400 sm:text-[19px]">
+          Send your Figma file or current site. You’ll get a written plan back, usually within a few
+          hours during IST working hours:
+        </p>
+        <ul class="mt-6 space-y-3.5">
+          {[
+            'Page-by-page scope and what’s included',
+            'Recommended stack: React, Astro or WordPress',
+            'Timeline with milestones',
+            'A fixed price, no obligation',
+          ].map((t) => (
+            <li class="flex items-center gap-3">
+              <span class="grid size-6 place-items-center rounded-full bg-accent text-white">
+                <Icon name="check" size={14} />
+              </span>
+              {t}
+            </li>
+          ))}
+        </ul>
+        <div class="mt-8 flex items-center gap-3">
+          <img
+            src={HIRE.photo}
+            alt=""
+            width="44"
+            height="44"
+            loading="lazy"
+            class="size-11 rounded-full object-cover"
+          />
+          <p class="text-sm leading-tight">
+            <span class="block font-medium">“I read and answer every request myself.”</span>
+            <span class="text-zinc-400">
+              {HIRE.name}, {HIRE.role}
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <div class="rounded-[28px] bg-surface p-6 text-fg shadow-[0_30px_70px_-10px_rgb(0_0_0/0.5)] sm:p-9">
+        <form id="lead-form" novalidate class="grid gap-5" data-state="idle">
+          <div class="grid gap-5 sm:grid-cols-2">
+            <label class="grid gap-2 text-[13px] font-medium">
+              Your name
+              <input
+                name="name"
+                required
+                maxlength="100"
+                autocomplete="name"
+                placeholder="Jane Smith"
+                class="lp-input"
+              />
+              <span class="lp-error" data-for="name">
+                Please tell me your name.
+              </span>
+            </label>
+            <label class="grid gap-2 text-[13px] font-medium">
+              Work email
+              <input
+                name="email"
+                type="email"
+                required
+                maxlength="254"
+                autocomplete="email"
+                placeholder="jane@company.com"
+                class="lp-input"
+              />
+              <span class="lp-error" data-for="email">
+                Enter a valid email so I can reply.
+              </span>
+            </label>
+          </div>
+          <label class="grid gap-2 text-[13px] font-medium">
+            Figma file or current website <span class="font-normal text-muted">(optional)</span>
+            <input name="link" type="url" maxlength="500" placeholder="https://" class="lp-input" />
+            <span class="lp-error" data-for="link">
+              That doesn’t look like a link (start with https://).
+            </span>
+          </label>
+          <fieldset class="grid gap-2.5">
+            <legend class="mb-2.5 text-[13px] font-medium">What do you need?</legend>
+            <div class="flex flex-wrap gap-2">
+              {needs.map((n) => (
+                <label class="lp-chip">
+                  <input type="checkbox" name="needs" value={n.id} class="sr-only" />
+                  {n.label}
+                </label>
+              ))}
+            </div>
+            <span class="lp-error" data-for="needs">
+              Pick at least one.
+            </span>
+          </fieldset>
+          <div class="grid gap-5 sm:grid-cols-2">
+            <label class="grid gap-2 text-[13px] font-medium">
+              Budget
+              <select name="budget" class="lp-input">
+                <option value="">Not sure yet</option>
+                <option>Under $500</option>
+                <option>$500 – $1,500</option>
+                <option>$1,500 – $5,000</option>
+                <option>$5,000+</option>
+              </select>
+            </label>
+            <label class="grid gap-2 text-[13px] font-medium">
+              Timeline
+              <select name="timeline" class="lp-input">
+                <option value="">Flexible</option>
+                <option>ASAP</option>
+                <option>Within a month</option>
+                <option>1–3 months</option>
+              </select>
+            </label>
+          </div>
+          <label class="grid gap-2 text-[13px] font-medium">
+            Anything else? <span class="font-normal text-muted">(optional)</span>
+            <textarea
+              name="message"
+              rows="3"
+              maxlength="2000"
+              placeholder="Goals, deadline, tools to connect…"
+              class="lp-input h-auto py-3"
+            ></textarea>
+          </label>
+          <!-- Honeypot: hidden from people, bots fill it. -->
+          <input
+            type="text"
+            name="company"
+            tabindex="-1"
+            autocomplete="off"
+            class="hidden"
+            aria-hidden="true"
+          />
+          <button type="submit" data-cta="form_submit" class={`${btnPrimary} w-full`}>
+            <span class="lp-idle">Send me my free plan</span>
+            <span class="lp-busy hidden">Sending…</span>
+            <Icon name="arrow-right" size={18} class="lp-idle" />
+          </button>
+          <p class="lp-error text-center" data-for="form" role="alert">
+            Something went wrong. Please email {LEGAL.email} instead.
+          </p>
+          <p class="flex items-center justify-center gap-2 text-[13px] text-muted">
+            <Icon name="lock" size={14} /> Only used to reply to you. No spam, no mailing list.
+          </p>
+          <p class="text-center text-[13px] text-muted">
+            Prefer Upwork?
+            <a
+              href={upwork}
+              target="_blank"
+              rel="noopener"
+              data-cta="form_upwork"
+              class="font-semibold text-accent hover:underline"
+            >
+              Hire me there →
+            </a>
+          </p>
+        </form>
+
+        <!-- Success state replaces the form after a successful submit. -->
+        <div id="lead-success" hidden class="py-6 text-center" tabindex="-1">
+          <span class="mx-auto grid size-16 place-items-center rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+            <Icon name="check" size={32} />
+          </span>
+          <h3 class="mt-5 font-display text-[34px] leading-tight">
+            Thanks<span data-name></span>! Your free plan is on its way.
+          </h3>
+          <p class="mx-auto mt-3 max-w-[420px] text-muted">
+            I’ll review your project and reply to <strong data-email class="text-fg"></strong>,
+            usually within a few hours during IST working hours.
+          </p>
+          <ol class="mx-auto mt-6 max-w-[420px] space-y-3 text-left text-sm">
+            <li class="flex gap-3">
+              <span class="grid size-6 shrink-0 place-items-center rounded-full bg-accent-soft text-xs font-semibold text-accent">
+                1
+              </span>
+              You get a written plan: scope, stack, timeline and a fixed quote.
+            </li>
+            <li class="flex gap-3">
+              <span class="grid size-6 shrink-0 place-items-center rounded-full bg-accent-soft text-xs font-semibold text-accent">
+                2
+              </span>
+              Reply with questions or say go. No call needed.
+            </li>
+            <li class="flex gap-3">
+              <span class="grid size-6 shrink-0 place-items-center rounded-full bg-accent-soft text-xs font-semibold text-accent">
+                3
+              </span>
+              We start the first milestone, with payment held in Upwork escrow.
+            </li>
+          </ol>
+          <a
+            href={upwork}
+            target="_blank"
+            rel="noopener"
+            data-cta="success_upwork"
+            class={`${btnPrimary} mt-7`}
+          >
+            Hire me on Upwork now <Icon name="arrow-up-right" size={18} />
+          </a>
+          <p class="mt-4 text-[13px] text-muted">
+            No reply? Email{' '}
+            <a href={`mailto:${LEGAL.email}`} class="text-accent">
+              {LEGAL.email}
+            </a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="scroll-mt-20 bg-bg py-16 sm:py-28">
+    <div class={`${container} grid gap-10 lg:grid-cols-[360px_1fr] lg:gap-16`}>
+      <div>
+        <p class={`${eyebrow} text-accent`}>FAQ</p>
+        <h2 class={`${h2} mt-4`}>Questions before you hire.</h2>
+        <p class="mt-4 text-muted">
+          Still unsure?{' '}
+          <a href="#plan" data-cta="faq_plan" class="font-semibold text-accent hover:underline">
+            Ask in the form
+          </a>
+          , I’ll answer in your plan.
+        </p>
+      </div>
+      <div>
+        {faq.map((item, i) => (
+          <details class="group border-b border-line py-6" open={i === 0} data-faq={i + 1}>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[17px] font-semibold [&::-webkit-details-marker]:hidden">
+              {item.q}
+              <Icon
+                name="plus"
+                size={20}
+                class="text-muted transition-transform duration-200 group-open:rotate-45"
+              />
+            </summary>
+            <p class="mt-3 leading-relaxed text-muted">{item.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="bg-gradient-to-br from-[#575eec] to-[#7b4de6] py-16 text-white sm:py-24">
+    <div class={`${container} flex flex-col items-center text-center`}>
+      <h2 class={`${h2} max-w-[900px]`}>Your next customer is one fast website away.</h2>
+      <p class="mt-5 max-w-[640px] text-base leading-relaxed text-white/90 sm:text-[19px]">
+        Send your design or site today and get a free plan with a fixed quote. No call, no
+        obligation.
+      </p>
+      <div class="mt-8 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row">
+        <a href="#plan" data-cta="final_plan" class={btnLight}>
+          Get my free project plan <Icon name="arrow-right" size={18} />
+        </a>
+        <a
+          href={upwork}
+          target="_blank"
+          rel="noopener"
+          data-cta="final_upwork"
+          class={btnGhostDark}
+        >
+          Hire me on Upwork <Icon name="arrow-up-right" size={18} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer: legal links only (required for ads policy). -->
+  <footer class="bg-[#0b0d13] pt-7 pb-24 text-sm text-zinc-400 sm:pb-7">
+    <div class={`${container} flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between`}>
+      <p>
+        © {new Date().getFullYear()} {SITE.name} · {HIRE.name} · {LEGAL.email}
+      </p>
+      <nav class="flex gap-6" aria-label="Legal">
+        <a href="/privacy-policy" target="_blank" rel="noopener" class="hover:text-white">
+          Privacy policy
+        </a>
+        <a href="/terms" target="_blank" rel="noopener" class="hover:text-white">
+          Terms
+        </a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Mobile sticky CTA: shows after the hero, hides while the form is on screen. -->
+  <div
+    id="lp-sticky"
+    class="fixed inset-x-0 bottom-0 z-40 translate-y-full border-t border-line bg-surface/95 p-3 backdrop-blur transition-transform duration-300 data-[show]:translate-y-0 sm:hidden"
+  >
+    <a href="#plan" data-cta="sticky_plan" class={`${btnPrimary} w-full`}>
+      Get my free project plan <Icon name="arrow-right" size={18} />
+    </a>
+  </div>
+</BaseLayout>
+
+<style>
+  :global(html) {
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(html) {
+      scroll-behavior: auto;
+    }
+  }
+  .lp-input {
+    height: 50px;
+    width: 100%;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    padding: 0 16px;
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--fg);
+    transition:
+      border-color 0.15s,
+      box-shadow 0.15s;
+  }
+  .lp-input::placeholder {
+    color: var(--muted);
+  }
+  .lp-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--ring);
+  }
+  .lp-input[aria-invalid='true'] {
+    border-color: rgb(220 38 38);
+  }
+  .lp-error {
+    display: none;
+    font-size: 13px;
+    font-weight: 400;
+    color: rgb(220 38 38);
+  }
+  .lp-error[data-show] {
+    display: block;
+  }
+  .lp-chip {
+    cursor: pointer;
+    user-select: none;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    padding: 9px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.15s;
+  }
+  .lp-chip:hover {
+    border-color: var(--accent);
+  }
+  .lp-chip:has(input:checked) {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .lp-chip:has(input:focus-visible) {
+    box-shadow: 0 0 0 4px var(--ring);
+  }
+  #lead-form[data-state='sending'] .lp-idle {
+    display: none;
+  }
+  #lead-form[data-state='sending'] .lp-busy {
+    display: inline;
+  }
+  #lead-form[data-state='sending'] button[type='submit'] {
+    opacity: 0.7;
+    pointer-events: none;
+  }
+  @keyframes lp-float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-8px);
+    }
+  }
+  .lp-float {
+    animation: lp-float 5s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lp-float {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  type DL = { push: (data: Record<string, unknown>) => void };
+  const track = (data: Record<string, unknown>) => {
+    const w = window as unknown as { dataLayer?: DL };
+    w.dataLayer = w.dataLayer || ([] as unknown as DL);
+    w.dataLayer.push(data);
+  };
+
+  // 1. CTA tracking: one GTM event per CTA click (cta_id says which button).
+  document.addEventListener('click', (event) => {
+    const link = (event.target as Element | null)?.closest<HTMLElement>('[data-cta]');
+    if (!link) return;
+    const href = link.getAttribute('href') ?? '';
+    track({
+      event: 'lp_cta_click',
+      cta_id: link.dataset.cta,
+      cta_type: href.includes('upwork.com') ? 'upwork' : href === '#plan' ? 'plan' : 'other',
+    });
+  });
+
+  // 2. Package buttons pre-select the matching "What do you need?" chip.
+  const form = document.querySelector<HTMLFormElement>('#lead-form');
+  const selectNeed = (id: string) => {
+    const box = form?.querySelector<HTMLInputElement>(`input[name="needs"][value="${id}"]`);
+    if (box) box.checked = true;
+  };
+  document
+    .querySelectorAll<HTMLElement>('[data-package]')
+    .forEach((el) => el.addEventListener('click', () => selectNeed(el.dataset.package ?? '')));
+  const pkg = new URLSearchParams(location.search).get('package');
+  if (pkg) selectNeed(pkg);
+
+  // 3. Nav turns solid once the page scrolls.
+  const nav = document.querySelector<HTMLElement>('#lp-nav');
+  const onScroll = () => nav?.toggleAttribute('data-scrolled', window.scrollY > 24);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  // 4. Mobile sticky CTA: visible after the hero, hidden while the form is on screen.
+  const sticky = document.querySelector<HTMLElement>('#lp-sticky');
+  const hero = document.querySelector('#top');
+  const plan = document.querySelector('#plan');
+  let pastHero = false;
+  let formVisible = false;
+  const updateSticky = () => sticky?.toggleAttribute('data-show', pastHero && !formVisible);
+  if (sticky && hero && plan && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([e]) => {
+      pastHero = !e.isIntersecting;
+      updateSticky();
+    }).observe(hero);
+    new IntersectionObserver(([e]) => {
+      formVisible = e.isIntersecting;
+      updateSticky();
+    }).observe(plan);
+  }
+
+  // 5. FAQ open tracking.
+  document.querySelectorAll<HTMLDetailsElement>('details[data-faq]').forEach((d) =>
+    d.addEventListener('toggle', () => {
+      if (d.open) track({ event: 'lp_faq_open', faq: d.dataset.faq });
+    }),
+  );
+
+  // 6. Lead form: validate, POST /api/lead, show success.
+  const success = document.querySelector<HTMLElement>('#lead-success');
+  const EMAIL_RE = /^[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}$/i;
+  const showError = (key: string, on: boolean) => {
+    form?.querySelector(`.lp-error[data-for="${key}"]`)?.toggleAttribute('data-show', on);
+    const input = form?.querySelector<HTMLInputElement>(`[name="${key}"]`);
+    if (input && input.type !== 'checkbox') input.setAttribute('aria-invalid', String(on));
+  };
+
+  form?.addEventListener('input', (e) => {
+    const name = (e.target as HTMLInputElement).name;
+    if (name) showError(name === 'needs' ? 'needs' : name, false);
+  });
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const name = String(data.get('name') ?? '').trim();
+    const email = String(data.get('email') ?? '').trim();
+    const link = String(data.get('link') ?? '').trim();
+    const needs = data.getAll('needs').map(String);
+
+    const errors = {
+      name: !name,
+      email: !EMAIL_RE.test(email),
+      link: Boolean(link) && !/^https?:\/\/\S+\.\S+/i.test(link),
+      needs: needs.length === 0,
+    };
+    Object.entries(errors).forEach(([k, on]) => showError(k, on));
+    showError('form', false);
+    const firstBad = Object.entries(errors).find(([, on]) => on)?.[0];
+    if (firstBad) {
+      form.querySelector<HTMLElement>(`[name="${firstBad}"]`)?.focus();
+      track({ event: 'lp_form_error', field: firstBad });
+      return;
+    }
+
+    const params = new URLSearchParams(location.search);
+    const payload = {
+      name,
+      email,
+      link,
+      needs,
+      budget: String(data.get('budget') ?? ''),
+      timeline: String(data.get('timeline') ?? ''),
+      message: String(data.get('message') ?? '').trim(),
+      company: String(data.get('company') ?? ''),
+      utm_source: params.get('utm_source') ?? '',
+      utm_medium: params.get('utm_medium') ?? '',
+      utm_campaign: params.get('utm_campaign') ?? '',
+      gclid: params.get('gclid') ?? '',
+    };
+
+    form.dataset.state = 'sending';
+    try {
+      const res = await fetch('/api/lead', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const body = (await res.json().catch(() => ({}))) as { ok?: boolean };
+      if (!res.ok || !body.ok) throw new Error(`lead ${res.status}`);
+      track({ event: 'lp_lead', needs: needs.join(','), budget: payload.budget });
+      if (success) {
+        success.querySelector('[data-name]')!.textContent = `, ${name.split(' ')[0]}`;
+        success.querySelector('[data-email]')!.textContent = email;
+        form.hidden = true;
+        success.hidden = false;
+        success.focus();
+      }
+    } catch {
+      showError('form', true);
+      form.dataset.state = 'idle';
+    }
+  });
+</script>
