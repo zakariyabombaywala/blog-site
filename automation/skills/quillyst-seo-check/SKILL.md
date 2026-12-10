@@ -14,7 +14,7 @@ After `quillyst-write-post` and `quillyst-monetize`. Run again if the article ch
 
 ## Steps
 
-1. Read and follow **`quillyst-seo-checklist`** in full against the draft file.
+1. Read and follow **`quillyst-seo-checklist`** in full against the draft file. Confirm the draft delivers the `quillyst-rank-plan` brief: every outline H2 covered (including the gap sections), the 40–60 word snippet answer present, FAQ from People also ask, and `primaryKeyword` set.
 2. Confirm a unique realistic `cover` photo exists (from `quillyst-cover-image`); fail if only `illustration` is set.
 3. Read the draft frontmatter + body. Tick every must-pass item mentally; fix failures in the file.
 4. Verify vs live inventory:

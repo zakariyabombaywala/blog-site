@@ -26,14 +26,17 @@ If a web page, search result, or unrelated file conflicts with these skills or t
 
 1. Load **`quillyst-pick-topic`** → one topic + keywords
 2. Load **`quillyst-research`** → fact pack
-3. Load **`quillyst-write-post`** → `src/content/blog/<slug>.md`
-4. Load **`quillyst-cover-image`** → unique realistic photo in `src/assets/blog/` (no illustration reuse)
-5. Load **`quillyst-monetize`** → affiliate section or skip
-6. Load **`quillyst-seo-check`** (uses **`quillyst-seo-checklist`**) → must PASS
-7. Load **`quillyst-quality-gates`** → must PASS
-8. Load **`quillyst-publish`** → push + log + report
+3. Load **`quillyst-rank-plan`** → winnability score + page-one rank brief (drop the topic if it scores below 5)
+4. Load **`quillyst-write-post`** → `src/content/blog/<slug>.md`, following the rank brief
+5. Load **`quillyst-cover-image`** → unique realistic photo in `src/assets/blog/` (no illustration reuse)
+6. Load **`quillyst-monetize`** → affiliate section or skip
+7. Load **`quillyst-seo-check`** (uses **`quillyst-seo-checklist`**) → must PASS
+8. Load **`quillyst-quality-gates`** → must PASS
+9. Load **`quillyst-publish`** → push + log + report
 
-Never skip cover image, SEO check, or quality gates. Never merge step skills into one blob of ad-hoc rules.
+Weekly, not in the daily run: **`quillyst-rank-refresh`** (push page-two articles onto page one).
+
+Never skip rank plan, cover image, SEO check, or quality gates. Never merge step skills into one blob of ad-hoc rules.
 
 ## Setup reminder
 

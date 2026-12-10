@@ -7,14 +7,17 @@ Focused skills for the twice-daily article autopilot. Add each folder’s `SKILL
 1. `quillyst-daily-publish` — orchestrator (start here)
 2. `quillyst-pick-topic`
 3. `quillyst-research`
-4. `quillyst-write-post`
-5. `quillyst-cover-image` — unique **realistic photo** (no repeating illustrations)
-6. `quillyst-monetize`
-7. `quillyst-seo-check` (reads `quillyst-seo-checklist`)
-8. `quillyst-quality-gates`
-9. `quillyst-publish`
+4. `quillyst-rank-plan` — page-one keyword choice + rank brief
+5. `quillyst-write-post`
+6. `quillyst-cover-image` — unique **realistic photo** (no repeating illustrations)
+7. `quillyst-monetize`
+8. `quillyst-seo-check` (reads `quillyst-seo-checklist`)
+9. `quillyst-quality-gates`
+10. `quillyst-publish`
 
 `quillyst-seo-checklist` is the shared Google SEO source of truth.
+
+Weekly (separate from the daily run): `quillyst-rank-refresh` improves articles already ranking on page two, fixes low-CTR titles and adds internal links.
 
 ## Covers
 

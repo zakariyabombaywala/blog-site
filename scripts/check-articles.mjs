@@ -235,6 +235,77 @@ for (const file of files) {
   const h2 = (body.match(/^##\s/gm) ?? []).length;
   if (h2 < 3) error(`only ${h2} sections (##); use at least 3 descriptive H2 headings`);
 
+  // Page-one targeting: primaryKeyword placement and stuffing (see automation/skills/quillyst-rank-plan).
+  const keyword =
+    typeof data?.primaryKeyword === 'string' ? data.primaryKeyword.trim().toLowerCase() : '';
+  if (!keyword) {
+    if (data && String(data.pubDate) > '2026-12-10')
+      error('set primaryKeyword (the exact search query from quillyst-rank-plan)');
+  } else {
+    const STOP = new Set([
+      'a',
+      'an',
+      'the',
+      'and',
+      'or',
+      'of',
+      'to',
+      'in',
+      'on',
+      'for',
+      'is',
+      'are',
+      'how',
+      'what',
+      'why',
+      'with',
+      'vs',
+      'your',
+      'you',
+      'it',
+      'do',
+      'does',
+      'can',
+    ]);
+    const norm = (t) =>
+      String(t)
+        .toLowerCase()
+        .replace(/[^a-z0-9\s]/g, ' ');
+    // Compare word stems (first 5 letters) so plurals and small variants still match.
+    const stems = (t) =>
+      norm(t)
+        .split(/\s+/)
+        .filter((w) => w && !STOP.has(w))
+        .map((w) => w.slice(0, 5));
+    const main = [...new Set(stems(keyword))];
+    const share = (text) => {
+      const have = new Set(stems(text));
+      return main.length ? main.filter((w) => have.has(w)).length / main.length : 1;
+    };
+    if (share(data.metaTitle ?? '') < 1)
+      error(
+        `metaTitle must contain the primary keyword "${keyword}" (all its main words), ideally near the start`,
+      );
+    const first100 = words(body).slice(0, 100).join(' ');
+    if (share(first100) < 1) error(`use the primary keyword "${keyword}" in the first 100 words`);
+    const h2s = [...body.matchAll(/^##\s+(.+)$/gm)].map((m) => m[1]);
+    if (!h2s.some((h) => share(h) >= 0.6))
+      warn(`no H2 contains the primary keyword "${keyword}" or a close variant`);
+    if (share(slug.replace(/-/g, ' ')) < 0.5)
+      warn(`slug "${slug}" is missing most of the primary keyword's main words`);
+    const phrase = norm(keyword).replace(/\s+/g, ' ').trim();
+    const hits = (' ' + norm(body).replace(/\s+/g, ' ') + ' ').split(' ' + phrase + ' ').length - 1;
+    const density = count ? (hits * phrase.split(' ').length * 100) / count : 0;
+    if (density > 3)
+      error(`primary keyword density ${density.toFixed(1)}% looks stuffed; keep it under ~1.5%`);
+    else if (density > 2)
+      warn(`primary keyword density ${density.toFixed(1)}% is high; aim for 0.5–1.5%`);
+    if (!hits)
+      warn(
+        `the exact phrase "${keyword}" never appears in the body; use it at least once naturally`,
+      );
+  }
+
   // Links
   const links = [...body.matchAll(/\[[^\]]+\]\(([^)\s]+)(?:\s+"[^"]*")?\)/g)].map((m) => m[1]);
   const internal = links.filter((href) => href.startsWith('/'));

@@ -10,7 +10,7 @@ description: >-
 
 ## Goal
 
-One publishable draft at `src/content/blog/<slug>.md` that can rank. SEO rules live in `quillyst-seo-checklist` — follow them while writing.
+One publishable draft at `src/content/blog/<slug>.md` that can rank. SEO rules live in `quillyst-seo-checklist` — follow them while writing. Follow the **rank brief** from `quillyst-rank-plan` (keyword, format, outline, snippet answer, FAQ, titles, slug).
 
 ## Frontmatter
 
@@ -20,6 +20,7 @@ title: 'On-page H1'
 description: 'On-page excerpt (≠ metaDescription)'
 metaTitle: '30–70 chars, keyword near start (≠ title)'
 metaDescription: '120–160 chars, why click (≠ description)'
+primaryKeyword: 'exact search query from the rank brief'
 pubDate: YYYY-MM-DD # today IST
 category: <id from src/content/categories.json>
 tags: [Tag One, Tag Two] # 2–5, Title Case

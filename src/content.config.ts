@@ -20,6 +20,8 @@ const blog = defineCollection({
       metaTitle: z.string().max(120),
       /** Meta description — must differ from `description`. */
       metaDescription: z.string().max(240),
+      /** Main search query this post targets (set by quillyst-rank-plan; checked by check:articles). */
+      primaryKeyword: z.string().max(80).optional(),
       pubDate: z.coerce.date(),
       updatedDate: z.coerce.date().optional(),
       /** Author id from authors.json; omit it to publish as SITE.defaultAuthor (the site itself). */

@@ -10,7 +10,7 @@ Quillyst publishes **twice a day, one article per run**. Full instructions live 
 ## How to run
 
 1. Load skill **`quillyst-daily-publish`** (`automation/skills/quillyst-daily-publish/SKILL.md`).
-2. Follow its pipeline in this order: **pick → research → write → cover-image → monetize →
+2. Follow its pipeline in this order: **pick → research → rank-plan → write → cover-image → monetize →
    seo-check → gates → publish**. For each step, load that step’s skill before acting.
 
 > **Scheduled cloud runs:** the skills are not installed there. "Load a skill" means: open
@@ -22,12 +22,17 @@ Quillyst publishes **twice a day, one article per run**. Full instructions live 
 | Orchestrate     | `quillyst-daily-publish`                        |
 | Pick topic      | `quillyst-pick-topic`                           |
 | Research        | `quillyst-research`                             |
+| Rank plan       | `quillyst-rank-plan`                            |
 | Write           | `quillyst-write-post`                           |
 | Cover photo     | `quillyst-cover-image`                          |
 | Monetize        | `quillyst-monetize`                             |
 | SEO audit       | `quillyst-seo-check` + `quillyst-seo-checklist` |
 | Automate checks | `quillyst-quality-gates`                        |
 | Ship + log      | `quillyst-publish`                              |
+
+## Page-one ranking
+
+Every article targets one winnable `primaryKeyword` chosen in `quillyst-rank-plan` (scored 0–10 against the live Google top 10; below 5 the topic is dropped). The keyword goes in frontmatter and `pnpm check:articles` verifies its placement and flags stuffing. Once a week, run `quillyst-rank-refresh` with a Search Console export to push page-two articles onto page one.
 
 ## Covers (important)
 

@@ -36,6 +36,14 @@ Site generates automatically for every post: canonical URL, Open Graph, Twitter 
 - [ ] Facts dated (“as of Month YYYY”); no invented quotes, stats, or personal testing claims
 - [ ] Search intent matches primary keyword + 3–5 related phrases used naturally (no stuffing)
 
+### Page-one targeting (from `quillyst-rank-plan`)
+
+- [ ] `primaryKeyword` set in frontmatter; winnability score was 7+ (or 5–6 after narrowing to a long-tail variant)
+- [ ] Keyword in `metaTitle` (near the start), the slug, the first 100 words and one H2; density about 0.5–1.5%
+- [ ] Format matches what the current top 10 reward; covers every subtopic of the top 5 plus 2+ gaps
+- [ ] A 40–60 word direct answer under a question-style H2 (featured snippet target)
+- [ ] Newer or more complete than result #3 on the current SERP
+
 ### Links
 
 - [ ] 3–4 internal links to real Quillyst paths (root-relative, no trailing slash)
