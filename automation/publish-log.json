@@ -267,5 +267,18 @@
     "words": 1214,
     "sources": 3,
     "live": "yes"
+  },
+  {
+    "date": "2026-12-10",
+    "time": "17:38",
+    "run": "evening",
+    "status": "published",
+    "title": "Is It Safe to Connect Your Bank Account to Claude or ChatGPT? What They Can See and How to Disconnect",
+    "slug": "is-it-safe-to-connect-your-bank-account-to-claude",
+    "category": "ai",
+    "url": "https://quillyst.com/ai/is-it-safe-to-connect-your-bank-account-to-claude",
+    "words": 1359,
+    "sources": 3,
+    "live": "yes"
   }
 ]
