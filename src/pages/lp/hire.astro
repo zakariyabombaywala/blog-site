@@ -943,7 +943,9 @@ const ink = 'bg-[#0b0d13] text-white';
                 class="text-muted transition-transform duration-200 group-open:rotate-45"
               />
             </summary>
-            <p class="mt-3 leading-relaxed text-muted">{item.a}</p>
+            <div class="faq-body overflow-hidden">
+              <p class="pt-3 leading-relaxed text-muted">{item.a}</p>
+            </div>
           </details>
         ))}
       </div>
@@ -1198,12 +1200,53 @@ const ink = 'bg-[#0b0d13] text-white';
     }).observe(plan);
   }
 
-  // 6. FAQ open tracking.
-  document.querySelectorAll<HTMLDetailsElement>('details[data-faq]').forEach((d) =>
-    d.addEventListener('toggle', () => {
-      if (d.open) track({ event: 'lp_faq_open', faq: d.dataset.faq });
-    }),
-  );
+  // 6. FAQ: one item open at a time (accordion) with smooth height animation.
+  const faqItems = Array.from(document.querySelectorAll<HTMLDetailsElement>('details[data-faq]'));
+  const FAQ_MS = 280;
+  const FAQ_EASE = 'cubic-bezier(0.4, 0, 0.2, 1)';
+  const faqAnim = new WeakMap<HTMLDetailsElement, Animation>();
+
+  const animateFaq = (d: HTMLDetailsElement, open: boolean) => {
+    const body = d.querySelector<HTMLElement>('.faq-body');
+    faqAnim.get(d)?.cancel();
+    if (!body || reduceMotion) {
+      d.open = open;
+      return;
+    }
+    if (open) d.open = true;
+    const full = body.scrollHeight;
+    const anim = body.animate(
+      { height: open ? ['0px', `${full}px`] : [`${body.offsetHeight}px`, '0px'], opacity: open ? [0, 1] : [1, 0] },
+      { duration: FAQ_MS, easing: FAQ_EASE },
+    );
+    faqAnim.set(d, anim);
+    anim.onfinish = () => {
+      if (!open) d.open = false;
+      faqAnim.delete(d);
+    };
+    anim.oncancel = () => faqAnim.delete(d);
+  };
+
+  faqItems.forEach((d) => {
+    d.querySelector('summary')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      const willOpen = !d.open || faqAnim.has(d) && d.dataset.closing === '1';
+      if (!willOpen) {
+        d.dataset.closing = '1';
+        animateFaq(d, false);
+        return;
+      }
+      d.dataset.closing = '0';
+      faqItems.forEach((other) => {
+        if (other !== d && other.open) {
+          other.dataset.closing = '1';
+          animateFaq(other, false);
+        }
+      });
+      animateFaq(d, true);
+      track({ event: 'lp_faq_open', faq: d.dataset.faq });
+    });
+  });
 
   // 7. Lead form: validate, POST /api/lead, show success.
   const success = document.querySelector<HTMLElement>('#lead-success');
