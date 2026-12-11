@@ -39,9 +39,39 @@ const posthogOptionsJson = JSON.stringify({
 });
 ---
 
+{(showGtm || showPosthog) && <script is:inline>
+  // Skip all analytics (GTM/GA + PostHog) for local development and "internal" browsers.
+  // Visit any page once with ?ph_ignore=1 to exclude this browser (even on the live site);
+  // use ?ph_ignore=0 to turn tracking back on.
+  (function () {
+    try {
+      var qs = new URLSearchParams(window.location.search).get('ph_ignore');
+      if (qs === '1') localStorage.setItem('ph_ignore', '1');
+      if (qs === '0') localStorage.removeItem('ph_ignore');
+    } catch (e) {
+      /* storage unavailable */
+    }
+    var host = window.location.hostname;
+    var isLocal =
+      host === 'localhost' ||
+      host === '127.0.0.1' ||
+      host === '[::1]' ||
+      host === '0.0.0.0' ||
+      /\.local$/.test(host) ||
+      /^(192\.168|10)\./.test(host);
+    var isIgnored = false;
+    try {
+      isIgnored = localStorage.getItem('ph_ignore') === '1';
+    } catch (e) {
+      /* storage unavailable */
+    }
+    window.__skipAnalytics = isLocal || isIgnored;
+  })();
+</script>}
+
 {showGtm && <script is:inline define:vars={{ gtmId, gtmHost, consentRegions, consentWait }}>
   // Guard: ClientRouter can re-run inline head scripts; load GTM once per tab.
-  if (!window.__gtmLoaded) {
+  if (!window.__gtmLoaded && !window.__skipAnalytics) {
     window.__gtmLoaded = true;
 
     window.dataLayer = window.dataLayer || [];
@@ -83,6 +113,9 @@ const posthogOptionsJson = JSON.stringify({
 >
   (function () {
     if (window.__posthogLoaded) return;
+
+    if (window.__skipAnalytics) return;
+
     window.__posthogLoaded = true;
 
     /* eslint-disable -- vendor (PostHog) snippet */
