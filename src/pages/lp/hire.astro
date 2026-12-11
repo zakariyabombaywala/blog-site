@@ -201,6 +201,39 @@ const faq = [
   },
 ];
 
+/** Hero headline, split so each word can animate in. The accent part shimmers. */
+const heroWords = 'Turn your Figma design into a website that'.split(' ');
+const stack = [
+  'React',
+  'Astro',
+  'WordPress',
+  'Tailwind',
+  'Elementor',
+  'GoHighLevel',
+  'Zapier',
+  'Figma',
+];
+
+/** Second marquee row (decorative, motion only). Qualities, not claims with numbers. */
+const benefits = [
+  'Pixel-perfect',
+  'Fast-loading',
+  'SEO-ready',
+  'CRM-connected',
+  'Mobile-first',
+  'Accessible',
+  'Easy to edit',
+];
+/** Sparkles rising in the final CTA (deterministic so builds are stable). */
+const sparkles = Array.from({ length: 16 }, (_, i) => ({
+  left: (i * 37 + 11) % 100,
+  delay: ((i * 0.73) % 6).toFixed(2),
+  size: 2 + (i % 3),
+  dur: 6 + (i % 4),
+}));
+/** Splits a heading into words that light up one by one as it scrolls into view. */
+const scrubWords = (text: string) => text.split(' ');
+
 const container = 'mx-auto w-full max-w-[1200px] px-5 sm:px-8';
 const eyebrow = 'font-mono text-xs font-medium tracking-[0.08em] uppercase';
 const h2 =
@@ -221,11 +254,32 @@ const ink = 'bg-[#0b0d13] text-white';
   title={`Hire a Figma to Website Developer | ${HIRE.name}`}
   description="Pixel-perfect React, Astro and WordPress sites built from your Figma design, connected to your CRM. Free project plan and fixed quote before work starts."
 >
+  <!--
+    Motion: switched on before first paint so content that waits for scrolling never flashes.
+    Skipped for reduced-motion visitors, and switched off again if the page script never runs.
+  -->
+  <script is:inline>
+    (function () {
+      var d = document.documentElement;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (!('IntersectionObserver' in window)) return;
+      d.classList.add('lp-motion');
+      setTimeout(function () {
+        if (!window.__lpMotion) d.classList.remove('lp-motion');
+      }, 3000);
+    })();
+  </script>
+
   <!-- Sticky nav: transparent over the dark hero, solid once you scroll (data-scrolled). -->
   <header
     id="lp-nav"
     class="fixed inset-x-0 top-0 z-50 transition-colors duration-300 data-[scrolled]:border-b data-[scrolled]:border-white/10 data-[scrolled]:bg-[#0b0d13]/90 data-[scrolled]:backdrop-blur"
   >
+    <div
+      id="lp-progress"
+      aria-hidden="true"
+      class="absolute inset-x-0 bottom-0 h-[2px] origin-left bg-gradient-to-r from-[#575eec] via-[#9aa6ff] to-[#8b5cf6]"
+    ></div>
     <div class={`${container} flex h-[72px] items-center justify-between gap-4 text-white`}>
       <a href="#top" class="flex items-center gap-3" aria-label={`${HIRE.name}, back to top`}>
         <span
@@ -252,7 +306,7 @@ const ink = 'bg-[#0b0d13] text-white';
         <a href="#faq" class="hidden text-sm text-zinc-300 hover:text-white lg:inline">
           FAQ
         </a>
-        <a href="#plan" data-cta="nav_plan" class={`${btnPrimary} h-10 px-5 text-sm`}>
+        <a href="#plan" data-cta="nav_plan" data-magnetic class={`${btnPrimary} h-10 px-5 text-sm`}>
           Get a free plan
         </a>
       </nav>
@@ -261,37 +315,81 @@ const ink = 'bg-[#0b0d13] text-white';
 
   <!-- Hero -->
   <section id="top" class={`relative overflow-hidden ${ink} pt-[120px] pb-16 sm:pt-[140px]`}>
-    <div aria-hidden="true" class="pointer-events-none absolute inset-0">
-      <div class="absolute -top-48 right-[-10%] size-[620px] rounded-full bg-[#575eec]/55 blur-[160px]"></div>
-      <div class="absolute top-64 right-[-6%] size-[420px] rounded-full bg-[#8b5cf6]/35 blur-[160px]"></div>
-      <div class="absolute top-[420px] -left-40 size-[420px] rounded-full bg-[#575eec]/20 blur-[160px]"></div>
+    <div aria-hidden="true" class="lp-hero-bg pointer-events-none absolute inset-0">
+      <div class="lp-drift-a absolute -top-48 right-[-10%] size-[620px] rounded-full bg-[#575eec]/55 blur-[160px]"></div>
+      <div class="lp-drift-b absolute top-64 right-[-6%] size-[420px] rounded-full bg-[#8b5cf6]/35 blur-[160px]"></div>
+      <div class="lp-drift-c absolute top-[420px] -left-40 size-[420px] rounded-full bg-[#575eec]/20 blur-[160px]"></div>
+      <div class="lp-ring absolute top-[150px] right-[8%] hidden size-[460px] rounded-full opacity-50 blur-[70px] lg:block"></div>
+      <div class="lp-grid absolute inset-0"></div>
+      <div class="lp-grid lp-grid-hot absolute inset-0"></div>
+      <div class="lp-spotlight absolute inset-0"></div>
     </div>
 
     <div
-      class={`${container} relative grid items-center gap-14 lg:grid-cols-[1fr_520px] lg:gap-16`}
+      class={`${container} lp-hero-inner relative grid items-center gap-14 lg:grid-cols-[1fr_520px] lg:gap-16`}
     >
       <div>
-        <p class="inline-flex items-center gap-2.5 rounded-full bg-white/5 py-1.5 pr-4 pl-1.5 text-[13px] ring-1 ring-white/10">
-          <span class={`${eyebrow} rounded-full bg-emerald-500 px-2 py-0.5 text-white`}>Open</span>
+        <p
+          class="lp-in inline-flex items-center gap-2.5 rounded-full bg-white/5 py-1.5 pr-4 pl-1.5 text-[13px] ring-1 ring-white/10"
+          style="--d:0ms"
+        >
+          <span class={`${eyebrow} lp-pulse rounded-full bg-emerald-500 px-2 py-0.5 text-white`}>
+            Open
+          </span>
           Booking new projects · replies within a few hours
         </p>
         <h1 class="mt-7 font-display text-[46px] leading-[1.02] tracking-[-0.02em] text-balance sm:text-[64px] lg:text-[76px] lg:leading-none">
-          Turn your Figma design into a website that{' '}
-          <em class="text-[#9aa6ff]">brings in leads.</em>
+          {heroWords.map((w, i) => (
+            <>
+              <span class="lp-word">
+                <span style={`--d:${120 + i * 55}ms`}>{w}</span>
+              </span>{' '}
+            </>
+          ))}
+          <em
+            class="lp-accent relative inline-block whitespace-nowrap text-[#9aa6ff]"
+            style={`--d:${120 + heroWords.length * 55}ms`}
+          >
+            brings in leads.
+            <svg
+              class="lp-swoosh"
+              viewBox="0 0 300 24"
+              preserveAspectRatio="none"
+              aria-hidden="true"
+            >
+              <path d="M4 17 C 70 6, 160 3, 296 11" pathLength="1"></path>
+            </svg>
+          </em>
         </h1>
-        <p class="mt-7 max-w-[600px] text-base leading-relaxed text-zinc-400 sm:text-[19px]">
+        <p
+          class="lp-in mt-7 max-w-[600px] text-base leading-relaxed text-zinc-400 sm:text-[19px]"
+          style="--d:700ms"
+        >
           Pixel-perfect React, Astro and WordPress builds that load fast, rank well and send every
           enquiry straight into your CRM. Built by a front-end tech lead, not a template shop.
         </p>
-        <div class="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
-          <a href="#plan" data-cta="hero_plan" class={btnPrimary}>
+        <div
+          class="lp-in mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:items-center"
+          style="--d:820ms"
+        >
+          <a href="#plan" data-cta="hero_plan" data-magnetic class={`${btnPrimary} lp-shine`}>
             Get my free project plan <Icon name="arrow-right" size={18} />
           </a>
-          <a href={upwork} target="_blank" rel="noopener" data-cta="hero_upwork" class={btnLight}>
+          <a
+            href={upwork}
+            target="_blank"
+            rel="noopener"
+            data-cta="hero_upwork"
+            data-magnetic
+            class={btnLight}
+          >
             Hire me on Upwork <Icon name="arrow-up-right" size={18} />
           </a>
         </div>
-        <ul class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-zinc-400">
+        <ul
+          class="lp-in mt-6 flex flex-wrap gap-x-5 gap-y-2 text-[13px] text-zinc-400"
+          style="--d:940ms"
+        >
           <li class="flex items-center gap-1.5">
             <Icon name="check" size={16} class="text-[#9aa6ff]" /> Free plan + fixed quote
           </li>
@@ -306,10 +404,11 @@ const ink = 'bg-[#0b0d13] text-white';
 
       <!-- Visual: browser mock + toasts (decorative) -->
       <div
-        class="relative mx-auto hidden h-[480px] w-full max-w-[520px] lg:block"
+        class="lp-in relative mx-auto hidden h-[480px] w-full max-w-[520px] lg:block"
+        style="--d:300ms"
         aria-hidden="true"
       >
-        <div class="absolute top-5 left-10 w-[440px] overflow-hidden rounded-[18px] bg-white shadow-[0_40px_80px_-20px_rgb(0_0_0/0.6)]">
+        <div class="lp-mock absolute top-5 left-10 w-[440px] overflow-hidden rounded-[18px] bg-white shadow-[0_40px_80px_-20px_rgb(0_0_0/0.6)]">
           <div class="flex items-center gap-1.5 bg-[#f1f3f7] px-4 py-3">
             <span class="size-2.5 rounded-full bg-[#ff5f57]"></span>
             <span class="size-2.5 rounded-full bg-[#febc2e]"></span>
@@ -318,24 +417,38 @@ const ink = 'bg-[#0b0d13] text-white';
               yourbrand.com
             </span>
           </div>
-          <div class="space-y-3.5 p-7">
-            <div class="h-2.5 w-24 rounded bg-[#575eec]/90"></div>
-            <div class="h-5 w-[85%] rounded bg-zinc-900"></div>
-            <div class="h-5 w-[65%] rounded bg-zinc-900"></div>
-            <div class="h-2.5 w-[75%] rounded bg-zinc-200"></div>
-            <div class="h-2.5 w-[60%] rounded bg-zinc-200"></div>
+          <div class="relative space-y-3.5 p-7">
+            <div class="lp-bar h-2.5 w-24 rounded bg-[#575eec]/90" style="--d:700ms"></div>
+            <div class="lp-bar h-5 w-[85%] rounded bg-zinc-900" style="--d:820ms"></div>
+            <div class="lp-bar h-5 w-[65%] rounded bg-zinc-900" style="--d:940ms"></div>
+            <div class="lp-bar h-2.5 w-[75%] rounded bg-zinc-200" style="--d:1060ms"></div>
+            <div class="lp-bar h-2.5 w-[60%] rounded bg-zinc-200" style="--d:1140ms"></div>
             <div class="flex gap-2.5 pt-1">
-              <div class="h-9 w-28 rounded-full bg-[#575eec]"></div>
-              <div class="h-9 w-24 rounded-full bg-zinc-200"></div>
+              <div class="lp-pop h-9 w-28 rounded-full bg-[#575eec]" style="--d:1260ms">
+                <div class="lp-press size-full rounded-full bg-[#575eec]"></div>
+              </div>
+              <div class="lp-pop h-9 w-24 rounded-full bg-zinc-200" style="--d:1340ms"></div>
             </div>
             <div class="grid grid-cols-3 gap-3 pt-1">
-              <div class="h-20 rounded-xl bg-[#f1f3f7]"></div>
-              <div class="h-20 rounded-xl bg-[#f1f3f7]"></div>
-              <div class="h-20 rounded-xl bg-[#f1f3f7]"></div>
+              <div class="lp-pop h-20 rounded-xl bg-[#f1f3f7]" style="--d:1420ms"></div>
+              <div class="lp-pop h-20 rounded-xl bg-[#f1f3f7]" style="--d:1500ms"></div>
+              <div class="lp-pop h-20 rounded-xl bg-[#f1f3f7]" style="--d:1580ms"></div>
             </div>
+            <svg class="lp-cursor absolute top-0 left-0 size-6" viewBox="0 0 24 24">
+              <path
+                d="M4 2.5 20 11l-7.2 1.9L9.6 20z"
+                fill="#0b0d13"
+                stroke="#fff"
+                stroke-width="1.5"
+                stroke-linejoin="round"
+              ></path>
+            </svg>
           </div>
         </div>
-        <div class="lp-float absolute top-[180px] left-0 flex items-center gap-3 rounded-2xl border border-zinc-200 bg-white px-3.5 py-3 text-zinc-900 shadow-[0_18px_40px_-10px_rgb(0_0_0/0.45)]">
+        <div
+          class="lp-toast absolute top-[180px] left-0 flex items-center gap-3 rounded-2xl border border-zinc-200 bg-white px-3.5 py-3 text-zinc-900 shadow-[0_18px_40px_-10px_rgb(0_0_0/0.45)]"
+          style="--d:1650ms;--z:1.3"
+        >
           <span class="grid size-8 place-items-center rounded-[10px] bg-[#575eec]/15 text-[#575eec]">
             <Icon name="layout" size={18} />
           </span>
@@ -344,8 +457,11 @@ const ink = 'bg-[#0b0d13] text-white';
             <span class="text-[13px] text-zinc-500">Desktop · tablet · phone</span>
           </span>
         </div>
-        <div class="lp-float absolute right-0 bottom-6 flex items-center gap-3 rounded-2xl border border-zinc-200 bg-white px-3.5 py-3 text-zinc-900 shadow-[0_18px_40px_-10px_rgb(0_0_0/0.45)] [animation-delay:1.2s]">
-          <span class="grid size-8 place-items-center rounded-[10px] bg-emerald-500/15 text-emerald-600">
+        <div
+          class="lp-toast absolute right-0 bottom-6 flex items-center gap-3 rounded-2xl border border-zinc-200 bg-white px-3.5 py-3 text-zinc-900 shadow-[0_18px_40px_-10px_rgb(0_0_0/0.45)]"
+          style="--d:2000ms;--z:1.7"
+        >
+          <span class="lp-ping relative grid size-8 place-items-center rounded-[10px] bg-emerald-500/15 text-emerald-600">
             <Icon name="check" size={18} />
           </span>
           <span class="leading-tight">
@@ -353,7 +469,10 @@ const ink = 'bg-[#0b0d13] text-white';
             <span class="text-[13px] text-zinc-500">GoHighLevel · just now</span>
           </span>
         </div>
-        <div class="absolute top-0 right-2 flex items-center gap-2.5 rounded-full bg-[#171a23] py-2 pr-4 pl-2 ring-1 ring-white/15">
+        <div
+          class="lp-toast absolute top-0 right-2 flex items-center gap-2.5 rounded-full bg-[#171a23] py-2 pr-4 pl-2 ring-1 ring-white/15"
+          style="--d:1100ms;--z:0.8"
+        >
           <img
             src={HIRE.photo}
             alt=""
@@ -370,12 +489,18 @@ const ink = 'bg-[#0b0d13] text-white';
     </div>
 
     <dl
-      class={`${container} relative mt-14 grid grid-cols-2 gap-y-8 border-t border-white/10 pt-9 sm:grid-cols-4`}
+      class={`${container} lp-in relative mt-14 grid grid-cols-2 gap-y-8 border-t border-white/10 pt-9 sm:grid-cols-4`}
+      style="--d:1050ms"
     >
       {stats.map((s) => (
         <div>
           <dt class="sr-only">{s.label}</dt>
-          <dd class="font-display text-[40px] leading-none sm:text-[44px]">{s.value}</dd>
+          <dd
+            class="font-display text-[40px] leading-none tabular-nums sm:text-[44px]"
+            data-count={/^\d/.test(s.value) ? '' : undefined}
+          >
+            {s.value}
+          </dd>
           <dd class="mt-1.5 text-[13px] text-zinc-400">{s.label}</dd>
         </div>
       ))}
@@ -384,38 +509,68 @@ const ink = 'bg-[#0b0d13] text-white';
 
   <!-- Stack strip -->
   <section class="border-b border-line bg-surface py-6" aria-label="Tools I build with">
-    <div class={`${container} flex flex-wrap items-center gap-x-8 gap-y-2.5 lg:justify-between`}>
-      <p class={`${eyebrow} text-muted`}>I build with</p>
-      {[
-        'React',
-        'Astro',
-        'WordPress',
-        'Tailwind',
-        'Elementor',
-        'GoHighLevel',
-        'Zapier',
-        'Figma',
-      ].map((s) => (
-        <span class="text-[17px] font-semibold">{s}</span>
-      ))}
+    <div class={`${container} flex items-center gap-8`}>
+      <p class={`${eyebrow} shrink-0 text-muted`}>I build with</p>
+      <div class="lp-marquee min-w-0 flex-1 overflow-hidden">
+        <div class="lp-marquee-track flex w-max gap-x-10 gap-y-2.5">
+          <ul class="flex shrink-0 flex-wrap gap-x-10 gap-y-2.5">
+            {stack.map((name) => (
+              <li class="text-[17px] font-semibold whitespace-nowrap">{name}</li>
+            ))}
+          </ul>
+          <ul class="lp-marquee-dup hidden shrink-0 gap-x-10" aria-hidden="true">
+            {stack.map((name) => (
+              <li class="text-[17px] font-semibold whitespace-nowrap">{name}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="lp-marquee lp-marquee-alt mt-4 hidden overflow-hidden" aria-hidden="true">
+      <div class="lp-marquee-track lp-marquee-rev flex w-max gap-x-10">
+        {[0, 1].map(() => (
+          <ul class="flex shrink-0 gap-x-10">
+            {benefits.map((b) => (
+              <li class="flex items-center gap-x-10 font-display text-[30px] whitespace-nowrap text-accent italic">
+                {b}
+                <span class="text-[16px] text-muted not-italic">✦</span>
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
     </div>
   </section>
 
   <!-- Problem → outcome -->
   <section class="bg-bg py-16 sm:py-28">
     <div class={container}>
-      <p class={`${eyebrow} text-accent`}>Sound familiar?</p>
-      <h2 class={`${h2} mt-4 max-w-[820px]`}>
-        Most websites look fine and quietly lose you customers.
+      <p class={`${eyebrow} text-accent`} data-reveal>
+        Sound familiar?
+      </p>
+      <h2 class={`${h2} mt-4 max-w-[820px]`} data-scrub>
+        {scrubWords('Most websites look fine and quietly lose you customers.').map((w) => (
+          <>
+            <span class="lp-scrub-w">{w}</span>{' '}
+          </>
+        ))}
       </h2>
-      <p class="mt-4 max-w-[680px] text-base leading-relaxed text-muted sm:text-[19px]">
+      <p
+        class="mt-4 max-w-[680px] text-base leading-relaxed text-muted sm:text-[19px]"
+        data-reveal
+        style="--i:2"
+      >
         If any of these sound like your site, you’re paying for traffic that never turns into
         enquiries.
       </p>
       <ul class="mt-10 grid gap-4 sm:mt-14 md:grid-cols-3 md:gap-6">
-        {pains.map((p) => (
-          <li class="rounded-[20px] border border-line bg-surface p-7">
-            <span class="grid size-9 place-items-center rounded-full bg-red-500/10 text-red-600 dark:text-red-400">
+        {pains.map((p, i) => (
+          <li
+            class="lp-card lp-spot relative rounded-[20px] border border-line bg-surface p-7"
+            data-reveal
+            style={`--i:${i}`}
+          >
+            <span class="lp-x grid size-9 place-items-center rounded-full bg-red-500/10 text-red-600 dark:text-red-400">
               <Icon name="close" size={18} />
             </span>
             <h3 class="mt-4 text-xl leading-snug font-semibold">{p.title}</h3>
@@ -423,13 +578,16 @@ const ink = 'bg-[#0b0d13] text-white';
           </li>
         ))}
       </ul>
-      <div class="mt-6 rounded-[28px] bg-gradient-to-br from-[#575eec] to-[#7b4de6] p-8 text-white sm:p-11">
+      <div
+        class="lp-flow mt-6 rounded-[28px] bg-gradient-to-br from-[#575eec] via-[#6d4fe8] to-[#7b4de6] p-8 text-white sm:p-11"
+        data-reveal
+      >
         <p class="flex items-center gap-3.5 font-display text-[28px] leading-tight sm:text-[34px]">
           <Icon name="arrow-right" size={24} /> Here’s what changes when we work together
         </p>
         <ul class="mt-8 grid gap-7 md:grid-cols-3">
-          {outcomes.map((o) => (
-            <li>
+          {outcomes.map((o, i) => (
+            <li data-reveal style={`--i:${i + 2}`}>
               <p class="flex items-center gap-2.5 text-[17px] font-semibold">
                 <Icon name="check" size={20} /> {o.title}
               </p>
@@ -444,17 +602,28 @@ const ink = 'bg-[#0b0d13] text-white';
   <!-- Packages -->
   <section id="packages" class="bg-surface-2 py-16 sm:py-28">
     <div class={`${container} text-center`}>
-      <p class={`${eyebrow} text-accent`}>Packages</p>
-      <h2 class={`${h2} mx-auto mt-4 max-w-[820px]`}>Pick what you need. Get a fixed quote.</h2>
-      <p class="mx-auto mt-4 max-w-[680px] text-base leading-relaxed text-muted sm:text-[19px]">
+      <p class={`${eyebrow} text-accent`} data-reveal>
+        Packages
+      </p>
+      <h2 class={`${h2} mx-auto mt-4 max-w-[820px]`} data-reveal style="--i:1">
+        Pick what you need. Get a fixed quote.
+      </h2>
+      <p
+        class="mx-auto mt-4 max-w-[680px] text-base leading-relaxed text-muted sm:text-[19px]"
+        data-reveal
+        style="--i:2"
+      >
         Every project starts with a free review of your design or site, then a written plan and a
         fixed price. No hourly surprises.
       </p>
       <ul class="mt-10 grid items-center gap-5 text-left sm:mt-14 lg:grid-cols-3 lg:gap-6">
-        {packages.map((p) => (
+        {packages.map((p, i) => (
           <li
+            data-reveal
+            style={`--i:${i}`}
             class:list={[
-              'flex flex-col rounded-3xl p-8',
+              'lp-card lp-spot lp-tilt relative flex flex-col rounded-3xl p-8',
+              p.featured && 'lp-featured',
               p.featured
                 ? 'bg-[#0b0d13] text-white shadow-[0_24px_60px_-12px_rgb(87_94_236/0.4)] lg:py-11'
                 : 'border border-line bg-surface',
@@ -509,7 +678,7 @@ const ink = 'bg-[#0b0d13] text-white';
           </li>
         ))}
       </ul>
-      <p class="mt-10 text-muted">
+      <p class="mt-10 text-muted" data-reveal>
         Need something else? Automations, speed fixes and ongoing support are available too.
         <a href="#plan" data-cta="packages_other" class="font-semibold text-accent hover:underline">
           Ask in the form →
@@ -521,16 +690,27 @@ const ink = 'bg-[#0b0d13] text-white';
   <!-- Work / proof -->
   <section id="work" class="bg-bg py-16 sm:py-28">
     <div class={container}>
-      <p class={`${eyebrow} text-accent`}>Proof, not promises</p>
-      <h2 class={`${h2} mt-4 max-w-[820px]`}>See the kind of work you’ll get.</h2>
-      <p class="mt-4 max-w-[680px] text-base leading-relaxed text-muted sm:text-[19px]">
+      <p class={`${eyebrow} text-accent`} data-reveal>
+        Proof, not promises
+      </p>
+      <h2 class={`${h2} mt-4 max-w-[820px]`} data-reveal style="--i:1">
+        See the kind of work you’ll get.
+      </h2>
+      <p
+        class="mt-4 max-w-[680px] text-base leading-relaxed text-muted sm:text-[19px]"
+        data-reveal
+        style="--i:2"
+      >
         Nine live client sites are on my Upwork portfolio. Here’s one you can inspect right now.
       </p>
       <div
         class={`mt-10 grid items-center gap-10 rounded-[28px] ${ink} p-8 sm:mt-14 sm:p-12 lg:grid-cols-[1fr_520px]`}
+        data-reveal
       >
         <div>
-          <p class={`${eyebrow} text-[#9aa6ff]`}>Case study · quillyst.com</p>
+          <p class={`${eyebrow} text-[#9aa6ff]`} data-reveal>
+            Case study · quillyst.com
+          </p>
           <h3 class="mt-4 font-display text-[30px] leading-tight sm:text-[34px]">
             A fast, automated publishing site, designed and built end to end.
           </h3>
@@ -540,8 +720,8 @@ const ink = 'bg-[#0b0d13] text-white';
               'Schema markup, sitemaps, RSS and clean URLs for SEO',
               'Newsletter signups stored in Cloudflare D1, no third-party form tool',
               'Automated publishing pipeline with built-in quality checks',
-            ].map((t) => (
-              <li class="flex gap-2.5">
+            ].map((t, i) => (
+              <li class="flex gap-2.5" data-reveal style={`--i:${i + 2}`}>
                 <Icon name="check" size={18} class="mt-0.5 text-[#9aa6ff]" />
                 {t}
               </li>
@@ -567,7 +747,8 @@ const ink = 'bg-[#0b0d13] text-white';
           target="_blank"
           rel="noopener"
           data-cta="work_preview"
-          class="group block overflow-hidden rounded-[18px] bg-white ring-1 ring-white/10"
+          data-scroll3d
+          class="lp-scroll3d group block overflow-hidden rounded-[18px] bg-white ring-1 ring-white/10"
           aria-label="Open quillyst.com in a new tab"
         >
           <div class="flex items-center gap-1.5 bg-[#f1f3f7] px-4 py-3">
@@ -610,12 +791,17 @@ const ink = 'bg-[#0b0d13] text-white';
   <section class="bg-surface-2 py-16 sm:py-28">
     <div class={container}>
       <div class="text-center">
-        <p class={`${eyebrow} text-accent`}>Why hire me</p>
-        <h2 class={`${h2} mx-auto mt-4 max-w-[820px]`}>
+        <p class={`${eyebrow} text-accent`} data-reveal>
+          Why hire me
+        </p>
+        <h2 class={`${h2} mx-auto mt-4 max-w-[820px]`} data-reveal style="--i:1">
           The care of an agency, without the agency overhead.
         </h2>
       </div>
-      <div class="mx-auto mt-10 max-w-[1000px] overflow-x-auto rounded-3xl border border-line bg-surface sm:mt-14">
+      <div
+        class="lp-spot relative mx-auto mt-10 max-w-[1000px] overflow-x-auto rounded-3xl border border-line bg-surface sm:mt-14"
+        data-reveal
+      >
         <table class="w-full min-w-[640px] text-left">
           <thead class="bg-bg text-sm">
             <tr>
@@ -634,8 +820,8 @@ const ink = 'bg-[#0b0d13] text-white';
             </tr>
           </thead>
           <tbody>
-            {compare.map((row) => (
-              <tr class="border-t border-line">
+            {compare.map((row, i) => (
+              <tr class="lp-row border-t border-line" data-reveal style={`--i:${i + 2}`}>
                 <th scope="row" class="px-6 py-4 font-normal">
                   {row.feature}
                 </th>
@@ -654,7 +840,7 @@ const ink = 'bg-[#0b0d13] text-white';
           </tbody>
         </table>
       </div>
-      <p class="mt-5 flex flex-wrap justify-center gap-5 text-[13px] text-muted">
+      <p class="mt-5 flex flex-wrap justify-center gap-5 text-[13px] text-muted" data-reveal>
         <span class="flex items-center gap-1.5">
           <Icon name="check" size={16} class={markClass.yes} /> Yes
         </span>
@@ -671,20 +857,30 @@ const ink = 'bg-[#0b0d13] text-white';
   <!-- Process + guarantees -->
   <section id="process" class="bg-bg py-16 sm:py-28">
     <div class={container}>
-      <p class={`${eyebrow} text-accent`}>How it works</p>
-      <h2 class={`${h2} mt-4 max-w-[820px]`}>From first message to live site, in four steps.</h2>
-      <ol class="mt-10 grid gap-8 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4">
-        {steps.map((s) => (
-          <li class="border-t-2 border-accent pt-5">
-            <p class={`${eyebrow} text-accent`}>{s.when}</p>
+      <p class={`${eyebrow} text-accent`} data-reveal>
+        How it works
+      </p>
+      <h2 class={`${h2} mt-4 max-w-[820px]`} data-reveal style="--i:1">
+        From first message to live site, in four steps.
+      </h2>
+      <ol class="mt-10 grid gap-8 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4" data-steps>
+        {steps.map((s, i) => (
+          <li class="lp-step relative border-t-2 border-accent pt-5" data-reveal style={`--i:${i}`}>
+            <p class={`${eyebrow} text-accent`} data-reveal>
+              {s.when}
+            </p>
             <h3 class="mt-2.5 text-xl font-semibold">{s.title}</h3>
             <p class="mt-2.5 text-sm leading-relaxed text-muted">{s.body}</p>
           </li>
         ))}
       </ol>
       <ul class="mt-12 grid gap-4 md:grid-cols-3 md:gap-6">
-        {guarantees.map((g) => (
-          <li class="flex gap-4 rounded-[18px] border border-line bg-surface p-6">
+        {guarantees.map((g, i) => (
+          <li
+            class="lp-card lp-spot relative flex gap-4 rounded-[18px] border border-line bg-surface p-6"
+            data-reveal
+            style={`--i:${i}`}
+          >
             <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent">
               <Icon name={g.icon} size={22} />
             </span>
@@ -702,14 +898,18 @@ const ink = 'bg-[#0b0d13] text-white';
   <section id="plan" class={`relative overflow-hidden ${ink} py-16 sm:py-28`}>
     <div
       aria-hidden="true"
-      class="pointer-events-none absolute top-1/2 -left-40 size-[560px] rounded-full bg-[#575eec]/40 blur-[180px]"
+      class="lp-breathe pointer-events-none absolute top-1/2 -left-40 size-[560px] rounded-full bg-[#575eec]/40 blur-[180px]"
     ></div>
     <div
       class={`${container} relative grid items-center gap-12 lg:grid-cols-[1fr_560px] lg:gap-16`}
     >
       <div>
-        <p class={`${eyebrow} text-[#9aa6ff]`}>Free project plan</p>
-        <h2 class={`${h2} mt-4 max-w-[520px]`}>Get your free project plan and fixed quote.</h2>
+        <p class={`${eyebrow} text-[#9aa6ff]`} data-reveal>
+          Free project plan
+        </p>
+        <h2 class={`${h2} mt-4 max-w-[520px]`} data-reveal style="--i:1">
+          Get your free project plan and fixed quote.
+        </h2>
         <p class="mt-5 max-w-[520px] text-base leading-relaxed text-zinc-400 sm:text-[19px]">
           Send your Figma file or current site. You’ll get a written plan back, usually within a few
           hours during IST working hours:
@@ -720,8 +920,8 @@ const ink = 'bg-[#0b0d13] text-white';
             'Recommended stack: React, Astro or WordPress',
             'Timeline with milestones',
             'A fixed price, no obligation',
-          ].map((t) => (
-            <li class="flex items-center gap-3">
+          ].map((t, i) => (
+            <li class="flex items-center gap-3" data-reveal style={`--i:${i + 3}`}>
               <span class="grid size-6 place-items-center rounded-full bg-accent text-white">
                 <Icon name="check" size={14} />
               </span>
@@ -729,7 +929,7 @@ const ink = 'bg-[#0b0d13] text-white';
             </li>
           ))}
         </ul>
-        <div class="mt-8 flex items-center gap-3">
+        <div class="mt-8 flex items-center gap-3" data-reveal style="--i:7">
           <img
             src={HIRE.photo}
             alt=""
@@ -747,7 +947,11 @@ const ink = 'bg-[#0b0d13] text-white';
         </div>
       </div>
 
-      <div class="rounded-[28px] bg-surface p-6 text-fg shadow-[0_30px_70px_-10px_rgb(0_0_0/0.5)] sm:p-9">
+      <div
+        class="lp-featured lp-spot relative rounded-[28px] bg-surface p-6 text-fg shadow-[0_30px_70px_-10px_rgb(0_0_0/0.5)] sm:p-9"
+        data-reveal="right"
+        style="--i:1"
+      >
         <form id="lead-form" novalidate class="grid gap-5" data-state="idle">
           <div class="grid gap-5 sm:grid-cols-2">
             <label class="grid gap-2 text-[13px] font-medium">
@@ -841,7 +1045,7 @@ const ink = 'bg-[#0b0d13] text-white';
             class="hidden"
             aria-hidden="true"
           />
-          <button type="submit" data-cta="form_submit" class={`${btnPrimary} w-full`}>
+          <button type="submit" data-cta="form_submit" class={`${btnPrimary} lp-shine w-full`}>
             <span class="lp-idle">Send me my free plan</span>
             <span class="lp-busy hidden">Sending…</span>
             <Icon name="arrow-right" size={18} class="lp-idle" />
@@ -922,8 +1126,12 @@ const ink = 'bg-[#0b0d13] text-white';
   <section id="faq" class="bg-bg py-16 sm:py-28">
     <div class={`${container} grid gap-10 lg:grid-cols-[360px_1fr] lg:gap-16`}>
       <div>
-        <p class={`${eyebrow} text-accent`}>FAQ</p>
-        <h2 class={`${h2} mt-4`}>Questions before you hire.</h2>
+        <p class={`${eyebrow} text-accent`} data-reveal>
+          FAQ
+        </p>
+        <h2 class={`${h2} mt-4`} data-reveal style="--i:1">
+          Questions before you hire.
+        </h2>
         <p class="mt-4 text-muted">
           Still unsure?{' '}
           <a href="#plan" data-cta="faq_plan" class="font-semibold text-accent hover:underline">
@@ -934,7 +1142,13 @@ const ink = 'bg-[#0b0d13] text-white';
       </div>
       <div>
         {faq.map((item, i) => (
-          <details class="group border-b border-line py-6" open={i === 0} data-faq={i + 1}>
+          <details
+            class="group border-b border-line py-6"
+            open={i === 0}
+            data-faq={i + 1}
+            data-reveal
+            style={`--i:${i}`}
+          >
             <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[17px] font-semibold [&::-webkit-details-marker]:hidden">
               {item.q}
               <Icon
@@ -953,15 +1167,44 @@ const ink = 'bg-[#0b0d13] text-white';
   </section>
 
   <!-- Final CTA -->
-  <section class="bg-gradient-to-br from-[#575eec] to-[#7b4de6] py-16 text-white sm:py-24">
-    <div class={`${container} flex flex-col items-center text-center`}>
-      <h2 class={`${h2} max-w-[900px]`}>Your next customer is one fast website away.</h2>
-      <p class="mt-5 max-w-[640px] text-base leading-relaxed text-white/90 sm:text-[19px]">
+  <section class="lp-flow relative overflow-hidden bg-gradient-to-br from-[#575eec] via-[#6d4fe8] to-[#7b4de6] py-16 text-white sm:py-24">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0">
+      <div class="lp-drift-b absolute -top-24 -left-16 size-[360px] rounded-full bg-white/15 blur-[90px]"></div>
+      <div class="lp-drift-c absolute -right-20 -bottom-32 size-[420px] rounded-full bg-[#2a1f7a]/40 blur-[100px]"></div>
+      {sparkles.map((sp) => (
+        <span
+          class="lp-sparkle absolute bottom-0 rounded-full bg-white"
+          style={`left:${sp.left}%;width:${sp.size}px;height:${sp.size}px;--sd:${sp.delay}s;--sl:${sp.dur}s`}
+        ></span>
+      ))}
+    </div>
+    <div class={`${container} relative flex flex-col items-center text-center`}>
+      <h2 class={`${h2} max-w-[900px]`} data-scrub>
+        {scrubWords('Your next customer is one fast website away.').map((w) => (
+          <>
+            <span class="lp-scrub-w">{w}</span>{' '}
+          </>
+        ))}
+      </h2>
+      <p
+        class="mt-5 max-w-[640px] text-base leading-relaxed text-white/90 sm:text-[19px]"
+        data-reveal
+        style="--i:2"
+      >
         Send your design or site today and get a free plan with a fixed quote. No call, no
         obligation.
       </p>
-      <div class="mt-8 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row">
-        <a href="#plan" data-cta="final_plan" class={btnLight}>
+      <div
+        class="mt-8 flex w-full flex-col items-stretch gap-3 sm:w-auto sm:flex-row"
+        data-reveal
+        style="--i:3"
+      >
+        <a
+          href="#plan"
+          data-cta="final_plan"
+          data-magnetic
+          class={`${btnLight} lp-shine lp-shine-dark`}
+        >
           Get my free project plan <Icon name="arrow-right" size={18} />
         </a>
         <a
@@ -969,6 +1212,7 @@ const ink = 'bg-[#0b0d13] text-white';
           target="_blank"
           rel="noopener"
           data-cta="final_upwork"
+          data-magnetic
           class={btnGhostDark}
         >
           Hire me on Upwork <Icon name="arrow-up-right" size={18} />
@@ -999,7 +1243,7 @@ const ink = 'bg-[#0b0d13] text-white';
     id="lp-sticky"
     class="fixed inset-x-0 bottom-0 z-40 translate-y-full border-t border-line bg-surface/95 p-3 backdrop-blur transition-transform duration-300 data-[show]:translate-y-0 sm:hidden"
   >
-    <a href="#plan" data-cta="sticky_plan" class={`${btnPrimary} w-full`}>
+    <a href="#plan" data-cta="sticky_plan" class={`${btnPrimary} lp-shine w-full`}>
       Get my free project plan <Icon name="arrow-right" size={18} />
     </a>
   </div>
@@ -1076,6 +1320,459 @@ const ink = 'bg-[#0b0d13] text-white';
     opacity: 0.7;
     pointer-events: none;
   }
+  /* ---------------------------------------------------------------------------------------
+     Motion. Static styles first; everything that moves is gated on html.lp-motion, which the
+     inline script adds only when JS runs and the visitor hasn't asked for reduced motion.
+     Only transform, opacity, filter and background-position animate (cheap to composite).
+     --------------------------------------------------------------------------------------- */
+  .lp-grid {
+    background-image:
+      linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 75% 65% at 65% 30%, #000 15%, transparent 75%);
+  }
+  .lp-ring {
+    background: conic-gradient(from 0deg, #575eec, #8b5cf6, #9aa6ff, #575eec);
+  }
+  .lp-accent {
+    background: linear-gradient(
+      90deg,
+      #9aa6ff 0%,
+      #c4b5fd 30%,
+      #ffffff 50%,
+      #c4b5fd 70%,
+      #9aa6ff 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .lp-cursor {
+    opacity: 0;
+  }
+  .lp-flow {
+    background-size: 200% 200%;
+  }
+  .lp-marquee-track {
+    width: auto;
+  }
+  .lp-card {
+    transition:
+      transform 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+  .lp-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 24px 50px -20px rgb(87 94 236 / 0.35);
+  }
+  .lp-shine {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  /* Featured package: a light arc that travels around the border. */
+  @property --lp-angle {
+    syntax: '<angle>';
+    inherits: false;
+    initial-value: 0deg;
+  }
+  .lp-featured::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 2px;
+    background: conic-gradient(
+      from var(--lp-angle),
+      transparent 0 55%,
+      #9aa6ff 70%,
+      #c4b5fd 78%,
+      #575eec 86%,
+      transparent 100%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  /* ---- Hero entrance */
+  :global(.lp-motion) .lp-in {
+    animation: lp-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) both;
+  }
+  /* Each word rises out of its own clipped line. */
+  :global(.lp-motion) .lp-word {
+    display: inline-block;
+    overflow: hidden;
+    vertical-align: top;
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
+  }
+  :global(.lp-motion) .lp-word > span {
+    display: inline-block;
+    animation: lp-rise 1s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms) both;
+  }
+  :global(.lp-motion) .lp-accent {
+    vertical-align: top;
+  }
+  :global(.lp-motion) .lp-accent {
+    animation:
+      lp-blur-in 0.9s ease-out var(--d, 0ms) both,
+      lp-shimmer 6s linear calc(var(--d, 0ms) + 900ms) infinite;
+  }
+  :global(.lp-motion) .lp-pulse {
+    animation: lp-pulse 2.4s ease-out infinite;
+  }
+
+  /* ---- Hero background */
+  :global(.lp-motion) .lp-drift-a {
+    animation: lp-drift-a 18s ease-in-out infinite alternate;
+  }
+  :global(.lp-motion) .lp-drift-b {
+    animation: lp-drift-b 22s ease-in-out infinite alternate;
+  }
+  :global(.lp-motion) .lp-drift-c {
+    animation: lp-drift-c 26s ease-in-out infinite alternate;
+  }
+  :global(.lp-motion) .lp-ring {
+    animation: lp-rotate 28s linear infinite;
+  }
+
+  /* ---- Hero mock-up: the page builds, a cursor clicks the CTA, a lead arrives */
+  :global(.lp-motion) .lp-bar {
+    transform-origin: left;
+    animation: lp-grow 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) both;
+  }
+  :global(.lp-motion) .lp-pop {
+    animation: lp-pop-in 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) var(--d, 0ms) both;
+  }
+  :global(.lp-motion) .lp-cursor {
+    animation: lp-cursor 7s ease-in-out 2.4s infinite;
+  }
+  :global(.lp-motion) .lp-press {
+    animation: lp-press 7s ease-in-out 2.4s infinite;
+  }
+  :global(.lp-motion) .lp-ping::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: 2px solid rgb(16 185 129);
+    opacity: 0;
+    animation: lp-ping 7s ease-out 2.4s infinite;
+  }
+  :global(.lp-motion) .lp-toast {
+    animation:
+      lp-toast-in 0.7s cubic-bezier(0.3, 1.3, 0.5, 1) var(--d, 0ms) both,
+      lp-float 5s ease-in-out calc(var(--d, 0ms) + 700ms) infinite;
+  }
+
+  /* ---- Tools marquee */
+  :global(.lp-motion) .lp-marquee {
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+  :global(.lp-motion) .lp-marquee-track {
+    width: max-content;
+    animation: lp-marquee 30s linear infinite;
+  }
+  :global(.lp-motion) .lp-marquee-track > ul {
+    flex-wrap: nowrap;
+  }
+  :global(.lp-motion) .lp-marquee-dup {
+    display: flex;
+  }
+  :global(.lp-motion) .lp-marquee:hover .lp-marquee-track {
+    animation-play-state: paused;
+  }
+
+  /* ---- Scroll reveal (JS adds .is-in when on screen, .is-done once settled) */
+  :global(.lp-motion) [data-reveal] {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1),
+      box-shadow 0.3s ease;
+    transition-delay: calc(var(--i, 0) * 90ms);
+  }
+  :global(.lp-motion) [data-reveal='right'] {
+    transform: translateX(40px);
+  }
+  :global(.lp-motion) [data-reveal].is-in {
+    opacity: 1;
+    transform: none;
+  }
+  :global(.lp-motion) [data-reveal].is-done {
+    transition-delay: 0s;
+    transition-duration: 0.3s;
+  }
+  :global(.lp-motion) .lp-card[data-reveal].is-in:hover {
+    transform: translateY(-6px);
+  }
+  :global(.lp-motion) .is-in .lp-x {
+    animation: lp-shake 0.6s ease calc(var(--i, 0) * 90ms + 500ms) both;
+  }
+  :global(.lp-motion) .lp-featured::before {
+    animation: lp-spin 5s linear infinite;
+  }
+  :global(.lp-motion) .lp-flow {
+    animation: lp-flow 12s ease-in-out infinite alternate;
+  }
+  :global(.lp-motion) .lp-row :global(svg) {
+    opacity: 0;
+  }
+  :global(.lp-motion) .lp-row.is-in :global(svg) {
+    animation: lp-pop-in 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) calc(var(--i, 0) * 90ms + 300ms) both;
+  }
+  :global(.lp-motion) .lp-step {
+    border-top-color: transparent;
+  }
+  :global(.lp-motion) .lp-step::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    right: 0;
+    left: 0;
+    height: 2px;
+    background: var(--accent);
+    z-index: 1;
+    transform: scaleX(var(--f, 0));
+    transform-origin: left;
+    transition:
+      transform 0.15s linear,
+      box-shadow 0.3s ease;
+  }
+  :global(.lp-motion) .lp-step::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    right: 0;
+    left: 0;
+    height: 2px;
+    background: var(--line);
+  }
+  :global(.lp-motion) .lp-step.is-lit::before {
+    box-shadow: 0 0 14px var(--accent);
+  }
+  :global(.lp-motion) .lp-step > p:first-child {
+    transition: color 0.3s ease;
+  }
+  :global(.lp-motion) .lp-step:not(.is-lit) > p:first-child {
+    color: var(--muted);
+  }
+  :global(.lp-motion) .lp-breathe {
+    animation: lp-breathe 9s ease-in-out infinite alternate;
+  }
+
+  /* ---- Buttons: a light sweep every few seconds */
+  :global(.lp-motion) .lp-shine::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      110deg,
+      transparent 30%,
+      rgb(255 255 255 / 0.45) 50%,
+      transparent 70%
+    );
+    transform: translateX(-120%);
+    animation: lp-shine 5s ease-in-out 2.5s infinite;
+    pointer-events: none;
+  }
+  :global(.lp-motion) .lp-shine-dark::after {
+    background: linear-gradient(
+      110deg,
+      transparent 30%,
+      rgb(87 94 236 / 0.22) 50%,
+      transparent 70%
+    );
+  }
+
+  /* ---- Form success */
+  :global(.lp-motion) #lead-success:not([hidden]) > * {
+    animation: lp-up 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+  :global(.lp-motion) #lead-success:not([hidden]) > :nth-child(2) {
+    animation-delay: 0.12s;
+  }
+  :global(.lp-motion) #lead-success:not([hidden]) > :nth-child(3) {
+    animation-delay: 0.2s;
+  }
+  :global(.lp-motion) #lead-success:not([hidden]) > :nth-child(4) {
+    animation-delay: 0.28s;
+  }
+  :global(.lp-motion) #lead-success:not([hidden]) > :nth-child(5) {
+    animation-delay: 0.36s;
+  }
+  :global(.lp-motion) #lead-success:not([hidden]) > :nth-child(6) {
+    animation-delay: 0.44s;
+  }
+  :global(.lp-motion) #lead-success:not([hidden]) > :first-child {
+    animation: lp-pop-in 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+  }
+  :global(.lp-motion) #lead-success:not([hidden]) > :first-child :global(path) {
+    stroke-dasharray: 24;
+    stroke-dashoffset: 24;
+    animation: lp-draw 0.5s ease-out 0.3s forwards;
+  }
+
+  @keyframes lp-up {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes lp-word {
+    from {
+      opacity: 0;
+      transform: translateY(0.45em);
+      filter: blur(8px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+      filter: blur(0);
+    }
+  }
+  @keyframes lp-blur-in {
+    from {
+      opacity: 0;
+      filter: blur(10px);
+    }
+    to {
+      opacity: 1;
+      filter: blur(0);
+    }
+  }
+  @keyframes lp-shimmer {
+    to {
+      background-position: -200% center;
+    }
+  }
+  @keyframes lp-pulse {
+    0% {
+      box-shadow: 0 0 0 0 rgb(16 185 129 / 0.6);
+    }
+    70%,
+    100% {
+      box-shadow: 0 0 0 8px rgb(16 185 129 / 0);
+    }
+  }
+  @keyframes lp-drift-a {
+    to {
+      transform: translate(-80px, 60px) scale(1.15);
+    }
+  }
+  @keyframes lp-drift-b {
+    to {
+      transform: translate(60px, -50px) scale(0.9);
+    }
+  }
+  @keyframes lp-drift-c {
+    to {
+      transform: translate(90px, -40px) scale(1.2);
+    }
+  }
+  @keyframes lp-rotate {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  @keyframes lp-grow {
+    from {
+      opacity: 0.3;
+      transform: scaleX(0);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes lp-pop-in {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes lp-cursor {
+    0% {
+      opacity: 0;
+      transform: translate(330px, 300px);
+    }
+    10% {
+      opacity: 1;
+      transform: translate(330px, 300px);
+    }
+    40% {
+      transform: translate(80px, 187px);
+    }
+    46% {
+      transform: translate(80px, 187px) scale(0.82);
+    }
+    52%,
+    70% {
+      opacity: 1;
+      transform: translate(80px, 187px);
+    }
+    80%,
+    100% {
+      opacity: 0;
+      transform: translate(150px, 260px);
+    }
+  }
+  @keyframes lp-press {
+    0%,
+    44%,
+    52%,
+    100% {
+      transform: none;
+      filter: none;
+    }
+    47% {
+      transform: scale(0.92);
+      filter: brightness(1.25);
+    }
+  }
+  @keyframes lp-ping {
+    0%,
+    52% {
+      opacity: 0;
+      transform: scale(1);
+    }
+    55% {
+      opacity: 0.9;
+      transform: scale(1);
+    }
+    75%,
+    100% {
+      opacity: 0;
+      transform: scale(1.9);
+    }
+  }
+  @keyframes lp-toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.92);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
   @keyframes lp-float {
     0%,
     100% {
@@ -1085,12 +1782,240 @@ const ink = 'bg-[#0b0d13] text-white';
       transform: translateY(-8px);
     }
   }
-  .lp-float {
-    animation: lp-float 5s ease-in-out infinite;
+  @keyframes lp-marquee {
+    to {
+      transform: translateX(calc(-50% - 20px));
+    }
   }
-  @media (prefers-reduced-motion: reduce) {
-    .lp-float {
-      animation: none;
+  @keyframes lp-shake {
+    0%,
+    100% {
+      transform: none;
+    }
+    20%,
+    60% {
+      transform: rotate(-12deg);
+    }
+    40%,
+    80% {
+      transform: rotate(12deg);
+    }
+  }
+  @keyframes lp-spin {
+    to {
+      --lp-angle: 360deg;
+    }
+  }
+  @keyframes lp-flow {
+    from {
+      background-position: 0% 0%;
+    }
+    to {
+      background-position: 100% 100%;
+    }
+  }
+  @keyframes lp-breathe {
+    from {
+      opacity: 0.7;
+      transform: scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1.1);
+    }
+  }
+  @keyframes lp-shine {
+    0% {
+      transform: translateX(-120%);
+    }
+    25%,
+    100% {
+      transform: translateX(120%);
+    }
+  }
+  @keyframes lp-draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  /* ---------------------------------------------------------------------------------------
+     Interactive layer: cursor-driven (desktop mice only, via JS) and scroll-linked effects.
+     --------------------------------------------------------------------------------------- */
+  #lp-progress {
+    display: none;
+  }
+  :global(.lp-motion) #lp-progress {
+    display: block;
+    transform: scaleX(0);
+  }
+
+  /* Hero: spotlight + brighter grid under the cursor (vars set by JS, off-screen by default). */
+  .lp-spotlight {
+    background: radial-gradient(
+      620px circle at var(--hx, -999px) var(--hy, -999px),
+      rgb(154 166 255 / 0.14),
+      transparent 60%
+    );
+  }
+  .lp-grid-hot {
+    background-image:
+      linear-gradient(rgb(154 166 255 / 0.4) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(154 166 255 / 0.4) 1px, transparent 1px);
+    mask-image: radial-gradient(
+      240px circle at var(--hx, -999px) var(--hy, -999px),
+      #000,
+      transparent 70%
+    );
+  }
+
+  /* Hero fades back and the glow drifts slower than the page as you scroll away. */
+  :global(.lp-motion) .lp-hero-inner {
+    transform: translateY(calc(var(--hp, 0) * 90px)) scale(calc(1 - var(--hp, 0) * 0.06));
+    opacity: calc(1 - var(--hp, 0) * 1.1);
+  }
+  :global(.lp-motion) .lp-hero-bg {
+    transform: translateY(calc(var(--hp, 0) * 180px));
+  }
+
+  /* Mock-up tilts toward the mouse; toasts drift at different depths (separate `translate`
+     so it doesn't fight their entrance and float animations, which use `transform`). */
+  :global(.lp-motion) .lp-mock {
+    transform: perspective(1200px) rotateY(calc(var(--px, 0) * -9deg))
+      rotateX(calc(var(--py, 0) * 7deg));
+    transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  :global(.lp-motion) .lp-toast {
+    translate: calc(var(--px, 0) * var(--z, 1) * -26px) calc(var(--py, 0) * var(--z, 1) * -18px);
+    transition: translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  /* Hand-drawn underline under "brings in leads." */
+  .lp-swoosh {
+    position: absolute;
+    right: 0;
+    bottom: -0.16em;
+    left: 0;
+    width: 100%;
+    height: 0.28em;
+    overflow: visible;
+    fill: none;
+    stroke: #9aa6ff;
+    stroke-width: 4;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+    opacity: 0.9;
+  }
+  .lp-swoosh path {
+    vector-effect: non-scaling-stroke;
+  }
+  :global(.lp-motion) .lp-swoosh path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: lp-draw 1s cubic-bezier(0.6, 0, 0.2, 1) calc(var(--d, 0ms) + 600ms) forwards;
+  }
+
+  /* Second marquee row, opposite direction. */
+  :global(.lp-motion) .lp-marquee-alt {
+    display: block;
+  }
+  :global(.lp-motion) .lp-marquee-rev {
+    animation-duration: 45s;
+    animation-direction: reverse;
+  }
+
+  /* Headlines that light up word by word as they scroll into view. */
+  :global(.lp-motion) [data-scrub] .lp-scrub-w {
+    opacity: 0.16;
+    transition: opacity 0.4s ease;
+  }
+  :global(.lp-motion) [data-scrub] .lp-scrub-w.on {
+    opacity: 1;
+  }
+
+  /* Border glow that follows the cursor around a card, plus a faint inner glow. */
+  :global(.lp-motion) .lp-spot::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    padding: 1.5px;
+    background: radial-gradient(
+      220px circle at var(--mx, -999px) var(--my, -999px),
+      #9aa6ff,
+      #575eec 40%,
+      transparent 70%
+    );
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+  :global(.lp-motion) .lp-spot:hover::after {
+    opacity: 1;
+  }
+  :global(.lp-motion) .lp-spot:hover {
+    background-image: radial-gradient(
+      380px circle at var(--mx, -999px) var(--my, -999px),
+      rgb(87 94 236 / 0.08),
+      transparent 65%
+    );
+  }
+
+  /* Package cards tilt in 3D toward the cursor once revealed. */
+  :global(.lp-motion) .lp-card.lp-tilt[data-reveal].is-done {
+    transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition:
+      transform 0.2s ease-out,
+      box-shadow 0.3s ease;
+  }
+  :global(.lp-motion) .lp-card.lp-tilt[data-reveal].is-done:hover {
+    transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg))
+      translateY(-6px);
+  }
+
+  /* Case-study screenshot swings up from a 3D tilt as it scrolls in. */
+  :global(.lp-motion) .lp-scroll3d {
+    transform: perspective(1400px) rotateX(calc((1 - var(--q, 1)) * 24deg))
+      scale(calc(0.88 + var(--q, 1) * 0.12));
+    transform-origin: 50% 100%;
+  }
+
+  /* Sparkles rising through the final CTA. */
+  .lp-sparkle {
+    opacity: 0;
+  }
+  :global(.lp-motion) .lp-sparkle {
+    animation: lp-sparkle var(--sl, 7s) linear var(--sd, 0s) infinite;
+  }
+
+  @keyframes lp-rise {
+    from {
+      transform: translateY(110%) rotate(6deg);
+    }
+    to {
+      transform: none;
+    }
+  }
+  @keyframes lp-sparkle {
+    0% {
+      opacity: 0;
+      transform: translateY(0) scale(0.6);
+    }
+    15% {
+      opacity: 0.9;
+    }
+    70% {
+      opacity: 0.6;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-440px) scale(1);
     }
   }
 </style>
@@ -1216,7 +2141,10 @@ const ink = 'bg-[#0b0d13] text-white';
     if (open) d.open = true;
     const full = body.scrollHeight;
     const anim = body.animate(
-      { height: open ? ['0px', `${full}px`] : [`${body.offsetHeight}px`, '0px'], opacity: open ? [0, 1] : [1, 0] },
+      {
+        height: open ? ['0px', `${full}px`] : [`${body.offsetHeight}px`, '0px'],
+        opacity: open ? [0, 1] : [1, 0],
+      },
       { duration: FAQ_MS, easing: FAQ_EASE },
     );
     faqAnim.set(d, anim);
@@ -1230,7 +2158,7 @@ const ink = 'bg-[#0b0d13] text-white';
   faqItems.forEach((d) => {
     d.querySelector('summary')?.addEventListener('click', (e) => {
       e.preventDefault();
-      const willOpen = !d.open || faqAnim.has(d) && d.dataset.closing === '1';
+      const willOpen = !d.open || (faqAnim.has(d) && d.dataset.closing === '1');
       if (!willOpen) {
         d.dataset.closing = '1';
         animateFaq(d, false);
@@ -1323,4 +2251,190 @@ const ink = 'bg-[#0b0d13] text-white';
       form.dataset.state = 'idle';
     }
   });
+
+  // 8. Motion: reveal-on-scroll and counting stats. Runs only when the inline script turned
+  //    motion on (JS available, no reduced-motion preference); otherwise the page is static.
+  if (document.documentElement.classList.contains('lp-motion')) {
+    (window as unknown as { __lpMotion?: boolean }).__lpMotion = true;
+
+    const reveal = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const el = entry.target as HTMLElement;
+          reveal.unobserve(el);
+          el.classList.add('is-in');
+          // Once it has settled, drop the stagger delay so hover effects respond at once.
+          const i = Number(el.style.getPropertyValue('--i') || 0);
+          setTimeout(() => el.classList.add('is-done'), 900 + i * 90);
+        }
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
+    );
+    document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => reveal.observe(el));
+
+    // Hero stats count up from zero (9, 4, 2+ yrs) the first time they're on screen.
+    const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
+    const countUp = (el: HTMLElement, target: number, suffix: string) => {
+      const start = performance.now();
+      const tick = (now: number) => {
+        const t = Math.min(1, (now - start) / 1400);
+        el.textContent = `${Math.round(target * easeOut(t))}${suffix}`;
+        if (t < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
+    const counters = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const el = entry.target as HTMLElement;
+        counters.unobserve(el);
+        setTimeout(() => countUp(el, Number(el.dataset.target), el.dataset.suffix ?? ''), 1100);
+      }
+    });
+    document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
+      const match = (el.textContent ?? '').trim().match(/^(\d+)(.*)$/);
+      if (!match) return;
+      el.dataset.target = match[1];
+      el.dataset.suffix = match[2];
+      el.textContent = `0${match[2]}`;
+      counters.observe(el);
+    });
+  }
+
+  // 9. Interactive motion: scroll-linked effects for everyone with motion on, plus
+  //    cursor effects (spotlight, 3D tilt, magnetic buttons) for mouse users only.
+  if (document.documentElement.classList.contains('lp-motion')) {
+    const clamp = (v: number) => Math.min(1, Math.max(0, v));
+    const progressBar = document.querySelector<HTMLElement>('#lp-progress');
+    const heroSection = document.querySelector<HTMLElement>('#top');
+    const steps = Array.from(document.querySelectorAll<HTMLElement>('[data-steps] > li'));
+    const scroll3d = Array.from(document.querySelectorAll<HTMLElement>('[data-scroll3d]'));
+    const scrubs = Array.from(document.querySelectorAll<HTMLElement>('[data-scrub]')).map((el) => ({
+      el,
+      words: Array.from(el.querySelectorAll<HTMLElement>('.lp-scrub-w')),
+    }));
+
+    let scrollQueued = false;
+    const onScrollFrame = () => {
+      scrollQueued = false;
+      const vh = window.innerHeight;
+      const y = window.scrollY;
+      const max = document.documentElement.scrollHeight - vh;
+      const atEnd = y >= max - 2;
+      progressBar?.style.setProperty('transform', `scaleX(${max > 0 ? clamp(y / max) : 0})`);
+      if (heroSection) {
+        heroSection.style.setProperty('--hp', clamp(y / heroSection.offsetHeight).toFixed(3));
+      }
+      // Process: each step's line fills as it rises through the screen; steps sharing a row
+      // fill one after another (col offset), so desktop reads left to right.
+      // Rows are grouped by layout position (offsetTop), which ignores reveal transforms.
+      let rowKey = NaN;
+      let col = 0;
+      for (const li of steps) {
+        col = li.offsetTop === rowKey ? col + 1 : 0;
+        rowKey = li.offsetTop;
+        const top = li.getBoundingClientRect().top;
+        const f = atEnd ? 1 : clamp((vh * 0.85 - top) / (vh * 0.2) - col * 0.5);
+        li.style.setProperty('--f', f.toFixed(3));
+        li.classList.toggle('is-lit', f >= 0.99);
+      }
+      for (const el of scroll3d) {
+        const top = el.getBoundingClientRect().top;
+        el.style.setProperty('--q', clamp((vh - top) / (vh * 0.6)).toFixed(3));
+      }
+      for (const { el, words } of scrubs) {
+        const top = el.getBoundingClientRect().top;
+        const p = atEnd ? 1 : clamp((vh * 0.95 - top) / (vh * 0.4));
+        const lit = Math.round(p * words.length);
+        words.forEach((w, i) => w.classList.toggle('on', i < lit));
+      }
+    };
+    const queueScroll = () => {
+      if (scrollQueued) return;
+      scrollQueued = true;
+      requestAnimationFrame(onScrollFrame);
+    };
+    window.addEventListener('scroll', queueScroll, { passive: true });
+    window.addEventListener('resize', queueScroll, { passive: true });
+    onScrollFrame();
+
+    if (window.matchMedia('(pointer: fine)').matches) {
+      const magnets = Array.from(document.querySelectorAll<HTMLElement>('[data-magnetic]'));
+      const pull = new WeakMap<HTMLElement, [number, number]>();
+      let lastTilt: HTMLElement | null = null;
+      let pointer: PointerEvent | null = null;
+      let pointerQueued = false;
+
+      const onPointerFrame = () => {
+        pointerQueued = false;
+        const e = pointer;
+        if (!e) return;
+        const target = e.target instanceof Element ? e.target : null;
+
+        // Hero spotlight, lit grid and mock-up parallax.
+        if (heroSection) {
+          const r = heroSection.getBoundingClientRect();
+          if (e.clientY >= r.top && e.clientY <= r.bottom) {
+            heroSection.style.setProperty('--hx', `${Math.round(e.clientX - r.left)}px`);
+            heroSection.style.setProperty('--hy', `${Math.round(e.clientY - r.top)}px`);
+            heroSection.style.setProperty(
+              '--px',
+              ((e.clientX / window.innerWidth) * 2 - 1).toFixed(3),
+            );
+            heroSection.style.setProperty(
+              '--py',
+              (((e.clientY - r.top) / r.height) * 2 - 1).toFixed(3),
+            );
+          }
+        }
+
+        // Border glow follows the cursor inside a card.
+        const spot = target?.closest<HTMLElement>('.lp-spot');
+        if (spot) {
+          const r = spot.getBoundingClientRect();
+          spot.style.setProperty('--mx', `${Math.round(e.clientX - r.left)}px`);
+          spot.style.setProperty('--my', `${Math.round(e.clientY - r.top)}px`);
+        }
+
+        // 3D tilt toward the cursor.
+        const tilt = target?.closest<HTMLElement>('.lp-tilt') ?? null;
+        if (lastTilt && lastTilt !== tilt) {
+          lastTilt.style.removeProperty('--rx');
+          lastTilt.style.removeProperty('--ry');
+        }
+        lastTilt = tilt;
+        if (tilt) {
+          const r = tilt.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          tilt.style.setProperty('--rx', `${(-y * 8).toFixed(2)}deg`);
+          tilt.style.setProperty('--ry', `${(x * 10).toFixed(2)}deg`);
+        }
+
+        // Magnetic buttons lean toward the cursor when it's close.
+        for (const m of magnets) {
+          const r = m.getBoundingClientRect();
+          const [px, py] = pull.get(m) ?? [0, 0];
+          const dx = e.clientX - (r.left - px + r.width / 2);
+          const dy = e.clientY - (r.top - py + r.height / 2);
+          const near = Math.abs(dx) < r.width / 2 + 40 && Math.abs(dy) < r.height / 2 + 40;
+          const next: [number, number] = near ? [dx * 0.22, dy * 0.3] : [0, 0];
+          pull.set(m, next);
+          m.style.translate = near ? `${next[0].toFixed(1)}px ${next[1].toFixed(1)}px` : '';
+        }
+      };
+
+      document.addEventListener(
+        'pointermove',
+        (e) => {
+          pointer = e;
+          if (pointerQueued) return;
+          pointerQueued = true;
+          requestAnimationFrame(onPointerFrame);
+        },
+        { passive: true },
+      );
+    }
+  }
 </script>
