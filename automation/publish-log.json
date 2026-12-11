@@ -280,5 +280,14 @@
     "words": 1359,
     "sources": 3,
     "live": "yes"
+  },
+  {
+    "date": "2026-12-11",
+    "time": "06:36",
+    "run": "morning",
+    "status": "failed",
+    "category": "finance",
+    "live": "n/a",
+    "note": "Drafted a Finance article on the cash ISA limit staying at 20,000 pounds after the Budget U-turn, but no rights-safe cover photo could be obtained (Unsplash and Pexels returned 401/403 to automated requests), so nothing was published."
   }
 ]
