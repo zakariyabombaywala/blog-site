@@ -315,5 +315,18 @@
     "words": 1300,
     "sources": 3,
     "live": "yes"
+  },
+  {
+    "date": "2026-12-12",
+    "time": "06:37",
+    "run": "morning",
+    "status": "published",
+    "title": "Chrome 160 Is the Last Update for Old Windows 10 Versions: Check Yours Before January 5",
+    "slug": "chrome-160-windows-10-1809-update",
+    "category": "technology",
+    "url": "https://quillyst.com/technology/chrome-160-windows-10-1809-update",
+    "words": 1291,
+    "sources": 3,
+    "live": "yes"
   }
 ]
