@@ -12,8 +12,8 @@ const { size = 'content', as: Tag = 'div', class: className, ...rest } = Astro.p
 
 <Tag
   class:list={[
-    'mx-auto w-full px-5 sm:px-8',
-    size === 'content' ? 'max-w-content' : 'max-w-prose',
+    'mx-auto w-full px-4',
+    size === 'content' ? 'max-w-content-sm md:max-w-content' : 'max-w-prose',
     className,
   ]}
   {...rest}
