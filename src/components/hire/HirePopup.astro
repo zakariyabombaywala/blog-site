@@ -32,79 +32,107 @@ const whatsappUrl = `https://wa.me/${HIRE.whatsapp}?text=${encodeURIComponent('H
       <Icon name="close" size={16} />
     </button>
 
-    <span
-      class="inline-flex items-center gap-2 rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent"
-    >
-      <span class="size-2 rounded-full bg-emerald-500"></span>
-      Available for freelance work
-    </span>
-
-    <h2 id="hire-popup-title" class="mt-4 pr-8 text-2xl font-semibold tracking-tight text-balance">
-      Looking for a website for your business?
-    </h2>
-    <p id="hire-popup-desc" class="mt-3 text-pretty text-muted">
-      I build fast React, Astro and WordPress sites that look sharp and turn visitors into leads.
-      Drop your email or message me on WhatsApp.
-    </p>
-
-    <form id="hire-popup-form" class="mt-6 grid gap-3" novalidate data-hire-popup-form>
-      <label for="hire-popup-email" class="sr-only">Email</label>
-      <input
-        id="hire-popup-email"
-        name="email"
-        type="email"
-        required
-        autocomplete="email"
-        placeholder="you@company.com"
-        class="h-12 w-full rounded-full border border-line bg-bg px-5 text-sm transition outline-none placeholder:text-muted/70 focus:border-accent focus:ring-4 focus:ring-ring"
-      />
-      <input
-        type="text"
-        name="company"
-        tabindex="-1"
-        autocomplete="off"
-        class="absolute -left-[9999px] h-0 w-0 opacity-0"
-        aria-hidden="true"
-      />
-      <Button type="submit" size="md" class="w-full">
-        <span data-hire-popup-submit-label>Send my email</span>
-        <Icon name="arrow-right" size={16} />
-      </Button>
-      <p
-        data-hire-popup-status
-        class="min-h-5 text-center text-sm text-muted"
-        aria-live="polite"
+    <div data-hire-popup-form-view>
+      <span
+        class="inline-flex items-center gap-2 rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent"
       >
+        <span class="size-2 rounded-full bg-emerald-500"></span>
+        Available for freelance work
+      </span>
+
+      <h2 id="hire-popup-title" class="mt-4 pr-8 text-2xl font-semibold tracking-tight text-balance">
+        Looking for a website for your business?
+      </h2>
+      <p id="hire-popup-desc" class="mt-3 text-pretty text-muted">
+        I build fast React, Astro and WordPress sites that look sharp and turn visitors into leads.
+        Drop your email or message me on WhatsApp.
       </p>
-    </form>
 
-    <div class="mt-1 flex flex-col gap-2.5">
-      <Button
-        href={whatsappUrl}
-        target="_blank"
-        rel="noopener"
-        variant="secondary"
-        size="md"
-        class="w-full"
-        data-hire-popup-cta
-      >
-        <Icon name="whatsapp" size={18} />
-        Chat on WhatsApp
-      </Button>
-      <div class="flex flex-col gap-2.5 sm:flex-row">
+      <form id="hire-popup-form" class="mt-6 grid gap-3" novalidate data-hire-popup-form>
+        <label for="hire-popup-email" class="sr-only">Email</label>
+        <input
+          id="hire-popup-email"
+          name="email"
+          type="email"
+          required
+          autocomplete="email"
+          placeholder="you@company.com"
+          class="h-12 w-full rounded-full border border-line bg-bg px-5 text-sm transition outline-none placeholder:text-muted/70 focus:border-accent focus:ring-4 focus:ring-ring"
+        />
+        <input
+          type="text"
+          name="company"
+          tabindex="-1"
+          autocomplete="off"
+          class="absolute -left-[9999px] h-0 w-0 opacity-0"
+          aria-hidden="true"
+        />
+        <Button type="submit" size="md" class="w-full">
+          <span data-hire-popup-submit-label>Send my email</span>
+          <Icon name="arrow-right" size={16} />
+        </Button>
+        <p data-hire-popup-status class="min-h-5 text-center text-sm text-muted" aria-live="polite">
+        </p>
+      </form>
+
+      <div class="mt-1 flex flex-col gap-2.5">
         <Button
-          href={HIRE.upworkUrl}
+          href={whatsappUrl}
           target="_blank"
           rel="noopener"
-          variant="ghost"
+          variant="secondary"
           size="md"
           class="w-full"
           data-hire-popup-cta
         >
-          Hire on Upwork <Icon name="arrow-up-right" size={16} />
+          <Icon name="whatsapp" size={18} />
+          Chat on WhatsApp
         </Button>
-        <Button href="/hire" variant="ghost" size="md" class="w-full" data-hire-popup-cta>
-          See services
+        <div class="flex flex-col gap-2.5 sm:flex-row">
+          <Button
+            href={HIRE.upworkUrl}
+            target="_blank"
+            rel="noopener"
+            variant="ghost"
+            size="md"
+            class="w-full"
+            data-hire-popup-cta
+          >
+            Hire on Upwork <Icon name="arrow-up-right" size={16} />
+          </Button>
+          <Button href="/hire" variant="ghost" size="md" class="w-full" data-hire-popup-cta>
+            See services
+          </Button>
+        </div>
+      </div>
+    </div>
+
+    <div data-hire-popup-success hidden class="py-2 text-center" tabindex="-1">
+      <span
+        class="mx-auto grid size-14 place-items-center rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+      >
+        <Icon name="check" size={28} />
+      </span>
+      <h2 class="mt-5 text-2xl font-semibold tracking-tight text-balance">Thanks — got it!</h2>
+      <p class="mt-3 text-pretty text-muted">
+        I’ll review your project and reply to
+        <strong data-hire-popup-success-email class="font-semibold text-fg"></strong>
+        soon.
+      </p>
+      <div class="mt-7 flex flex-col gap-2.5">
+        <Button
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener"
+          size="md"
+          class="w-full"
+          data-hire-popup-cta
+        >
+          <Icon name="whatsapp" size={18} />
+          Prefer WhatsApp? Chat now
+        </Button>
+        <Button type="button" variant="secondary" size="md" class="w-full" data-hire-popup-close>
+          Close
         </Button>
       </div>
     </div>
@@ -143,6 +171,22 @@ const whatsappUrl = `https://wa.me/${HIRE.whatsapp}?text=${encodeURIComponent('H
   let armedAt = 0;
 
   const dialog = () => document.getElementById('hire-popup') as HTMLDialogElement | null;
+
+  const showSuccess = (email: string) => {
+    const root = dialog();
+    if (!root) return;
+    const formView = root.querySelector<HTMLElement>('[data-hire-popup-form-view]');
+    const successView = root.querySelector<HTMLElement>('[data-hire-popup-success]');
+    const emailEl = root.querySelector<HTMLElement>('[data-hire-popup-success-email]');
+    if (!formView || !successView || !emailEl) return;
+
+    emailEl.textContent = email;
+    formView.hidden = true;
+    successView.hidden = false;
+    root.setAttribute('aria-labelledby', '');
+    root.setAttribute('aria-describedby', '');
+    successView.focus();
+  };
 
   const canOpen = () => {
     if (opened || isDismissed() || shouldSkipPath(location.pathname)) return false;
@@ -246,11 +290,9 @@ const whatsappUrl = `https://wa.me/${HIRE.whatsapp}?text=${encodeURIComponent('H
 
           if (!response.ok || !result.ok) throw new Error('lead failed');
 
-          status.textContent = 'Thanks — I will reply soon.';
-          form.reset();
           markDismissed();
           opened = true;
-          setTimeout(() => dialog()?.close(), 1200);
+          showSuccess(email);
         } catch {
           status.textContent = 'Could not send. Try WhatsApp instead.';
           if (label) label.textContent = 'Send my email';
