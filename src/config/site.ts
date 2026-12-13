@@ -31,7 +31,7 @@ export const SITE = {
  * `browserColors` tint the mobile browser UI (theme-color) to match each theme.
  */
 export const THEME = {
-  default: 'dark',
+  default: 'light',
   browserColors: { light: '#fafafc', dark: '#14151c' },
 } as const satisfies {
   default: 'light' | 'dark';
