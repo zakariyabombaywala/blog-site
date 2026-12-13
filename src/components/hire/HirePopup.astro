@@ -113,11 +113,17 @@ const whatsappUrl = `https://wa.me/${HIRE.whatsapp}?text=${encodeURIComponent('H
       >
         <Icon name="check" size={28} />
       </span>
-      <h2 class="mt-5 text-2xl font-semibold tracking-tight text-balance">Thanks — got it!</h2>
+      <h2 class="mt-5 text-2xl font-semibold tracking-tight text-balance">
+        Thank you for reaching out
+      </h2>
       <p class="mt-3 text-pretty text-muted">
-        I’ll review your project and reply to
-        <strong data-hire-popup-success-email class="font-semibold text-fg"></strong>
-        soon.
+        I’ve received your details and will get back to you shortly at
+        <strong data-hire-popup-success-email class="font-semibold text-fg"></strong>.
+      </p>
+      <p class="mt-3 text-pretty text-muted">
+        In the meantime, feel free to prepare a brief with your project goals, preferred timeline,
+        and any design references or examples of sites you like. That helps us move faster once we
+        connect.
       </p>
       <div class="mt-7 flex flex-col gap-2.5">
         <Button
@@ -129,7 +135,7 @@ const whatsappUrl = `https://wa.me/${HIRE.whatsapp}?text=${encodeURIComponent('H
           data-hire-popup-cta
         >
           <Icon name="whatsapp" size={18} />
-          Prefer WhatsApp? Chat now
+          Message on WhatsApp
         </Button>
         <Button type="button" variant="secondary" size="md" class="w-full" data-hire-popup-close>
           Close
