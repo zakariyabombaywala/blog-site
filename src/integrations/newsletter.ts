@@ -32,6 +32,15 @@ function json(res: ServerResponse, body: unknown, status = 200) {
   res.end(JSON.stringify(body));
 }
 
+/** Pull a text field out of a raw multipart body (browser `FormData` posts). */
+function multipartField(raw: string, name: string): string {
+  const re = new RegExp(
+    `Content-Disposition:\\s*form-data;\\s*name="${name}"\\r?\\n\\r?\\n([^\\r\\n]*)`,
+    'i',
+  );
+  return re.exec(raw)?.[1]?.trim() ?? '';
+}
+
 function readBody(req: IncomingMessage): Promise<{ email: string; honeypot: string }> {
   return new Promise((resolve, reject) => {
     const chunks: Buffer[] = [];
@@ -43,6 +52,13 @@ function readBody(req: IncomingMessage): Promise<{ email: string; honeypot: stri
         if (type.includes('application/json')) {
           const data = JSON.parse(raw || '{}') as { email?: string; company?: string };
           resolve({ email: String(data.email ?? ''), honeypot: String(data.company ?? '') });
+          return;
+        }
+        if (type.includes('multipart/form-data')) {
+          resolve({
+            email: multipartField(raw, 'email'),
+            honeypot: multipartField(raw, 'company'),
+          });
           return;
         }
         const params = new URLSearchParams(raw);

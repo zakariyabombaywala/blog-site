@@ -78,6 +78,8 @@ import Button from '@/components/ui/Button.astro';
     subscribed: 'Check your inbox to confirm your subscription.',
     already_subscribed: "You're already on the list. Thanks!",
     invalid_email: 'Please enter a valid email address.',
+    server_error: 'Something went wrong. Please try again in a moment.',
+    not_configured: 'Something went wrong. Please try again in a moment.',
   };
 
   const w = window as Window & { __newsletterSubmitBound?: boolean };
@@ -95,28 +97,47 @@ import Button from '@/components/ui/Button.astro';
         const root = form.closest('#newsletter');
         const status = root?.querySelector('[data-newsletter-status]');
         const email = form.querySelector<HTMLInputElement>('input[type="email"]');
+        const company = form.querySelector<HTMLInputElement>('input[name="company"]');
         const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
         if (!(status instanceof HTMLElement) || !email || !button) return;
 
         if (!email.checkValidity()) {
+          status.classList.add('text-red-600', 'dark:text-red-400');
           status.textContent = MESSAGES.invalid_email!;
           email.focus();
           return;
         }
 
         button.disabled = true;
+        status.classList.remove('text-red-600', 'dark:text-red-400');
         status.textContent = 'Subscribing…';
         try {
-          const response = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+          // JSON body — FormData is multipart and the local /api/subscribe stand-in
+          // only parses JSON or URL-encoded fields (production Worker accepts both).
+          const response = await fetch(form.action, {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({
+              email: email.value.trim(),
+              company: company?.value ?? '',
+            }),
+          });
           const result = (await response.json().catch(() => ({}))) as {
             status?: string;
             error?: string;
           };
           const key = result.status ?? result.error ?? '';
-          status.textContent =
+          const message =
             MESSAGES[key] ?? 'Something went wrong. Please try again in a moment.';
-          if (response.ok) form.reset();
+          status.textContent = message;
+          if (response.ok) {
+            form.reset();
+            status.classList.remove('text-red-600', 'dark:text-red-400');
+          } else {
+            status.classList.add('text-red-600', 'dark:text-red-400');
+          }
         } catch {
+          status.classList.add('text-red-600', 'dark:text-red-400');
           status.textContent = 'Network error. Please check your connection and try again.';
         } finally {
           button.disabled = false;
