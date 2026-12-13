@@ -143,12 +143,26 @@ The newsletter form posts to `/api/subscribe`, handled by a small Worker (`worke
   (create a key at Buttondown → Settings → API). For `pnpm dev`, put the same value in `.env`.
 - A backup copy is also stored in the Cloudflare D1 database `quillyst-newsletter`.
 - Optional: each new signup emails a notice to the address in the `NOTIFY_TO` secret
-  (Worker → Settings → Variables and secrets; must be a verified Email Routing destination).
+  (Worker → Settings → Variables and secrets).
+- Hire popup / LP leads (`/api/lead`): stored in D1 `leads`, email you the full details, and send
+  the submitter a short acknowledgment. Requires Email Routing + `SEND_EMAIL` (see below).
 - In `pnpm dev`, a local middleware handles the same endpoint (Buttondown if the key is set,
   otherwise `.data/subscribers.json`). Full Worker test: `pnpm build`, then `npx wrangler dev`.
 - D1 tables (same database `quillyst-newsletter`):
   - Newsletter: `npx wrangler d1 execute quillyst-newsletter --remote --command "SELECT * FROM subscribers"`
   - Hire popup / LP leads: `npx wrangler d1 execute quillyst-newsletter --remote --command "SELECT * FROM leads"`
+
+### Email Routing setup (owner notice + lead acknowledgment)
+
+1. Cloudflare Dashboard → **Email** → **Email Routing** for `quillyst.com`.
+2. Enable Email Routing and add a destination address (your inbox). Verify it.
+3. Keep a custom address such as `contact@quillyst.com` (matches `FROM` in `worker/index.js`)
+   forwarding to your inbox — you already have this.
+4. On the Worker → **Settings** → **Variables and secrets**:
+   - `NOTIFY_TO` = your inbox, e.g. `zakariyabombaywala@gmail.com`
+     (gets full lead details; Reply-To is the submitter)
+5. Redeploy the Worker after changing secrets (`pnpm build` + deploy). Emails only send on the
+   live Worker — not during `pnpm dev`.
 
 ## Search
 

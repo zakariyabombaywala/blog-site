@@ -203,7 +203,7 @@ export const LEGAL = {
   country: 'India',
   /** Public contact address. Forward it to your inbox with Cloudflare Email Routing. */
   email: 'contact@quillyst.com',
-  updated: '2026-12-09',
+  updated: '2026-12-13',
   /** GA4 data retention, as set in GA4 → Admin → Data collection → Data retention. */
   analyticsRetention: '14 months',
 } as const;

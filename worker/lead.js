@@ -35,10 +35,12 @@ export function parseLead(data) {
   return { lead };
 }
 
-/** Plain-text body for the new-lead email. */
+/** Plain-text body for the owner notification email. */
 export function leadText(lead, country) {
+  const source =
+    [lead.utm_source, lead.utm_medium, lead.utm_campaign].filter(Boolean).join(' / ') || 'direct';
   return [
-    `New project request from the hire landing page:`,
+    `New project request:`,
     '',
     `  Name:     ${lead.name}`,
     `  Email:    ${lead.email}`,
@@ -47,11 +49,30 @@ export function leadText(lead, country) {
     `  Budget:   ${lead.budget || 'Not sure yet'}`,
     `  Timeline: ${lead.timeline || 'Flexible'}`,
     `  Country:  ${country || 'unknown'}`,
-    `  Source:   ${[lead.utm_source, lead.utm_medium, lead.utm_campaign].filter(Boolean).join(' / ') || 'direct'}${lead.gclid ? ' (Google Ads click)' : ''}`,
+    `  Source:   ${source}${lead.gclid ? ' (Google Ads click)' : ''}`,
     '',
     'Message:',
     lead.message || '-',
     '',
-    `Reply directly to ${lead.email} with the free project plan.`,
+    `Reply directly to this email to reach ${lead.email}.`,
+  ].join('\n');
+}
+
+/** Plain-text acknowledgment sent to the person who submitted the form. */
+export function leadAckText(lead) {
+  const firstName = lead.name.split(/\s+/)[0] || 'there';
+  return [
+    `Hi ${firstName},`,
+    '',
+    `Thank you for reaching out via Quillyst. I’ve received your details and will get back to you shortly at this email address.`,
+    '',
+    `In the meantime, feel free to prepare a short brief with your project goals, preferred timeline, and any design references or example sites you like. That helps us move faster once we connect.`,
+    '',
+    `If it’s easier, you can also reply to this email with more context.`,
+    '',
+    `Best regards,`,
+    `Muhammad Zakariya`,
+    `Front-End Tech Lead`,
+    `https://quillyst.com/hire`,
   ].join('\n');
 }

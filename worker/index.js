@@ -8,16 +8,18 @@
  *   - emails a notice to NOTIFY_TO via the SEND_EMAIL binding (optional)
  *   - `company` is a hidden honeypot field: bots fill it, people never see it
  *
- * POST /api/lead  JSON from the /lp/hire form { name, email, link?, needs[], budget?,
- *                 timeline?, message?, company (honeypot), utm_*, gclid }
+ * POST /api/lead  JSON from the /lp/hire form or hire popup { name, email, link?, needs[],
+ *                 budget?, timeline?, message?, company (honeypot), utm_*, gclid }
  *   - stores the lead in D1 (`leads` table)
- *   - emails it to NOTIFY_TO via SEND_EMAIL so it can be answered quickly
+ *   - emails full details to NOTIFY_TO (Reply-To = submitter)
+ *   - sends a short acknowledgment to the submitter
  */
 import { EmailMessage } from 'cloudflare:email';
-import { leadText, parseLead } from './lead.js';
+import { leadAckText, leadText, parseLead } from './lead.js';
 
 const SITE = 'Quillyst';
-const FROM = 'newsletter@quillyst.com';
+/** Must match an Email Routing custom address (see dashboard → Routing rules). */
+const FROM = 'contact@quillyst.com';
 const BUTTONDOWN_URL = 'https://api.buttondown.com/v1/subscribers';
 const EMAIL_RE = /^[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}$/i;
 
@@ -46,13 +48,22 @@ async function readBody(request) {
   return { email: String(form.get('email') ?? ''), honeypot: String(form.get('company') ?? '') };
 }
 
-/** Plain-text email in RFC 5322 form, which the send_email binding expects. */
-function buildMessage(to, subject, text) {
+/**
+ * Plain-text email in RFC 5322 form, which the send_email binding expects.
+ * @param {string} to
+ * @param {string} subject
+ * @param {string} text
+ * @param {{ replyTo?: string }} [opts]
+ */
+function buildMessage(to, subject, text, opts = {}) {
   const id = `${crypto.randomUUID()}@quillyst.com`;
   const encodedSubject = `=?UTF-8?B?${btoa(String.fromCharCode(...new TextEncoder().encode(subject)))}?=`;
-  return [
+  const headers = [
     `From: ${SITE} <${FROM}>`,
     `To: <${to}>`,
+  ];
+  if (opts.replyTo) headers.push(`Reply-To: <${opts.replyTo}>`);
+  headers.push(
     `Subject: ${encodedSubject}`,
     `Message-ID: <${id}>`,
     `Date: ${new Date().toUTCString()}`,
@@ -61,7 +72,43 @@ function buildMessage(to, subject, text) {
     'Content-Transfer-Encoding: 8bit',
     '',
     text,
-  ].join('\r\n');
+  );
+  return headers.join('\r\n');
+}
+
+/** Owner notice + submitter acknowledgment for hire leads. Never fails the API response. */
+async function notifyLead(env, lead, country) {
+  if (!env.SEND_EMAIL) return;
+
+  const tasks = [];
+
+  if (env.NOTIFY_TO) {
+    const ownerMail = buildMessage(
+      env.NOTIFY_TO,
+      `New lead: ${lead.name} (${lead.needs.join(', ')})`,
+      leadText(lead, country),
+      { replyTo: lead.email },
+    );
+    tasks.push(
+      env.SEND_EMAIL.send(new EmailMessage(FROM, env.NOTIFY_TO, ownerMail)).catch((err) =>
+        console.error('lead notify owner', err),
+      ),
+    );
+  }
+
+  const ackMail = buildMessage(
+    lead.email,
+    'Thank you for reaching out — we received your message',
+    leadAckText(lead),
+    { replyTo: env.NOTIFY_TO || FROM },
+  );
+  tasks.push(
+    env.SEND_EMAIL.send(new EmailMessage(FROM, lead.email, ackMail)).catch((err) =>
+      console.error('lead ack', err),
+    ),
+  );
+
+  await Promise.all(tasks);
 }
 
 async function notify(env, email, source, country) {
@@ -239,17 +286,8 @@ async function createLead(request, env, ctx) {
       )
       .run();
   }
-  if (env.SEND_EMAIL && env.NOTIFY_TO) {
-    const raw = buildMessage(
-      env.NOTIFY_TO,
-      `New lead: ${lead.name} (${lead.needs.join(', ')})`,
-      leadText(lead, country),
-    );
-    ctx.waitUntil(
-      env.SEND_EMAIL.send(new EmailMessage(FROM, env.NOTIFY_TO, raw)).catch((err) =>
-        console.error('lead notify', err),
-      ),
-    );
+  if (env.SEND_EMAIL) {
+    ctx.waitUntil(notifyLead(env, lead, country));
   }
   return json({ ok: true });
 }

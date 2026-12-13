@@ -23,8 +23,9 @@ const mail = `mailto:${LEGAL.email}`;
   <p>
     This Privacy Policy explains what information {SITE.name} (“we”, “us”) collects when you visit
     <a href="/">quillyst.com</a> (the “Site”), how we use it, who we share it with and the choices
-    you have. We keep data collection to a minimum: the Site has no user accounts and no comments,
-    and the only form, the newsletter signup, stores just your email address.
+    you have. We keep data collection to a minimum: the Site has no user accounts and no comments.
+    Forms on the Site (newsletter signup and project/hire inquiries) only store the details you
+    choose to submit.
   </p>
 
   <h2 id="who-we-are">Who we are</h2>
@@ -37,8 +38,9 @@ const mail = `mailto:${LEGAL.email}`;
 
   <h3>Information you give us</h3>
   <p>
-    If you email us, we receive your email address, your name if you include it, and the contents of
-    your message. We use this only to reply and to keep a record of the conversation.
+    If you email us or submit a project inquiry form, we receive your email address, your name if
+    you include it, and the contents of your message. We use this only to reply, send a short
+    acknowledgment, and keep a record of the conversation.
   </p>
 
   <h3>Information collected automatically</h3>
@@ -83,6 +85,15 @@ const mail = `mailto:${LEGAL.email}`;
     in a Cloudflare D1 database, and we may be notified of each new signup by email. We use your
     address only to send the newsletter and never sell it. You can unsubscribe at any time using the
     link in any newsletter email, or by emailing us, and we will delete your address.
+  </p>
+
+  <h2 id="project-inquiries">Project inquiries</h2>
+  <p>
+    If you send a project or hire inquiry (including the site popup or hire form), we store your
+    details in a Cloudflare D1 database and email a copy to our contact address so we can reply. We
+    also send you a short acknowledgment email confirming we received your message. We use this
+    information only to follow up on your inquiry and never sell it. To ask us to delete an inquiry,
+    email <a href={mail}>{LEGAL.email}</a>.
   </p>
 
   <h2 id="cookies">Cookies</h2>
