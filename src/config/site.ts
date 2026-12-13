@@ -108,6 +108,8 @@ export const HIRE = {
   role: 'Front-End Tech Lead',
   photo: '/authors/zakariya.webp',
   upworkUrl: 'https://www.upwork.com/freelancers/~01fb216550d992227e',
+  /** Digits only, country code included (used for wa.me links). */
+  whatsapp: '919825735313',
   pitch: 'Need a fast website like this one?',
   summary:
     'I build React, Astro and WordPress sites from your Figma designs, then connect them to your CRM and tools so leads and data flow automatically.',

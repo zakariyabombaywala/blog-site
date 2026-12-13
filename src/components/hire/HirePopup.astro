@@ -1,18 +1,20 @@
 ---
 /**
- * Hire lead popup: opens after 1 minute on the site, or on desktop exit intent.
+ * Hire lead popup: opens after 30 seconds on the site, or on desktop exit intent.
  * Once dismissed (or a CTA is clicked), it stays closed for the rest of the session.
  */
 import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
 import { HIRE } from '@/config/site';
+
+const whatsappUrl = `https://wa.me/${HIRE.whatsapp}?text=${encodeURIComponent('Hi! I am looking for a website for my business.')}`;
 ---
 
 <dialog
   id="hire-popup"
   aria-labelledby="hire-popup-title"
   aria-describedby="hire-popup-desc"
-  class="m-0 mx-auto mt-[12vh] w-[min(26rem,calc(100%-2rem))] max-w-none overflow-hidden rounded-3xl border border-line bg-surface p-0 text-fg shadow-2xl backdrop:bg-black/40 backdrop:backdrop-blur-sm open:animate-fade-up"
+  class="m-0 mx-auto mt-[10vh] w-[min(28rem,calc(100%-2rem))] max-w-none overflow-hidden rounded-3xl border border-line bg-surface p-0 text-fg shadow-2xl backdrop:bg-black/40 backdrop:backdrop-blur-sm open:animate-fade-up"
 >
   <div class="relative isolate p-6 sm:p-8">
     <div
@@ -37,36 +39,83 @@ import { HIRE } from '@/config/site';
       Available for freelance work
     </span>
 
-    <h2 id="hire-popup-title" class="mt-4 text-2xl font-semibold tracking-tight text-balance">
+    <h2 id="hire-popup-title" class="mt-4 pr-8 text-2xl font-semibold tracking-tight text-balance">
       Looking for a website for your business?
     </h2>
     <p id="hire-popup-desc" class="mt-3 text-pretty text-muted">
       I build fast React, Astro and WordPress sites that look sharp and turn visitors into leads.
-      Want one like this?
+      Drop your email or message me on WhatsApp.
     </p>
 
-    <div class="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
+    <form id="hire-popup-form" class="mt-6 grid gap-3" novalidate data-hire-popup-form>
+      <label for="hire-popup-email" class="sr-only">Email</label>
+      <input
+        id="hire-popup-email"
+        name="email"
+        type="email"
+        required
+        autocomplete="email"
+        placeholder="you@company.com"
+        class="h-12 w-full rounded-full border border-line bg-bg px-5 text-sm transition outline-none placeholder:text-muted/70 focus:border-accent focus:ring-4 focus:ring-ring"
+      />
+      <input
+        type="text"
+        name="company"
+        tabindex="-1"
+        autocomplete="off"
+        class="absolute -left-[9999px] h-0 w-0 opacity-0"
+        aria-hidden="true"
+      />
+      <Button type="submit" size="md" class="w-full">
+        <span data-hire-popup-submit-label>Send my email</span>
+        <Icon name="arrow-right" size={16} />
+      </Button>
+      <p
+        data-hire-popup-status
+        class="min-h-5 text-center text-sm text-muted"
+        aria-live="polite"
+      >
+      </p>
+    </form>
+
+    <div class="mt-1 flex flex-col gap-2.5">
       <Button
-        href={HIRE.upworkUrl}
+        href={whatsappUrl}
         target="_blank"
         rel="noopener"
+        variant="secondary"
         size="md"
-        class="w-full sm:w-auto"
+        class="w-full"
         data-hire-popup-cta
       >
-        Hire me on Upwork <Icon name="arrow-up-right" size={16} />
+        <Icon name="whatsapp" size={18} />
+        Chat on WhatsApp
       </Button>
-      <Button href="/hire" variant="secondary" size="md" class="w-full sm:w-auto" data-hire-popup-cta>
-        See services
-      </Button>
+      <div class="flex flex-col gap-2.5 sm:flex-row">
+        <Button
+          href={HIRE.upworkUrl}
+          target="_blank"
+          rel="noopener"
+          variant="ghost"
+          size="md"
+          class="w-full"
+          data-hire-popup-cta
+        >
+          Hire on Upwork <Icon name="arrow-up-right" size={16} />
+        </Button>
+        <Button href="/hire" variant="ghost" size="md" class="w-full" data-hire-popup-cta>
+          See services
+        </Button>
+      </div>
     </div>
   </div>
 </dialog>
 
 <script>
   const STORAGE_KEY = 'hire-popup-dismissed';
-  const DELAY_MS = 60_000;
+  const DELAY_MS = 30_000;
   const SKIP_PREFIXES = ['/hire', '/lp/'];
+  const EMAIL_RE = /^[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}$/i;
 
   const shouldSkipPath = (path: string) =>
     SKIP_PREFIXES.some((prefix) => path === prefix || path.startsWith(prefix));
@@ -153,6 +202,63 @@ import { HIRE } from '@/config/site';
       event.preventDefault();
       close();
     });
+
+    document.addEventListener(
+      'submit',
+      async (event) => {
+        const form = (event.target as HTMLElement | null)?.closest?.('[data-hire-popup-form]');
+        if (!(form instanceof HTMLFormElement)) return;
+
+        event.preventDefault();
+        event.stopPropagation();
+
+        const emailInput = form.querySelector<HTMLInputElement>('input[name="email"]');
+        const status = form.querySelector<HTMLElement>('[data-hire-popup-status]');
+        const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+        const label = form.querySelector<HTMLElement>('[data-hire-popup-submit-label]');
+        if (!emailInput || !status || !button) return;
+
+        const email = emailInput.value.trim().toLowerCase();
+        if (!EMAIL_RE.test(email)) {
+          status.textContent = 'Enter a valid email so I can reply.';
+          emailInput.focus();
+          return;
+        }
+
+        button.disabled = true;
+        if (label) label.textContent = 'Sending…';
+        status.textContent = '';
+
+        try {
+          const response = await fetch('/api/lead', {
+            method: 'POST',
+            headers: { 'content-type': 'application/json' },
+            body: JSON.stringify({
+              name: email.split('@')[0] || 'Website inquiry',
+              email,
+              needs: ['Website'],
+              message: 'Inquiry from site hire popup',
+              utm_source: 'hire-popup',
+              company: form.querySelector<HTMLInputElement>('input[name="company"]')?.value ?? '',
+            }),
+          });
+          const result = (await response.json().catch(() => ({}))) as { ok?: boolean };
+
+          if (!response.ok || !result.ok) throw new Error('lead failed');
+
+          status.textContent = 'Thanks — I will reply soon.';
+          form.reset();
+          markDismissed();
+          opened = true;
+          setTimeout(() => dialog()?.close(), 1200);
+        } catch {
+          status.textContent = 'Could not send. Try WhatsApp instead.';
+          if (label) label.textContent = 'Send my email';
+          button.disabled = false;
+        }
+      },
+      true,
+    );
   };
 
   start();
