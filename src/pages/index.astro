@@ -7,7 +7,7 @@ import SectionHeader from '@/components/ui/SectionHeader.astro';
 import FeaturedPost from '@/components/blog/FeaturedPost.astro';
 import PostGrid from '@/components/blog/PostGrid.astro';
 import HireCTA from '@/components/hire/HireCTA.astro';
-import { getAllPosts, getAuthors, getFeaturedPost, getListedCategories } from '@/lib/posts';
+import { getAllPosts, getAuthors, getListedCategories } from '@/lib/posts';
 import type { PageMeta } from '@/lib/routes';
 
 /** Listing metadata for /sitemap, /sitemaps.xml and /llms.txt (see src/lib/routes.ts). */
@@ -19,21 +19,21 @@ export const meta: PageMeta = {
   order: 0,
 };
 
-const [posts, featured, categories, authors] = await Promise.all([
+const [posts, categories, authors] = await Promise.all([
   getAllPosts(),
-  getFeaturedPost(),
   getListedCategories(),
   getAuthors(),
 ]);
-const latest = posts.filter((post) => post.slug !== featured?.slug).slice(0, 6);
+const latestPost = posts[0];
+const latest = posts.slice(1, 7);
 ---
 
 <BaseLayout>
   <Hero postCount={posts.length} categoryCount={categories.length} authors={authors} />
 
-  {featured && (
+  {latestPost && (
     <Section spacing="sm">
-      <FeaturedPost post={featured} />
+      <FeaturedPost post={latestPost} />
     </Section>
   )}
 
