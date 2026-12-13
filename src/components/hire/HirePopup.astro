@@ -1,0 +1,160 @@
+---
+/**
+ * Hire lead popup: opens after 1 minute on the site, or on desktop exit intent.
+ * Once dismissed (or a CTA is clicked), it stays closed for the rest of the session.
+ */
+import Button from '@/components/ui/Button.astro';
+import Icon from '@/components/ui/Icon.astro';
+import { HIRE } from '@/config/site';
+---
+
+<dialog
+  id="hire-popup"
+  aria-labelledby="hire-popup-title"
+  aria-describedby="hire-popup-desc"
+  class="m-0 mx-auto mt-[12vh] w-[min(26rem,calc(100%-2rem))] max-w-none overflow-hidden rounded-3xl border border-line bg-surface p-0 text-fg shadow-2xl backdrop:bg-black/40 backdrop:backdrop-blur-sm open:animate-fade-up"
+>
+  <div class="relative isolate p-6 sm:p-8">
+    <div
+      class="absolute -top-16 -right-16 -z-10 size-40 rounded-full bg-accent/15 blur-3xl"
+      aria-hidden="true"
+    >
+    </div>
+
+    <button
+      type="button"
+      data-hire-popup-close
+      class="absolute top-4 right-4 grid size-9 place-items-center rounded-full border border-line text-muted transition-colors hover:bg-surface-2 hover:text-fg"
+      aria-label="Close"
+    >
+      <Icon name="close" size={16} />
+    </button>
+
+    <span
+      class="inline-flex items-center gap-2 rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent"
+    >
+      <span class="size-2 rounded-full bg-emerald-500"></span>
+      Available for freelance work
+    </span>
+
+    <h2 id="hire-popup-title" class="mt-4 text-2xl font-semibold tracking-tight text-balance">
+      Looking for a website for your business?
+    </h2>
+    <p id="hire-popup-desc" class="mt-3 text-pretty text-muted">
+      I build fast React, Astro and WordPress sites that look sharp and turn visitors into leads.
+      Want one like this?
+    </p>
+
+    <div class="mt-6 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
+      <Button
+        href={HIRE.upworkUrl}
+        target="_blank"
+        rel="noopener"
+        size="md"
+        class="w-full sm:w-auto"
+        data-hire-popup-cta
+      >
+        Hire me on Upwork <Icon name="arrow-up-right" size={16} />
+      </Button>
+      <Button href="/hire" variant="secondary" size="md" class="w-full sm:w-auto" data-hire-popup-cta>
+        See services
+      </Button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+  const STORAGE_KEY = 'hire-popup-dismissed';
+  const DELAY_MS = 60_000;
+  const SKIP_PREFIXES = ['/hire', '/lp/'];
+
+  const shouldSkipPath = (path: string) =>
+    SKIP_PREFIXES.some((prefix) => path === prefix || path.startsWith(prefix));
+
+  const isDismissed = () => {
+    try {
+      return sessionStorage.getItem(STORAGE_KEY) === '1';
+    } catch {
+      return false;
+    }
+  };
+
+  const markDismissed = () => {
+    try {
+      sessionStorage.setItem(STORAGE_KEY, '1');
+    } catch {
+      /* private mode */
+    }
+  };
+
+  // Bound once; survives ClientRouter swaps (same pattern as ThemeToggle / SearchDialog).
+  let started = false;
+  let opened = false;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let armedAt = 0;
+
+  const dialog = () => document.getElementById('hire-popup') as HTMLDialogElement | null;
+
+  const canOpen = () => {
+    if (opened || isDismissed() || shouldSkipPath(location.pathname)) return false;
+    if (document.getElementById('search-dialog')?.hasAttribute('open')) return false;
+    return Boolean(dialog());
+  };
+
+  const open = () => {
+    if (!canOpen()) return;
+    const el = dialog();
+    if (!el || el.open) return;
+    opened = true;
+    clearTimeout(timer);
+    el.showModal();
+  };
+
+  const close = () => {
+    markDismissed();
+    opened = true;
+    clearTimeout(timer);
+    dialog()?.close();
+  };
+
+  const armTimer = () => {
+    clearTimeout(timer);
+    if (opened || isDismissed() || shouldSkipPath(location.pathname)) return;
+    const remaining = Math.max(0, DELAY_MS - (Date.now() - armedAt));
+    timer = setTimeout(open, remaining);
+  };
+
+  const start = () => {
+    if (started) {
+      armTimer();
+      return;
+    }
+    started = true;
+    armedAt = Date.now();
+    armTimer();
+
+    document.addEventListener('mouseout', (event) => {
+      if (event.relatedTarget || event.clientY > 0) return;
+      open();
+    });
+
+    document.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement | null;
+      if (!target) return;
+      if (target.closest('[data-hire-popup-close], [data-hire-popup-cta]')) {
+        close();
+        return;
+      }
+      if (target.id === 'hire-popup') close();
+    });
+
+    document.addEventListener('cancel', (event) => {
+      if ((event.target as HTMLElement | null)?.id !== 'hire-popup') return;
+      event.preventDefault();
+      close();
+    });
+  };
+
+  start();
+  document.addEventListener('astro:page-load', start);
+</script>
