@@ -354,5 +354,18 @@
     "words": 1370,
     "sources": 3,
     "live": "yes"
+  },
+  {
+    "date": "2026-12-13",
+    "time": "17:38",
+    "run": "evening",
+    "status": "published",
+    "title": "Do I Need to Upgrade Next.js Before December 15? A Version-by-Version Guide",
+    "slug": "upgrade-nextjs-before-december-15",
+    "category": "web-development",
+    "url": "https://quillyst.com/web-development/upgrade-nextjs-before-december-15",
+    "words": 1334,
+    "sources": 3,
+    "live": "yes"
   }
 ]
