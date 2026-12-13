@@ -115,8 +115,25 @@ async function subscribeButtondown(
     }),
   });
 
+  // Mirror worker/index.js: only treat real collisions as already_subscribed.
   if (response.status === 201) return 'subscribed';
-  if (response.status === 200 || response.status === 400) return 'already_subscribed';
+  if (response.status === 200 || response.status === 400) {
+    const body = (await response.json().catch(() => ({}))) as {
+      code?: string;
+      detail?: string;
+    };
+    const code = String(body.code ?? body.detail ?? '');
+    if (
+      response.status === 200 ||
+      /already|exists|collision|email/i.test(code + JSON.stringify(body))
+    ) {
+      return 'already_subscribed';
+    }
+    if (response.status === 400) {
+      throw new Error(`Buttondown rejected: ${JSON.stringify(body)}`);
+    }
+    return 'already_subscribed';
+  }
   const text = await response.text().catch(() => '');
   throw new Error(`Buttondown ${response.status}: ${text}`);
 }
@@ -191,21 +208,33 @@ export default function newsletterIntegration(): AstroIntegration {
             }
 
             const apiKey = process.env.BUTTONDOWN_API_KEY?.trim();
+            let status: 'subscribed' | 'already_subscribed' = 'subscribed';
+
             if (apiKey) {
-              const status = await subscribeButtondown(apiKey, email, source);
+              status = await subscribeButtondown(apiKey, email, source);
               logger.info(`Newsletter signup (Buttondown): ${email} → ${status}`);
-              return json(res, { ok: true, status });
+            } else {
+              const rows = loadSubscribers(store);
+              if (rows.some((row) => row.email === email)) {
+                status = 'already_subscribed';
+              } else {
+                rows.push({ email, created_at: new Date().toISOString(), source });
+                saveSubscribers(store, rows);
+                logger.info(`Newsletter signup (local file): ${email}`);
+              }
             }
 
-            const rows = loadSubscribers(store);
-            if (rows.some((row) => row.email === email)) {
-              return json(res, { ok: true, status: 'already_subscribed' });
+            // Always keep a local backup while developing. `pnpm dev` never talks to D1 —
+            // that only happens on the deployed Worker (or `wrangler dev`).
+            if (apiKey) {
+              const rows = loadSubscribers(store);
+              if (!rows.some((row) => row.email === email)) {
+                rows.push({ email, created_at: new Date().toISOString(), source });
+                saveSubscribers(store, rows);
+              }
             }
 
-            rows.push({ email, created_at: new Date().toISOString(), source });
-            saveSubscribers(store, rows);
-            logger.info(`Newsletter signup (local file): ${email}`);
-            return json(res, { ok: true, status: 'subscribed' });
+            return json(res, { ok: true, status });
           } catch (err) {
             logger.error(`Newsletter signup failed: ${err}`);
             return json(res, { ok: false, error: 'server_error' }, 500);
