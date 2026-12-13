@@ -69,7 +69,7 @@ const ymylLabel = post.category.id === 'health' ? 'medical' : 'financial';
     </div>
 
     <!-- Article header -->
-    <Container size="prose" class="pt-12 text-center sm:pt-16">
+    <Container class="pt-12 text-center sm:pt-16">
       <nav aria-label="Breadcrumb" data-pagefind-ignore class="mb-8">
         <ol class="inline-flex flex-wrap items-center justify-center gap-1.5 text-sm text-muted">
           <li>
@@ -133,7 +133,7 @@ const ymylLabel = post.category.id === 'health' ? 'medical' : 'financial';
 
     <!-- Body + TOC -->
     <Container class="mt-14 grid gap-12 lg:grid-cols-[minmax(0,1fr)_15rem] lg:gap-16">
-      <div class="mx-auto w-full max-w-prose min-w-0">
+      <div class="mx-auto w-full min-w-0">
         {ymylCategory && (
           <p
             class="mb-8 rounded-xl border border-line bg-surface px-4 py-3 text-sm leading-relaxed text-muted"

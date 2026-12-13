@@ -2,21 +2,12 @@
 import type { HTMLAttributes } from 'astro/types';
 
 interface Props extends HTMLAttributes<'div'> {
-  /** `content` for page-wide layouts, `prose` for a comfortable reading measure. */
-  size?: 'content' | 'prose';
   as?: 'div' | 'section' | 'header' | 'footer' | 'article' | 'nav';
 }
 
-const { size = 'content', as: Tag = 'div', class: className, ...rest } = Astro.props;
+const { as: Tag = 'div', class: className, ...rest } = Astro.props;
 ---
 
-<Tag
-  class:list={[
-    'mx-auto w-full px-4',
-    size === 'content' ? 'max-w-content-sm md:max-w-content' : 'max-w-prose',
-    className,
-  ]}
-  {...rest}
->
+<Tag class:list={['mx-auto w-full max-w-content-sm px-4 md:max-w-content', className]} {...rest}>
   <slot />
 </Tag>

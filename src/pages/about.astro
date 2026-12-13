@@ -28,7 +28,7 @@ const site = Astro.site ?? new URL(Astro.url.origin);
   eyebrow="About"
   schema={aboutPageSchema('/about', `About ${SITE.name}`, site)}
 >
-  <Section size="prose">
+  <Section>
     <div class="prose-blog">
       <p>
         {SITE.name} is an independent publication for curious readers. We explain the ideas, tools
@@ -46,7 +46,7 @@ const site = Astro.site ?? new URL(Astro.url.origin);
     </div>
   </Section>
 
-  <Section size="prose" spacing="sm">
+  <Section spacing="sm">
     <SectionHeader title="Who Writes Here" eyebrow="Authors" />
     <div class="space-y-4">
       {authors.map((author) => (

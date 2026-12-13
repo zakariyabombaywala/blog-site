@@ -3,11 +3,10 @@ import type { HTMLAttributes } from 'astro/types';
 import Container from './Container.astro';
 
 interface Props extends HTMLAttributes<'section'> {
-  size?: 'content' | 'prose';
   spacing?: 'sm' | 'md' | 'lg';
 }
 
-const { size = 'content', spacing = 'md', class: className, ...rest } = Astro.props;
+const { spacing = 'md', class: className, ...rest } = Astro.props;
 
 const spacingClass = {
   sm: 'py-10 sm:py-12',
@@ -17,7 +16,7 @@ const spacingClass = {
 ---
 
 <section class:list={[spacingClass, className]} {...rest}>
-  <Container size={size}>
+  <Container>
     <slot />
   </Container>
 </section>
