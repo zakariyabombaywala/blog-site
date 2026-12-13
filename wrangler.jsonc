@@ -16,7 +16,9 @@
     // /blog/post/ → /blog/post so canonical URLs (and sitemaps) stay without a trailing slash.
     "html_handling": "drop-trailing-slash",
   },
-  // Newsletter subscribers (table `subscribers`, created on first signup).
+  // Shared D1 DB for:
+  //   - `subscribers` — newsletter signups (/api/subscribe)
+  //   - `leads` — hire popup + /lp/hire form (/api/lead)
   "d1_databases": [
     {
       "binding": "DB",
@@ -24,10 +26,10 @@
       "database_id": "d902aee0-a693-410e-9525-aba1594fce50",
     },
   ],
-  // Email Routing: new-signup notices go to the verified address in the NOTIFY_TO secret
+  // Email Routing: notices go to the verified address in the NOTIFY_TO secret
   // (set it in the dashboard: Worker → Settings → Variables and secrets).
   "send_email": [{ "name": "SEND_EMAIL" }],
   // Secrets (set with `wrangler secret put <NAME>`, not in this file):
   //   BUTTONDOWN_API_KEY  — Buttondown API token for /api/subscribe
-  //   NOTIFY_TO           — optional address for new-signup notices
+  //   NOTIFY_TO           — address for newsletter + hire-lead notices
 }

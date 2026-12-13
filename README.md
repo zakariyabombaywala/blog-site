@@ -146,7 +146,9 @@ The newsletter form posts to `/api/subscribe`, handled by a small Worker (`worke
   (Worker → Settings → Variables and secrets; must be a verified Email Routing destination).
 - In `pnpm dev`, a local middleware handles the same endpoint (Buttondown if the key is set,
   otherwise `.data/subscribers.json`). Full Worker test: `pnpm build`, then `npx wrangler dev`.
-- D1 backup list: `npx wrangler d1 execute quillyst-newsletter --remote --command "SELECT * FROM subscribers"`
+- D1 tables (same database `quillyst-newsletter`):
+  - Newsletter: `npx wrangler d1 execute quillyst-newsletter --remote --command "SELECT * FROM subscribers"`
+  - Hire popup / LP leads: `npx wrangler d1 execute quillyst-newsletter --remote --command "SELECT * FROM leads"`
 
 ## Search
 
