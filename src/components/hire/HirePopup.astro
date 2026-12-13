@@ -43,7 +43,7 @@ const whatsappUrl = `https://wa.me/${HIRE.whatsapp}?text=${encodeURIComponent('H
       <h2 id="hire-popup-title" class="mt-4 pr-8 text-2xl font-semibold tracking-tight text-balance">
         Looking for a website for your business?
       </h2>
-      <p id="hire-popup-desc" class="mt-3 text-pretty text-muted">
+      <p id="hire-popup-desc" class="mt-3 text-pretty leading-relaxed text-muted">
         I build fast React, Astro and WordPress sites that look sharp and turn visitors into leads.
         Drop your email or message me on WhatsApp.
       </p>
@@ -107,25 +107,25 @@ const whatsappUrl = `https://wa.me/${HIRE.whatsapp}?text=${encodeURIComponent('H
       </div>
     </div>
 
-    <div data-hire-popup-success hidden class="py-2 text-center" tabindex="-1">
+    <div data-hire-popup-success hidden class="space-y-4 py-2 text-center" tabindex="-1">
       <span
         class="mx-auto grid size-14 place-items-center rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
       >
         <Icon name="check" size={28} />
       </span>
-      <h2 class="mt-5 text-2xl font-semibold tracking-tight text-balance">
+      <h2 class="text-2xl font-semibold tracking-tight text-balance">
         Thank you for reaching out
       </h2>
-      <p class="mt-3 text-pretty text-muted">
-        I’ve received your details and will get back to you shortly at
+      <p class="text-pretty leading-relaxed text-muted">
+        I’ve received your details and will get back to you shortly at{' '}
         <strong data-hire-popup-success-email class="font-semibold text-fg"></strong>.
       </p>
-      <p class="mt-3 text-pretty text-muted">
+      <p class="text-pretty leading-relaxed text-muted">
         In the meantime, feel free to prepare a brief with your project goals, preferred timeline,
         and any design references or examples of sites you like. That helps us move faster once we
         connect.
       </p>
-      <div class="mt-7 flex flex-col gap-2.5">
+      <div class="flex flex-col gap-2.5 pt-3">
         <Button
           href={whatsappUrl}
           target="_blank"

@@ -96,7 +96,7 @@
   }
 
   body {
-    @apply bg-bg font-sans text-fg;
+    @apply bg-bg font-sans leading-relaxed text-fg;
   }
 
   /* Stop the page scrolling behind an open modal (search). */

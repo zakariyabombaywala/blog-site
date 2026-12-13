@@ -38,7 +38,7 @@ const { postCount, categoryCount, authors } = Astro.props;
       <span class="font-display font-normal text-accent italic">{SITE.headline.accent}</span>
     </h1>
 
-    <p class="mx-auto mt-6 max-w-2xl animate-fade-up text-lg text-pretty text-muted [animation-delay:160ms] sm:text-xl">
+    <p class="mx-auto mt-6 max-w-2xl animate-fade-up text-lg leading-relaxed text-pretty text-muted [animation-delay:160ms] sm:text-xl">
       {SITE.description}
     </p>
 
@@ -69,7 +69,7 @@ const { postCount, categoryCount, authors } = Astro.props;
       <span class="hidden h-4 w-px bg-line sm:block" aria-hidden="true"></span>
       <span>
         <strong class="font-semibold text-fg">{categoryCount}</strong>
-        {categoryCount === 1 ? 'category' : 'categories'}
+        {' '}{categoryCount === 1 ? 'category' : 'categories'}
       </span>
     </div>
   </Container>
