@@ -5,8 +5,8 @@
  * enable European regulations inside the AdSense dashboard — even before ads
  * are approved.
  *
- * Set in Cloudflare Build variables (prefer not committing the pub id):
- *   PUBLIC_ADSENSE_CLIENT=ca-pub-xxxxxxxxxxxxxxxx
+ * The publisher id defaults to Quillyst's in astro.config.mjs; a build variable
+ * PUBLIC_ADSENSE_CLIENT=ca-pub-… overrides it.
  */
 import { PUBLIC_ADSENSE_CLIENT } from 'astro:env/client';
 

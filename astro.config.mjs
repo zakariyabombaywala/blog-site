@@ -56,11 +56,14 @@ export default defineConfig({
         access: 'public',
         optional: true,
       }),
-      // AdSense publisher id (ca-pub-…). Loads adsbygoogle.js so Privacy & Messaging CMP can run.
+      // AdSense publisher id (ca-pub-…). Loads adsbygoogle.js so Privacy & Messaging CMP can run,
+      // and fills in /ads.txt. Public by design (it's in every page's source); a build variable
+      // of the same name overrides it.
       PUBLIC_ADSENSE_CLIENT: envField.string({
         context: 'client',
         access: 'public',
         optional: true,
+        default: 'ca-pub-4650106219586071',
       }),
     },
   },
