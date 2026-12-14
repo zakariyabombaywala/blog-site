@@ -304,6 +304,13 @@ export default {
         return await createLead(request, env, ctx);
       }
       if (pathname.startsWith('/api/')) return json({ ok: false, error: 'not_found' }, 404);
+      // Pages live at slash-less URLs. The assets layer's own trailing-slash redirect is a 307,
+      // which Google reads as temporary and keeps both URLs as duplicates; send a permanent 301.
+      if (pathname.length > 1 && pathname.endsWith('/')) {
+        const url = new URL(request.url);
+        url.pathname = pathname.replace(/\/+$/, '') || '/';
+        return Response.redirect(url.href, 301);
+      }
       return env.ASSETS.fetch(request);
     } catch (err) {
       console.error(err);
