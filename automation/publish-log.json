@@ -380,5 +380,18 @@
     "words": 1488,
     "sources": 3,
     "live": "yes"
+  },
+  {
+    "date": "2026-12-14",
+    "time": "17:38",
+    "run": "evening",
+    "status": "published",
+    "title": "WCAG 2.2 Target Size (Minimum): How Big Buttons and Icons Must Be",
+    "slug": "wcag-2-2-target-size-minimum",
+    "category": "design",
+    "url": "https://quillyst.com/design/wcag-2-2-target-size-minimum",
+    "words": 1451,
+    "sources": 3,
+    "live": "yes"
   }
 ]
