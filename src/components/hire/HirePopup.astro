@@ -148,7 +148,7 @@ const whatsappUrl = `https://wa.me/${HIRE.whatsapp}?text=${encodeURIComponent('H
 <script>
   const STORAGE_KEY = 'hire-popup-dismissed';
   const DELAY_MS = 30_000;
-  const SKIP_PREFIXES = ['/hire', '/lp/'];
+  const SKIP_PREFIXES = ['/hire', '/portfolio', '/lp/'];
   const EMAIL_RE = /^[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}$/i;
 
   const shouldSkipPath = (path: string) =>
