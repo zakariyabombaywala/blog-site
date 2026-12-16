@@ -79,10 +79,7 @@ const metaDescription =
 const navCategories =
   categories.some((c) => c.id === category.id) || !thinCategory
     ? categories
-    : [
-        ...categories,
-        category,
-      ].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
+    : [...categories, category].sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 ---
 
 <PageLayout
@@ -128,6 +125,7 @@ const navCategories =
   <Section>
     <PostGrid posts={page.data} />
     <Pagination
+      class="mt-12"
       basePath={`/${category.id}`}
       currentPage={page.currentPage}
       lastPage={page.lastPage}

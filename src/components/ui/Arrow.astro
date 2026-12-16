@@ -1,20 +1,25 @@
 ---
 /**
- * The "→" from the Figma designs. Inter's arrow glyph is not in the Fontsource subsets the site
- * loads (U+2192 falls back to a system font), so the glyph is drawn from Figma's own export at
- * the same size it has as text: 0.73em × 0.66em, in the current text colour.
+ * The "→" / "←" from the Figma designs. Inter's arrow glyphs are not in the Fontsource subsets
+ * the site loads (U+2190/2192 fall back to a system font), so the glyph is drawn from Figma's
+ * own export at the size it has as text: 0.73em × 0.66em, in the current text colour.
  */
 import arrow from '@/assets/figma/arrow-right.svg?url';
 
 interface Props {
+  direction?: 'right' | 'left';
   class?: string;
 }
 
-const { class: className } = Astro.props;
+const { direction = 'right', class: className } = Astro.props;
 ---
 
 <span
-  class:list={['icon-mask h-[0.663em] w-[0.73em] align-[-0.02em]', className]}
+  class:list={[
+    'icon-mask h-[0.663em] w-[0.73em] align-[-0.02em]',
+    direction === 'left' && '-scale-x-100',
+    className,
+  ]}
   style={`--icon:url("${arrow}")`}
   aria-hidden="true"
 ></span>

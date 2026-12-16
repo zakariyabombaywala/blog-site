@@ -1,0 +1,29 @@
+---
+/**
+ * Pill link from the Sage Notebook blog sheet (Figma "Filter chip"). Default: white with a
+ * hairline border; hover: tinted fill and stronger border; selected: brand green (the page
+ * you are on, marked with aria-current).
+ */
+interface Props {
+  label: string;
+  href: string;
+  selected?: boolean;
+  class?: string;
+}
+
+const { label, href, selected = false, class: className } = Astro.props;
+---
+
+<a
+  href={href}
+  aria-current={selected ? 'page' : undefined}
+  class:list={[
+    'inline-flex shrink-0 cursor-pointer items-center rounded-full border px-4 py-[9px] text-sm leading-[normal] font-medium whitespace-nowrap transition-[background-color,border-color,color,box-shadow] duration-150 ease-out focus-visible:shadow-[0_0_0_3px_var(--ring)] focus-visible:outline-none',
+    selected
+      ? 'border-accent bg-accent text-accent-fg'
+      : 'border-line bg-surface text-muted hover:border-line-strong hover:bg-hover hover:text-fg active:bg-accent-soft',
+    className,
+  ]}
+>
+  {label}
+</a>

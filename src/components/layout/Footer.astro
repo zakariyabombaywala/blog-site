@@ -8,13 +8,21 @@ import NewsletterCTA from '@/components/sections/NewsletterCTA.astro';
 import { FOOTER_LINKS, HIRE, SITE } from '@/config/site';
 import Logo from './Logo.astro';
 
+interface Props {
+  /** The wide newsletter card above the footer. Pages with their own signup turn it off. */
+  newsletter?: boolean;
+}
+
+const { newsletter = true } = Astro.props;
 const year = new Date().getFullYear();
 const isExternal = (href: string) => href.startsWith('http');
 ---
 
-<Container class="pt-8 pb-14 md:pt-12 md:pb-18 lg:pb-24">
-  <NewsletterCTA />
-</Container>
+{newsletter && (
+  <Container class="pt-8 pb-14 md:pt-12 md:pb-18 lg:pb-24">
+    <NewsletterCTA />
+  </Container>
+)}
 
 <footer class="border-t border-line bg-surface">
   <Container class="flex flex-col gap-9 pt-12 pb-10 md:gap-12 md:pt-16">

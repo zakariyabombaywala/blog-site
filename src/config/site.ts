@@ -120,6 +120,8 @@ export const HIRE = {
       'Fast, SEO-friendly builds',
       'CRM and form integrations',
     ],
+    /** One-line version for the compact sidebar card on /blog. */
+    short: 'Figma to React, Astro or WordPress, connected to your tools.',
   },
   summary:
     'I build React, Astro and WordPress sites from your Figma designs, then connect them to your CRM and tools so leads and data flow automatically.',
@@ -232,6 +234,24 @@ export const SOCIAL_LINKS: SocialLink[] = [
   { label: 'GitHub', href: 'https://github.com/zakariyabombaywala', icon: 'github' },
   { label: 'RSS feed', href: '/rss.xml', icon: 'rss' },
 ];
+
+/** Blog archive (/blog) content that is curated by hand rather than computed. */
+export const BLOG = {
+  /** "Popular:" shortcuts under the search field; each opens search with that query. */
+  popularSearches: ['AI agents', 'CSS layout', 'Freelancers'],
+  /**
+   * "Popular this month" sidebar, in order. The site has no view counts at build time, so
+   * update these slugs from GA4 (Reports > Pages and screens) at the start of each month.
+   * Unknown or removed slugs are skipped.
+   */
+  popular: [
+    'gemini-agent-tab-not-showing',
+    'roth-catch-up-contribution-2027',
+    'css-anchor-positioning',
+    'personal-year-end-review-one-hour',
+    'flight-refund-through-travel-agent-eu',
+  ],
+} as const;
 
 /** Footer columns (Figma "Footer"). Contact and Sitemap stay linked for readers and reviewers. */
 export const FOOTER_LINKS: { title: string; links: NavItem[] }[] = [

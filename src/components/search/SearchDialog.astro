@@ -1,7 +1,8 @@
 ---
 /**
  * Site search modal powered by Pagefind (see src/integrations/pagefind.ts).
- * Open it with any [data-search-open] button, ⌘K / Ctrl+K, or "/".
+ * Open it with any [data-search-open] button (add data-search-query to pre-fill a search),
+ * ⌘K / Ctrl+K, or "/".
  * The Pagefind bundle is only downloaded the first time the dialog opens.
  */
 import Icon from '@/components/ui/Icon.astro';
@@ -203,12 +204,18 @@ import Icon from '@/components/ui/Icon.astro';
     }
   }
 
-  function openSearch() {
+  /** Opens the dialog; with `query` (a trigger's data-search-query) it searches right away. */
+  function openSearch(query?: string) {
     const dialog = $<HTMLDialogElement>('search-dialog');
     const input = $<HTMLInputElement>('search-input');
     if (!dialog || dialog.open) return;
     dialog.showModal();
-    input?.select();
+    if (input && query) {
+      input.value = query;
+      void runSearch(query);
+    } else {
+      input?.select();
+    }
     void loadPagefind().catch(() => {}); // warm up while the user types
   }
 
@@ -223,7 +230,8 @@ import Icon from '@/components/ui/Icon.astro';
   // All listeners are delegated and bound once, so they survive ClientRouter page swaps.
   document.addEventListener('click', (event) => {
     const target = event.target as HTMLElement;
-    if (target.closest('[data-search-open]')) return openSearch();
+    const opener = target.closest<HTMLElement>('[data-search-open]');
+    if (opener) return openSearch(opener.dataset.searchQuery);
     if (target.closest('[data-search-close]') || target.closest('[data-search-result]')) {
       return closeSearch();
     }
