@@ -1,0 +1,35 @@
+---
+import type { GetStaticPaths, Page } from 'astro';
+import BlogArchive from '@/components/blog/BlogArchive.astro';
+import { SITE } from '@/config/site';
+import { getAllPosts } from '@/lib/posts';
+import type { SitemapMetaFn } from '@/lib/routes';
+import type { Post } from '@/types';
+
+/**
+ * /blog/oldest, /blog/oldest/2 ... the archive oldest first, for the "Sort" control on /blog.
+ * Same posts as /blog in reverse order, so it stays out of search and every listing.
+ */
+export const getStaticPaths = (async ({ paginate }) => {
+  const posts = [...(await getAllPosts())].reverse();
+  return paginate(posts, { pageSize: SITE.postsPerPage });
+}) satisfies GetStaticPaths;
+
+interface Props {
+  page: Page<Post>;
+}
+
+export const sitemapMeta: SitemapMetaFn<Props> = ({ props: { page } }) => ({
+  title: `Blog, oldest first — Page ${page.currentPage}`,
+  index: false,
+});
+
+const { page } = Astro.props;
+---
+
+<BlogArchive
+  page={page}
+  sort="oldest"
+  title={`Blog, oldest first${page.currentPage > 1 ? ` — Page ${page.currentPage}` : ''}`}
+  noindex
+/>

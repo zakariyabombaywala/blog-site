@@ -1,0 +1,616 @@
+---
+/**
+ * The blog archive (Figma "Quillyst — Blog": desktop, tablet and mobile, light and dark).
+ * Rendered by /blog (newest first) and /blog/oldest (oldest first) so sorting is real across
+ * every page, not a reshuffle of the six cards on screen.
+ *
+ * - Header: search (opens the site search dialog), popular searches, category chips.
+ * - Editor's pick on the first newest-first page.
+ * - Articles in a grid or a compact list. Phones default to the list, wider screens to the
+ *   grid; a choice made with the toggle is remembered. Phones load more in place, larger
+ *   screens paginate.
+ * - Sidebar: popular posts, topics, newsletter, hire card (the last two collapse on smaller
+ *   screens as the design does).
+ */
+import type { Page } from 'astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Container from '@/components/ui/Container.astro';
+import Button from '@/components/ui/Button.astro';
+import Badge from '@/components/ui/Badge.astro';
+import FilterChip from '@/components/ui/FilterChip.astro';
+import NewsletterCTA from '@/components/sections/NewsletterCTA.astro';
+import PostCard from './PostCard.astro';
+import PostRow from './PostRow.astro';
+import PostCover from './PostCover.astro';
+import Pagination from './Pagination.astro';
+import searchIcon from '@/assets/figma/blog/icon-search-20.svg?url';
+import chevronIcon from '@/assets/figma/blog/chevron-down.svg?url';
+import gridIcon from '@/assets/figma/blog/icon-grid.svg?url';
+import listIcon from '@/assets/figma/blog/icon-list.svg?url';
+import decor1 from '@/assets/figma/blog/decor-1.svg?url';
+import decor2 from '@/assets/figma/blog/decor-2.svg?url';
+import decor2Dark from '@/assets/figma/blog/decor-2-dark.svg?url';
+import decorSuggest from '@/assets/figma/blog/decor-suggest.svg?url';
+import dot from '@/assets/figma/dot.svg?url';
+import { BLOG, HIRE, SITE } from '@/config/site';
+import { getAllPosts, getFeaturedPost, getListedCategories } from '@/lib/posts';
+import { collectionPageSchema } from '@/lib/schema';
+import { formatDate } from '@/lib/utils';
+import type { Post } from '@/types';
+
+interface Props {
+  page: Page<Post>;
+  sort: 'newest' | 'oldest';
+  title: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const { page, sort, title, description, noindex = false } = Astro.props;
+const site = Astro.site ?? new URL(Astro.url.origin);
+const basePath = sort === 'newest' ? '/blog' : '/blog/oldest';
+
+const [allPosts, categories, featured] = await Promise.all([
+  getAllPosts(),
+  getListedCategories(),
+  getFeaturedPost(),
+]);
+const showFeatured = sort === 'newest' && page.currentPage === 1 && featured;
+const bySlug = new Map(allPosts.map((post) => [post.slug, post]));
+const popular = BLOG.popular
+  .map((slug) => bySlug.get(slug))
+  .filter((post): post is Post => Boolean(post))
+  .slice(0, 5);
+
+const subtitle =
+  sort === 'newest'
+    ? page.currentPage === 1
+      ? 'Fresh guides, newest first'
+      : `Page ${page.currentPage} of ${page.lastPage}, newest first`
+    : `Page ${page.currentPage} of ${page.lastPage}, oldest first`;
+
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .map((word) => word.charAt(0))
+    .slice(0, 2)
+    .join('')
+    .toUpperCase();
+const sentenceCase = (text: string) => text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
+const nextHref = page.url.next?.replace(/\/$/, '');
+
+const viewBtn =
+  'grid size-9 cursor-pointer place-items-center rounded-[10px] text-muted transition-[background-color,color,box-shadow] duration-150 ease-out hover:bg-hover hover:text-fg focus-visible:shadow-[0_0_0_3px_var(--ring)] focus-visible:outline-none aria-pressed:bg-fg aria-pressed:text-bg aria-pressed:hover:bg-fg aria-pressed:hover:text-bg';
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  noindex={noindex}
+  newsletter={false}
+  schema={collectionPageSchema(
+    {
+      name: title,
+      description,
+      path: Astro.url.pathname,
+      items: page.data.map((post) => ({ name: post.title, path: post.url })),
+      breadcrumb: [
+        { name: 'Home', path: '/' },
+        { name: 'Blog', path: '/blog' },
+      ],
+    },
+    site,
+  )}
+>
+  <!-- Header -->
+  <section class="relative isolate overflow-hidden">
+    <Container class="relative">
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+        <img
+          src={decor1}
+          alt=""
+          class="absolute -top-[115px] -right-[84px] size-[210px] max-w-none md:-top-[173px] md:-right-[126px] md:size-[315px] xl:-top-40 xl:-right-[200px] xl:size-[420px]"
+        />
+        <img
+          src={decor2}
+          alt=""
+          class="absolute top-[170px] right-40 hidden size-[120px] max-w-none xl:block dark:xl:hidden"
+        />
+        <img
+          src={decor2Dark}
+          alt=""
+          class="absolute top-[170px] right-40 hidden size-[120px] max-w-none dark:xl:block"
+        />
+        <span class="serif-wonk absolute top-[60px] right-10 hidden text-[260px] leading-none text-sage opacity-35 xl:block">
+          “
+        </span>
+      </div>
+
+      <div class="flex flex-col items-start gap-[18px] pt-9 pb-7 md:gap-6 md:pt-14 md:pb-11 xl:pt-20 xl:pb-14">
+        <p class="inline-flex animate-fade-up items-center gap-2 rounded-full bg-accent-soft px-3.5 py-1.5 text-[13px] leading-[normal] font-medium text-tag-fg">
+          <img src={dot} alt="" width="8" height="8" class="size-2" />
+          The {SITE.name} blog
+        </p>
+
+        <h1 class="serif-wonk max-w-[900px] animate-fade-up text-[40px] leading-[1.06] tracking-[-0.015em] [animation-delay:60ms] md:text-[56px] xl:text-[76px] xl:leading-[1.02] xl:tracking-[-0.022em]">
+          Notes on building, thinking and living better
+        </h1>
+
+        <p class="max-w-[640px] animate-fade-up text-base leading-[1.6] text-pretty text-muted [animation-delay:120ms] md:max-w-none md:text-lg xl:max-w-[640px] xl:text-[19px]">
+          Practical guides on web development, AI, money and everyday life. Written to be useful,
+          kept short enough to finish.
+        </p>
+
+        <div class="flex w-full animate-fade-up flex-col gap-3 pt-1 [animation-delay:180ms] md:pt-2 xl:flex-row xl:items-center xl:gap-5">
+          <button
+            type="button"
+            data-search-open
+            aria-haspopup="dialog"
+            aria-controls="search-dialog"
+            class="group flex h-14 w-full cursor-pointer items-center gap-3 rounded-[14px] border border-line bg-surface px-[18px] text-left transition-[border-color,box-shadow] duration-150 ease-out hover:border-line-strong focus-visible:border-accent focus-visible:shadow-[inset_0_0_0_1px_var(--accent)] focus-visible:outline-none xl:w-[520px]"
+          >
+            <span
+              class="icon-mask size-5 text-muted transition-colors group-focus-visible:text-accent"
+              style={`--icon:url("${searchIcon}")`}
+              aria-hidden="true"
+            ></span>
+            <span class="min-w-0 flex-1 truncate text-[15px] leading-[normal] text-muted">
+              <span class="md:hidden">Search articles</span>
+              <span class="hidden md:inline">Search articles, guides and topics</span>
+            </span>
+            <kbd
+              data-shortcut-label
+              class="hidden shrink-0 rounded-md border border-line bg-surface-2 px-2 py-[3px] font-sans text-xs leading-[normal] font-medium text-muted md:inline"
+            >
+              Ctrl K
+            </kbd>
+          </button>
+
+          <div class="hidden flex-wrap items-center gap-x-2.5 gap-y-1 text-sm md:flex">
+            <span class="leading-[normal] font-medium text-muted">Popular:</span>
+            {BLOG.popularSearches.map((query) => (
+              <button
+                type="button"
+                data-search-open
+                data-search-query={query}
+                aria-haspopup="dialog"
+                class="link-brand text-sm leading-[normal]"
+              >
+                {query}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <nav
+          aria-label="Topics"
+          class="flex w-full animate-fade-up gap-2.5 overflow-x-auto pt-1.5 [scrollbar-width:none] [animation-delay:240ms] md:flex-wrap md:overflow-visible md:pt-2.5 [&::-webkit-scrollbar]:hidden"
+        >
+          <FilterChip label="All topics" href="/blog" selected />
+          {categories.map((category) => (
+            <FilterChip label={category.name} href={`/${category.id}`} />
+          ))}
+        </nav>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Editor's pick -->
+  {showFeatured && featured && (
+    <section class="pb-10 md:pb-14 xl:pb-20" aria-label="Editor's pick">
+      <Container>
+        <article class="group relative flex flex-col overflow-hidden rounded-[20px] border border-line bg-surface transition-[border-color,box-shadow] duration-150 ease-out hover:border-line-strong hover:shadow-[0_10px_28px_-6px_var(--card-shadow)] active:shadow-none has-[a:focus-visible]:border-accent has-[a:focus-visible]:shadow-[0_0_0_3px_var(--ring)] md:rounded-[28px] lg:flex-row">
+          <div class="relative h-[220px] shrink-0 overflow-hidden bg-surface-2 md:h-[360px] lg:h-auto lg:min-h-[460px] lg:w-[57%]">
+            <PostCover
+              post={featured}
+              priority
+              sizes="(min-width: 1280px) 680px, (min-width: 1024px) 57vw, 100vw"
+              class="absolute inset-0 size-full transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+            />
+            <span class="absolute top-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-coral px-3 py-1.5 text-xs leading-[normal] font-semibold text-on-coral md:top-6 md:left-6">
+              <svg viewBox="0 0 24 24" class="size-3" fill="currentColor" aria-hidden="true">
+                <path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" />
+              </svg>
+              Editor's pick
+            </span>
+          </div>
+
+          <div class="flex flex-1 flex-col items-start justify-center gap-3.5 p-[22px] md:gap-[18px] md:p-9 xl:px-[52px] xl:py-12">
+            <div class="flex items-center gap-2.5">
+              <Badge label={featured.category.name} />
+              <span class="text-[13px] leading-[normal] font-medium text-muted">
+                {featured.readingTime} min read
+              </span>
+            </div>
+            <h2 class="serif-wonk text-[25px] leading-[1.18] tracking-[-0.01em] text-balance transition-colors duration-150 ease-out group-hover:text-accent md:text-[34px] xl:text-[40px]">
+              <a
+                href={featured.url}
+                class="after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
+              >
+                {featured.title}
+              </a>
+            </h2>
+            <p class="line-clamp-4 text-[15px] leading-[1.6] text-muted md:text-[17px]">
+              {featured.excerpt}
+            </p>
+            <div class="flex items-center gap-3 pt-0.5 md:pt-1.5">
+              <span
+                class="grid size-[42px] shrink-0 place-items-center rounded-full bg-accent text-sm font-semibold text-accent-fg"
+                aria-hidden="true"
+              >
+                {initials(featured.author.name)}
+              </span>
+              <span class="flex flex-col gap-0.5 leading-[normal]">
+                <span class="text-[15px] font-semibold text-fg">{featured.author.name}</span>
+                <span class="text-[13px] text-muted">
+                  {sentenceCase(featured.author.role)}
+                  <span class="mx-1.5" aria-hidden="true">
+                    ·
+                  </span>
+                  <time datetime={featured.publishedAt.toISOString()}>
+                    {formatDate(featured.publishedAt)}
+                  </time>
+                </span>
+              </span>
+            </div>
+            <!-- Visual button only: the title link already covers the whole card. -->
+            <span
+              aria-hidden="true"
+              class="inline-flex h-11 w-full items-center justify-center rounded-[10px] bg-accent px-[22px] text-[15px] font-medium text-accent-fg transition-colors duration-150 ease-out group-hover:bg-accent-hover group-active:bg-accent-pressed md:w-auto"
+            >
+              Read the article
+            </span>
+          </div>
+        </article>
+      </Container>
+    </section>
+  )}
+
+  <!-- Articles -->
+  <section
+    id="articles"
+    class="scroll-mt-24 pb-12 md:pb-18 xl:pb-24"
+    aria-labelledby="articles-title"
+  >
+    <Container>
+      <div class="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
+        <div class="flex flex-col gap-2 leading-[normal]">
+          <h2
+            id="articles-title"
+            class="serif-wonk text-[30px] tracking-[-0.01em] md:text-[34px] xl:text-[40px]"
+          >
+            Latest articles
+          </h2>
+          <p class="text-[15px] text-muted">{subtitle}</p>
+        </div>
+
+        <div class="flex w-full items-center gap-2 md:w-auto">
+          <label class="relative min-w-0 flex-1 md:flex-none">
+            <span class="sr-only">Sort articles</span>
+            <select
+              data-sort
+              class="h-[39px] w-full cursor-pointer appearance-none rounded-[10px] border border-line bg-surface pr-9 pl-3.5 text-sm font-medium text-fg transition-[background-color,border-color,box-shadow] duration-150 ease-out hover:border-line-strong focus-visible:border-accent focus-visible:shadow-[0_0_0_3px_var(--ring)] focus-visible:outline-none active:bg-hover"
+            >
+              <option value="/blog" selected={sort === 'newest'}>
+                Sort: Newest first
+              </option>
+              <option value="/blog/oldest" selected={sort === 'oldest'}>
+                Sort: Oldest first
+              </option>
+            </select>
+            <span
+              class="icon-mask pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-muted"
+              style={`--icon:url("${chevronIcon}")`}
+              aria-hidden="true"
+            ></span>
+          </label>
+
+          <div
+            role="group"
+            aria-label="Layout"
+            class="flex shrink-0 gap-0.5 rounded-xl border border-line bg-surface p-[3px]"
+          >
+            <button
+              type="button"
+              data-view-toggle="grid"
+              aria-pressed="false"
+              aria-label="Grid view"
+              class={viewBtn}
+            >
+              <span
+                class="icon-mask size-[18px]"
+                style={`--icon:url("${gridIcon}")`}
+                aria-hidden="true"
+              ></span>
+            </button>
+            <button
+              type="button"
+              data-view-toggle="list"
+              aria-pressed="false"
+              aria-label="List view"
+              class={viewBtn}
+            >
+              <span
+                class="icon-mask size-[18px]"
+                style={`--icon:url("${listIcon}")`}
+                aria-hidden="true"
+              ></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-5 flex flex-col gap-7 md:mt-8 md:gap-10 xl:flex-row xl:items-start xl:gap-12">
+        <div class="flex min-w-0 flex-1 flex-col gap-5 md:gap-8">
+          <!-- data-view: auto (list on phones, grid above) | grid | list. Set before paint. -->
+          <div data-view="auto" class="group/view">
+            <script is:inline>
+              try {
+                const v = localStorage.getItem('blog-view');
+                if (v === 'grid' || v === 'list')
+                  document.currentScript.parentElement.dataset.view = v;
+              } catch {}
+            </script>
+            <div
+              data-posts="grid"
+              class="grid gap-6 group-data-[view=list]/view:hidden max-md:group-data-[view=auto]/view:hidden md:grid-cols-2"
+            >
+              {page.data.map((post) => (
+                <PostCard post={post} />
+              ))}
+            </div>
+            <div
+              data-posts="list"
+              class="flex flex-col divide-y divide-line overflow-hidden rounded-[18px] border border-line bg-surface group-data-[view=grid]/view:hidden md:group-data-[view=auto]/view:hidden"
+            >
+              {page.data.map((post) => (
+                <PostRow post={post} />
+              ))}
+            </div>
+          </div>
+
+          <div class="hidden md:block">
+            <Pagination
+              basePath={basePath}
+              currentPage={page.currentPage}
+              lastPage={page.lastPage}
+              prevUrl={page.url.prev}
+              nextUrl={page.url.next}
+            />
+          </div>
+          {nextHref && (
+            <a
+              href={nextHref}
+              data-load-more
+              class="inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-[10px] border border-fg text-[15px] font-medium text-fg transition-[background-color,border-color,color] duration-150 ease-out hover:bg-hover active:border-accent active:bg-accent-soft active:text-accent aria-busy:cursor-progress aria-busy:opacity-70 md:hidden"
+            >
+              Load more articles
+            </a>
+          )}
+        </div>
+
+        <aside
+          class="grid gap-6 md:grid-cols-2 md:items-start xl:flex xl:w-[352px] xl:shrink-0 xl:flex-col"
+          aria-label="More from the blog"
+        >
+          {popular.length > 0 && (
+            <section
+              class="flex w-full flex-col gap-1 rounded-[20px] border border-line bg-surface p-[22px] md:p-[26px]"
+              aria-labelledby="popular-title"
+            >
+              <h2
+                id="popular-title"
+                class="serif-wonk text-[22px] leading-[normal] tracking-[-0.005em]"
+              >
+                Popular this month
+              </h2>
+              <p class="text-[13px] leading-[normal] text-muted">What readers are opening most</p>
+              <ol class="pt-3">
+                {popular.map((post, index) => (
+                  <li>
+                    <a
+                      href={post.url}
+                      class="group flex cursor-pointer items-start gap-4 border-t border-line py-4 transition-colors duration-150 ease-out focus-visible:outline-offset-0 active:bg-hover"
+                    >
+                      <span
+                        class="serif-wonk w-10 shrink-0 text-[28px] leading-[normal] text-sage tabular-nums transition-colors duration-150 ease-out group-hover:text-coral-fg"
+                        aria-hidden="true"
+                      >
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <span class="flex min-w-0 flex-1 flex-col gap-1.5">
+                        <span class="text-[15px] leading-[1.4] font-semibold text-fg decoration-from-font [text-underline-position:from-font] transition-colors duration-150 ease-out group-hover:text-accent group-hover:underline group-active:no-underline">
+                          {post.title}
+                        </span>
+                        <span class="text-xs leading-[normal] text-muted">
+                          {post.category.name}
+                          <span class="mx-1.5" aria-hidden="true">
+                            ·
+                          </span>
+                          {post.readingTime} min read
+                        </span>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )}
+
+          <section
+            class="hidden w-full flex-col gap-3.5 rounded-[20px] border border-line bg-surface p-[26px] xl:flex"
+            aria-labelledby="topics-title"
+          >
+            <h2
+              id="topics-title"
+              class="serif-wonk text-[22px] leading-[normal] tracking-[-0.005em]"
+            >
+              Explore topics
+            </h2>
+            <div class="flex flex-wrap gap-2">
+              {categories.map((category) => (
+                <FilterChip label={category.name} href={`/${category.id}`} />
+              ))}
+            </div>
+          </section>
+
+          <NewsletterCTA variant="card" class="w-full" />
+
+          <section
+            class="hidden w-full flex-col gap-3 rounded-[20px] bg-inverse p-[26px] xl:flex"
+            aria-labelledby="hire-sidebar-title"
+          >
+            <p class="text-xs leading-[normal] font-semibold tracking-[0.06em] text-sage">
+              WORK WITH ME
+            </p>
+            <h2
+              id="hire-sidebar-title"
+              class="serif-wonk text-2xl leading-[1.2] tracking-[-0.005em] text-inverse-fg"
+            >
+              {HIRE.pitch}
+            </h2>
+            <p class="text-sm leading-[1.55] text-inverse-muted">{HIRE.cta.short}</p>
+            <Button
+              href={HIRE.upworkUrl}
+              target="_blank"
+              rel="noopener"
+              variant="accent"
+              size="lg"
+              class="w-full"
+            >
+              Hire me on Upwork
+            </Button>
+          </section>
+        </aside>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Suggest a topic -->
+  <section class="pb-12 md:pb-18 xl:pb-24">
+    <Container>
+      <div class="relative isolate flex flex-col gap-4 overflow-hidden rounded-[20px] bg-surface-2 px-[22px] pt-[26px] pb-[22px] md:flex-row md:items-center md:justify-between md:gap-8 md:rounded-[28px] md:p-9 xl:px-14 xl:py-12">
+        <img
+          src={decorSuggest}
+          alt=""
+          aria-hidden="true"
+          class="pointer-events-none absolute -top-[90px] -right-[100px] -z-10 size-[240px] max-w-none"
+        />
+        <div class="flex flex-1 flex-col gap-2">
+          <h2 class="serif-wonk text-2xl leading-[1.18] tracking-[-0.008em] text-balance md:text-[28px] xl:text-[32px]">
+            Have a topic you want me to cover?
+          </h2>
+          <p class="text-[15px] leading-[1.55] text-muted md:text-base">
+            Send a question you keep searching for. The best ones become guides.
+          </p>
+        </div>
+        <Button href="/contact" variant="secondary" class="w-full shrink-0 md:w-auto">
+          Suggest a topic
+        </Button>
+      </div>
+    </Container>
+  </section>
+</BaseLayout>
+
+<script>
+  import { navigate } from 'astro:transitions/client';
+
+  const VIEW_KEY = 'blog-view';
+  const wide = window.matchMedia('(min-width: 48rem)');
+
+  const getWrapper = () => document.querySelector<HTMLElement>('[data-view]');
+
+  /** Grid or list as the reader sees it right now ("auto" follows the breakpoint). */
+  function effectiveView(wrapper: HTMLElement) {
+    const view = wrapper.dataset.view;
+    if (view === 'grid' || view === 'list') return view;
+    return wide.matches ? 'grid' : 'list';
+  }
+
+  function syncToggles() {
+    const wrapper = getWrapper();
+    if (!wrapper) return;
+    const view = effectiveView(wrapper);
+    document.querySelectorAll<HTMLElement>('[data-view-toggle]').forEach((button) => {
+      button.setAttribute('aria-pressed', String(button.dataset.viewToggle === view));
+    });
+  }
+
+  function setShortcutLabel() {
+    const isMac = /mac|iphone|ipad/i.test(navigator.userAgent);
+    document.querySelectorAll('[data-shortcut-label]').forEach((el) => {
+      el.textContent = isMac ? '⌘ K' : 'Ctrl K';
+    });
+  }
+
+  async function loadMore(link: HTMLAnchorElement) {
+    if (link.getAttribute('aria-busy') === 'true') return;
+    link.setAttribute('aria-busy', 'true');
+    const label = link.textContent;
+    link.textContent = 'Loading…';
+    try {
+      const response = await fetch(link.href);
+      if (!response.ok) throw new Error(String(response.status));
+      const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+      let firstNew: HTMLElement | null = null;
+      for (const kind of ['grid', 'list']) {
+        const target = document.querySelector(`[data-posts="${kind}"]`);
+        const incoming = doc.querySelector(`[data-posts="${kind}"]`);
+        if (!target || !incoming) continue;
+        const items = [...incoming.children];
+        if (kind === 'list') firstNew = items[0] as HTMLElement;
+        target.append(...items);
+      }
+      // Keyboard and screen-reader users continue from the first new article.
+      firstNew?.focus({ preventScroll: true });
+      const next = doc.querySelector<HTMLAnchorElement>('[data-load-more]');
+      if (next) link.href = next.href;
+      else link.remove();
+    } catch {
+      window.location.href = link.href; // fall back to the next archive page
+    } finally {
+      link.removeAttribute('aria-busy');
+      if (link.isConnected) link.textContent = label;
+    }
+  }
+
+  // Capture phase so ClientRouter does not turn "Load more" into a page navigation.
+  document.addEventListener(
+    'click',
+    (event) => {
+      const target = event.target as HTMLElement | null;
+      const more = target?.closest<HTMLAnchorElement>('[data-load-more]');
+      if (more) {
+        event.preventDefault();
+        void loadMore(more);
+        return;
+      }
+      const toggle = target?.closest<HTMLElement>('[data-view-toggle]');
+      const wrapper = getWrapper();
+      if (toggle && wrapper) {
+        const view = toggle.dataset.viewToggle!;
+        wrapper.dataset.view = view;
+        try {
+          localStorage.setItem(VIEW_KEY, view);
+        } catch {
+          /* storage unavailable: the choice still applies for this visit */
+        }
+        syncToggles();
+      }
+    },
+    true,
+  );
+
+  document.addEventListener('change', (event) => {
+    const select = (event.target as HTMLElement | null)?.closest?.<HTMLSelectElement>(
+      '[data-sort]',
+    );
+    if (select) void navigate(select.value);
+  });
+
+  wide.addEventListener('change', syncToggles);
+  document.addEventListener('astro:page-load', () => {
+    syncToggles();
+    setShortcutLabel();
+  });
+</script>
