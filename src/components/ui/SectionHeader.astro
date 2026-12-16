@@ -1,5 +1,7 @@
 ---
 /** Section heading from the Sage Notebook design: coral eyebrow, Fraunces title, "view all" link. */
+import Arrow from '@/components/ui/Arrow.astro';
+
 interface Props {
   title: string;
   eyebrow?: string;
@@ -35,9 +37,7 @@ const { title, eyebrow, description, action, as: Heading = 'h2' } = Astro.props;
       ) : (
         action.label
       )}
-      <span class="transition-transform group-hover:translate-x-0.5" aria-hidden="true">
-        →
-      </span>
+      <Arrow class="transition-transform duration-150 ease-out group-hover:translate-x-0.5" />
     </a>
   )}
 </div>

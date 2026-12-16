@@ -6,17 +6,14 @@
 import Container from '@/components/ui/Container.astro';
 import Button from '@/components/ui/Button.astro';
 import menuIcon from '@/assets/figma/icon-menu-22.svg?url';
-import closeIcon from '@/assets/figma/icon-close-22.svg?url';
 import Logo from './Logo.astro';
 import NavLinks from './NavLinks.astro';
+import MobileMenu from './MobileMenu.astro';
 import ThemeToggle from './ThemeToggle.astro';
 import SearchButton from '@/components/search/SearchButton.astro';
 ---
 
-<header
-  data-site-header
-  class="group/header sticky top-0 z-50 border-b border-line bg-bg/90 backdrop-blur-xl"
->
+<header data-site-header class="sticky top-0 z-50 border-b border-line bg-bg/90 backdrop-blur-xl">
   <Container class="flex items-center justify-between gap-4 py-3 lg:py-4">
     <Logo />
 
@@ -38,70 +35,61 @@ import SearchButton from '@/components/search/SearchButton.astro';
         data-menu-toggle
         aria-controls="mobile-menu"
         aria-expanded="false"
+        aria-haspopup="dialog"
+        aria-label="Open menu"
         class="icon-btn -mr-[9px] md:ml-2 lg:hidden"
       >
-        <span class="sr-only">Open menu</span>
         <span
-          class="icon-mask size-[22px] group-data-[menu-open]/header:hidden"
+          class="icon-mask size-[22px]"
           style={`--icon:url("${menuIcon}")`}
-          aria-hidden="true"
-        ></span>
-        <span
-          class="icon-mask hidden size-[22px] group-data-[menu-open]/header:block"
-          style={`--icon:url("${closeIcon}")`}
           aria-hidden="true"
         ></span>
       </button>
     </div>
   </Container>
-
-  <!-- Mobile and tablet menu panel -->
-  <div
-    id="mobile-menu"
-    class="hidden border-t border-line bg-bg group-data-[menu-open]/header:block lg:hidden!"
-  >
-    <Container class="py-4">
-      <nav aria-label="Mobile">
-        <NavLinks orientation="vertical" />
-      </nav>
-      <div class="mt-4 border-t border-line pt-4 md:hidden">
-        <Button href="#newsletter" class="w-full">
-          Subscribe to the newsletter
-        </Button>
-      </div>
-    </Container>
-  </div>
 </header>
 
+<MobileMenu />
+
 <script>
-  const getHeader = () => document.querySelector<HTMLElement>('[data-site-header]');
+  const getMenu = () => document.querySelector<HTMLDialogElement>('[data-mobile-menu]');
+  const getToggle = () => document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
 
   function setMenuOpen(open: boolean) {
-    const header = getHeader();
-    const toggle = header?.querySelector<HTMLButtonElement>('[data-menu-toggle]');
-    if (!header || !toggle) return;
-    header.toggleAttribute('data-menu-open', open);
-    toggle.setAttribute('aria-expanded', String(open));
-    toggle.querySelector('.sr-only')!.textContent = open ? 'Close menu' : 'Open menu';
+    const menu = getMenu();
+    if (!menu || menu.open === open) return;
+    if (open) {
+      menu.showModal();
+      getToggle()?.setAttribute('aria-expanded', 'true');
+    } else {
+      menu.close();
+    }
   }
 
   // Listeners are bound once (module scripts run once) and use delegation,
   // so they keep working across ClientRouter page swaps.
-
   document.addEventListener('click', (event) => {
     const target = event.target as HTMLElement | null;
-    if (target?.closest('[data-menu-toggle]')) {
-      setMenuOpen(!getHeader()?.hasAttribute('data-menu-open'));
-    } else if (target?.closest('#mobile-menu a')) {
-      setMenuOpen(false);
-    }
+    if (target?.closest('[data-menu-toggle]')) setMenuOpen(true);
+    // Close button, any link in the menu (logo, items, buttons): close before navigating.
+    else if (target?.closest('[data-menu-close], [data-mobile-menu] a')) setMenuOpen(false);
   });
 
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape') setMenuOpen(false);
+  // Keep the toggle's state in sync however the dialog closes (button, link, Escape).
+  document.addEventListener(
+    'close',
+    (event) => {
+      if (!(event.target as HTMLElement).matches?.('[data-mobile-menu]')) return;
+      getToggle()?.setAttribute('aria-expanded', 'false');
+      getToggle()?.focus({ preventScroll: true });
+    },
+    true,
+  );
+
+  // The menu only exists below the desktop breakpoint; close it if the window grows past it.
+  window.matchMedia('(min-width: 64rem)').addEventListener('change', (query) => {
+    if (query.matches) setMenuOpen(false);
   });
 
-  document.addEventListener('astro:page-load', () => {
-    setMenuOpen(false);
-  });
+  document.addEventListener('astro:page-load', () => setMenuOpen(false));
 </script>

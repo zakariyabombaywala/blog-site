@@ -1,0 +1,83 @@
+---
+/**
+ * Full-screen navigation for phones and tablets (Figma "Mobile menu" / "Tablet menu",
+ * light and dark). A native modal <dialog>: it traps focus, closes on Escape and makes the
+ * page behind it inert. It slides in from the right (300ms ease-out, per the prototype) and
+ * slides back out on close. Opened by the header's menu button (see Header.astro).
+ */
+import Arrow from '@/components/ui/Arrow.astro';
+import Container from '@/components/ui/Container.astro';
+import Button from '@/components/ui/Button.astro';
+import closeIcon from '@/assets/figma/icon-close-22.svg?url';
+import { NAV_ITEMS } from '@/config/site';
+import { isActivePath } from '@/lib/utils';
+import Logo from './Logo.astro';
+
+const pathname = Astro.url.pathname;
+---
+
+<dialog
+  id="mobile-menu"
+  data-mobile-menu
+  aria-label="Site menu"
+  class="menu-panel fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-y-auto bg-bg p-0 text-fg backdrop:bg-transparent lg:hidden"
+>
+  <Container class="flex items-center justify-between border-b border-line py-3 md:py-3.5">
+    <Logo />
+    <button type="button" data-menu-close class="icon-btn -mr-[9px]" aria-label="Close menu">
+      <span
+        class="icon-mask size-[22px]"
+        style={`--icon:url("${closeIcon}")`}
+        aria-hidden="true"
+      ></span>
+    </button>
+  </Container>
+
+  <Container class="pb-10">
+    <nav aria-label="Mobile">
+      <ul class="pt-4 md:pt-8">
+        {NAV_ITEMS.map((item) => {
+          const active = isActivePath(item.href, pathname);
+          return (
+            <li>
+              <a
+                href={item.href}
+                aria-current={active ? 'page' : undefined}
+                class:list={[
+                  'group flex cursor-pointer items-center justify-between border-b border-line py-4 transition-colors duration-150 ease-out md:py-5',
+                  active ? 'text-accent' : 'text-fg hover:text-accent active:text-accent-hover',
+                ]}
+              >
+                <span class="serif-wonk text-[26px] leading-[normal] tracking-[-0.005em] md:text-[32px]">
+                  {item.label}
+                </span>
+                <span
+                  class:list={[
+                    'text-lg leading-[normal] font-medium transition-[translate,color] duration-150 ease-out group-hover:translate-x-1',
+                    active ? 'text-accent' : 'text-muted group-hover:text-accent',
+                  ]}
+                  aria-hidden="true"
+                >
+                  <Arrow />
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+
+    <div class="flex flex-col gap-3 pt-7 md:pt-10">
+      <Button href="#newsletter" class="w-full">
+        Subscribe to the newsletter
+      </Button>
+      <Button href="/hire" variant="secondary" class="w-full">
+        Hire me
+      </Button>
+    </div>
+
+    <p class="pt-6 text-sm leading-[normal] text-muted">
+      Practical guides on tech and everyday life.
+    </p>
+  </Container>
+</dialog>

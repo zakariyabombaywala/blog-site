@@ -3,6 +3,8 @@
  * Card grid for categories or topics (Figma "Category card"). Hover: green border, soft
  * shadow, green name and a filled arrow chip; pressed swaps the shadow for a tinted fill.
  */
+import Arrow from '@/components/ui/Arrow.astro';
+
 interface Props {
   items: { name: string; href: string; count: number; description?: string }[];
 }
@@ -29,7 +31,7 @@ const { items } = Astro.props;
           class="grid size-9 shrink-0 place-items-center rounded-full bg-accent-soft text-base font-medium text-accent transition-colors duration-150 ease-out group-hover:bg-accent group-hover:text-accent-fg group-focus-visible:bg-accent group-focus-visible:text-accent-fg"
           aria-hidden="true"
         >
-          →
+          <Arrow />
         </span>
       </a>
     </li>

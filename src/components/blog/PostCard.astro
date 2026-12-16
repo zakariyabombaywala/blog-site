@@ -3,6 +3,7 @@
  * Article card (Figma "Post card"). Hover: stronger border, soft shadow, green title and a
  * "Read →" cue; pressed drops the shadow. The whole card is one link (stretched anchor).
  */
+import Arrow from '@/components/ui/Arrow.astro';
 import Badge from '@/components/ui/Badge.astro';
 import { formatDate } from '@/lib/utils';
 import type { Post } from '@/types';
@@ -49,7 +50,7 @@ const { post, headingLevel: Heading = 'h3' } = Astro.props;
         class="font-semibold text-accent opacity-0 transition-opacity duration-150 ease-out group-focus-within:opacity-100 group-hover:opacity-100"
         aria-hidden="true"
       >
-        Read →
+        Read <Arrow class="ml-0.5" />
       </span>
     </div>
   </div>
