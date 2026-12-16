@@ -1,76 +1,65 @@
 ---
+/**
+ * Homepage hero (Figma "Hero"): intro copy, calls to action and highlights, with the
+ * featured article beside it on wide screens and below it on tablets and phones.
+ */
 import Button from '@/components/ui/Button.astro';
 import Container from '@/components/ui/Container.astro';
-import Icon from '@/components/ui/Icon.astro';
-import Avatar from '@/components/ui/Avatar.astro';
-import { SITE } from '@/config/site';
-import type { Author } from '@/types';
+import FeaturedPost from '@/components/blog/FeaturedPost.astro';
+import dot from '@/assets/figma/dot.svg?url';
+import type { Post } from '@/types';
 
 interface Props {
-  postCount: number;
   categoryCount: number;
-  authors: Author[];
+  featured?: Post;
 }
 
-const { postCount, categoryCount, authors } = Astro.props;
+const { categoryCount, featured } = Astro.props;
+
+const highlights = [
+  {
+    title: `${categoryCount} ${categoryCount === 1 ? 'category' : 'categories'}`,
+    text: 'From code to finance',
+  },
+  { title: 'Practical first', text: 'Steps you can use today' },
+  { title: 'Monthly newsletter', text: 'One useful email' },
+];
 ---
 
-<section class="relative isolate overflow-hidden">
-  <!-- Decorative background -->
-  <div class="bg-grid absolute inset-0 -z-10" aria-hidden="true"></div>
-  <div
-    class="absolute top-[-10%] left-1/2 -z-10 h-[32rem] w-[52rem] -translate-x-1/2 rounded-full bg-linear-to-tr from-accent/30 via-fuchsia-400/20 to-orange-300/20 blur-3xl"
-    aria-hidden="true"
-  ></div>
+<section>
+  <Container class="flex flex-col gap-9 pt-9 pb-14 md:gap-12 md:pt-14 md:pb-18 xl:flex-row xl:items-center xl:gap-16 xl:pt-22 xl:pb-26">
+    <div class="flex min-w-0 flex-1 flex-col items-start gap-5 md:gap-[26px]">
+      <p class="inline-flex animate-fade-up items-center gap-2 rounded-full bg-accent-soft px-3.5 py-1.5 text-[13px] leading-[normal] font-medium text-tag-fg">
+        <img src={dot} alt="" width="8" height="8" class="size-2" />
+        Practical guides, no fluff
+      </p>
 
-  <Container class="pt-20 pb-16 text-center sm:pt-28 sm:pb-24">
-    <a
-      href="/blog"
-      class="mx-auto mb-8 inline-flex animate-fade-up items-center gap-2 rounded-full border border-line bg-surface/70 py-1 pr-3 pl-1 text-xs font-medium backdrop-blur transition-colors hover:border-accent/50"
-    >
-      <span class="rounded-full bg-accent px-2 py-0.5 text-accent-fg">New</span>
-      Fresh reads on what's trending
-      <Icon name="arrow-right" size={14} class="text-muted" />
-    </a>
+      <h1 class="serif-wonk animate-fade-up text-[40px] leading-[1.08] tracking-[-0.01em] [animation-delay:80ms] md:text-[50px] md:tracking-[-0.015em] xl:text-[62px]">
+        Ideas, guides and stories worth your time
+      </h1>
 
-    <h1 class="mx-auto max-w-4xl animate-fade-up text-5xl font-semibold tracking-tight text-balance [animation-delay:80ms] sm:text-7xl">
-      {SITE.headline.text}{' '}
-      <span class="font-display font-normal text-accent italic">{SITE.headline.accent}</span>
-    </h1>
+      <p class="animate-fade-up text-[17px] leading-[1.6] text-pretty text-muted [animation-delay:160ms] md:text-lg xl:text-[19px]">
+        Stop wasting time figuring out what works. Clear, practical explainers on web development,
+        AI, productivity and everyday life.
+      </p>
 
-    <p class="mx-auto mt-6 max-w-2xl animate-fade-up text-lg leading-relaxed text-pretty text-muted [animation-delay:160ms] sm:text-xl">
-      {SITE.description}
-    </p>
-
-    <div class="mt-10 flex animate-fade-up flex-wrap items-center justify-center gap-3 [animation-delay:240ms]">
-      <Button href="/blog" size="lg">
-        Start reading <Icon name="arrow-right" size={18} />
-      </Button>
-      <Button href="/categories" variant="secondary" size="lg">
-        Browse categories
-      </Button>
-    </div>
-
-    <div class="mt-14 flex animate-fade-up flex-wrap items-center justify-center gap-x-8 gap-y-4 text-sm text-muted [animation-delay:320ms]">
-      <div class="flex items-center gap-3">
-        <div class="flex -space-x-2">
-          {authors.map((author) => (
-            <Avatar name={author.name} src={author.avatar} size="sm" />
-          ))}
-        </div>
-        <span>
-          Written by {authors.length} {authors.length === 1 ? 'author' : 'authors'}
-        </span>
+      <div class="flex w-full animate-fade-up flex-col gap-3 [animation-delay:240ms] md:w-auto md:flex-row">
+        <Button href="/blog">Start reading</Button>
+        <Button href="/categories" variant="secondary">
+          Browse categories
+        </Button>
       </div>
-      <span class="hidden h-4 w-px bg-line sm:block" aria-hidden="true"></span>
-      <span>
-        <strong class="font-semibold text-fg">{postCount}</strong> articles
-      </span>
-      <span class="hidden h-4 w-px bg-line sm:block" aria-hidden="true"></span>
-      <span>
-        <strong class="font-semibold text-fg">{categoryCount}</strong>
-        {' '}{categoryCount === 1 ? 'category' : 'categories'}
-      </span>
+
+      <ul class="flex w-full animate-fade-up flex-wrap gap-x-7 gap-y-4 border-t border-line pt-5 [animation-delay:320ms] md:gap-10 md:pt-6">
+        {highlights.map((item) => (
+          <li class="flex flex-col gap-1 leading-[normal] whitespace-nowrap">
+            <span class="text-base font-semibold text-fg md:text-[17px]">{item.title}</span>
+            <span class="text-[13px] text-muted">{item.text}</span>
+          </li>
+        ))}
+      </ul>
     </div>
+
+    {featured && <FeaturedPost post={featured} class="w-full shrink-0 xl:w-[520px]" />}
   </Container>
 </section>

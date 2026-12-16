@@ -10,7 +10,74 @@
 /* place; @theme inline exposes them as Tailwind utilities             */
 /* (bg-surface, text-muted, border-line, text-accent, ...).            */
 /* ------------------------------------------------------------------ */
+/* "Sage Notebook" palette (Figma: Quillyst Redesign). Light values are the Figma
+   variables; dark values are derived from the same hues. */
 :root {
+  --bg: #f6f8f4; /* bg/page */
+  --surface: #ffffff; /* bg/surface */
+  --surface-2: #edf1ea; /* bg/subtle */
+  --fg: #1e2b24; /* text/primary */
+  --muted: #5b6b62; /* text/muted */
+  --line: #e1e6dd; /* border/default */
+  --accent: #2f6b4f; /* brand/primary */
+  --accent-fg: #ffffff; /* brand/on-primary */
+  --accent-soft: #e3e8d9; /* tag/bg */
+  --tag-fg: #2f4a36; /* tag/text */
+  --coral: #e07a5f; /* accent/coral */
+  --coral-fg: #b4492e; /* accent/coral-text */
+  --on-coral: #1a1a1a; /* text/on-accent */
+  --sage: #a3b18a; /* brand/sage */
+  --inverse: #1e2b24; /* bg/inverse */
+  --inverse-fg: #e4ebe6; /* text/on-inverse */
+  --inverse-muted: #a9b8af; /* text/on-inverse-muted */
+  --inverse-line: #3a4a41; /* border/inverse */
+  /* Interaction states (Figma "Components — Light"). */
+  --accent-hover: #24563f; /* brand/primary-hover */
+  --accent-pressed: #1b4331; /* brand/primary-pressed */
+  --hover: #e9eee5; /* bg/hover */
+  --line-strong: #c4cfbe; /* border/strong */
+  --coral-hover: #cc6a50; /* accent/coral-hover */
+  --inverse-hover: #2a3b32; /* bg/inverse-hover */
+  --inverse-line-strong: #5c6f64; /* border/inverse-strong */
+  --card-shadow: rgb(15 26 20 / 0.08); /* #0f1a1414 */
+  --ring: rgb(47 107 79 / 0.4); /* #2f6b4f66 focus ring */
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #121814;
+  --surface: #19211c;
+  --surface-2: #1e2822;
+  --fg: #e4ebe6;
+  --muted: #a3b2a9;
+  --line: #2b3830;
+  --accent: #86bf9f;
+  --accent-fg: #0f1f17;
+  --accent-soft: #26342b;
+  --tag-fg: #c7d6bf;
+  --coral: #e07a5f;
+  --coral-fg: #f09a82;
+  --on-coral: #1a1a1a;
+  --sage: #a3b18a;
+  --inverse: #1f2c25;
+  --inverse-fg: #e4ebe6;
+  --inverse-muted: #a9b8af;
+  --inverse-line: #3a4a41;
+  --accent-hover: #9dccb1;
+  --accent-pressed: #b4d9c4;
+  --hover: #233029;
+  --line-strong: #3d4d44;
+  --coral-hover: #cc6a50;
+  --inverse-hover: #2a3b32;
+  --inverse-line-strong: #5c6f64;
+  --card-shadow: rgb(0 0 0 / 0.35);
+  --ring: rgb(134 191 159 / 0.45);
+  color-scheme: dark;
+}
+
+/* Pages with their own chrome (ad landing pages, BaseLayout `minimal`) keep the
+   original indigo palette they were designed with. */
+[data-palette='classic'] {
   --bg: oklch(0.985 0.003 260);
   --surface: oklch(1 0 0);
   --surface-2: oklch(0.965 0.005 260);
@@ -21,10 +88,9 @@
   --accent-fg: oklch(0.99 0 0);
   --accent-soft: oklch(0.94 0.04 275);
   --ring: oklch(0.56 0.21 275 / 0.45);
-  color-scheme: light;
 }
 
-.dark {
+.dark[data-palette='classic'] {
   --bg: oklch(0.16 0.012 265);
   --surface: oklch(0.2 0.014 265);
   --surface-2: oklch(0.24 0.015 265);
@@ -35,7 +101,6 @@
   --accent-fg: oklch(0.16 0.012 265);
   --accent-soft: oklch(0.3 0.07 275);
   --ring: oklch(0.72 0.16 275 / 0.5);
-  color-scheme: dark;
 }
 
 @theme inline {
@@ -48,6 +113,23 @@
   --color-accent: var(--accent);
   --color-accent-fg: var(--accent-fg);
   --color-accent-soft: var(--accent-soft);
+  --color-tag-fg: var(--tag-fg);
+  --color-coral: var(--coral);
+  --color-coral-fg: var(--coral-fg);
+  --color-on-coral: var(--on-coral);
+  --color-sage: var(--sage);
+  --color-inverse: var(--inverse);
+  --color-inverse-fg: var(--inverse-fg);
+  --color-inverse-muted: var(--inverse-muted);
+  --color-inverse-line: var(--inverse-line);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-pressed: var(--accent-pressed);
+  --color-hover: var(--hover);
+  --color-line-strong: var(--line-strong);
+  --color-coral-hover: var(--coral-hover);
+  --color-inverse-hover: var(--inverse-hover);
+  --color-inverse-line-strong: var(--inverse-line-strong);
+  --color-card-shadow: var(--card-shadow);
   --color-ring: var(--ring);
 }
 
@@ -64,6 +146,8 @@
 @theme {
   --font-sans: 'Inter Variable', 'Inter Fallback', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Instrument Serif', ui-serif, Georgia, serif;
+  /* Redesign headline face. Pair with the `serif-wonk` utility for the Figma axes. */
+  --font-serif: 'Fraunces Variable', ui-serif, Georgia, serif;
   --font-mono: 'JetBrains Mono Variable', ui-monospace, SFMono-Regular, monospace;
 
   --container-content: 1232px;
@@ -108,8 +192,26 @@
     @apply bg-accent text-accent-fg;
   }
 
+  /* Keyboard focus: a 2px brand outline that follows each element's own radius. */
   :focus-visible {
-    @apply rounded-md outline-2 outline-offset-2 outline-accent;
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  /* Tailwind v4 resets buttons to the default arrow cursor; every clickable control gets the hand. */
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  input:is([type='submit'], [type='button'], [type='reset'], [type='checkbox'], [type='radio']):not(
+      :disabled
+    ),
+  select:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  :disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -202,6 +304,38 @@
 
   .search-excerpt mark {
     @apply bg-transparent font-medium text-accent;
+  }
+
+  /* Fraunces as set in Figma: semibold, SOFT 0, WONK 1. */
+  .serif-wonk {
+    font-family: var(--font-serif);
+    font-weight: 600;
+    font-variation-settings:
+      'SOFT' 0,
+      'WONK' 1;
+  }
+
+  /* Single-color Figma icons (src/assets/figma) drawn in currentColor so they follow the theme. */
+  .icon-mask {
+    display: inline-block;
+    flex-shrink: 0;
+    background-color: currentColor;
+    mask: var(--icon) center / contain no-repeat;
+  }
+
+  /* Figma "Icon button": 40px circle, hover tint, pressed tag tint, 3px focus ring. */
+  .icon-btn {
+    @apply grid size-10 shrink-0 cursor-pointer place-items-center rounded-full text-fg transition-[background-color,color,box-shadow] duration-150 ease-out hover:bg-hover focus-visible:shadow-[0_0_0_3px_var(--ring)] focus-visible:outline-none active:bg-accent-soft;
+  }
+
+  /* Figma "Link / Brand": green, underline on hover, deeper green while pressed. */
+  .link-brand {
+    @apply cursor-pointer py-0.5 font-semibold text-accent decoration-from-font transition-colors duration-150 ease-out [text-underline-position:from-font] hover:underline active:text-accent-hover;
+  }
+
+  /* Figma "Link / Footer": muted, darkens and underlines on hover, green while pressed. */
+  .link-quiet {
+    @apply cursor-pointer py-0.5 text-muted decoration-from-font transition-colors duration-150 ease-out [text-underline-position:from-font] hover:text-fg hover:underline active:text-accent;
   }
 
   /* Subtle dotted grid used behind hero sections. */

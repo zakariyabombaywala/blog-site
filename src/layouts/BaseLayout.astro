@@ -7,6 +7,8 @@ import '@fontsource-variable/inter';
 import '@fontsource-variable/jetbrains-mono';
 import '@fontsource/instrument-serif/400.css';
 import '@fontsource/instrument-serif/400-italic.css';
+// All axes (opsz, wght, SOFT, WONK): the redesign sets WONK 1, see .serif-wonk in global.css.
+import '@fontsource-variable/fraunces/full.css';
 import '@/styles/global.css';
 
 import BaseHead, { type Props as HeadProps } from '@/components/seo/BaseHead.astro';
@@ -53,6 +55,7 @@ const gtmHost = PUBLIC_GTM_HOST?.trim() || 'www.googletagmanager.com';
   lang={SITE.locale.split('-')[0]}
   class:list={[theme === 'dark' && 'dark']}
   data-force-theme={forceTheme}
+  data-palette={minimal ? 'classic' : undefined}
 >
   <head>
     <BaseHead {...headProps} />

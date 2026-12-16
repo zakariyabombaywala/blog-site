@@ -1,71 +1,55 @@
 ---
-import Icon from '@/components/ui/Icon.astro';
+/** Newsletter signup card (Figma "Newsletter card"). Rendered once per page by Footer.astro. */
 import Button from '@/components/ui/Button.astro';
 ---
 
 <div
   id="newsletter"
-  class="relative isolate scroll-mt-24 overflow-hidden rounded-3xl border border-line bg-surface p-8 sm:p-12"
+  class="flex scroll-mt-24 flex-col items-center gap-3 rounded-[20px] border border-line bg-surface px-[22px] py-7 text-center md:gap-4 md:rounded-[28px] md:p-12 lg:p-14"
 >
-  <div
-    class="absolute -top-24 -right-24 -z-10 size-72 rounded-full bg-accent/25 blur-3xl"
-    aria-hidden="true"
-  ></div>
-  <div
-    class="absolute -bottom-32 -left-16 -z-10 size-72 rounded-full bg-fuchsia-500/15 blur-3xl"
-    aria-hidden="true"
-  ></div>
+  <h2 class="serif-wonk text-[26px] leading-[normal] tracking-[-0.008em] text-balance md:text-[32px] lg:text-4xl">
+    Get one useful email a month
+  </h2>
+  <p class="text-[15px] leading-[1.5] text-muted md:text-[17px]">
+    The best new guides, a few tools worth trying, and nothing else.
+  </p>
 
-  <div class="grid items-center gap-8 lg:grid-cols-[1.2fr_1fr]">
-    <div>
-      <span class="mb-4 inline-flex items-center gap-2 rounded-full bg-accent-soft px-3 py-1 text-xs font-medium text-accent">
-        <Icon name="mail" size={14} /> Newsletter
-      </span>
-      <h2 class="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-        Fresh ideas, <span class="font-display font-normal italic">straight to your inbox.</span>
-      </h2>
-      <p class="mt-3 max-w-lg text-muted">
-        One thoughtful email a month with our best reads. No spam, unsubscribe anytime.
-      </p>
-    </div>
-
-    <form
-      data-newsletter-form
-      action="/api/subscribe"
-      method="post"
-      class="flex flex-col gap-3 sm:flex-row"
-      novalidate
-    >
-      <!-- Honeypot: hidden from people, filled in by bots. -->
-      <div class="hidden" aria-hidden="true">
-        <label>
-          Company <input type="text" name="company" tabindex="-1" autocomplete="off" />
-        </label>
-      </div>
-      <label for="newsletter-email" class="sr-only">
-        Email address
+  <form
+    data-newsletter-form
+    action="/api/subscribe"
+    method="post"
+    class="flex w-full flex-col gap-2.5 pt-2 md:w-auto md:flex-row md:items-center md:pt-3"
+    novalidate
+  >
+    <!-- Honeypot: hidden from people, filled in by bots. -->
+    <div class="hidden" aria-hidden="true">
+      <label>
+        Company <input type="text" name="company" tabindex="-1" autocomplete="off" />
       </label>
-      <input
-        id="newsletter-email"
-        type="email"
-        name="email"
-        required
-        autocomplete="email"
-        placeholder="you@example.com"
-        class="h-12 w-full rounded-full border border-line bg-bg px-5 text-sm transition outline-none placeholder:text-muted/70 focus:border-accent focus:ring-4 focus:ring-ring"
-      />
-      <Button type="submit" size="lg" class="shrink-0">
-        Subscribe
-      </Button>
-    </form>
-  </div>
-  <p data-newsletter-status class="mt-4 min-h-5 text-sm text-muted" aria-live="polite"></p>
-  <p class="mt-1 text-xs text-muted">
-    By subscribing you agree to receive our newsletter. We store only your email address. See our{' '}
-    <a href="/privacy-policy#newsletter" class="underline underline-offset-2 hover:text-fg">
-      Privacy Policy
+    </div>
+    <label for="newsletter-email" class="sr-only">
+      Email address
+    </label>
+    <input
+      id="newsletter-email"
+      type="email"
+      name="email"
+      required
+      autocomplete="email"
+      placeholder="you@example.com"
+      class="h-12 w-full rounded-[10px] border border-line bg-bg px-4 text-[15px] text-fg caret-accent transition-[background-color,border-color,box-shadow] duration-150 ease-out outline-none placeholder:text-muted hover:border-line-strong focus:border-accent focus:bg-surface focus:shadow-[inset_0_0_0_1px_var(--accent)] focus-visible:outline-none md:w-[340px] lg:w-[360px]"
+    />
+    <Button type="submit" class="w-full shrink-0 md:w-auto">
+      Subscribe
+    </Button>
+  </form>
+
+  <p data-newsletter-status class="min-h-0 text-sm text-muted empty:hidden" aria-live="polite"></p>
+  <p class="text-[13px] text-muted">
+    No spam. Unsubscribe anytime.{' '}
+    <a href="/privacy-policy#newsletter" class="link-quiet underline">
+      Privacy policy
     </a>
-    .
   </p>
 </div>
 
@@ -127,8 +111,7 @@ import Button from '@/components/ui/Button.astro';
             error?: string;
           };
           const key = result.status ?? result.error ?? '';
-          const message =
-            MESSAGES[key] ?? 'Something went wrong. Please try again in a moment.';
+          const message = MESSAGES[key] ?? 'Something went wrong. Please try again in a moment.';
           status.textContent = message;
           if (response.ok) {
             form.reset();

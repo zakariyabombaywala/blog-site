@@ -1,44 +1,36 @@
 ---
+/**
+ * Site header (Figma "Nav"): logo, links and search + Subscribe on desktop (lg);
+ * search, Subscribe and a menu button on tablet; search and menu on phones.
+ */
 import Container from '@/components/ui/Container.astro';
 import Button from '@/components/ui/Button.astro';
-import Icon from '@/components/ui/Icon.astro';
-import { SOCIAL_LINKS } from '@/config/site';
+import menuIcon from '@/assets/figma/icon-menu-22.svg?url';
+import closeIcon from '@/assets/figma/icon-close-22.svg?url';
 import Logo from './Logo.astro';
 import NavLinks from './NavLinks.astro';
 import ThemeToggle from './ThemeToggle.astro';
 import SearchButton from '@/components/search/SearchButton.astro';
-
-const github = SOCIAL_LINKS.find((link) => link.icon === 'github');
 ---
 
 <header
   data-site-header
-  class="group/header sticky top-0 z-50 border-b border-transparent bg-bg/70 backdrop-blur-xl transition-colors data-[scrolled]:border-line"
+  class="group/header sticky top-0 z-50 border-b border-line bg-bg/90 backdrop-blur-xl"
 >
-  <Container class="flex h-16 items-center justify-between gap-4">
+  <Container class="flex items-center justify-between gap-4 py-4 lg:py-5">
     <Logo />
 
-    <nav aria-label="Primary" class="hidden md:block">
+    <nav aria-label="Primary" class="hidden lg:block">
       <NavLinks />
     </nav>
 
+    <!-- Icon buttons are 40px with a 22px glyph; spacing keeps the Figma gaps between glyphs. -->
     <div class="flex items-center gap-1">
-      <SearchButton />
-      {github && (
-        <a
-          href={github.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="hidden size-9 place-items-center rounded-full text-muted transition-colors hover:bg-surface-2 hover:text-fg sm:grid"
-        >
-          <Icon name="github" size={18} label={github.label} />
-        </a>
-      )}
       <ThemeToggle />
-      <div class="ml-2 hidden sm:block">
-        <Button href="#newsletter" size="sm">
-          Subscribe
-        </Button>
+      <SearchButton />
+      <!-- Wrapper carries the breakpoint: Button's own inline-flex would override `hidden`. -->
+      <div class="ml-2 hidden md:block">
+        <Button href="#newsletter">Subscribe</Button>
       </div>
 
       <button
@@ -46,25 +38,33 @@ const github = SOCIAL_LINKS.find((link) => link.icon === 'github');
         data-menu-toggle
         aria-controls="mobile-menu"
         aria-expanded="false"
-        class="grid size-9 place-items-center rounded-full text-fg hover:bg-surface-2 md:hidden"
+        class="icon-btn -mr-[9px] md:ml-2 lg:hidden"
       >
         <span class="sr-only">Open menu</span>
-        <Icon name="menu" size={20} class="group-data-[menu-open]/header:hidden" />
-        <Icon name="close" size={20} class="hidden group-data-[menu-open]/header:block" />
+        <span
+          class="icon-mask size-[22px] group-data-[menu-open]/header:hidden"
+          style={`--icon:url("${menuIcon}")`}
+          aria-hidden="true"
+        ></span>
+        <span
+          class="icon-mask hidden size-[22px] group-data-[menu-open]/header:block"
+          style={`--icon:url("${closeIcon}")`}
+          aria-hidden="true"
+        ></span>
       </button>
     </div>
   </Container>
 
-  <!-- Mobile menu panel -->
+  <!-- Mobile and tablet menu panel -->
   <div
     id="mobile-menu"
-    class="hidden border-t border-line bg-bg/95 backdrop-blur-xl group-data-[menu-open]/header:block md:hidden!"
+    class="hidden border-t border-line bg-bg group-data-[menu-open]/header:block lg:hidden!"
   >
     <Container class="py-4">
       <nav aria-label="Mobile">
         <NavLinks orientation="vertical" />
       </nav>
-      <div class="mt-4 border-t border-line pt-4">
+      <div class="mt-4 border-t border-line pt-4 md:hidden">
         <Button href="#newsletter" class="w-full">
           Subscribe to the newsletter
         </Button>
@@ -85,11 +85,8 @@ const github = SOCIAL_LINKS.find((link) => link.icon === 'github');
     toggle.querySelector('.sr-only')!.textContent = open ? 'Close menu' : 'Open menu';
   }
 
-  const onScroll = () => getHeader()?.toggleAttribute('data-scrolled', window.scrollY > 8);
-
   // Listeners are bound once (module scripts run once) and use delegation,
   // so they keep working across ClientRouter page swaps.
-  window.addEventListener('scroll', onScroll, { passive: true });
 
   document.addEventListener('click', (event) => {
     const target = event.target as HTMLElement | null;
@@ -106,6 +103,5 @@ const github = SOCIAL_LINKS.find((link) => link.icon === 'github');
 
   document.addEventListener('astro:page-load', () => {
     setMenuOpen(false);
-    onScroll();
   });
 </script>

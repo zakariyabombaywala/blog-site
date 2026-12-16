@@ -1,52 +1,35 @@
 ---
-/** Card grid for categories or topics. */
-import Icon from '@/components/ui/Icon.astro';
-import type { IconName } from '@/components/ui/icons';
-
+/**
+ * Card grid for categories or topics (Figma "Category card"). Hover: green border, soft
+ * shadow, green name and a filled arrow chip; pressed swaps the shadow for a tinted fill.
+ */
 interface Props {
   items: { name: string; href: string; count: number; description?: string }[];
-  icon?: IconName;
 }
 
-const { items, icon = 'hash' } = Astro.props;
-// Spread hues around the wheel so each card gets its own tint.
-const hueFor = (index: number) => (275 + index * 47) % 360;
+const { items } = Astro.props;
 ---
 
-<ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-  {items.map((item, index) => (
+<ul class="grid gap-3 md:grid-cols-2 md:gap-5 lg:grid-cols-3">
+  {items.map((item) => (
     <li>
       <a
         href={item.href}
-        class="group relative flex h-full flex-col justify-between gap-8 overflow-hidden rounded-2xl border border-line bg-surface p-6 transition-all hover:-translate-y-0.5 hover:border-fg/20 hover:shadow-lg"
-        style={`--topic-hue:${hueFor(index)}`}
+        class="group flex h-full cursor-pointer items-center justify-between gap-4 rounded-[14px] border border-line bg-surface px-[22px] py-5 transition-[background-color,border-color,box-shadow] duration-150 ease-out hover:border-accent hover:shadow-[0_10px_14px_var(--card-shadow)] focus-visible:border-accent focus-visible:shadow-[0_0_0_3px_var(--ring)] focus-visible:outline-none active:bg-hover active:shadow-none"
       >
-        <span
-          class="absolute -top-10 -right-10 size-32 rounded-full opacity-30 blur-2xl transition-opacity group-hover:opacity-60"
-          style="background: oklch(0.7 0.17 var(--topic-hue))"
-          aria-hidden="true"
-        />
-        <span
-          class="grid size-10 place-items-center rounded-xl text-white"
-          style="background: oklch(0.6 0.18 var(--topic-hue))"
-        >
-          <Icon name={icon} size={18} />
-        </span>
-        <span class="flex items-end justify-between gap-4">
-          <span>
-            <span class="block font-semibold">{item.name}</span>
-            {item.description && (
-              <span class="mt-1 line-clamp-2 block text-sm text-muted">{item.description}</span>
-            )}
-            <span class="mt-1 block text-sm text-muted">
-              {item.count} {item.count === 1 ? 'article' : 'articles'}
-            </span>
+        <span class="flex min-w-0 flex-col gap-1">
+          <span class="text-[17px] leading-[normal] font-semibold text-fg transition-colors duration-150 ease-out group-hover:text-accent group-focus-visible:text-accent">
+            {item.name}
           </span>
-          <Icon
-            name="arrow-up-right"
-            size={18}
-            class="shrink-0 text-muted transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-fg"
-          />
+          <span class="line-clamp-2 text-[13px] leading-[normal] text-muted">
+            {item.description ?? `${item.count} ${item.count === 1 ? 'article' : 'articles'}`}
+          </span>
+        </span>
+        <span
+          class="grid size-9 shrink-0 place-items-center rounded-full bg-accent-soft text-base font-medium text-accent transition-colors duration-150 ease-out group-hover:bg-accent group-hover:text-accent-fg group-focus-visible:bg-accent group-focus-visible:text-accent-fg"
+          aria-hidden="true"
+        >
+          →
         </span>
       </a>
     </li>
