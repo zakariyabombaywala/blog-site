@@ -1,0 +1,43 @@
+---
+/**
+ * Category tile (Figma "Category tile"). Default: white card, tinted icon badge, muted count.
+ * Hover: green border and soft shadow, outlined icon badge, green name, underlined "Explore".
+ * Pressed: tinted fill. The whole tile is one link.
+ */
+import Arrow from '@/components/ui/Arrow.astro';
+import type { CategorySummary } from '@/types';
+import { categoryIcon } from './icons';
+
+interface Props {
+  category: CategorySummary;
+}
+
+const { category } = Astro.props;
+---
+
+<a
+  href={`/${category.id}`}
+  class="group flex h-full cursor-pointer flex-col items-start gap-3.5 rounded-[20px] border border-line bg-surface p-[22px] transition-[background-color,border-color,box-shadow] duration-150 ease-out hover:border-accent hover:shadow-[0_10px_14px_var(--card-shadow)] focus-visible:border-accent focus-visible:shadow-[0_0_0_3px_var(--ring)] focus-visible:outline-none active:bg-hover active:shadow-none md:p-[26px]"
+>
+  <span class="flex w-full items-center justify-between pb-1">
+    <span
+      class="grid size-[52px] place-items-center rounded-[14px] border-[1.5px] border-transparent bg-accent-soft text-accent transition-[background-color,border-color] duration-150 ease-out group-hover:border-accent group-hover:bg-surface group-focus-visible:border-accent group-focus-visible:bg-surface group-active:bg-surface"
+      aria-hidden="true"
+    >
+      <span class="icon-mask size-6" style={`--icon:url("${categoryIcon(category.id)}")`}></span>
+    </span>
+    <span class="rounded-full bg-surface-2 px-[11px] py-[5px] text-xs leading-[normal] font-medium text-muted transition-colors duration-150 ease-out group-hover:bg-accent-soft group-hover:text-tag-fg">
+      {category.count} {category.count === 1 ? 'article' : 'articles'}
+    </span>
+  </span>
+  <span class="serif-wonk text-[22px] leading-[normal] tracking-[-0.005em] text-fg transition-colors duration-150 ease-out group-hover:text-accent group-focus-visible:text-accent">
+    {category.name}
+  </span>
+  <span class="line-clamp-3 text-sm leading-[1.55] text-muted">{category.description}</span>
+  <span class="mt-auto flex items-center gap-1.5 pt-1 text-sm leading-[normal] font-semibold text-accent transition-[gap] duration-150 ease-out group-hover:gap-2.5">
+    <span class="decoration-from-font [text-underline-position:from-font] group-hover:underline">
+      Explore
+    </span>
+    <Arrow />
+  </span>
+</a>

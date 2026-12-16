@@ -19,11 +19,11 @@ import Button from '@/components/ui/Button.astro';
 import Badge from '@/components/ui/Badge.astro';
 import FilterChip from '@/components/ui/FilterChip.astro';
 import NewsletterCTA from '@/components/sections/NewsletterCTA.astro';
+import SearchField from '@/components/search/SearchField.astro';
 import PostCard from './PostCard.astro';
 import PostRow from './PostRow.astro';
 import PostCover from './PostCover.astro';
 import Pagination from './Pagination.astro';
-import searchIcon from '@/assets/figma/blog/icon-search-20.svg?url';
 import chevronIcon from '@/assets/figma/blog/chevron-down.svg?url';
 import gridIcon from '@/assets/figma/blog/icon-grid.svg?url';
 import listIcon from '@/assets/figma/blog/icon-list.svg?url';
@@ -142,29 +142,7 @@ const viewBtn =
         </p>
 
         <div class="flex w-full animate-fade-up flex-col gap-3 pt-1 [animation-delay:180ms] md:pt-2 xl:flex-row xl:items-center xl:gap-5">
-          <button
-            type="button"
-            data-search-open
-            aria-haspopup="dialog"
-            aria-controls="search-dialog"
-            class="group flex h-14 w-full cursor-pointer items-center gap-3 rounded-[14px] border border-line bg-surface px-[18px] text-left transition-[border-color,box-shadow] duration-150 ease-out hover:border-line-strong focus-visible:border-accent focus-visible:shadow-[inset_0_0_0_1px_var(--accent)] focus-visible:outline-none xl:w-[520px]"
-          >
-            <span
-              class="icon-mask size-5 text-muted transition-colors group-focus-visible:text-accent"
-              style={`--icon:url("${searchIcon}")`}
-              aria-hidden="true"
-            ></span>
-            <span class="min-w-0 flex-1 truncate text-[15px] leading-[normal] text-muted">
-              <span class="md:hidden">Search articles</span>
-              <span class="hidden md:inline">Search articles, guides and topics</span>
-            </span>
-            <kbd
-              data-shortcut-label
-              class="hidden shrink-0 rounded-md border border-line bg-surface-2 px-2 py-[3px] font-sans text-xs leading-[normal] font-medium text-muted md:inline"
-            >
-              Ctrl K
-            </kbd>
-          </button>
+          <SearchField class="xl:w-[520px]" />
 
           <div class="hidden flex-wrap items-center gap-x-2.5 gap-y-1 text-sm md:flex">
             <span class="leading-[normal] font-medium text-muted">Popular:</span>
@@ -536,13 +514,6 @@ const viewBtn =
     });
   }
 
-  function setShortcutLabel() {
-    const isMac = /mac|iphone|ipad/i.test(navigator.userAgent);
-    document.querySelectorAll('[data-shortcut-label]').forEach((el) => {
-      el.textContent = isMac ? '⌘ K' : 'Ctrl K';
-    });
-  }
-
   async function loadMore(link: HTMLAnchorElement) {
     if (link.getAttribute('aria-busy') === 'true') return;
     link.setAttribute('aria-busy', 'true');
@@ -609,8 +580,5 @@ const viewBtn =
   });
 
   wide.addEventListener('change', syncToggles);
-  document.addEventListener('astro:page-load', () => {
-    syncToggles();
-    setShortcutLabel();
-  });
+  document.addEventListener('astro:page-load', syncToggles);
 </script>

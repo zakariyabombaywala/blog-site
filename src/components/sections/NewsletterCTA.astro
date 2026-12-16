@@ -1,21 +1,25 @@
 ---
 /**
- * Newsletter signup. `banner` is the wide centred card the footer renders on most pages
- * (Figma "Newsletter card"); `card` is the compact tinted box in the /blog sidebar.
+ * Newsletter signup, in three layouts that share one form and one script:
+ * - `banner`: the wide centred card the footer renders on most pages (Figma "Newsletter card").
+ * - `card`: the compact tinted box in the /blog sidebar.
+ * - `band`: the dark two-column band on /categories ("Fresh ideas, straight to your inbox.").
  * Render one per page: it owns the #newsletter anchor that every "Subscribe" link targets.
  */
 import Button from '@/components/ui/Button.astro';
+import decorInverse from '@/assets/figma/categories/decor-inverse.svg?url';
 
 interface Props {
-  variant?: 'banner' | 'card';
+  variant?: 'banner' | 'card' | 'band';
   class?: string;
 }
 
 const { variant = 'banner', class: className } = Astro.props;
 const banner = variant === 'banner';
+const band = variant === 'band';
 
 const inputClass =
-  'h-12 w-full rounded-[10px] border border-line bg-bg px-4 text-[15px] text-fg caret-accent transition-[background-color,border-color,box-shadow] duration-150 ease-out outline-none placeholder:text-muted hover:border-line-strong focus:border-accent focus:bg-surface focus:shadow-[inset_0_0_0_1px_var(--accent)] focus-visible:outline-none';
+  'h-12 w-full min-w-0 rounded-[10px] border border-line bg-bg px-4 text-[15px] text-fg caret-accent transition-[background-color,border-color,box-shadow] duration-150 ease-out outline-none placeholder:text-muted hover:border-line-strong focus:border-accent focus:bg-surface focus:shadow-[inset_0_0_0_1px_var(--accent)] focus-visible:outline-none';
 ---
 
 <div
@@ -23,13 +27,24 @@ const inputClass =
   data-newsletter
   class:list={[
     'scroll-mt-24',
-    banner
-      ? 'flex flex-col items-center gap-3 rounded-[20px] border border-line bg-surface px-[22px] py-7 text-center md:gap-4 md:rounded-[28px] md:p-12 lg:p-14'
-      : 'flex flex-col gap-3 rounded-[20px] bg-accent-soft p-[22px] md:p-[26px]',
+    banner &&
+      'flex flex-col items-center gap-3 rounded-[20px] border border-line bg-surface px-[22px] py-7 text-center md:gap-4 md:rounded-[28px] md:p-12 lg:p-14',
+    variant === 'card' && 'flex flex-col gap-3 rounded-[20px] bg-accent-soft p-[22px] md:p-[26px]',
+    band &&
+      'relative isolate flex flex-col gap-[22px] overflow-hidden rounded-[20px] bg-inverse p-[22px] md:rounded-[28px] md:p-11 xl:flex-row xl:items-center xl:gap-12 xl:p-14',
     className,
   ]}
 >
-  {banner ? (
+  {band && (
+    <img
+      src={decorInverse}
+      alt=""
+      aria-hidden="true"
+      class="pointer-events-none absolute -top-[140px] -right-[120px] -z-10 size-[320px] max-w-none"
+    />
+  )}
+
+  {banner && (
     <>
       <h2 class="serif-wonk text-[26px] leading-[normal] tracking-[-0.008em] text-balance md:text-[32px] lg:text-4xl">
         Get one useful email a month
@@ -38,7 +53,8 @@ const inputClass =
         The best new guides, a few tools worth trying, and nothing else.
       </p>
     </>
-  ) : (
+  )}
+  {variant === 'card' && (
     <>
       <p class="text-xs leading-[normal] font-semibold tracking-[0.06em] text-coral-fg">
         NEWSLETTER
@@ -51,47 +67,87 @@ const inputClass =
       </p>
     </>
   )}
-
-  <form
-    data-newsletter-form
-    action="/api/subscribe"
-    method="post"
-    class:list={[
-      'flex w-full flex-col',
-      banner ? 'gap-2.5 pt-2 md:w-auto md:flex-row md:items-center md:pt-3' : 'gap-3',
-    ]}
-    novalidate
-  >
-    <!-- Honeypot: hidden from people, filled in by bots. -->
-    <div class="hidden" aria-hidden="true">
-      <label>
-        Company <input type="text" name="company" tabindex="-1" autocomplete="off" />
-      </label>
+  {band && (
+    <div class="flex min-w-0 flex-1 flex-col gap-3">
+      <p class="text-xs leading-[normal] font-semibold tracking-[0.06em] text-sage">NEWSLETTER</p>
+      <h2 class="serif-wonk text-[26px] leading-[1.15] tracking-[-0.008em] text-inverse-fg md:text-[30px] xl:text-[38px]">
+        Fresh ideas, straight to your inbox.
+      </h2>
+      <p class="text-[15px] leading-[1.55] text-inverse-muted md:text-base xl:text-[17px]">
+        One email a month with the best reads. No spam, unsubscribe anytime.
+      </p>
     </div>
-    <label for="newsletter-email" class="sr-only">
-      Email address
-    </label>
-    <input
-      id="newsletter-email"
-      type="email"
-      name="email"
-      required
-      autocomplete="email"
-      placeholder="you@example.com"
-      class:list={[inputClass, banner && 'md:w-[340px] lg:w-[360px]']}
-    />
-    <Button type="submit" class={banner ? 'w-full shrink-0 md:w-auto' : 'w-full shrink-0'}>
-      Subscribe
-    </Button>
-  </form>
+  )}
 
-  <p data-newsletter-status class="min-h-0 text-sm text-muted empty:hidden" aria-live="polite"></p>
-  <p class:list={['text-muted', banner ? 'text-[13px]' : 'text-xs']}>
-    No spam. Unsubscribe anytime.{' '}
-    <a href="/privacy-policy#newsletter" class="link-quiet underline">
-      Privacy policy
-    </a>
-  </p>
+  <div
+    class:list={['flex w-full flex-col', band ? 'gap-2.5 xl:w-[460px] xl:shrink-0' : 'contents']}
+  >
+    <form
+      data-newsletter-form
+      action="/api/subscribe"
+      method="post"
+      class:list={[
+        'flex w-full flex-col',
+        banner && 'gap-2.5 pt-2 md:w-auto md:flex-row md:items-center md:pt-3',
+        variant === 'card' && 'gap-3',
+        band && 'gap-2.5 md:flex-row',
+      ]}
+      novalidate
+    >
+      <!-- Honeypot: hidden from people, filled in by bots. -->
+      <div class="hidden" aria-hidden="true">
+        <label>
+          Company <input type="text" name="company" tabindex="-1" autocomplete="off" />
+        </label>
+      </div>
+      <label for="newsletter-email" class="sr-only">
+        Email address
+      </label>
+      <input
+        id="newsletter-email"
+        type="email"
+        name="email"
+        required
+        autocomplete="email"
+        placeholder="you@example.com"
+        class:list={[inputClass, banner && 'md:w-[340px] lg:w-[360px]', band && 'md:flex-1']}
+      />
+      <Button
+        type="submit"
+        class={banner || band ? 'w-full shrink-0 md:w-auto' : 'w-full shrink-0'}
+      >
+        Subscribe
+      </Button>
+    </form>
+
+    <p
+      data-newsletter-status
+      class:list={[
+        'min-h-0 text-sm empty:hidden',
+        band ? 'text-inverse-muted [&.text-red-600]:text-red-300' : 'text-muted',
+      ]}
+      aria-live="polite"
+    ></p>
+    {band ? (
+      <p class="text-xs leading-[normal] text-inverse-muted">
+        We only store your email address. See the{' '}
+        <a
+          href="/privacy-policy#newsletter"
+          class="cursor-pointer underline decoration-from-font [text-underline-position:from-font] transition-colors duration-150 hover:text-inverse-fg"
+        >
+          privacy policy
+        </a>
+        .
+      </p>
+    ) : (
+      <p class:list={['text-muted', banner ? 'text-[13px]' : 'text-xs']}>
+        No spam. Unsubscribe anytime.{' '}
+        <a href="/privacy-policy#newsletter" class="link-quiet underline">
+          Privacy policy
+        </a>
+      </p>
+    )}
+  </div>
 </div>
 
 <script>

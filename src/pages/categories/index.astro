@@ -1,8 +1,21 @@
 ---
-import PageLayout from '@/layouts/PageLayout.astro';
-import Section from '@/components/ui/Section.astro';
-import TopicGrid from '@/components/sections/TopicGrid.astro';
-import { getListedCategories } from '@/lib/posts';
+/**
+ * /categories (Figma "Quillyst — Categories": desktop, tablet and mobile, light and dark).
+ * Bento grid: the largest category as a dark lead card spanning two columns and two rows on
+ * desktop, the rest as tiles; then a search card and the dark newsletter band.
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Container from '@/components/ui/Container.astro';
+import Button from '@/components/ui/Button.astro';
+import SearchField from '@/components/search/SearchField.astro';
+import NewsletterCTA from '@/components/sections/NewsletterCTA.astro';
+import FeaturedCategory from '@/components/categories/FeaturedCategory.astro';
+import CategoryTile from '@/components/categories/CategoryTile.astro';
+import decor1 from '@/assets/figma/blog/decor-1.svg?url';
+import decor2 from '@/assets/figma/blog/decor-2.svg?url';
+import decor2Dark from '@/assets/figma/blog/decor-2-dark.svg?url';
+import dot from '@/assets/figma/dot.svg?url';
+import { getAllPosts, getListedCategories, getPostsByCategory } from '@/lib/posts';
 import type { PageMeta } from '@/lib/routes';
 import { collectionPageSchema } from '@/lib/schema';
 
@@ -15,16 +28,23 @@ export const meta: PageMeta = {
   order: 15,
 };
 
-const categories = await getListedCategories();
+const [categories, posts] = await Promise.all([getListedCategories(), getAllPosts()]);
+// Listed categories come biggest first, so the lead card is the one with the most articles.
+const [lead, ...rest] = categories;
+const leadPosts = lead ? await getPostsByCategory(lead.id) : [];
 const site = Astro.site ?? new URL(Astro.url.origin);
+
+const stats = [
+  { value: String(categories.length), label: categories.length === 1 ? 'category' : 'categories' },
+  { value: String(posts.length), label: 'articles' },
+  { value: 'Monthly', label: 'newsletter' },
+];
 ---
 
-<PageLayout
-  title="Categories"
-  description="Browse the sections with enough articles to explore. Newer topics appear here once they have a few posts."
-  metaTitle={meta.title}
-  metaDescription={meta.description}
-  eyebrow="Explore"
+<BaseLayout
+  title={meta.title}
+  description={meta.description}
+  newsletter={false}
   schema={collectionPageSchema(
     {
       name: meta.title,
@@ -39,14 +59,93 @@ const site = Astro.site ?? new URL(Astro.url.origin);
     site,
   )}
 >
-  <Section>
-    <TopicGrid
-      items={categories.map((c) => ({
-        name: c.name,
-        href: `/${c.id}`,
-        count: c.count,
-        description: c.description,
-      }))}
-    />
-  </Section>
-</PageLayout>
+  <!-- Header -->
+  <section class="relative isolate overflow-hidden">
+    <Container class="relative">
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+        <img
+          src={decor1}
+          alt=""
+          class="absolute -top-[115px] -right-[84px] size-[210px] max-w-none md:-top-[173px] md:-right-[126px] md:size-[315px] xl:-top-40 xl:-right-[200px] xl:size-[420px]"
+        />
+        <img
+          src={decor2}
+          alt=""
+          class="absolute top-[170px] right-40 hidden size-[120px] max-w-none xl:block dark:xl:hidden"
+        />
+        <img
+          src={decor2Dark}
+          alt=""
+          class="absolute top-[170px] right-40 hidden size-[120px] max-w-none dark:xl:block"
+        />
+      </div>
+
+      <div class="flex flex-col items-start gap-[18px] pt-9 pb-8 md:gap-6 md:pt-14 md:pb-11 xl:pt-20 xl:pb-14">
+        <p class="inline-flex animate-fade-up items-center gap-2 rounded-full bg-accent-soft px-3.5 py-1.5 text-[13px] leading-[normal] font-medium text-tag-fg">
+          <img src={dot} alt="" width="8" height="8" class="size-2" />
+          Explore
+        </p>
+        <h1 class="serif-wonk animate-fade-up text-5xl leading-[normal] tracking-[-0.025em] [animation-delay:60ms] md:text-[64px] xl:text-[88px]">
+          Categories
+        </h1>
+        <p class="max-w-[620px] animate-fade-up text-base leading-[1.6] text-pretty text-muted [animation-delay:120ms] md:max-w-none md:text-lg xl:max-w-[620px] xl:text-[19px]">
+          Browse the sections with enough articles to explore. Newer topics appear here once they
+          have a few posts.
+        </p>
+        <dl class="flex w-full animate-fade-up flex-wrap gap-x-7 gap-y-4 border-t border-line pt-5 [animation-delay:180ms] md:gap-x-12 md:pt-6">
+          {stats.map((stat) => (
+            <div class="flex flex-col-reverse gap-0.5 leading-[normal]">
+              <dt class="text-[13px] text-muted">{stat.label}</dt>
+              <dd class="serif-wonk text-2xl tracking-[-0.005em] text-fg md:text-[30px]">
+                {stat.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </Container>
+  </section>
+
+  <!-- All categories -->
+  <section class="pb-12 md:pb-18 xl:pb-24" aria-label="All categories">
+    <Container>
+      <div class="grid gap-4 md:grid-cols-2 md:gap-5 xl:grid-cols-3 xl:gap-6">
+        {lead && (
+          <FeaturedCategory category={lead} posts={leadPosts} class="md:col-span-2 xl:row-span-2" />
+        )}
+        {rest.map((category) => (
+          <CategoryTile category={category} />
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <!-- Search -->
+  <section class="pb-12 md:pb-18 xl:pb-24">
+    <Container>
+      <div class="flex flex-col gap-[18px] rounded-[20px] bg-surface-2 p-[22px] md:rounded-[28px] md:p-8 xl:flex-row xl:items-center xl:gap-10 xl:px-12 xl:py-11">
+        <div class="flex min-w-0 flex-1 flex-col gap-2">
+          <h2 class="serif-wonk text-2xl leading-[normal] tracking-[-0.008em] text-balance md:text-[28px] xl:text-[30px]">
+            Looking for something specific?
+          </h2>
+          <p class="text-[15px] leading-[1.55] text-muted md:text-base">
+            Search every article, or browse the full archive of posts and topics.
+          </p>
+        </div>
+        <div class="flex flex-col gap-2.5 md:flex-row md:items-center xl:shrink-0">
+          <SearchField class="md:flex-1 xl:w-[440px] xl:flex-none" />
+          <Button href="/blog" variant="secondary" class="w-full shrink-0 md:w-auto">
+            Browse all posts
+          </Button>
+        </div>
+      </div>
+    </Container>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="pb-12 md:pb-18 xl:pb-24">
+    <Container>
+      <NewsletterCTA variant="band" />
+    </Container>
+  </section>
+</BaseLayout>
