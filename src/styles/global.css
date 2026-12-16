@@ -45,33 +45,36 @@
 }
 
 .dark {
-  --bg: #121814;
-  --surface: #19211c;
-  --surface-2: #1e2822;
-  --fg: #e4ebe6;
-  --muted: #a3b2a9;
-  --line: #2b3830;
-  --accent: #86bf9f;
-  --accent-fg: #0f1f17;
-  --accent-soft: #26342b;
-  --tag-fg: #c7d6bf;
-  --coral: #e07a5f;
-  --coral-fg: #f09a82;
-  --on-coral: #1a1a1a;
-  --sage: #a3b18a;
-  --inverse: #1f2c25;
-  --inverse-fg: #e4ebe6;
-  --inverse-muted: #a9b8af;
-  --inverse-line: #3a4a41;
-  --accent-hover: #9dccb1;
-  --accent-pressed: #b4d9c4;
-  --hover: #233029;
-  --line-strong: #3d4d44;
-  --coral-hover: #cc6a50;
-  --inverse-hover: #2a3b32;
-  --inverse-line-strong: #5c6f64;
-  --card-shadow: rgb(0 0 0 / 0.35);
-  --ring: rgb(134 191 159 / 0.45);
+  /* Figma "Desktop — Dark" variables. */
+  --bg: #121815; /* bg/page */
+  --surface: #1a221e; /* bg/surface */
+  --surface-2: #1f2924; /* bg/subtle */
+  --fg: #e4ebe6; /* text/primary */
+  --muted: #9daaa2; /* text/muted */
+  --line: #26302b; /* border/default */
+  --accent: #6fbf95; /* brand/primary */
+  --accent-fg: #0e1a14; /* brand/on-primary */
+  --accent-soft: #25302a; /* tag/bg */
+  --tag-fg: #c3cfaa; /* tag/text */
+  --coral: #e8907a; /* accent/coral */
+  --coral-fg: #f0a994; /* accent/coral-text */
+  --on-coral: #121815; /* text/on-accent */
+  --sage: #a3b18a; /* brand/sage */
+  --inverse: #0b100d; /* bg/inverse */
+  --inverse-fg: #e4ebe6; /* text/on-inverse */
+  --inverse-muted: #9daaa2; /* text/on-inverse-muted */
+  --inverse-line: #26302b; /* border/inverse */
+  /* Interaction states: no dark components sheet in Figma, so these mirror the light
+     steps (hover/pressed move toward more contrast, i.e. lighter on dark). */
+  --accent-hover: #86cba6;
+  --accent-pressed: #9dd6b7;
+  --hover: #222c27;
+  --line-strong: #34413a;
+  --coral-hover: #eda18e;
+  --inverse-hover: #151d19;
+  --inverse-line-strong: #3a4a41;
+  --card-shadow: rgb(0 0 0 / 0.4);
+  --ring: rgb(111 191 149 / 0.4);
   color-scheme: dark;
 }
 

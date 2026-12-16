@@ -32,7 +32,7 @@ export const SITE = {
  */
 export const THEME = {
   default: 'light',
-  browserColors: { light: '#f6f8f4', dark: '#121814' },
+  browserColors: { light: '#f6f8f4', dark: '#121815' },
 } as const satisfies {
   default: 'light' | 'dark';
   browserColors: Record<'light' | 'dark', string>;
