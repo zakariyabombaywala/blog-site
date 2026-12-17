@@ -6,6 +6,13 @@
  *   pnpm next:category                  # the category that is due
  *   pnpm next:category --skip ai,health # the next one after skipping these (no topic found)
  *   pnpm next:category --list           # the full rotation order with reasons
+ *   pnpm next:category --run morning    # force the run (default: morning if UTC hour < 6)
+ *   pnpm next:category --any            # ignore the core-category focus below
+ *
+ * Core focus (owner decision, 2026-12-17 Search Console review): web development and design
+ * are the site's core. The MORNING run writes in whichever of them is more due; the EVENING
+ * run rotates through the other categories. Either run falls back to the other group only when
+ * every category in its own group is skipped or already published today.
  *
  * Order: categories that have never had a post first, then the one whose latest post is
  * oldest; ties go to the one with fewer posts in the last 14 days, then to the order in
@@ -78,7 +85,7 @@ const ranked = categories
   );
 
 if (listAll) {
-  console.log(`Rotation order on ${today} (IST):`);
+  console.log(`Rotation order on ${today} (IST), ${run} run; core: ${CORE.join(', ')}:`);
   for (const c of ranked) {
     const note = c.blocked ? ` (${c.blocked})` : '';
     console.log(
@@ -87,7 +94,25 @@ if (listAll) {
   }
 }
 
-const next = ranked.find((c) => !c.blocked);
+const CORE = ['web-development', 'design'];
+const runIndex = args.indexOf('--run');
+const run =
+  runIndex !== -1 ? args[runIndex + 1] : new Date().getUTCHours() < 6 ? 'morning' : 'evening';
+const anyCategory = args.includes('--any');
+const core = ranked.filter((c) => CORE.includes(c.id));
+const rest = ranked.filter((c) => !CORE.includes(c.id));
+const pool = anyCategory ? ranked : run === 'morning' ? [...core, ...rest] : [...rest, ...core];
+
+const next = pool.find((c) => !c.blocked);
+const focus = anyCategory
+  ? 'no focus (--any)'
+  : run === 'morning'
+    ? CORE.includes(next?.id)
+      ? 'morning run: core category (web development or design)'
+      : 'morning run: both core categories unavailable, fell back to the rotation'
+    : CORE.includes(next?.id)
+      ? 'evening run: every other category unavailable, fell back to a core category'
+      : 'evening run: rotating the non-core categories';
 if (!next) {
   console.error(
     'No category available: every active category is skipped or already published today.',
@@ -102,6 +127,8 @@ console.log(
       name: next.name,
       description: next.description,
       lastPost: next.latest,
+      run,
+      focus,
       reason: next.latest
         ? `longest without a post (last on ${next.latest})`
         : 'has never had a post',

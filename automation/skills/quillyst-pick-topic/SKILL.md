@@ -25,7 +25,10 @@ One topic that can rank (search demand + durable angle) and can earn (buying int
    - Allows explainer / how-to / comparison / “what it means for you” (not a news copy)
    - Stays useful after the news cycle
    - Prefer buying-intent angles in web-development, design, ai, technology, productivity, business when a real product fit exists
-7. Keep a runner-up. Never pick: tragedies/crime victims, elections/war, celebrity gossip, adult/gambling/weapons, get-rich-quick/crypto hype/stock picks, weak medical claims, unverifiable topics.
+7. Skip country-specific personal-finance topics dominated by banks, government sites and large
+   finance publishers (for example UK Premium Bonds or ISA limits: Quillyst's posts ranked 50–90).
+   In Finance, choose questions a small independent site can realistically win.
+8. Keep a runner-up. Never pick: tragedies/crime victims, elections/war, celebrity gossip, adult/gambling/weapons, get-rich-quick/crypto hype/stock picks, weak medical claims, unverifiable topics.
 
 ## Output
 

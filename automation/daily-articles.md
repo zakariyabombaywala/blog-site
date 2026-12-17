@@ -7,6 +7,17 @@ Quillyst publishes **twice a day, one article per run**. Full instructions live 
 | Morning | 06:30        | 01:00        |
 | Evening | 17:30        | 12:00        |
 
+## Category focus
+
+Web development and design are Quillyst's core (decided 2026-12-17 after the first Search
+Console review). `pnpm next:category` applies this automatically:
+
+- **Morning run:** Web Development or Design, whichever is more due.
+- **Evening run:** the other seven categories in rotation.
+
+Either run falls back to the other group only when its own group is all skipped or already
+published today. `--any` ignores the focus; `--run morning|evening` overrides the run.
+
 ## How to run
 
 1. Load skill **`quillyst-daily-publish`** (`automation/skills/quillyst-daily-publish/SKILL.md`).
