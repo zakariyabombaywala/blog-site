@@ -458,5 +458,18 @@
     "words": 1693,
     "sources": 2,
     "live": "yes"
+  },
+  {
+    "date": "2026-12-17",
+    "time": "17:43",
+    "run": "evening",
+    "status": "published",
+    "title": "Fetch Streaming Uploads Now Work in Chrome, Firefox and Safari: How to Use Them",
+    "slug": "fetch-streaming-uploads-browser-support",
+    "category": "web-development",
+    "url": "https://quillyst.com/web-development/fetch-streaming-uploads-browser-support",
+    "words": 1509,
+    "sources": 3,
+    "live": "yes"
   }
 ]
