@@ -1,8 +1,9 @@
 ---
 title: 'Post-Quantum Encryption: What It Means for Your Site'
 description: 'Post-quantum encryption already protects most browser traffic. Here is what changed, what is still unfinished, and what site owners should check now.'
-metaTitle: Future-Proof Your Website Security with Post-Quantum Encryption
-metaDescription: 'Prepare your website for the next era of cybersecurity. Understand post-quantum encryption, the risks of future quantum attacks, and the steps you can take.'
+metaTitle: 'Post-Quantum Encryption Explained: What It Means for Your Website'
+metaDescription: 'Post-quantum encryption already protects most HTTPS traffic in Chrome, Firefox and Safari. What changed, what is still unfinished, and what to check on your site.'
+primaryKeyword: 'post-quantum encryption'
 pubDate: 2026-11-30
 category: technology
 tags: [Security, Encryption, Web Standards]
@@ -33,7 +34,7 @@ NIST's Dustin Moody said administrators should "start integrating them into thei
 
 ## Why "Harvest Now, Decrypt Later" Drives the Timeline
 
-Nobody knows when a cryptographically relevant quantum computer will exist. Cloudflare's [State of the post-quantum Internet in 2025](https://blog.cloudflare.com/pq-2025/) points out that the largest number a quantum computer has factored without shortcuts is 15, and that it doesn't offer a firm date for the day RSA-2048 falls. It does cite a June 2025 paper by Craig Gidney estimating that RSA-2048 could be broken with fewer than a million qubits, down from an earlier estimate of about 20 million.
+Nobody knows when a cryptographically relevant quantum computer will exist. Cloudflare's State of the post-quantum Internet in 2025 points out that the largest number a quantum computer has factored without shortcuts is 15, and that it doesn't offer a firm date for the day RSA-2048 falls. It does cite a June 2025 paper by Craig Gidney estimating that RSA-2048 could be broken with fewer than a million qubits, down from an earlier estimate of about 20 million.
 
 The uncertainty matters less than it seems, because of one asymmetry. An attacker who records your encrypted traffic today can store it and decrypt it later. Anything that must stay confidential for years, such as health records, legal documents, business secrets or government communications, is exposed the moment the recording happens, not the moment the quantum computer arrives.
 
@@ -50,7 +51,7 @@ According to [Cloudflare's post-quantum support page](https://developers.cloudfl
 - Safari 26 and later, and system-wide in iOS 26 and macOS Tahoe 26
 - Tor Browser 15.0 and later
 
-Chromium's [security quarterly updates](https://www.chromium.org/Home/chromium-security/quarterly-updates/) record the same switch in Chrome 131, when the earlier Kyber-based version was replaced by the standardized ML-KEM. Cloudflare reported in October 2025 that more than half of human-initiated traffic to its network already used post-quantum key agreement, and it calls this "the new security baseline for the Web."
+Chromium's security quarterly updates record the same switch in Chrome 131, when the earlier Kyber-based version was replaced by the standardized ML-KEM. Cloudflare reported in October 2025 that more than half of human-initiated traffic to its network already used post-quantum key agreement, and it calls this "the new security baseline for the Web."
 
 Server-side adoption lags. In the same Cloudflare report, 39% of the top 100,000 domains supported post-quantum key agreement in September 2025, up from 28% six months earlier. Connections from Cloudflare back to customer origin servers were far lower, at 3.7%. So the browser-to-CDN leg is mostly protected, while the CDN-to-origin leg often isn't.
 
@@ -91,6 +92,10 @@ If it's a recent version of Chrome, Edge, Firefox or Safari, very likely yes for
 ### Does Post-Quantum Encryption Slow Down Websites?
 
 The key exchange adds a small amount of data to the handshake, and Cloudflare treats it as the baseline for the web. The larger cost is expected from post-quantum signatures and certificates, which is why those are taking longer.
+
+### Does Chrome Use Post-Quantum Cryptography?
+
+Yes. Chrome and Edge 131 and later use the hybrid X25519MLKEM768 key exchange by default when the site's server supports it, according to Chromium's security updates and Cloudflare's support page. Certificates are still classical, so the identity check hasn't changed yet.
 
 ### Can Quantum Computers Break HTTPS Today?
 
