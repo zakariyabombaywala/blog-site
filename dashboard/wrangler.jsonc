@@ -19,6 +19,7 @@
     "GSC_SITE_URL": "sc-domain:quillyst.com",
     "POSTHOG_HOST": "https://us.posthog.com",
     "POSTHOG_PROJECT_ID": "780995",
+    "GOOGLE_CLIENT_ID": "609554982436-lhsr6lsm5u2uh0bl6affjgs9b4qgkfpr.apps.googleusercontent.com",
     "ACCESS_TEAM_DOMAIN": "quillyst.cloudflareaccess.com",
     "ACCESS_AUD": "f385228f51974dd6ca2b79c1f891aaf0a50fa5ae8a5202acc35af32f8c5651b9",
   },
