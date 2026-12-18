@@ -19,8 +19,8 @@
     "GSC_SITE_URL": "sc-domain:quillyst.com",
     "POSTHOG_HOST": "https://us.posthog.com",
     "POSTHOG_PROJECT_ID": "",
-    "ACCESS_TEAM_DOMAIN": "",
-    "ACCESS_AUD": "",
+    "ACCESS_TEAM_DOMAIN": "quillyst.cloudflareaccess.com",
+    "ACCESS_AUD": "f385228f51974dd6ca2b79c1f891aaf0a50fa5ae8a5202acc35af32f8c5651b9",
   },
   // Secrets (never commit): npx wrangler secret put GSC_SERVICE_ACCOUNT
   //                         npx wrangler secret put POSTHOG_API_KEY
