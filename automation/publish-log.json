@@ -471,5 +471,18 @@
     "words": 1509,
     "sources": 3,
     "live": "yes"
+  },
+  {
+    "date": "2026-12-18",
+    "time": "06:43",
+    "run": "morning",
+    "status": "published",
+    "title": "CSS contrast-color() Fallback: How to Ship It Safely and Where It Falls Short",
+    "slug": "contrast-color-css-fallback",
+    "category": "design",
+    "url": "https://quillyst.com/design/contrast-color-css-fallback",
+    "words": 1261,
+    "sources": 3,
+    "live": "yes"
   }
 ]
