@@ -15,7 +15,20 @@ It runs as its own Cloudflare Worker (`quillyst-stats`) at **https://stats.quill
 
 ## One-time setup
 
-### 1. Search Console access (service account)
+### 1. Search Console access: "Connect Google" (recommended)
+
+No key file needed. In [Google Cloud Console](https://console.cloud.google.com/):
+
+1. **APIs & Services → Library →** enable **Google Search Console API**.
+2. **Google Auth Platform → Branding**: app name `Quillyst Stats`, your email as support and developer contact. **Audience**: External, then **Publish app** (otherwise Google signs you out after 7 days).
+3. **Clients → Create client → Web application**. Authorized redirect URI:
+   `https://stats.quillyst.com/auth/google/callback`. Create, then copy the client ID and client secret.
+4. In Cloudflare → Workers → quillyst-stats → Settings → **Runtime variables and secrets**, add two secrets:
+   `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`.
+5. Open the dashboard and press **Connect Google**. Google warns that the app isn't verified: click
+   **Advanced → Go to Quillyst Stats**, tick the Search Console box, and allow.
+
+### 1b. Search Console access (service account, alternative)
 
 1. In [Google Cloud Console](https://console.cloud.google.com/), create or pick a project.
 2. **APIs & Services → Library →** enable **Google Search Console API**.

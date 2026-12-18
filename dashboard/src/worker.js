@@ -33,6 +33,13 @@ export default {
           },
         });
       }
+      if (url.pathname === '/auth/google/start') return googleStart(request, env);
+      if (url.pathname === '/auth/google/callback') return googleCallback(request, env, ctx);
+      if (url.pathname === '/auth/google/disconnect' && request.method === 'POST') {
+        await ensureAuthTable(env);
+        await env.STATS.prepare('DELETE FROM google_auth').run();
+        return json({ ok: true });
+      }
       if (url.pathname === '/api/data') return json(await readData(env, url.searchParams));
       if (url.pathname === '/api/live') return json(await liveVisitors(env));
       if (url.pathname === '/api/status') return json(await status(env));
@@ -162,7 +169,148 @@ async function logged(env, source, fn) {
   }
 }
 
+// ------------------------------------------------- "Connect Google" (OAuth) for Search Console
+// Alternative to a service-account key: the owner signs in with Google once and we keep a
+// read-only refresh token (webmasters.readonly) in D1. Needs GOOGLE_CLIENT_ID and
+// GOOGLE_CLIENT_SECRET from a Google Cloud OAuth client (Web application) whose redirect URI is
+// https://<this host>/auth/google/callback.
+const GSC_SCOPE = 'https://www.googleapis.com/auth/webmasters.readonly';
+
+async function ensureAuthTable(env) {
+  await env.STATS.prepare(
+    'CREATE TABLE IF NOT EXISTS google_auth (id INTEGER PRIMARY KEY CHECK (id = 1), refresh_token TEXT NOT NULL, email TEXT, site TEXT, connected_at TEXT NOT NULL)',
+  ).run();
+}
+async function googleAuth(env) {
+  await ensureAuthTable(env);
+  return env.STATS.prepare(
+    'SELECT refresh_token, email, site, connected_at FROM google_auth WHERE id = 1',
+  ).first();
+}
+const oauthReady = (env) => !!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET);
+const redirectUri = (request) => new URL('/auth/google/callback', request.url).toString();
+
+function googleStart(request, env) {
+  if (!oauthReady(env))
+    return new Response('Add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET to this Worker first.', {
+      status: 400,
+    });
+  const state = b64url(crypto.getRandomValues(new Uint8Array(24)));
+  const q = new URLSearchParams({
+    client_id: env.GOOGLE_CLIENT_ID,
+    redirect_uri: redirectUri(request),
+    response_type: 'code',
+    scope: `openid email ${GSC_SCOPE}`,
+    access_type: 'offline',
+    prompt: 'consent',
+    include_granted_scopes: 'true',
+    state,
+  });
+  return new Response(null, {
+    status: 302,
+    headers: {
+      location: 'https://accounts.google.com/o/oauth2/v2/auth?' + q,
+      'set-cookie': `g_state=${state}; Path=/auth/google; Max-Age=600; HttpOnly; Secure; SameSite=Lax`,
+    },
+  });
+}
+
+async function googleCallback(request, env, ctx) {
+  const url = new URL(request.url);
+  const page = (title, msg) =>
+    new Response(
+      `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${title}</title><body style="font:16px system-ui;background:#0f1713;color:#e8efe9;display:grid;place-items:center;min-height:100vh;margin:0"><div style="max-width:520px;padding:28px;border:1px solid #2a3a31;border-radius:18px;background:#16221b"><h2 style="margin:0 0 8px">${title}</h2><p style="color:#a8b8ad">${msg}</p><a href="/" style="color:#9fd8b4">Back to the dashboard</a></div>`,
+      {
+        status: 200,
+        headers: {
+          'content-type': 'text/html; charset=utf-8',
+          'set-cookie': 'g_state=; Path=/auth/google; Max-Age=0; HttpOnly; Secure; SameSite=Lax',
+        },
+      },
+    );
+  const cookieState = (request.headers.get('cookie') || '').match(/(?:^|;\s*)g_state=([^;]+)/)?.[1];
+  if (url.searchParams.get('error'))
+    return page('Google sign-in was cancelled', 'Nothing was changed. You can try again any time.');
+  if (!cookieState || cookieState !== url.searchParams.get('state'))
+    return page('Sign-in expired', 'Please press Connect Google again.');
+  const r = await fetch('https://oauth2.googleapis.com/token', {
+    method: 'POST',
+    headers: { 'content-type': 'application/x-www-form-urlencoded' },
+    body: new URLSearchParams({
+      code: url.searchParams.get('code') || '',
+      client_id: env.GOOGLE_CLIENT_ID,
+      client_secret: env.GOOGLE_CLIENT_SECRET,
+      redirect_uri: redirectUri(request),
+      grant_type: 'authorization_code',
+    }),
+  });
+  const tok = await r.json();
+  if (!tok.refresh_token)
+    return page(
+      'Google did not grant offline access',
+      escapeText(tok.error_description || tok.error || 'No refresh token returned. Try again.'),
+    );
+  if (!String(tok.scope || '').includes(GSC_SCOPE))
+    return page(
+      'Search Console access was not ticked',
+      'On the Google screen, tick the box that allows viewing Search Console data, then try again.',
+    );
+  let email = null;
+  try {
+    email = JSON.parse(b64urlText(tok.id_token.split('.')[1])).email;
+  } catch {}
+  // Pick the Search Console property this Google account can actually read.
+  const sites = await fetch('https://searchconsole.googleapis.com/webmasters/v3/sites', {
+    headers: { authorization: 'Bearer ' + tok.access_token },
+  }).then((x) => x.json());
+  const list = (sites.siteEntry || []).filter((x) => x.permissionLevel !== 'siteUnverifiedUser');
+  const wanted = env.GSC_SITE_URL || 'sc-domain:quillyst.com';
+  const site =
+    list.find((x) => x.siteUrl === wanted)?.siteUrl ||
+    list.find((x) => /quillyst\.com/.test(x.siteUrl))?.siteUrl;
+  if (!site)
+    return page(
+      'No access to quillyst.com in Search Console',
+      `The Google account ${escapeText(email || '')} can't see a quillyst.com property. Sign in with the Google account that owns it.`,
+    );
+  await ensureAuthTable(env);
+  await env.STATS.prepare(
+    'INSERT OR REPLACE INTO google_auth (id, refresh_token, email, site, connected_at) VALUES (1, ?, ?, ?, ?)',
+  )
+    .bind(tok.refresh_token, email, site, new Date().toISOString())
+    .run();
+  ctx.waitUntil(syncAll(env, { days: 5 }));
+  return page(
+    'Search Console connected',
+    `Connected as ${escapeText(email || 'your Google account')} for ${escapeText(site)}. The first sync has started and loads up to 16 months of history; refresh the dashboard in a minute.`,
+  );
+}
+function escapeText(s) {
+  return String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+}
+
 async function googleToken(env) {
+  if (!env.GSC_SERVICE_ACCOUNT) {
+    const auth = await googleAuth(env);
+    const r = await fetch('https://oauth2.googleapis.com/token', {
+      method: 'POST',
+      headers: { 'content-type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams({
+        client_id: env.GOOGLE_CLIENT_ID,
+        client_secret: env.GOOGLE_CLIENT_SECRET,
+        refresh_token: auth.refresh_token,
+        grant_type: 'refresh_token',
+      }),
+    });
+    const data = await r.json();
+    if (!data.access_token)
+      throw new Error(
+        'Google sign-in expired or was revoked. Press Connect Google again. (' +
+          (data.error_description || data.error) +
+          ')',
+      );
+    return data.access_token;
+  }
   const sa = JSON.parse(env.GSC_SERVICE_ACCOUNT);
   const now = Math.floor(Date.now() / 1000);
   const enc = (o) => b64url(new TextEncoder().encode(JSON.stringify(o)));
@@ -201,10 +349,13 @@ async function googleToken(env) {
 }
 
 async function syncGsc(env, start, end) {
-  if (!env.GSC_SERVICE_ACCOUNT)
-    return { skipped: true, message: 'GSC_SERVICE_ACCOUNT secret not set' };
+  const auth = env.GSC_SERVICE_ACCOUNT ? null : await googleAuth(env);
+  if (!env.GSC_SERVICE_ACCOUNT && !(auth && oauthReady(env)))
+    return { skipped: true, message: 'Search Console is not connected yet' };
   const token = await googleToken(env);
-  const site = encodeURIComponent(env.GSC_SITE_URL || 'sc-domain:quillyst.com');
+  const site = encodeURIComponent(
+    (auth && auth.site) || env.GSC_SITE_URL || 'sc-domain:quillyst.com',
+  );
   const query = async (dimensions) => {
     const rows = [];
     for (let startRow = 0; ; startRow += 25000) {
@@ -629,9 +780,14 @@ async function status(env) {
       .first();
   const range = async (t) =>
     env.STATS.prepare(`SELECT MIN(date) first, MAX(date) last FROM ${t}`).first();
+  const auth = env.GSC_SERVICE_ACCOUNT ? null : await googleAuth(env);
   return {
     gsc: {
-      configured: !!env.GSC_SERVICE_ACCOUNT,
+      configured: !!env.GSC_SERVICE_ACCOUNT || !!(auth && oauthReady(env)),
+      method: env.GSC_SERVICE_ACCOUNT ? 'service_account' : auth ? 'google' : null,
+      oauthReady: oauthReady(env),
+      email: auth?.email || null,
+      site: auth?.site || null,
       last: await last('gsc'),
       data: await range('gsc_daily'),
     },

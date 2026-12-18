@@ -41,3 +41,6 @@ CREATE TABLE IF NOT EXISTS sync_log (
 );
 CREATE INDEX IF NOT EXISTS gsc_dim_dim_date ON gsc_dim (dim, date);
 CREATE INDEX IF NOT EXISTS ph_dim_dim_date ON ph_dim (dim, date);
+
+-- Search Console via "Connect Google" (OAuth): one row with the owner's read-only refresh token
+CREATE TABLE IF NOT EXISTS google_auth (id INTEGER PRIMARY KEY CHECK (id = 1), refresh_token TEXT NOT NULL, email TEXT, site TEXT, connected_at TEXT NOT NULL);

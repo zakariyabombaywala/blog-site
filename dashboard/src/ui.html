@@ -649,6 +649,24 @@
       .setup li b {
         color: var(--fg);
       }
+      .setup .connect {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px;
+        margin-top: 12px;
+      }
+      .setup .connect .sub {
+        margin: 0;
+        max-width: 60ch;
+      }
+      .btn.primary {
+        background: var(--mint);
+        color: #0b1510;
+        border-color: transparent;
+        font-weight: 600;
+        text-decoration: none;
+      }
       .setup code {
         background: var(--faint);
         padding: 1px 6px;
@@ -1118,10 +1136,16 @@
       function drawSetup(s) {
         const box = $('#setup');
         const steps = [];
-        if (!s.gsc.configured)
-          steps.push(
-            '<li><b>Search Console:</b> add the <code>GSC_SERVICE_ACCOUNT</code> secret: a Google service account key with read-only access to Search Console.</li>',
-          );
+        let connect = '';
+        if (!s.gsc.configured) {
+          if (s.gsc.oauthReady)
+            connect = `<a class="btn primary" href="/auth/google/start">Connect Google</a>
+              <p class="sub">Sign in with the Google account that owns quillyst.com in Search Console. The dashboard only gets read access to search data.</p>`;
+          else
+            steps.push(
+              '<li><b>Search Console:</b> add <code>GOOGLE_CLIENT_ID</code> and <code>GOOGLE_CLIENT_SECRET</code> as secrets, then a <b>Connect Google</b> button appears here.</li>',
+            );
+        }
         if (!s.posthog.configured)
           steps.push(
             '<li><b>PostHog:</b> add <code>POSTHOG_API_KEY</code> (secret) and <code>POSTHOG_PROJECT_ID</code>.</li>',
@@ -1130,12 +1154,14 @@
         err.forEach((l) =>
           steps.push(`<li><b>Last sync failed:</b> ${escapeHtml(l.message || '')}</li>`),
         );
-        // Search Console is optional for now: only nag about it once PostHog is connected
-        if (s.posthog.configured && !s.gsc.configured) steps.splice(0, 1);
-        box.hidden = !steps.length;
-        box.innerHTML = steps.length
-          ? `<h3>Almost there</h3><p class="sub">Add these in Cloudflare → Workers → <b>quillyst-stats</b> → Settings → Variables and Secrets, then press Sync. Step-by-step guide: <code>dashboard/README.md</code>.</p><ol>${steps.join('')}</ol>`
-          : '';
+        box.hidden = !steps.length && !connect;
+        if (box.hidden) return (box.innerHTML = '');
+        box.innerHTML =
+          (connect && !steps.length
+            ? '<h3>Connect Search Console</h3>'
+            : `<h3>Almost there</h3><p class="sub">Add these in Cloudflare → Workers → <b>quillyst-stats</b> → Settings → Variables and Secrets (runtime, type Secret), then press Sync.</p>`) +
+          (steps.length ? `<ol>${steps.join('')}</ol>` : '') +
+          (connect ? `<div class="connect">${connect}</div>` : '');
       }
       function escapeHtml(s) {
         return String(s).replace(
