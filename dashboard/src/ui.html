@@ -295,7 +295,7 @@
         }
       }
       .intro {
-        margin: 26px 4px 18px;
+        margin: 26px 4px 22px;
         display: flex;
         flex-wrap: wrap;
         gap: 12px;
@@ -378,7 +378,7 @@
       .row {
         display: grid;
         gap: 16px;
-        margin-top: 16px;
+        margin-top: 24px;
         grid-template-columns: repeat(12, minmax(0, 1fr));
       }
       .span-8 {
@@ -631,7 +631,7 @@
         color: var(--muted);
       }
       .setup {
-        margin-top: 18px;
+        margin: 0 0 24px;
         padding: 22px 24px;
       }
       .setup h3 {
@@ -980,16 +980,36 @@
         return `start=${iso(Date.now() - state.days * DAY)}&end=${yesterday}`;
       }
 
+      let loadCtl;
       async function load() {
+        loadCtl?.abort();
+        const ctl = (loadCtl = new AbortController());
+        const timer = setTimeout(() => ctl.abort('timeout'), 20000);
         document.querySelectorAll('.kpi .val').forEach((v) => v.classList.add('skeleton'));
         try {
-          const r = await fetch('/api/data?' + rangeParams(), { credentials: 'same-origin' });
+          const r = await fetch('/api/data?' + rangeParams(), {
+            credentials: 'same-origin',
+            signal: ctl.signal,
+          });
+          if (r.redirected || r.status === 401 || r.status === 403) {
+            location.reload(); // Access session expired: sign in again
+            return;
+          }
           if (!r.ok) throw new Error(await r.text());
-          state.data = await r.json();
+          const data = await r.json();
+          if (ctl !== loadCtl) return; // a newer range was picked meanwhile
+          state.data = data;
           draw();
         } catch (e) {
+          if (ctl !== loadCtl) return;
+          document.querySelectorAll('.kpi .val').forEach((v) => v.classList.remove('skeleton'));
           $('#headline').textContent = 'Could not load the dashboard';
-          $('#subline').textContent = String(e.message || e).slice(0, 200);
+          $('#subline').textContent =
+            e === 'timeout' || ctl.signal.reason === 'timeout'
+              ? 'The server took too long to answer. Try again in a moment.'
+              : String(e.message || e).slice(0, 200);
+        } finally {
+          clearTimeout(timer);
         }
       }
 
@@ -1017,8 +1037,11 @@
           const r = await fetch('/api/sync', { method: 'POST' });
           const d = await r.json();
           b.textContent = d.ok ? '✓ Started' : '↻ Sync';
-          if (!d.ok) alert(d.error);
-          else setTimeout(load, 25000);
+          if (!d.ok) {
+            b.textContent = '↻ Sync';
+            b.title = d.error || 'Sync could not start';
+            $('#sync span:last-child').textContent = d.error || 'Sync could not start';
+          } else setTimeout(load, 25000);
         } catch (e) {
           b.textContent = '↻ Sync';
         }
@@ -1062,7 +1085,7 @@
         const p = $('#sync'),
           dot = p.querySelector('.dot'),
           t = p.querySelector('span:last-child');
-        const lasts = [s.gsc.last, s.posthog.last].filter(Boolean);
+        const lasts = [s.gsc.last, s.posthog.last].filter((l) => l && l.status !== 'skipped');
         const err = lasts.find((l) => l.status === 'error');
         const newest = lasts
           .map((l) => l.at)
@@ -1073,7 +1096,9 @@
           ? `Sync error (${err === s.gsc.last ? 'Search Console' : 'PostHog'})`
           : newest
             ? 'Synced ' + timeAgo(newest)
-            : 'Not synced yet';
+            : s.gsc.configured || s.posthog.configured
+              ? 'Not synced yet'
+              : 'Waiting for keys';
         p.title = [
           s.gsc.last && `Search Console: ${s.gsc.last.status} ${s.gsc.last.message || ''}`,
           s.posthog.last && `PostHog: ${s.posthog.last.status} ${s.posthog.last.message || ''}`,
@@ -1095,7 +1120,7 @@
         const steps = [];
         if (!s.gsc.configured)
           steps.push(
-            '<li><b>Search Console:</b> add the <code>GSC_SERVICE_ACCOUNT</code> secret (see the README in <code>dashboard/</code>).</li>',
+            '<li><b>Search Console:</b> add the <code>GSC_SERVICE_ACCOUNT</code> secret: a Google service account key with read-only access to Search Console.</li>',
           );
         if (!s.posthog.configured)
           steps.push(
@@ -1107,7 +1132,7 @@
         );
         box.hidden = !steps.length;
         box.innerHTML = steps.length
-          ? `<h3>Almost there</h3><p class="sub">The dashboard fills in after the next sync once these are done.</p><ol>${steps.join('')}</ol>`
+          ? `<h3>Almost there</h3><p class="sub">Add these in Cloudflare → Workers → <b>quillyst-stats</b> → Settings → Variables and Secrets, then press Sync. Step-by-step guide: <code>dashboard/README.md</code>.</p><ol>${steps.join('')}</ol>`
           : '';
       }
       function escapeHtml(s) {
@@ -1133,6 +1158,13 @@
           p = d.kpis.previous;
         const span = d.range.days;
         let h = `${fmt(c.visitors)} visitors and ${fmt(c.clicks)} search clicks in ${span} days`;
+        const connected = d.status.gsc.configured || d.status.posthog.configured;
+        if (!connected) {
+          $('#headline').textContent = 'Connect Search Console and PostHog to see your numbers';
+          $('#subline').textContent =
+            'Add the keys listed below. The first sync then loads up to 16 months of history.';
+          return;
+        }
         if (!c.visitors && !c.clicks) h = 'No data for this range yet';
         $('#headline').textContent = h;
         const parts = [];
