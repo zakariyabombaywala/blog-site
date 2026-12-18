@@ -1130,6 +1130,8 @@
         err.forEach((l) =>
           steps.push(`<li><b>Last sync failed:</b> ${escapeHtml(l.message || '')}</li>`),
         );
+        // Search Console is optional for now: only nag about it once PostHog is connected
+        if (s.posthog.configured && !s.gsc.configured) steps.splice(0, 1);
         box.hidden = !steps.length;
         box.innerHTML = steps.length
           ? `<h3>Almost there</h3><p class="sub">Add these in Cloudflare → Workers → <b>quillyst-stats</b> → Settings → Variables and Secrets, then press Sync. Step-by-step guide: <code>dashboard/README.md</code>.</p><ol>${steps.join('')}</ol>`
@@ -1158,6 +1160,8 @@
           p = d.kpis.previous;
         const span = d.range.days;
         let h = `${fmt(c.visitors)} visitors and ${fmt(c.clicks)} search clicks in ${span} days`;
+        if (!d.status.gsc.configured)
+          h = `${fmt(c.visitors)} visitors and ${fmt(c.pageviews)} page views in ${span} days`;
         const connected = d.status.gsc.configured || d.status.posthog.configured;
         if (!connected) {
           $('#headline').textContent = 'Connect Search Console and PostHog to see your numbers';
