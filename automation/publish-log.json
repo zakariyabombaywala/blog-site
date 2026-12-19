@@ -497,5 +497,18 @@
     "words": 1280,
     "sources": 3,
     "live": "yes"
+  },
+  {
+    "date": "2026-12-19",
+    "time": "06:44",
+    "run": "morning",
+    "status": "published",
+    "title": "The CSS :playing Pseudo-Class and Its Media State Siblings Are Now in Every Browser",
+    "slug": "css-playing-pseudo-class-media-states",
+    "category": "web-development",
+    "url": "https://quillyst.com/web-development/css-playing-pseudo-class-media-states",
+    "words": 1222,
+    "sources": 3,
+    "live": "yes"
   }
 ]
