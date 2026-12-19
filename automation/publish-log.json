@@ -519,5 +519,19 @@
     "category": "lifestyle",
     "live": "n/a",
     "note": "Draft on flight cancellations in the Christmas winter storm (winnability 8/10) was written but not published: no rights-safe Unsplash/Pexels cover photo could be fetched (sites blocked and no API keys; auto mode blocked an Unsplash scrape), and a unique photo cover is required."
+  },
+  {
+    "date": "2026-12-19",
+    "time": "22:16",
+    "run": "evening",
+    "status": "published",
+    "title": "Flight Canceled Due to Winter Storm? What You Are Owed on Refunds, Hotels and Rebooking",
+    "slug": "flight-canceled-winter-storm-refund",
+    "category": "lifestyle",
+    "url": "https://quillyst.com/lifestyle/flight-canceled-winter-storm-refund",
+    "words": 1472,
+    "sources": 3,
+    "live": "yes",
+    "note": "Re-run after an earlier error entry the same evening (cover photo was blocked; Unsplash key supplied later)."
   }
 ]
