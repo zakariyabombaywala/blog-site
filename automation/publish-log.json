@@ -510,5 +510,14 @@
     "words": 1222,
     "sources": 3,
     "live": "yes"
+  },
+  {
+    "date": "2026-12-19",
+    "time": "17:41",
+    "run": "evening",
+    "status": "error",
+    "category": "lifestyle",
+    "live": "n/a",
+    "note": "Draft on flight cancellations in the Christmas winter storm (winnability 8/10) was written but not published: no rights-safe Unsplash/Pexels cover photo could be fetched (sites blocked and no API keys; auto mode blocked an Unsplash scrape), and a unique photo cover is required."
   }
 ]
