@@ -546,5 +546,18 @@
     "words": 1318,
     "sources": 3,
     "live": "yes"
+  },
+  {
+    "date": "2026-12-20",
+    "time": "17:43",
+    "run": "evening",
+    "status": "published",
+    "title": "Can You Use ChatGPT Screen Sharing on Desktop? What Works Today and What Doesn't",
+    "slug": "chatgpt-screen-sharing-desktop",
+    "category": "ai",
+    "url": "https://quillyst.com/ai/chatgpt-screen-sharing-desktop",
+    "words": 1273,
+    "sources": 4,
+    "live": "yes"
   }
 ]
