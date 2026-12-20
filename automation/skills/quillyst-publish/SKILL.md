@@ -13,8 +13,11 @@ description: >-
 1. Update the cluster map: in `automation/clusters.md`, add the new path under its cluster (as the
    **Pillar** line if it is the pillar, else under Cluster posts) and remove the gap it filled.
    If the cluster's pillar article has a natural spot, add one contextual link to the new post there.
-2. Stage the new article file, its cover under `src/assets/blog/<slug>.*`, `automation/clusters.md`
-   and the pillar link edit (nothing unrelated).
+   If the topic came from the queue (`queueId` is set), run
+   `pnpm topic:mark <queueId> --status used --slug <slug>`.
+2. Stage the new article file, its cover under `src/assets/blog/<slug>.*`, `automation/clusters.md`,
+   `automation/topic-queue.json` (when step 1 marked a topic) and the pillar link edit (nothing
+   unrelated).
 3. Commit: `Publish: <title>`
 4. `git push origin main` (if rejected: `git pull --rebase` then push). Cloudflare deploys `main`.
 5. Live check every minute up to 10 minutes:

@@ -5,8 +5,9 @@ cluster: either the cluster's **pillar** (one comprehensive guide to the cluster
 a **cluster post** (one specific how-to, comparison or troubleshooting query that links back to
 the pillar). Target 8–10 cluster posts per pillar.
 
-The daily routine reads this file in `quillyst-pick-topic` and appends each new article to its
-cluster in `quillyst-publish`. Paths are live URLs without a trailing slash.
+The weekly `quillyst-keyword-queue` skill turns these gaps into ranked topics in
+`automation/topic-queue.json`; the daily routine takes from that queue in `quillyst-pick-topic` and
+appends each new article to its cluster in `quillyst-publish`. Paths are live URLs without a trailing slash.
 
 ## 1. Astro and web performance
 
