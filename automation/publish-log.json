@@ -533,5 +533,18 @@
     "sources": 3,
     "live": "yes",
     "note": "Re-run after an earlier error entry the same evening (cover photo was blocked; Unsplash key supplied later)."
+  },
+  {
+    "date": "2026-12-20",
+    "time": "06:43",
+    "run": "morning",
+    "status": "published",
+    "title": "ADA Title II and Web Design Agencies: What Contractors Building Government Sites Must Deliver by April 2027",
+    "slug": "ada-title-ii-web-design-agency-contractors",
+    "category": "design",
+    "url": "https://quillyst.com/design/ada-title-ii-web-design-agency-contractors",
+    "words": 1318,
+    "sources": 3,
+    "live": "yes"
   }
 ]
