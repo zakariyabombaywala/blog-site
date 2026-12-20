@@ -34,19 +34,25 @@ rotating across all categories.
    `pnpm next:category --skip <id>` until it gives an in-scope one, listing every skipped id in one
    comma-separated value (`--skip health,finance`). Also skip an in-scope category if nothing
    workable exists in it. Note every skip, with the reason, in the run log.
-4. Scan existing `src/content/blog/` (titles, categories, tags, dates) — no near-duplicates, including today’s other run.
-5. Collect 6–10 candidates **in that category and in scope**: developer questions with steady
-   search demand (People also ask, related searches, framework docs and changelogs, Google Trends
-   RSS `geo=US|IN|GB`). Trending items are fine only when they lead to a durable how-to angle.
-6. Choose **one** that:
-   - Matches assigned category
+4. Read `automation/clusters.md` and choose the cluster: `ai` runs go to Practical AI workflows
+   for developers; `web-development` and `design` runs go to whichever of the other two has the
+   more useful gap. If the cluster has no pillar, this article is its pillar. Otherwise pick one
+   specific query from its gaps or a close variant.
+5. Scan existing `src/content/blog/` (titles, categories, tags, dates, `primaryKeyword`) — no
+   near-duplicates and no keyword cannibalization, including today’s other run.
+6. Collect 6–10 candidates **in that cluster**: low-competition, high-intent developer queries
+   with worldwide English demand (People also ask, related searches, framework docs and
+   changelogs). Avoid country-specific angles. Trending items are fine only when they lead to a
+   durable how-to angle.
+7. Choose **one** that:
+   - Matches the assigned category and the chosen cluster
    - Has clear search interest
    - Is an evergreen how-to guide, comparison or troubleshooting post (prefer these over news)
    - Stays useful after the news cycle
    - Can link to 3–4 related Quillyst web-development and design posts, plus the category page
    - Prefer buying-intent angles (tools, hosting, courses) when a real product fit exists
-7. Keep a runner-up. Never pick: tragedies/crime victims, elections/war, celebrity gossip, adult/gambling/weapons, get-rich-quick/crypto hype/stock picks, weak medical claims, unverifiable topics.
+8. Keep a runner-up. Never pick: tragedies/crime victims, elections/war, celebrity gossip, adult/gambling/weapons, get-rich-quick/crypto hype/stock picks, weak medical claims, unverifiable topics.
 
 ## Output
 
-Hand off: `{ run, category, topic, primaryKeyword, whyItCanRank, runnerUp }`.
+Hand off: `{ run, category, cluster, isPillar, topic, primaryKeyword, whyItCanRank, runnerUp }`.

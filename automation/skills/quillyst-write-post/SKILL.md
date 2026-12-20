@@ -19,7 +19,7 @@ One publishable draft at `src/content/blog/<slug>.md` that can rank. SEO rules l
 title: 'On-page H1'
 description: 'On-page excerpt (≠ metaDescription)'
 metaTitle: '30–49 chars, keyword near start (≠ title); site adds " · Quillyst"'
-metaDescription: '120–160 chars, why click (≠ description)'
+metaDescription: 'about 150–155 chars, why click (≠ description)'
 primaryKeyword: 'exact search query from the rank brief'
 pubDate: YYYY-MM-DD # today IST
 category: <id from src/content/categories.json>
@@ -38,12 +38,20 @@ coverAlt: 'Will be finalized with the real photo in quillyst-cover-image'
 
 - 1,200–1,800 words; open with 2–3 sentences that answer the query
 - ≥3 `##` sections; no `#` in body
+- Open every `##` section with a direct 1–2 sentence answer, then the depth (easy for readers
+  and for AI Overviews to quote)
+- Code topics: real, working examples based on official docs; run JS/TS snippets with Node when
+  they can run there and fix any that fail
+- Comparing options: include a comparison table
+- Pillar articles may run longer than 1,800 words to cover the cluster's main query fully
 - Optional Key takeaways, tables, steps; optional `## FAQ` (2–4 real questions)
 - End with practical next steps, not a rehash
 - Voice: plain, specific, contractions, active voice; no banned filler (`delve`, `game-changer`, `in today’s fast-paced`…)
-- No em dashes (`—`); no first-person testing claims
+- No em dashes (`—`); no first-person testing claims; never invent screenshots, benchmarks or
+  test results (cite published measurements instead)
 - Finance/health: educational only + short not-advice line
-- Links: 3–4 internal (existing paths, no trailing slash); 2–3 external authoritative only
+- Links: 3–4 internal (existing paths, no trailing slash), including the cluster pillar with a
+  descriptive anchor; 2–3 external authoritative only
 - Leave affiliate products to `quillyst-monetize` (or a clearly marked stub section if research said yes)
 
 ## After write

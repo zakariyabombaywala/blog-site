@@ -31,6 +31,25 @@ replaces the earlier rotation across all categories.
   characters, so `metaTitle` must be **49 characters or fewer**. This overrides the 30–70
   character range the SEO checker allows.
 
+## Global ranking plan
+
+Quillyst aims to rank worldwide in Google Search and be cited in AI Overviews and AI Mode by
+building topical authority in three clusters, tracked in [`automation/clusters.md`](clusters.md):
+Astro and web performance, Modern CSS architecture, and Practical AI workflows for developers.
+
+- Every article is either a cluster's **pillar** (one comprehensive guide) or a **cluster post**
+  (one specific query) that links back to the pillar with a descriptive anchor. `ai` runs feed
+  the AI workflows cluster; a cluster with no pillar gets its pillar first.
+- Target low-competition, high-intent queries with worldwide English demand (comparisons,
+  troubleshooting, benchmarks, how-tos). No country-specific angles, no keyword cannibalization.
+- Open every `##` section with a direct 1–2 sentence answer, then the depth. Use real, working
+  code (run JS/TS snippets in Node where possible) and a comparison table when comparing options.
+- Never invent screenshots, benchmarks or test results; cite published measurements instead.
+- `metaDescription` about 150–155 characters.
+- After publishing, the routine adds the post to `clusters.md` and one link to it from the pillar.
+- The run report ends with two community post drafts (Dev.to or Reddit, X or LinkedIn) for the
+  owner to post manually. The routine never posts anywhere itself.
+
 ## How to run
 
 1. Load skill **`quillyst-daily-publish`** (`automation/skills/quillyst-daily-publish/SKILL.md`).
