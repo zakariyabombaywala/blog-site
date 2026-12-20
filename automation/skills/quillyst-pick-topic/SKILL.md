@@ -3,8 +3,8 @@ name: quillyst-pick-topic
 description: >-
   Picks one Quillyst topic in an in-scope web category (web development,
   design for developers, AI workflows for developers) with real search
-  demand and ranking potential. Use at the start of each morning or
-  evening daily publish run, before research or writing.
+  demand and ranking potential. Use at the start of each daily
+  publish run, before research or writing.
 ---
 
 # Quillyst pick topic
@@ -29,7 +29,7 @@ rotating across all categories.
 ## Steps
 
 1. `pnpm install --frozen-lockfile` if needed. On `main`: `git pull --ff-only`.
-2. Today’s date = Asia/Kolkata `YYYY-MM-DD`. Run = **morning** if UTC hour &lt; 06, else **evening**.
+2. Today’s date = Asia/Kolkata `YYYY-MM-DD`. Run = **morning** (the only daily run, 06:30 IST).
 3. Category: `pnpm next:category`. If it assigns an out-of-scope category, run
    `pnpm next:category --skip <id>` until it gives an in-scope one, listing every skipped id in one
    comma-separated value (`--skip health,finance`). Also skip an in-scope category if nothing

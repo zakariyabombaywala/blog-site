@@ -1,7 +1,7 @@
 ---
 name: quillyst-daily-publish
 description: >-
-  Orchestrates Quillyst’s twice-daily article autopilot (morning and evening).
+  Orchestrates Quillyst’s once-a-day article autopilot (06:30 IST morning run).
   Use when running the scheduled publish job or when asked to publish today’s
   Quillyst article. Loads each step skill in order; does not contain writing
   or SEO rules itself.
@@ -11,10 +11,9 @@ description: >-
 
 ## Schedule
 
-| Run     | IST   | UTC   | Goal                      |
-| ------- | ----- | ----- | ------------------------- |
-| Morning | 06:30 | 01:00 | Overnight IN/UK/US trends |
-| Evening | 17:30 | 12:00 | US morning trends         |
+| Run     | IST   | UTC   | Goal                                                       |
+| ------- | ----- | ----- | ---------------------------------------------------------- |
+| Morning | 06:30 | 01:00 | Worldwide developer queries (see `automation/clusters.md`) |
 
 One article per run. Publish without waiting for human review — quality gates are the review.
 

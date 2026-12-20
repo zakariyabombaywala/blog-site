@@ -1,11 +1,12 @@
 # Daily articles runbook
 
-Quillyst publishes **twice a day, one article per run**. Full instructions live in **separate skills** under `automation/skills/` — do not collapse them into one mega-prompt.
+Quillyst publishes **once a day, one article per run** (changed from twice a day on 2026-12-20). Full instructions live in **separate skills** under `automation/skills/` — do not collapse them into one mega-prompt.
 
 | Run     | Starts (IST) | Starts (UTC) |
 | ------- | ------------ | ------------ |
 | Morning | 06:30        | 01:00        |
-| Evening | 17:30        | 12:00        |
+
+There is no evening run. Use `morning` wherever a run name is needed.
 
 ## Topic scope (web only)
 
@@ -17,8 +18,8 @@ replaces the earlier rotation across all categories.
   workflows for developers only, not general AI news).
 - **Never:** health, finance, lifestyle, business, productivity, travel, legal or general news.
   `technology` is out of scope unless the topic is squarely one of the in-scope subjects above.
-- `pnpm next:category` still picks the run's category (morning favours Web Development and
-  Design, evening starts with the other categories). When it assigns an out-of-scope one, run
+- `pnpm next:category` still picks the run's category (the morning run favours Web Development
+  and Design). When it assigns an out-of-scope one, run
   `pnpm next:category --skip <id>` until it gives an in-scope category. Put every id to skip in
   one comma-separated list (`--skip health,finance`), and note every skip in the log note.
 - If it assigns `ai`, write only a developer-focused topic (coding assistants, prompts, agents,
