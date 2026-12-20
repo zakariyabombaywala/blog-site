@@ -31,6 +31,8 @@
     "id": "ai",
     "name": "AI",
     "description": "How artificial intelligence works, the tools worth using and what it means for work and life.",
+    "metaTitle": "AI Tools, Workflows & Practical Guides | Quillyst",
+    "metaDescription": "Explore how AI tools actually work, where they fall short, and how to use them in everyday development and creative workflows—without the hype or fluff.",
     "illustration": "ai",
     "hue": 265,
     "active": true,
