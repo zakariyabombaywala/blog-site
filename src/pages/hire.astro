@@ -8,11 +8,10 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 import Container from '@/components/ui/Container.astro';
 import Section from '@/components/ui/Section.astro';
 import SectionHeader from '@/components/ui/SectionHeader.astro';
-import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
 import PostGrid from '@/components/blog/PostGrid.astro';
 import LeadForm from '@/components/hire/LeadForm.astro';
-import { HIRE, LEGAL, SITE, SOCIAL_LINKS } from '@/config/site';
+import { HIRE, LEGAL, SITE } from '@/config/site';
 import { HIRE_PAGE } from '@/config/hire-page';
 import { PORTFOLIO } from '@/config/portfolio';
 import { getAllPosts } from '@/lib/posts';
@@ -29,13 +28,13 @@ export const meta: PageMeta = {
 
 const site = Astro.site ?? new URL(Astro.url.origin);
 const articles = (await getAllPosts()).filter((post) => post.author.id === HIRE.authorId);
-const linkedin = SOCIAL_LINKS.find((link) => link.icon === 'linkedin');
-const github = SOCIAL_LINKS.find((link) => link.icon === 'github');
 const { caseStudy, offers, extras, standards, process, testimonials, faq, proof } = HIRE_PAGE;
 
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
 const migrations = PORTFOLIO.projects.filter((p) => p.category === 'migration');
 const otherWork = PORTFOLIO.projects.filter((p) => p.category !== 'migration');
+const byTitle = (t: string) => PORTFOLIO.projects.find((p) => p.title === t)!;
+const heroShots = [byTitle('ParkingMD'), byTitle('HouseMaxxing'), byTitle('Minimal')];
 
 /** Every service on the page, for the OfferCatalog in the JSON-LD. */
 const services = [
@@ -70,122 +69,175 @@ const card = 'rounded-2xl border border-line bg-surface';
     faqPageSchema(faq, '/hire', site),
   ]}
 >
-  <!-- Hero -->
-  <header class="relative isolate overflow-hidden border-b border-line">
-    <div class="bg-grid absolute inset-0 -z-10" aria-hidden="true"></div>
-    <div
-      class="absolute -top-32 right-[-10%] -z-10 size-[28rem] rounded-full bg-accent/15 blur-3xl"
-      aria-hidden="true"
-    ></div>
-    <Container class="grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1fr_22rem] lg:gap-16">
-      <div class="animate-fade-up">
-        <span class="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium">
-          <span class="size-2 rounded-full bg-emerald-500"></span> Available for freelance projects
+  <!-- Hero: dark band with framed screenshots of shipped sites -->
+  <header class="hire-ink relative isolate overflow-hidden text-white">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+      <div class="hire-drift absolute -top-48 right-[-12%] size-[40rem] rounded-full bg-[#575eec]/45 blur-[140px]"></div>
+      <div class="hire-drift-slow absolute top-72 -left-40 size-[30rem] rounded-full bg-[#8b5cf6]/25 blur-[140px]"></div>
+      <div class="hire-grid absolute inset-0"></div>
+    </div>
+
+    <Container class="grid items-center gap-14 pt-14 pb-16 sm:pt-20 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:pb-24">
+      <div>
+        <span class="hire-in inline-flex items-center gap-2 rounded-full bg-white/5 py-1 pr-3.5 pl-1.5 text-[13px] ring-1 ring-white/15">
+          <span class="relative grid size-5 place-items-center">
+            <span class="hire-ping absolute size-2.5 rounded-full bg-emerald-400"></span>
+            <span class="relative size-2.5 rounded-full bg-emerald-400"></span>
+          </span>
+          Available for freelance projects
         </span>
-        <h1 class="mt-5 text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
-          {HIRE_PAGE.headline}
+        <h1
+          class="hire-in mt-6 text-[2.6rem] leading-[1.04] font-semibold tracking-tight text-balance sm:text-6xl lg:text-[4.25rem]"
+          style="--d:80ms"
+        >
+          {HIRE_PAGE.headline} <span class="hire-accent">{HIRE_PAGE.headlineAccent}</span>
         </h1>
-        <p class="mt-5 max-w-2xl text-lg leading-relaxed text-pretty text-muted">
+        <p
+          class="hire-in mt-6 max-w-xl text-lg leading-relaxed text-pretty text-zinc-300"
+          style="--d:160ms"
+        >
           {HIRE_PAGE.intro}
         </p>
-        <div class="mt-8 flex flex-wrap gap-3">
-          <Button href="#start" size="lg">
-            Get a free project plan <Icon name="arrow-right" size={18} />
-          </Button>
-          <Button href="#work" variant="secondary" size="lg">
+        <div class="hire-in mt-9 flex flex-wrap gap-3" style="--d:240ms">
+          <a
+            href="#start"
+            class="group inline-flex h-12 items-center gap-2 rounded-full bg-white px-7 font-medium text-zinc-950 shadow-[0_10px_40px_-10px_rgb(154_166_255/0.8)] transition hover:-translate-y-0.5 hover:bg-zinc-100 focus-visible:ring-4 focus-visible:ring-white/40 focus-visible:outline-none"
+          >
+            Get a free project plan
+            <Icon
+              name="arrow-right"
+              size={18}
+              class="transition-transform group-hover:translate-x-0.5"
+            />
+          </a>
+          <a
+            href="#work"
+            class="inline-flex h-12 items-center gap-2 rounded-full border border-white/25 px-7 font-medium transition hover:bg-white/10 focus-visible:ring-4 focus-visible:ring-white/30 focus-visible:outline-none"
+          >
             See my work
-          </Button>
+          </a>
         </div>
-        <ul class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
-          <li class="flex items-center gap-1.5">
-            <Icon name="check" size={16} class="text-emerald-500" /> Fixed quote before work starts
-          </li>
-          <li class="flex items-center gap-1.5">
-            <Icon name="check" size={16} class="text-emerald-500" /> You own all the code
-          </li>
-          <li class="flex items-center gap-1.5">
-            <Icon name="check" size={16} class="text-emerald-500" /> US, UK, EU and AU clients
-          </li>
+        <ul
+          class="hire-in mt-7 flex flex-wrap gap-x-5 gap-y-2 text-sm text-zinc-400"
+          style="--d:320ms"
+        >
+          {[
+            'Fixed quote before work starts',
+            'You own all the code',
+            'US, UK, EU and AU clients',
+          ].map((t) => (
+            <li class="flex items-center gap-1.5">
+              <Icon name="check" size={16} class="text-[#9aa6ff]" /> {t}
+            </li>
+          ))}
         </ul>
       </div>
 
-      <aside class={`${card} animate-fade-up p-6 shadow-sm`} aria-label="About me">
-        <div class="flex items-center gap-4">
+      <!-- Floating stack of real screenshots, each slowly scrolling like a live page -->
+      <div
+        class="hire-in relative mx-auto h-[25rem] w-full max-w-[34rem] sm:h-[30rem]"
+        style="--d:200ms"
+      >
+        {heroShots.map((p, i) => (
+          <figure
+            class:list={[
+              'hire-frame absolute overflow-hidden rounded-2xl bg-white shadow-[0_30px_80px_-20px_rgb(0_0_0/0.7)] ring-1 ring-white/15',
+              i === 0 && 'top-0 left-0 z-10 w-[62%] -rotate-3',
+              i === 1 && 'top-10 right-0 z-20 w-[60%] rotate-2',
+              i === 2 && 'bottom-0 left-[18%] z-30 w-[58%] -rotate-1',
+            ]}
+            style={`--float:${i * 1.4}s`}
+            aria-hidden="true"
+          >
+            <div class="flex h-7 items-center gap-1.5 border-b border-zinc-200 bg-zinc-100 px-3">
+              <span class="size-2 rounded-full bg-[#ff5f57]"></span>
+              <span class="size-2 rounded-full bg-[#febc2e]"></span>
+              <span class="size-2 rounded-full bg-[#28c840]"></span>
+              <span class="ml-2 truncate text-[10px] text-zinc-500">{host(p.url)}</span>
+            </div>
+            <div class="aspect-[4/3] overflow-hidden">
+              <img
+                src={p.image}
+                alt=""
+                width="720"
+                height="1800"
+                fetchpriority={i === 2 ? 'high' : 'auto'}
+                class="hire-autoscroll w-full"
+                style={`--delay:${i * -4}s`}
+              />
+            </div>
+          </figure>
+        ))}
+
+        <div class="absolute -bottom-6 -left-2 z-40 flex items-center gap-3 rounded-2xl bg-white/10 p-2.5 pr-5 shadow-2xl ring-1 ring-white/20 backdrop-blur-md sm:-left-6">
           <img
             src={HIRE.photo}
             alt={HIRE.name}
             width="256"
             height="256"
-            fetchpriority="high"
-            class="size-20 rounded-2xl object-cover ring-4 ring-accent/20"
+            class="size-12 rounded-xl object-cover"
           />
-          <div>
-            <p class="font-semibold">{HIRE.name}</p>
-            <p class="text-sm text-muted">{HIRE.role}</p>
-            <p class="text-sm text-muted">Surat, India (IST)</p>
+          <div class="leading-tight">
+            <p class="text-sm font-semibold">{HIRE.name}</p>
+            <p class="text-xs text-zinc-300">{HIRE.role} · Surat, India</p>
           </div>
         </div>
-        <dl class="mt-6 grid grid-cols-2 gap-3">
-          {proof.map((item) => (
-            <div class="flex flex-col-reverse rounded-xl bg-surface-2 p-3">
-              <dt class="text-xs leading-snug text-muted">{item.label}</dt>
-              <dd class="text-xl font-semibold tracking-tight">{item.value}</dd>
-            </div>
-          ))}
-        </dl>
-        <div class="mt-5 flex flex-wrap gap-2 text-sm">
-          {linkedin && (
-            <a
-              href={linkedin.href}
-              target="_blank"
-              rel="noopener"
-              class="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 hover:border-fg/30"
-            >
-              <Icon name="linkedin" size={15} /> LinkedIn
-            </a>
-          )}
-          {github && (
-            <a
-              href={github.href}
-              target="_blank"
-              rel="noopener"
-              class="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 hover:border-fg/30"
-            >
-              <Icon name="github" size={15} /> GitHub
-            </a>
-          )}
-          <a
-            href={HIRE.upworkUrl}
-            target="_blank"
-            rel="noopener"
-            class="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 hover:border-fg/30"
-          >
-            <Icon name="briefcase" size={15} /> Upwork
-          </a>
-        </div>
-      </aside>
+      </div>
     </Container>
 
-    <!-- Sites shipped -->
-    <div class="border-t border-line bg-surface/60">
-      <Container class="flex flex-wrap items-center gap-x-6 gap-y-2 py-5 text-sm text-muted">
-        <span class="font-medium text-fg">Sites I’ve shipped:</span>
-        {PORTFOLIO.projects.map((p) => (
-          <span>{host(p.url)}</span>
+    <!-- Proof band -->
+    <Container class="pb-12 sm:pb-16">
+      <dl class="grid grid-cols-2 overflow-hidden rounded-2xl bg-white/[0.04] ring-1 ring-white/10 lg:grid-cols-4">
+        {proof.map((item, i) => (
+          <div
+            class:list={[
+              'flex flex-col-reverse gap-1 p-6 sm:p-7',
+              i % 2 === 1 && 'border-l border-white/10',
+              i >= 2 && 'border-t border-white/10 lg:border-t-0',
+              i === 2 && 'lg:border-l',
+            ]}
+            data-reveal
+            style={`--d:${i * 80}ms`}
+          >
+            <dt class="text-sm text-zinc-400">{item.label}</dt>
+            <dd class="hire-accent text-4xl font-semibold tracking-tight sm:text-5xl">
+              {item.value}
+            </dd>
+          </div>
         ))}
-      </Container>
+      </dl>
+    </Container>
+
+    <!-- Sites shipped, as a slow marquee (static list without motion) -->
+    <div class="border-t border-white/10 bg-white/[0.02] py-5">
+      <p class="sr-only">
+        Sites I’ve shipped: {PORTFOLIO.projects.map((p) => host(p.url)).join(', ')}
+      </p>
+      <div class="hire-marquee flex overflow-hidden" aria-hidden="true">
+        {[0, 1].map(() => (
+          <ul class="hire-marquee-track flex shrink-0 items-center gap-12 pr-12 text-lg font-medium text-zinc-400">
+            {PORTFOLIO.projects.map((p) => (
+              <li class="flex items-center gap-12 whitespace-nowrap">
+                {host(p.url)} <span class="size-1.5 rounded-full bg-[#575eec]"></span>
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
     </div>
   </header>
 
   <!-- Selected work -->
   <Section id="work" class="scroll-mt-20">
-    <SectionHeader
-      eyebrow="Selected work"
-      title="Real sites for real businesses"
-      description="Mostly telehealth and service businesses in the US, where page speed and search traffic decide how many visitors become customers."
-    />
+    <div data-reveal>
+      <SectionHeader
+        eyebrow="Selected work"
+        title="Real sites for real businesses"
+        description="Mostly telehealth and service businesses in the US, where page speed and search traffic decide how many visitors become customers."
+      />
+    </div>
 
-    <article class={`${card} grid overflow-hidden lg:grid-cols-[1.1fr_1fr]`}>
+    <article class={`${card} grid overflow-hidden shadow-sm lg:grid-cols-[1.1fr_1fr]`} data-reveal>
       <div class="p-6 sm:p-10">
         <p class={eyebrow}>{caseStudy.eyebrow}</p>
         <h3 class="mt-3 text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
@@ -217,7 +269,7 @@ const card = 'rounded-2xl border border-line bg-surface';
                 href={p.url}
                 target="_blank"
                 rel="noopener"
-                class="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-sm hover:border-fg/30"
+                class="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-sm transition hover:border-accent hover:text-accent"
               >
                 {p.title} <Icon name="arrow-up-right" size={14} />
               </a>
@@ -226,39 +278,67 @@ const card = 'rounded-2xl border border-line bg-surface';
         </ul>
       </div>
       <div
-        class="relative hidden min-h-[26rem] overflow-hidden bg-surface-2 lg:block"
+        class="hire-ink relative hidden min-h-[30rem] overflow-hidden lg:block"
         aria-hidden="true"
       >
+        <div class="absolute -top-24 -right-24 size-80 rounded-full bg-[#575eec]/40 blur-[100px]"></div>
         {migrations.slice(0, 2).map((p, i) => (
-          <img
-            src={p.image}
-            alt=""
-            width="720"
-            height="1800"
-            loading="lazy"
-            decoding="async"
+          <figure
             class:list={[
-              'absolute w-[58%] rounded-xl border border-line shadow-xl',
-              i === 0 ? 'top-10 left-8' : 'top-24 right-8',
+              'hire-frame absolute w-[60%] overflow-hidden rounded-xl bg-white shadow-2xl ring-1 ring-white/15',
+              i === 0 ? 'top-10 left-8 -rotate-2' : 'top-28 right-8 rotate-2',
             ]}
-          />
+            style={`--float:${i * 1.6}s`}
+          >
+            <div class="flex h-6 items-center gap-1.5 border-b border-zinc-200 bg-zinc-100 px-2.5">
+              <span class="size-1.5 rounded-full bg-[#ff5f57]"></span>
+              <span class="size-1.5 rounded-full bg-[#febc2e]"></span>
+              <span class="size-1.5 rounded-full bg-[#28c840]"></span>
+              <span class="ml-1.5 truncate text-[9px] text-zinc-500">{host(p.url)}</span>
+            </div>
+            <div class="aspect-[3/4] overflow-hidden">
+              <img
+                src={p.image}
+                alt=""
+                width="720"
+                height="1800"
+                loading="lazy"
+                decoding="async"
+                class="hire-autoscroll hire-autoscroll-tall w-full"
+                style={`--delay:${i * -5}s`}
+              />
+            </div>
+          </figure>
         ))}
       </div>
     </article>
 
     <ul class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {otherWork.map((p) => (
-        <li class={`${card} group flex flex-col overflow-hidden`}>
-          <div class="aspect-[4/3] overflow-hidden border-b border-line bg-surface-2">
-            <img
-              src={p.image}
-              alt={`Home page of ${p.title}`}
-              width="720"
-              height="1800"
-              loading="lazy"
-              decoding="async"
-              class="w-full object-cover object-top transition-transform duration-500 group-hover:-translate-y-4"
-            />
+        <li
+          class={`${card} group flex flex-col overflow-hidden transition duration-300 hover:-translate-y-1 hover:shadow-xl`}
+          data-reveal
+        >
+          <div class="border-b border-line bg-surface-2 px-4 pt-4">
+            <div class="overflow-hidden rounded-t-lg bg-white shadow-sm ring-1 ring-black/5">
+              <div class="flex h-6 items-center gap-1.5 bg-zinc-100 px-2.5">
+                <span class="size-1.5 rounded-full bg-[#ff5f57]"></span>
+                <span class="size-1.5 rounded-full bg-[#febc2e]"></span>
+                <span class="size-1.5 rounded-full bg-[#28c840]"></span>
+                <span class="ml-1.5 truncate text-[10px] text-zinc-500">{host(p.url)}</span>
+              </div>
+              <div class="aspect-[4/3] overflow-hidden">
+                <img
+                  src={p.image}
+                  alt={`Home page of ${p.title}`}
+                  width="720"
+                  height="1800"
+                  loading="lazy"
+                  decoding="async"
+                  class="hire-peek w-full"
+                />
+              </div>
+            </div>
           </div>
           <div class="flex flex-1 flex-col p-6">
             <p class="text-xs font-medium text-muted">{p.type}</p>
@@ -283,19 +363,26 @@ const card = 'rounded-2xl border border-line bg-surface';
           </div>
         </li>
       ))}
-      <li class={`${card} flex flex-col justify-between bg-accent-soft/40 p-6`}>
+      <li
+        class="hire-ink relative isolate flex flex-col justify-between overflow-hidden rounded-2xl p-7 text-white"
+        data-reveal
+      >
+        <div
+          class="absolute -right-16 -bottom-16 -z-10 size-60 rounded-full bg-[#575eec]/50 blur-3xl"
+          aria-hidden="true"
+        ></div>
         <div>
-          <p class="text-xs font-medium text-muted">Publication, built and run by me</p>
-          <h3 class="mt-1 text-lg font-semibold">{SITE.name} (this site)</h3>
-          <p class="mt-2 text-sm leading-relaxed text-muted">
-            Designed and built in Astro and Tailwind CSS: static pages on Cloudflare, generated
-            social images, instant search, JSON-LD schema, sitemaps and RSS, and a newsletter and
-            lead form on a Cloudflare Worker.
+          <p class="text-xs font-medium text-zinc-400">Publication, built and run by me</p>
+          <h3 class="mt-1 text-2xl font-semibold">{SITE.name}</h3>
+          <p class="mt-3 text-sm leading-relaxed text-zinc-300">
+            The site you are on. Designed and built in Astro and Tailwind CSS: static pages on
+            Cloudflare, generated social images, instant search, JSON-LD schema, sitemaps and RSS,
+            and a newsletter and lead form on a Cloudflare Worker.
           </p>
         </div>
         <a
           href="/blog"
-          class="mt-4 inline-flex items-center gap-1 text-sm font-medium text-accent hover:underline"
+          class="mt-6 inline-flex items-center gap-1 text-sm font-medium text-[#9aa6ff] hover:underline"
         >
           Read the blog <Icon name="arrow-right" size={14} />
         </a>
@@ -305,57 +392,85 @@ const card = 'rounded-2xl border border-line bg-surface';
 
   <!-- Services -->
   <Section id="services" class="scroll-mt-20 border-t border-line bg-surface/50">
-    <SectionHeader
-      eyebrow="Services"
-      title="What I can build for you"
-      description="Every project starts with a free project plan and a fixed quote, so you know the scope and the price before any work starts."
-    />
-    <ul class="grid gap-6 lg:grid-cols-3">
-      {offers.map((offer) => (
-        <li
-          class:list={[
-            card,
-            'relative flex flex-col p-7',
-            offer.featured && 'border-accent/60 ring-4 ring-accent/10',
-          ]}
-        >
-          {offer.featured && (
-            <span class="absolute -top-3 left-7 rounded-full bg-accent px-3 py-1 text-xs font-medium text-accent-fg">
-              Recommended
-            </span>
-          )}
-          <span class="grid size-11 place-items-center rounded-xl bg-accent-soft text-accent">
-            <Icon name={offer.icon} size={22} />
-          </span>
-          <h3 class="mt-5 text-xl font-semibold">{offer.title}</h3>
-          <p class="mt-2 text-sm text-muted">{offer.forWho}</p>
-          <ul class="mt-6 flex-1 space-y-3 text-sm">
-            {offer.included.map((item) => (
-              <li class="flex gap-2.5">
-                <Icon name="check" size={18} class="shrink-0 text-emerald-500" />
-                {item}
-              </li>
-            ))}
-          </ul>
-          <div class="mt-7 flex items-end justify-between gap-3 border-t border-line pt-5">
-            <div>
-              <p class="font-semibold">{offer.priceFrom ?? 'Fixed quote'}</p>
-              <p class="text-xs text-muted">{offer.timeline}</p>
-            </div>
-            <a
-              href="#start"
-              class="inline-flex items-center gap-1 text-sm font-medium text-accent hover:underline"
-              data-need={offer.id}
+    <div data-reveal>
+      <SectionHeader
+        eyebrow="Services"
+        title="What I can build for you"
+        description="Every project starts with a free project plan and a fixed quote, so you know the scope and the price before any work starts."
+      />
+    </div>
+    <ul class="grid items-center gap-6 lg:grid-cols-3">
+      {offers.map((offer) => {
+        const dark = Boolean(offer.featured);
+        return (
+          <li
+            class:list={[
+              'relative flex flex-col rounded-2xl p-7 transition duration-300 hover:-translate-y-1',
+              dark
+                ? 'hire-ink text-white shadow-[0_30px_60px_-20px_rgb(87_94_236/0.6)] ring-1 ring-[#575eec]/60 lg:py-12'
+                : 'border border-line bg-surface hover:shadow-lg',
+            ]}
+            data-reveal
+          >
+            {dark && (
+              <span class="absolute -top-3 left-7 rounded-full bg-gradient-to-r from-[#575eec] to-[#8b5cf6] px-3 py-1 text-xs font-medium text-white">
+                Recommended
+              </span>
+            )}
+            <span
+              class:list={[
+                'grid size-11 place-items-center rounded-xl',
+                dark ? 'bg-white/10 text-[#9aa6ff]' : 'bg-accent-soft text-accent',
+              ]}
             >
-              Get a quote <Icon name="arrow-right" size={14} />
-            </a>
-          </div>
-        </li>
-      ))}
+              <Icon name={offer.icon} size={22} />
+            </span>
+            <h3 class="mt-5 text-xl font-semibold">{offer.title}</h3>
+            <p class:list={['mt-2 text-sm', dark ? 'text-zinc-300' : 'text-muted']}>
+              {offer.forWho}
+            </p>
+            <ul class="mt-6 flex-1 space-y-3 text-sm">
+              {offer.included.map((item) => (
+                <li class="flex gap-2.5">
+                  <Icon
+                    name="check"
+                    size={18}
+                    class:list={['shrink-0', dark ? 'text-[#9aa6ff]' : 'text-emerald-500']}
+                  />
+                  {item}
+                </li>
+              ))}
+            </ul>
+            <div
+              class:list={[
+                'mt-7 flex items-end justify-between gap-3 border-t pt-5',
+                dark ? 'border-white/15' : 'border-line',
+              ]}
+            >
+              <div>
+                <p class="font-semibold">{offer.priceFrom ?? 'Fixed quote'}</p>
+                <p class:list={['text-xs', dark ? 'text-zinc-400' : 'text-muted']}>
+                  {offer.timeline}
+                </p>
+              </div>
+              <a
+                href="#start"
+                class:list={[
+                  'inline-flex items-center gap-1 text-sm font-medium hover:underline',
+                  dark ? 'text-[#9aa6ff]' : 'text-accent',
+                ]}
+                data-need={offer.id}
+              >
+                Get a quote <Icon name="arrow-right" size={14} />
+              </a>
+            </div>
+          </li>
+        );
+      })}
     </ul>
-    <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
       {extras.map((item) => (
-        <li class={`${card} p-5`}>
+        <li class={`${card} p-5 transition hover:border-accent/50`} data-reveal>
           <p class="flex items-center gap-2 font-semibold">
             <Icon name={item.icon} size={18} class="text-accent" />
             {item.title}
@@ -368,15 +483,17 @@ const card = 'rounded-2xl border border-line bg-surface';
 
   <!-- Standards -->
   <Section>
-    <SectionHeader
-      eyebrow="Standards"
-      title="What every project includes"
-      description="I lead a front-end team day to day. Your project gets the same checks I expect from my developers."
-    />
+    <div data-reveal>
+      <SectionHeader
+        eyebrow="Standards"
+        title="What every project includes"
+        description="I lead a front-end team day to day. Your project gets the same checks I expect from my developers."
+      />
+    </div>
     <ul class="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
       {standards.map((item) => (
-        <li class="flex gap-4">
-          <span class="grid size-10 shrink-0 place-items-center rounded-xl border border-line bg-surface text-accent">
+        <li class="flex gap-4" data-reveal>
+          <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#575eec] to-[#8b5cf6] text-white shadow-[0_10px_24px_-10px_rgb(87_94_236/0.8)]">
             <Icon name={item.icon} size={20} />
           </span>
           <div>
@@ -390,12 +507,16 @@ const card = 'rounded-2xl border border-line bg-surface';
 
   <!-- Process -->
   <Section id="process" class="scroll-mt-20 border-t border-line">
-    <SectionHeader eyebrow="Process" title="How a project runs" />
+    <div data-reveal>
+      <SectionHeader eyebrow="Process" title="How a project runs" />
+    </div>
     <ol class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
       {process.map((step, i) => (
-        <li class={`${card} p-6`}>
-          <span class="font-mono text-sm text-accent">{String(i + 1).padStart(2, '0')}</span>
-          <h3 class="mt-3 font-semibold">{step.title}</h3>
+        <li class={`${card} relative overflow-hidden p-6`} data-reveal>
+          <span class="hire-accent-solid text-5xl font-semibold tracking-tight">
+            {String(i + 1).padStart(2, '0')}
+          </span>
+          <h3 class="mt-4 font-semibold">{step.title}</h3>
           <p class="mt-2 text-sm leading-relaxed text-muted">{step.text}</p>
         </li>
       ))}
@@ -407,7 +528,7 @@ const card = 'rounded-2xl border border-line bg-surface';
       <SectionHeader eyebrow="Reviews" title="What clients say" />
       <ul class="grid gap-6 md:grid-cols-2">
         {testimonials.map((t) => (
-          <li class={`${card} p-7`}>
+          <li class={`${card} p-7`} data-reveal>
             <blockquote class="text-lg leading-relaxed text-pretty">“{t.quote}”</blockquote>
             <p class="mt-5 text-sm">
               <span class="font-semibold">{t.name}</span>
@@ -425,13 +546,16 @@ const card = 'rounded-2xl border border-line bg-surface';
   <!-- Experience and toolkit -->
   <Section class="border-t border-line bg-surface/50">
     <div class="grid gap-12 lg:grid-cols-2">
-      <div>
+      <div data-reveal>
         <SectionHeader eyebrow="Experience" title="Background" />
         <ol class="relative space-y-8 border-l border-line pl-6">
-          {PORTFOLIO.experience.map((job) => (
+          {PORTFOLIO.experience.map((job, i) => (
             <li class="relative">
               <span
-                class="absolute top-1.5 -left-[1.95rem] size-3 rounded-full border-2 border-accent bg-bg"
+                class:list={[
+                  'absolute top-1.5 -left-[1.95rem] size-3 rounded-full border-2 border-accent',
+                  i === 0 ? 'bg-accent ring-4 ring-accent/20' : 'bg-bg',
+                ]}
                 aria-hidden="true"
               ></span>
               <p class="text-sm text-muted">
@@ -452,7 +576,7 @@ const card = 'rounded-2xl border border-line bg-surface';
           {PORTFOLIO.education.map((e) => `${e.degree}, ${e.school}`).join(' · ')}
         </p>
       </div>
-      <div>
+      <div data-reveal>
         <SectionHeader eyebrow="Toolkit" title="Tools I work with" />
         <dl class="space-y-5">
           {toolkit.map((group) => (
@@ -460,7 +584,7 @@ const card = 'rounded-2xl border border-line bg-surface';
               <dt class="text-sm font-semibold">{group.name}</dt>
               <dd class="mt-2 flex flex-wrap gap-2">
                 {group.items.map((item) => (
-                  <span class="rounded-full border border-line bg-surface px-3 py-1.5 text-sm">
+                  <span class="rounded-full border border-line bg-surface px-3 py-1.5 text-sm transition hover:border-accent hover:text-accent">
                     {item}
                   </span>
                 ))}
@@ -490,13 +614,13 @@ const card = 'rounded-2xl border border-line bg-surface';
       <SectionHeader eyebrow="FAQ" title="Questions clients ask" />
       <div class="space-y-3">
         {faq.map((item) => (
-          <details class={`${card} group p-5`}>
+          <details class={`${card} group p-5 transition open:border-accent/50`}>
             <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">
               {item.question}
               <Icon
                 name="plus"
                 size={18}
-                class="shrink-0 text-muted transition-transform group-open:rotate-45"
+                class="shrink-0 text-muted transition-transform group-open:rotate-45 group-open:text-accent"
               />
             </summary>
             <p class="mt-3 text-sm leading-relaxed text-muted">{item.answer}</p>
@@ -507,14 +631,23 @@ const card = 'rounded-2xl border border-line bg-surface';
   </Section>
 
   <!-- Contact -->
-  <section id="start" class="scroll-mt-20 border-t border-line bg-surface/50 py-14 sm:py-20">
+  <section
+    id="start"
+    class="hire-ink relative isolate scroll-mt-20 overflow-hidden py-16 text-white sm:py-24"
+  >
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+      <div class="hire-drift absolute top-1/4 -left-40 size-[36rem] rounded-full bg-[#575eec]/35 blur-[150px]"></div>
+      <div class="hire-grid absolute inset-0 opacity-60"></div>
+    </div>
     <Container class="grid items-start gap-12 lg:grid-cols-[1fr_34rem]">
-      <div>
-        <p class={eyebrow}>Start a project</p>
-        <h2 class="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
-          Get a free project plan and a fixed quote
+      <div data-reveal>
+        <p class="text-xs font-semibold tracking-[0.18em] text-[#9aa6ff] uppercase">
+          Start a project
+        </p>
+        <h2 class="mt-3 text-4xl leading-[1.08] font-semibold tracking-tight text-balance sm:text-5xl">
+          Get a free project plan and a <span class="hire-accent">fixed quote</span>
         </h2>
-        <p class="mt-4 max-w-xl leading-relaxed text-pretty text-muted">
+        <p class="mt-5 max-w-xl leading-relaxed text-pretty text-zinc-300">
           Tell me what you need and share your Figma file or current site if you have one. I read
           every request myself and reply with:
         </p>
@@ -526,16 +659,30 @@ const card = 'rounded-2xl border border-line bg-surface';
             'A fixed price, with no obligation',
           ].map((item) => (
             <li class="flex gap-3">
-              <span class="grid size-6 shrink-0 place-items-center rounded-full bg-accent text-accent-fg">
+              <span class="grid size-6 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#575eec] to-[#8b5cf6] text-white">
                 <Icon name="check" size={14} />
               </span>
               {item}
             </li>
           ))}
         </ul>
-        <p class="mt-8 text-sm text-muted">
+        <div class="mt-9 flex items-center gap-3">
+          <img
+            src={HIRE.photo}
+            alt=""
+            width="256"
+            height="256"
+            loading="lazy"
+            class="size-12 rounded-full object-cover ring-2 ring-white/20"
+          />
+          <p class="text-sm leading-tight text-zinc-300">
+            <span class="block font-medium text-white">{HIRE.name}</span>
+            {HIRE.role}
+          </p>
+        </div>
+        <p class="mt-8 text-sm text-zinc-400">
           Prefer email? Write to{' '}
-          <a href={`mailto:${LEGAL.email}`} class="text-fg underline underline-offset-4">
+          <a href={`mailto:${LEGAL.email}`} class="text-white underline underline-offset-4">
             {LEGAL.email}
           </a>
           , or{' '}
@@ -543,17 +690,164 @@ const card = 'rounded-2xl border border-line bg-surface';
             href={HIRE.upworkUrl}
             target="_blank"
             rel="noopener"
-            class="text-fg underline underline-offset-4"
+            class="text-white underline underline-offset-4"
           >
             hire me on Upwork
           </a>
           .
         </p>
       </div>
-      <LeadForm />
+      <div class="text-fg shadow-[0_30px_80px_-20px_rgb(0_0_0/0.6)]" data-reveal>
+        <LeadForm />
+      </div>
     </Container>
   </section>
 </BaseLayout>
+
+<style is:global>
+  .hire-ink {
+    background-color: #0b0d13;
+  }
+  .hire-grid {
+    background-image:
+      linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: radial-gradient(ellipse 75% 65% at 60% 30%, #000 15%, transparent 75%);
+  }
+  .hire-accent {
+    background: linear-gradient(90deg, #9aa6ff, #c4b5fd 45%, #8b9dff 70%, #9aa6ff);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hire-accent-solid {
+    background: linear-gradient(135deg, #575eec, #8b5cf6);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  /* Card screenshots: hovering scrolls the full-page capture from top to bottom. */
+  .hire-peek {
+    transition: transform 6s cubic-bezier(0.45, 0, 0.55, 1);
+  }
+  .group:hover .hire-peek,
+  .group:focus-within .hire-peek {
+    transform: translateY(-70%);
+    transition-duration: 7s;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hire-in {
+      animation: hire-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      animation-delay: var(--d, 0ms);
+    }
+    .hire-accent {
+      animation: hire-shimmer 6s linear infinite;
+    }
+    .hire-ping {
+      animation: hire-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+    .hire-drift {
+      animation: hire-drift 18s ease-in-out infinite alternate;
+    }
+    .hire-drift-slow {
+      animation: hire-drift 26s ease-in-out infinite alternate-reverse;
+    }
+    .hire-frame {
+      animation: hire-float 7s ease-in-out infinite;
+      animation-delay: var(--float, 0s);
+    }
+    /* Hero and case study frames scroll on their own, like someone reading the page. */
+    .hire-autoscroll {
+      animation: hire-scroll 16s ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+    .hire-autoscroll-tall {
+      animation-name: hire-scroll-tall;
+    }
+    .hire-marquee-track {
+      animation: hire-marquee 40s linear infinite;
+    }
+    .hire-marquee:hover .hire-marquee-track {
+      animation-play-state: paused;
+    }
+    /* Scroll reveal: only hidden once the script has confirmed it can show them again. */
+    .hire-motion [data-reveal] {
+      opacity: 0;
+      transform: translateY(24px);
+      transition:
+        opacity 0.7s ease,
+        transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+      transition-delay: var(--d, 0ms);
+    }
+    .hire-motion [data-reveal].is-in {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes hire-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+  }
+  @keyframes hire-shimmer {
+    to {
+      background-position: -200% 0;
+    }
+  }
+  @keyframes hire-ping {
+    75%,
+    100% {
+      transform: scale(2.4);
+      opacity: 0;
+    }
+  }
+  @keyframes hire-drift {
+    to {
+      transform: translate(-60px, 40px) scale(1.08);
+    }
+  }
+  @keyframes hire-float {
+    50% {
+      translate: 0 -10px;
+    }
+  }
+  @keyframes hire-scroll {
+    0%,
+    12% {
+      transform: translateY(0);
+    }
+    50%,
+    62% {
+      transform: translateY(-70%);
+    }
+    100% {
+      transform: translateY(0);
+    }
+  }
+  @keyframes hire-scroll-tall {
+    0%,
+    12% {
+      transform: translateY(0);
+    }
+    50%,
+    62% {
+      transform: translateY(-60%);
+    }
+    100% {
+      transform: translateY(0);
+    }
+  }
+  @keyframes hire-marquee {
+    to {
+      transform: translateX(-100%);
+    }
+  }
+</style>
 
 <script>
   // "Get a quote" on a service card pre-ticks that need in the form.
@@ -564,5 +858,38 @@ const card = 'rounded-2xl border border-line bg-surface';
       `#hire-lead-form input[name="needs"][value="${link.dataset.need}"]`,
     );
     if (box) box.checked = true;
+  });
+
+  // Scroll reveal. Content stays visible without JavaScript or with reduced motion.
+  let observer: IntersectionObserver | undefined;
+  const setupReveal = () => {
+    observer?.disconnect();
+    const root = document.documentElement;
+    const items = document.querySelectorAll<HTMLElement>('[data-reveal]');
+    if (
+      !items.length ||
+      !('IntersectionObserver' in window) ||
+      matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      root.classList.remove('hire-motion');
+      return;
+    }
+    observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          entry.target.classList.add('is-in');
+          observer?.unobserve(entry.target);
+        }
+      },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+    );
+    items.forEach((el) => observer?.observe(el));
+    root.classList.add('hire-motion');
+  };
+  setupReveal();
+  document.addEventListener('astro:page-load', setupReveal);
+  document.addEventListener('astro:before-swap', () => {
+    document.documentElement.classList.remove('hire-motion');
   });
 </script>

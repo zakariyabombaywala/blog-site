@@ -31,7 +31,9 @@ export interface HireTestimonial {
 }
 
 export const HIRE_PAGE = {
-  headline: 'Fast, SEO-ready websites, built by a front-end tech lead',
+  /** Hero headline; the accent part gets the gradient. */
+  headline: 'Fast, SEO-ready websites, built by a',
+  headlineAccent: 'front-end tech lead',
   intro:
     'I turn Figma designs into React, Astro and WordPress sites that load fast, hold their layout on every screen and are easy for your team to edit. I have shipped nine client sites, including four WordPress sites I rebuilt in Astro.',
 
