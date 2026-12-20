@@ -18,7 +18,7 @@ One publishable draft at `src/content/blog/<slug>.md` that can rank. SEO rules l
 ---
 title: 'On-page H1'
 description: 'On-page excerpt (≠ metaDescription)'
-metaTitle: '30–48 chars, keyword near start (≠ title); site adds " · Quillyst"'
+metaTitle: '30–49 chars, keyword near start (≠ title); site adds " · Quillyst"'
 metaDescription: '120–160 chars, why click (≠ description)'
 primaryKeyword: 'exact search query from the rank brief'
 pubDate: YYYY-MM-DD # today IST

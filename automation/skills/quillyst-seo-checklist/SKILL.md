@@ -22,7 +22,7 @@ Site generates automatically for every post: canonical URL, Open Graph, Twitter 
 ### Titles and snippets
 
 - [ ] `title` = on-page H1 (clear, specific)
-- [ ] `metaTitle` = SEO title, **30–48 chars** (the site appends " · Quillyst"; full title under 60), primary keyword near the start, **≠ title**
+- [ ] `metaTitle` = SEO title, **30–49 chars** (the site appends " · Quillyst"; full title under 60), primary keyword near the start, **≠ title**
 - [ ] `description` = on-page excerpt
 - [ ] `metaDescription` = **120–160 chars** (checker allows 110–165), answers why click, includes keyword naturally, **≠ description**
 - [ ] No em dashes (`—`) in title, descriptions, headings, or body

@@ -20,6 +20,9 @@ for developers, and practical AI workflows for developers. This overrides any ol
 rotating across all categories.
 
 - In-scope categories: `web-development`, `design`, `ai` (developer workflows only).
+- If it assigns `ai`, write only a developer-focused topic (coding assistants, prompts, agents,
+  automation for developers). General AI news or consumer chatbot topics are out of scope, so
+  skip the category if no developer angle is winnable.
 - Never: health, finance, lifestyle, business, productivity, travel, legal or general news.
   `technology` only when the topic is squarely one of the in-scope subjects.
 
@@ -40,7 +43,7 @@ rotating across all categories.
    - Has clear search interest
    - Is an evergreen how-to guide, comparison or troubleshooting post (prefer these over news)
    - Stays useful after the news cycle
-   - Can link to 3–4 related Quillyst web posts
+   - Can link to 3–4 related Quillyst web-development and design posts, plus the category page
    - Prefer buying-intent angles (tools, hosting, courses) when a real product fit exists
 7. Keep a runner-up. Never pick: tragedies/crime victims, elections/war, celebrity gossip, adult/gambling/weapons, get-rich-quick/crypto hype/stock picks, weak medical claims, unverifiable topics.
 

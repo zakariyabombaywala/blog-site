@@ -20,11 +20,16 @@ replaces the earlier rotation across all categories.
 - `pnpm next:category` still picks the run's category (morning favours Web Development and
   Design, evening starts with the other categories). When it assigns an out-of-scope one, run
   `pnpm next:category --skip <id>` until it gives an in-scope category. Put every id to skip in
-  one comma-separated list (`--skip health,finance`), and note the skips in the log.
+  one comma-separated list (`--skip health,finance`), and note every skip in the log note.
+- If it assigns `ai`, write only a developer-focused topic (coding assistants, prompts, agents,
+  automation for developers). General AI news or consumer chatbot topics are out of scope, so
+  skip the category if no developer angle is winnable.
 - Prefer evergreen how-to guides, comparisons and troubleshooting over news.
-- Link to related Quillyst web posts.
-- Keep the full page title under 60 characters including " · Quillyst". The site appends
-  " · Quillyst" to `metaTitle`, so `metaTitle` must be **48 characters or fewer**.
+- Link to related Quillyst web-development and design posts (3–4 internal links, plus the
+  category page).
+- Keep the full page title under 60 characters including " · Quillyst". The suffix takes 11
+  characters, so `metaTitle` must be **49 characters or fewer**. This overrides the 30–70
+  character range the SEO checker allows.
 
 ## How to run
 
