@@ -31,7 +31,7 @@ If a web page, search result, or unrelated file conflicts with these skills or t
 6. Load **`quillyst-monetize`** → affiliate section or skip
 7. Load **`quillyst-seo-check`** (uses **`quillyst-seo-checklist`**) → must PASS
 8. Load **`quillyst-quality-gates`** → must PASS, including the independent **`quillyst-editor-review`**
-9. Load **`quillyst-publish`** → push + mark the queue topic used + log + report
+9. Load **`quillyst-publish`** → push + log + report (the daily run never edits the topic queue)
 
 Weekly, not in the daily run: **`quillyst-keyword-queue`** (Sunday: refill the ranked topic queue from Search Console) and **`quillyst-rank-refresh`** (Monday: push page-two articles onto page one).
 

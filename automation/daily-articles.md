@@ -61,15 +61,16 @@ Four agents, each with its own skills, share the repo:
    file (and `clusters.md` when gaps change).
 2. **Daily publisher** (06:30 IST): `quillyst-pick-topic` takes the next queued topic for the
    assigned category with `pnpm topic:next --category <id>` and only researches its own topic
-   when the queue has nothing suitable. `quillyst-publish` marks the topic used.
+   when the queue has nothing suitable. The article's slug is the topic id, so the queue skips
+   it from then on; the publisher never edits `topic-queue.json`.
 3. **Editor gate** (inside the publisher): `quillyst-quality-gates` runs `quillyst-editor-review`
    as a separate reviewer that did not write the draft. A FAIL sends the draft back for fixes
    under the two-rounds rule.
 4. **Weekly reviewer** (Monday): `quillyst-rank-refresh` drafts title fixes, refreshes slipping
    posts and adds links from older posts to new ones in the same cluster.
 
-Queue commands: `pnpm topic:next --category <id> [--all]`, `pnpm topic:mark <id> --status used --slug <slug>`,
-`pnpm topic:check`.
+Queue commands: `pnpm topic:next --category <id> [--all]`, `pnpm topic:reconcile` (weekly run
+only), `pnpm topic:mark <id> --status <status>`, `pnpm topic:check`.
 
 ## How to run
 

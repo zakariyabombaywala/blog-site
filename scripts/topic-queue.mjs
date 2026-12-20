@@ -1,12 +1,16 @@
 #!/usr/bin/env node
 /**
  * Reads and updates the ranked topic queue written by the weekly quillyst-keyword-queue skill.
- * The daily routine takes topics from it in quillyst-pick-topic.
+ * The daily routine takes topics from it in quillyst-pick-topic but never writes the file:
+ * a queued topic counts as published as soon as a post exists whose slug equals the topic id or
+ * whose primaryKeyword equals the topic's primaryKeyword, so `topic:next` skips it. The weekly
+ * run then records it with `topic:reconcile`.
  *
  *   pnpm topic:next --category web-development   # next queued topic for that category (JSON)
  *   pnpm topic:next --category ai --all          # every queued topic for it, in rank order
  *   pnpm topic:mark <id> --status used --slug <slug>
  *   pnpm topic:mark <id> --status dropped --reason "already covered by <slug>"
+ *   pnpm topic:reconcile                         # mark published queued topics used (weekly run)
  *   pnpm topic:check                             # validate the queue; exits 1 on errors
  *
  * `topic:next` exits 0 and prints `null` when the category has nothing queued, so the routine
@@ -50,14 +54,25 @@ function existingPosts() {
       const raw = readFileSync(join(BLOG_DIR, f), 'utf8');
       const front = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
       const data = front ? (parseYaml(front[1]) ?? {}) : {};
+      const rawDate = data.pubDate instanceof Date ? data.pubDate.toISOString() : data.pubDate;
+      const pubDate = rawDate ? String(rawDate).slice(0, 10) : null;
       return {
         slug: f.replace(/\.mdx?$/, ''),
         category: data.category,
+        pubDate,
         keyword: String(data.primaryKeyword ?? '')
           .trim()
           .toLowerCase(),
       };
     });
+}
+
+/** The existing post that publishes this topic, if any (same slug as the id, or same keyword). */
+function publishedAs(topic, posts) {
+  const kw = String(topic.primaryKeyword ?? '')
+    .trim()
+    .toLowerCase();
+  return posts.find((p) => p.slug === topic.id || (p.keyword && p.keyword === kw));
 }
 
 function check(queue) {
@@ -93,8 +108,12 @@ function check(queue) {
       if (keywords.has(kw))
         errors.push(`${where}: shares its primaryKeyword with ${keywords.get(kw)}`);
       keywords.set(kw, t.id);
-      const clash = posts.find((p) => p.keyword && p.keyword === kw);
-      if (clash) errors.push(`${where}: "${kw}" is already the primaryKeyword of ${clash.slug}`);
+      const published = publishedAs(t, posts);
+      if (published) {
+        warnings.push(
+          `${where}: already published as ${published.slug}; topic:next skips it and topic:reconcile marks it used`,
+        );
+      }
       for (const link of t.internalLinks ?? []) {
         if (!postPaths.has(link) && !IN_SCOPE.has(link.replace(/^\//, ''))) {
           warnings.push(`${where}: internal link ${link} is not an existing post`);
@@ -115,8 +134,9 @@ function check(queue) {
 }
 
 function queuedFor(queue, category) {
+  const posts = existingPosts();
   return queue.topics
-    .filter((t) => t.status === 'queued' && t.category === category)
+    .filter((t) => t.status === 'queued' && t.category === category && !publishedAs(t, posts))
     .sort((a, b) => (b.isPillar === true) - (a.isPillar === true) || a.rank - b.rank);
 }
 
@@ -156,6 +176,23 @@ switch (command) {
     console.log(`Marked ${id} as ${status}.`);
     break;
   }
+  case 'reconcile': {
+    const queue = load();
+    const posts = existingPosts();
+    let marked = 0;
+    for (const t of queue.topics) {
+      const published = t.status === 'queued' && publishedAs(t, posts);
+      if (!published) continue;
+      t.status = 'used';
+      t.usedSlug = published.slug;
+      t.usedAt = published.pubDate ?? today;
+      marked += 1;
+      console.log(`Marked ${t.id} used (published as ${published.slug}).`);
+    }
+    if (marked) save(queue);
+    console.log(`${marked} topic(s) reconciled.`);
+    break;
+  }
   case 'check': {
     const queue = load();
     const { errors, warnings, queued } = check(queue);
@@ -168,6 +205,6 @@ switch (command) {
     process.exit(errors.length ? 1 : 0);
   }
   default:
-    console.error('Usage: pnpm topic:<next|mark|check> (see scripts/topic-queue.mjs)');
+    console.error('Usage: pnpm topic:<next|mark|reconcile|check> (see scripts/topic-queue.mjs)');
     process.exit(1);
 }

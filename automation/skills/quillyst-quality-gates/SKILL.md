@@ -36,4 +36,4 @@ independent editor would not sign off.
 
 ## Pass
 
-Hand file path, the editor verdict (for the log note) and `queueId` to `quillyst-publish`.
+Hand file path, and the editor verdict (for the log note) to `quillyst-publish`.

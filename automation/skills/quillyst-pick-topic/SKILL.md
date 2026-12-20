@@ -39,17 +39,20 @@ rotating across all categories.
    workable exists in it. Note every skip, with the reason, in the run log.
 4. **Take the next queued topic first.** Run `pnpm topic:next --category <category>`. It prints
    the highest-ranked `queued` topic in `automation/topic-queue.json` for the assigned category
-   (a cluster's missing pillar always comes first), or `null` when there is none.
+   (a cluster's missing pillar always comes first), or `null` when there is none. It already
+   skips topics that a published post covers (same slug as the topic `id`, or same
+   `primaryKeyword`). **The daily run never edits `automation/topic-queue.json`**; the weekly
+   `quillyst-keyword-queue` run records used topics.
    - If it prints a topic, check it still holds: scan `src/content/blog/` (titles, slugs,
-     `primaryKeyword`) for a post published since the queue was written that now covers the same
-     query. If one does, run `pnpm topic:mark <id> --status dropped --reason "covered by <slug>"`
-     and run `pnpm topic:next` again.
+     `primaryKeyword`) for a post that covers the same query in other words. If one does, take
+     the next entry from `pnpm topic:next --category <category> --all` instead.
    - Use the topic's `primaryKeyword`, `relatedKeywords`, `intent`, `angle`, `cluster`,
      `isPillar`, `pillarUrl` and `internalLinks` as the hand-off. `quillyst-rank-plan` still
      studies the live SERP and may drop it below 5; then take the next queued topic once before
      falling back.
-   - Mark it used only after it is published: `quillyst-publish` runs
-     `pnpm topic:mark <id> --status used --slug <slug>`.
+   - **Slug = the topic `id`** (it is already a short kebab-case slug), and `primaryKeyword` = the
+     topic's `primaryKeyword`, unless `quillyst-rank-plan` finds a clearly better keyword. Keep
+     the slug equal to the `id` even then: that is how the queue knows the topic is published.
    - Take the runner-up from the same category's queue (`pnpm topic:next --category <category> --all`,
      second entry). If the queue has only one, use step 5 for the runner-up.
 5. **Fallback: research a topic (only when step 4 gives nothing usable).** Note `queue empty` or
@@ -77,4 +80,4 @@ rotating across all categories.
 ## Output
 
 Hand off: `{ run, category, cluster, isPillar, topic, primaryKeyword, relatedKeywords, angle, pillarUrl, internalLinks, whyItCanRank, queueId, runnerUp }`.
-`queueId` is the queue topic's `id`, or `null` when the topic came from the fallback research.
+`queueId` is the queue topic's `id` (and the slug to use), or `null` when the topic came from the fallback research.
