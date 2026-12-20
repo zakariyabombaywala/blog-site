@@ -3,6 +3,6 @@ import type { APIRoute } from 'astro';
 import { brandMarkSvg } from '@/lib/brand';
 
 export const GET: APIRoute = () =>
-  new Response(brandMarkSvg(), {
+  new Response(brandMarkSvg({ detail: 'simple' }), {
     headers: { 'Content-Type': 'image/svg+xml; charset=utf-8' },
   });
