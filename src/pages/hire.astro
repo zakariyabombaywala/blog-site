@@ -1,13 +1,13 @@
 ---
 /**
  * /hire: the page that turns Quillyst readers into web development clients.
- * Copy lives in src/config/hire-page.ts, projects and roles in src/config/portfolio.ts.
- * The contact form posts to /api/lead (see src/components/hire/LeadForm.astro).
+ * Premium studio look: always dark, oversized type with an italic serif accent, editorial
+ * work grid, numbered services. Copy lives in src/config/hire-page.ts, projects and roles in
+ * src/config/portfolio.ts. The contact form posts to /api/lead (src/components/hire/LeadForm).
+ * All motion is off under prefers-reduced-motion, and the page reads fine without JavaScript.
  */
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Container from '@/components/ui/Container.astro';
-import Section from '@/components/ui/Section.astro';
-import SectionHeader from '@/components/ui/SectionHeader.astro';
 import Icon from '@/components/ui/Icon.astro';
 import PostGrid from '@/components/blog/PostGrid.astro';
 import LeadForm from '@/components/hire/LeadForm.astro';
@@ -31,10 +31,9 @@ const articles = (await getAllPosts()).filter((post) => post.author.id === HIRE.
 const { caseStudy, offers, extras, standards, process, testimonials, faq, proof } = HIRE_PAGE;
 
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
+const pad = (n: number) => String(n).padStart(2, '0');
 const migrations = PORTFOLIO.projects.filter((p) => p.category === 'migration');
 const otherWork = PORTFOLIO.projects.filter((p) => p.category !== 'migration');
-const byTitle = (t: string) => PORTFOLIO.projects.find((p) => p.title === t)!;
-const heroShots = [byTitle('ParkingMD'), byTitle('HouseMaxxing'), byTitle('Minimal')];
 
 /** Every service on the page, for the OfferCatalog in the JSON-LD. */
 const services = [
@@ -43,690 +42,680 @@ const services = [
 ];
 
 const toolkit = [
-  { name: 'Front-end', items: ['React.js', 'Astro.js', 'JavaScript (ES6+)', 'HTML5', 'CSS3'] },
-  { name: 'Styling', items: ['Tailwind CSS', 'SCSS / Sass', 'Bootstrap', 'Grid and Flexbox'] },
-  {
-    name: 'WordPress',
-    items: ['Custom and child themes', 'Plugins (PHP, JS)', 'Bricks', 'Kadence', 'Elementor'],
-  },
-  {
-    name: 'SEO and analytics',
-    items: ['Technical SEO', 'JSON-LD schema', 'Open Graph', 'GTM', 'PostHog A/B tests'],
-  },
-  { name: 'Workflow', items: ['Figma to code', 'Git and GitHub', 'AI-assisted development'] },
+  'React.js',
+  'Astro.js',
+  'JavaScript',
+  'Tailwind CSS',
+  'SCSS',
+  'WordPress',
+  'Bricks',
+  'Elementor',
+  'Figma',
+  'Technical SEO',
+  'JSON-LD',
+  'GTM',
+  'PostHog',
+  'Git',
 ];
 
-const eyebrow = 'text-xs font-semibold tracking-[0.18em] text-accent uppercase';
-const card = 'rounded-2xl border border-line bg-surface';
+/** Small section label: a short rule and sentence-case text. */
+const label = 'flex items-center gap-3 text-sm text-muted before:h-px before:w-8 before:bg-accent';
+const h2 = 'text-4xl leading-[1.02] font-medium tracking-[-0.035em] text-balance sm:text-6xl';
+const serif = 'font-display font-normal tracking-normal italic';
 ---
 
 <BaseLayout
   title={meta.title}
   description={meta.description}
+  forceTheme="dark"
   showAds={false}
   schema={[
     ...profilePageSchema('/hire', `Hire ${HIRE.name}`, site, services),
     faqPageSchema(faq, '/hire', site),
   ]}
 >
-  <!-- Hero: dark band with framed screenshots of shipped sites -->
-  <header class="hire-ink relative isolate overflow-hidden text-white">
-    <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
-      <div class="hire-drift absolute -top-48 right-[-12%] size-[40rem] rounded-full bg-[#575eec]/45 blur-[140px]"></div>
-      <div class="hire-drift-slow absolute top-72 -left-40 size-[30rem] rounded-full bg-[#8b5cf6]/25 blur-[140px]"></div>
-      <div class="hire-grid absolute inset-0"></div>
-    </div>
+  <div class="hire bg-bg text-fg">
+    <!-- Hero -->
+    <header class="relative isolate flex min-h-[calc(100svh-4rem)] flex-col overflow-hidden">
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+        <div class="hire-glow absolute -top-1/3 right-[-15%] size-[60rem] rounded-full"></div>
+        <div class="hire-noise absolute inset-0"></div>
+      </div>
 
-    <Container class="grid items-center gap-14 pt-14 pb-16 sm:pt-20 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:pb-24">
-      <div>
-        <span class="hire-in inline-flex items-center gap-2 rounded-full bg-white/5 py-1 pr-3.5 pl-1.5 text-[13px] ring-1 ring-white/15">
-          <span class="relative grid size-5 place-items-center">
-            <span class="hire-ping absolute size-2.5 rounded-full bg-emerald-400"></span>
-            <span class="relative size-2.5 rounded-full bg-emerald-400"></span>
-          </span>
-          Available for freelance projects
-        </span>
-        <h1
-          class="hire-in mt-6 text-[2.6rem] leading-[1.04] font-semibold tracking-tight text-balance sm:text-6xl lg:text-[4.25rem]"
-          style="--d:80ms"
-        >
-          {HIRE_PAGE.headline} <span class="hire-accent">{HIRE_PAGE.headlineAccent}</span>
-        </h1>
-        <p
-          class="hire-in mt-6 max-w-xl text-lg leading-relaxed text-pretty text-zinc-300"
-          style="--d:160ms"
-        >
-          {HIRE_PAGE.intro}
-        </p>
-        <div class="hire-in mt-9 flex flex-wrap gap-3" style="--d:240ms">
-          <a
-            href="#start"
-            class="group inline-flex h-12 items-center gap-2 rounded-full bg-white px-7 font-medium text-zinc-950 shadow-[0_10px_40px_-10px_rgb(154_166_255/0.8)] transition hover:-translate-y-0.5 hover:bg-zinc-100 focus-visible:ring-4 focus-visible:ring-white/40 focus-visible:outline-none"
-          >
-            Get a free project plan
-            <Icon
-              name="arrow-right"
-              size={18}
-              class="transition-transform group-hover:translate-x-0.5"
+      <Container class="flex flex-1 flex-col pt-8 sm:pt-12">
+        <div class="hire-in flex flex-wrap items-center justify-between gap-4 text-sm text-muted">
+          <span class="flex items-center gap-3">
+            <img
+              src={HIRE.photo}
+              alt=""
+              width="256"
+              height="256"
+              class="size-9 rounded-full object-cover"
             />
-          </a>
-          <a
-            href="#work"
-            class="inline-flex h-12 items-center gap-2 rounded-full border border-white/25 px-7 font-medium transition hover:bg-white/10 focus-visible:ring-4 focus-visible:ring-white/30 focus-visible:outline-none"
-          >
-            See my work
-          </a>
+            <span>
+              <span class="text-fg">{HIRE.name}</span> · {HIRE.role}, Surat, India
+            </span>
+          </span>
+          <span class="flex items-center gap-2">
+            <span class="relative grid size-2.5 place-items-center">
+              <span class="hire-ping absolute size-2.5 rounded-full bg-emerald-400"></span>
+              <span class="relative size-2 rounded-full bg-emerald-400"></span>
+            </span>
+            Available for new projects
+          </span>
         </div>
-        <ul
-          class="hire-in mt-7 flex flex-wrap gap-x-5 gap-y-2 text-sm text-zinc-400"
-          style="--d:320ms"
-        >
-          {[
-            'Fixed quote before work starts',
-            'You own all the code',
-            'US, UK, EU and AU clients',
-          ].map((t) => (
-            <li class="flex items-center gap-1.5">
-              <Icon name="check" size={16} class="text-[#9aa6ff]" /> {t}
-            </li>
+
+        <div class="flex flex-1 flex-col justify-center py-14 sm:py-20">
+          <h1
+            class="hire-in max-w-[15ch] text-[clamp(2.75rem,8.4vw,7.75rem)] leading-[0.95] font-medium tracking-[-0.045em]"
+            style="--d:100ms"
+          >
+            {HIRE_PAGE.headline}
+            <span class={`${serif} text-accent`}>{HIRE_PAGE.headlineAccent}</span>
+            {HIRE_PAGE.headlineEnd}
+          </h1>
+
+          <div class="mt-12 grid gap-8 sm:mt-16 lg:grid-cols-[1fr_auto] lg:items-end">
+            <p
+              class="hire-in max-w-xl text-lg leading-relaxed text-pretty text-muted sm:text-xl"
+              style="--d:220ms"
+            >
+              {HIRE_PAGE.intro}
+            </p>
+            <div class="hire-in flex flex-wrap items-center gap-3" style="--d:320ms">
+              <a href="#start" class="hire-btn group">
+                Start a project
+                <span class="hire-btn-icon">
+                  <Icon name="arrow-up-right" size={18} />
+                </span>
+              </a>
+              <a href="#work" class="hire-btn-ghost">
+                Selected work
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <dl class="hire-in grid grid-cols-2 border-t border-line lg:grid-cols-4" style="--d:420ms">
+          {proof.map((item, i) => (
+            <div
+              class:list={[
+                'flex flex-col-reverse gap-2 py-6 sm:py-8',
+                i % 2 === 1 && 'border-l border-line pl-6',
+                i === 2 && 'lg:border-l lg:border-line lg:pl-6',
+                i >= 2 && 'border-t border-line lg:border-t-0',
+              ]}
+            >
+              <dt class="text-sm text-muted">{item.label}</dt>
+              <dd class="text-4xl font-medium tracking-[-0.03em] sm:text-5xl">{item.value}</dd>
+            </div>
           ))}
-        </ul>
-      </div>
+        </dl>
+      </Container>
+    </header>
 
-      <!-- Floating stack of real screenshots, each slowly scrolling like a live page -->
-      <div
-        class="hire-in relative mx-auto h-[25rem] w-full max-w-[34rem] sm:h-[30rem]"
-        style="--d:200ms"
-      >
-        {heroShots.map((p, i) => (
-          <figure
-            class:list={[
-              'hire-frame absolute overflow-hidden rounded-2xl bg-white shadow-[0_30px_80px_-20px_rgb(0_0_0/0.7)] ring-1 ring-white/15',
-              i === 0 && 'top-0 left-0 z-10 w-[62%] -rotate-3',
-              i === 1 && 'top-10 right-0 z-20 w-[60%] rotate-2',
-              i === 2 && 'bottom-0 left-[18%] z-30 w-[58%] -rotate-1',
-            ]}
-            style={`--float:${i * 1.4}s`}
-            aria-hidden="true"
-          >
-            <div class="flex h-7 items-center gap-1.5 border-b border-zinc-200 bg-zinc-100 px-3">
-              <span class="size-2 rounded-full bg-[#ff5f57]"></span>
-              <span class="size-2 rounded-full bg-[#febc2e]"></span>
-              <span class="size-2 rounded-full bg-[#28c840]"></span>
-              <span class="ml-2 truncate text-[10px] text-zinc-500">{host(p.url)}</span>
-            </div>
-            <div class="aspect-[4/3] overflow-hidden">
-              <img
-                src={p.image}
-                alt=""
-                width="720"
-                height="1800"
-                fetchpriority={i === 2 ? 'high' : 'auto'}
-                class="hire-autoscroll w-full"
-                style={`--delay:${i * -4}s`}
-              />
-            </div>
-          </figure>
-        ))}
-
-        <div class="absolute -bottom-6 -left-2 z-40 flex items-center gap-3 rounded-2xl bg-white/10 p-2.5 pr-5 shadow-2xl ring-1 ring-white/20 backdrop-blur-md sm:-left-6">
-          <img
-            src={HIRE.photo}
-            alt={HIRE.name}
-            width="256"
-            height="256"
-            class="size-12 rounded-xl object-cover"
-          />
-          <div class="leading-tight">
-            <p class="text-sm font-semibold">{HIRE.name}</p>
-            <p class="text-xs text-zinc-300">{HIRE.role} · Surat, India</p>
-          </div>
-        </div>
-      </div>
-    </Container>
-
-    <!-- Proof band -->
-    <Container class="pb-12 sm:pb-16">
-      <dl class="grid grid-cols-2 overflow-hidden rounded-2xl bg-white/[0.04] ring-1 ring-white/10 lg:grid-cols-4">
-        {proof.map((item, i) => (
-          <div
-            class:list={[
-              'flex flex-col-reverse gap-1 p-6 sm:p-7',
-              i % 2 === 1 && 'border-l border-white/10',
-              i >= 2 && 'border-t border-white/10 lg:border-t-0',
-              i === 2 && 'lg:border-l',
-            ]}
-            data-reveal
-            style={`--d:${i * 80}ms`}
-          >
-            <dt class="text-sm text-zinc-400">{item.label}</dt>
-            <dd class="hire-accent text-4xl font-semibold tracking-tight sm:text-5xl">
-              {item.value}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </Container>
-
-    <!-- Sites shipped, as a slow marquee (static list without motion) -->
-    <div class="border-t border-white/10 bg-white/[0.02] py-5">
+    <!-- Sites shipped -->
+    <div class="border-y border-line py-6 sm:py-8">
       <p class="sr-only">
         Sites I’ve shipped: {PORTFOLIO.projects.map((p) => host(p.url)).join(', ')}
       </p>
       <div class="hire-marquee flex overflow-hidden" aria-hidden="true">
         {[0, 1].map(() => (
-          <ul class="hire-marquee-track flex shrink-0 items-center gap-12 pr-12 text-lg font-medium text-zinc-400">
+          <ul class="hire-marquee-track flex shrink-0 items-center gap-10 pr-10 sm:gap-16 sm:pr-16">
             {PORTFOLIO.projects.map((p) => (
-              <li class="flex items-center gap-12 whitespace-nowrap">
-                {host(p.url)} <span class="size-1.5 rounded-full bg-[#575eec]"></span>
+              <li class="flex items-center gap-10 text-3xl whitespace-nowrap text-muted sm:gap-16 sm:text-5xl">
+                <span class={serif}>{host(p.url)}</span>
+                <span class="text-accent">✦</span>
               </li>
             ))}
           </ul>
         ))}
       </div>
     </div>
-  </header>
 
-  <!-- Selected work -->
-  <Section id="work" class="scroll-mt-20">
-    <div data-reveal>
-      <SectionHeader
-        eyebrow="Selected work"
-        title="Real sites for real businesses"
-        description="Mostly telehealth and service businesses in the US, where page speed and search traffic decide how many visitors become customers."
-      />
-    </div>
-
-    <article class={`${card} grid overflow-hidden shadow-sm lg:grid-cols-[1.1fr_1fr]`} data-reveal>
-      <div class="p-6 sm:p-10">
-        <p class={eyebrow}>{caseStudy.eyebrow}</p>
-        <h3 class="mt-3 text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
-          {caseStudy.title}
-        </h3>
-        <p class="mt-4 leading-relaxed text-pretty text-muted">{caseStudy.summary}</p>
-        <ul class="mt-6 space-y-3">
-          {caseStudy.did.map((item) => (
-            <li class="flex gap-3">
-              <Icon name="check" size={20} class="mt-0.5 shrink-0 text-emerald-500" />
-              {item}
-            </li>
-          ))}
-        </ul>
-        {caseStudy.results.length > 0 && (
-          <dl class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
-            {caseStudy.results.map((r) => (
-              <div class="flex flex-col-reverse rounded-xl bg-surface-2 p-4">
-                <dt class="text-xs text-muted">{r.label}</dt>
-                <dd class="text-2xl font-semibold">{r.value}</dd>
-              </div>
-            ))}
-          </dl>
-        )}
-        <ul class="mt-8 flex flex-wrap gap-2">
-          {migrations.map((p) => (
-            <li>
-              <a
-                href={p.url}
-                target="_blank"
-                rel="noopener"
-                class="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-sm transition hover:border-accent hover:text-accent"
-              >
-                {p.title} <Icon name="arrow-up-right" size={14} />
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div
-        class="hire-ink relative hidden min-h-[30rem] overflow-hidden lg:block"
-        aria-hidden="true"
-      >
-        <div class="absolute -top-24 -right-24 size-80 rounded-full bg-[#575eec]/40 blur-[100px]"></div>
-        {migrations.slice(0, 2).map((p, i) => (
-          <figure
-            class:list={[
-              'hire-frame absolute w-[60%] overflow-hidden rounded-xl bg-white shadow-2xl ring-1 ring-white/15',
-              i === 0 ? 'top-10 left-8 -rotate-2' : 'top-28 right-8 rotate-2',
-            ]}
-            style={`--float:${i * 1.6}s`}
-          >
-            <div class="flex h-6 items-center gap-1.5 border-b border-zinc-200 bg-zinc-100 px-2.5">
-              <span class="size-1.5 rounded-full bg-[#ff5f57]"></span>
-              <span class="size-1.5 rounded-full bg-[#febc2e]"></span>
-              <span class="size-1.5 rounded-full bg-[#28c840]"></span>
-              <span class="ml-1.5 truncate text-[9px] text-zinc-500">{host(p.url)}</span>
-            </div>
-            <div class="aspect-[3/4] overflow-hidden">
-              <img
-                src={p.image}
-                alt=""
-                width="720"
-                height="1800"
-                loading="lazy"
-                decoding="async"
-                class="hire-autoscroll hire-autoscroll-tall w-full"
-                style={`--delay:${i * -5}s`}
-              />
-            </div>
-          </figure>
-        ))}
-      </div>
-    </article>
-
-    <ul class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {otherWork.map((p) => (
-        <li
-          class={`${card} group flex flex-col overflow-hidden transition duration-300 hover:-translate-y-1 hover:shadow-xl`}
-          data-reveal
-        >
-          <div class="border-b border-line bg-surface-2 px-4 pt-4">
-            <div class="overflow-hidden rounded-t-lg bg-white shadow-sm ring-1 ring-black/5">
-              <div class="flex h-6 items-center gap-1.5 bg-zinc-100 px-2.5">
-                <span class="size-1.5 rounded-full bg-[#ff5f57]"></span>
-                <span class="size-1.5 rounded-full bg-[#febc2e]"></span>
-                <span class="size-1.5 rounded-full bg-[#28c840]"></span>
-                <span class="ml-1.5 truncate text-[10px] text-zinc-500">{host(p.url)}</span>
-              </div>
-              <div class="aspect-[4/3] overflow-hidden">
-                <img
-                  src={p.image}
-                  alt={`Home page of ${p.title}`}
-                  width="720"
-                  height="1800"
-                  loading="lazy"
-                  decoding="async"
-                  class="hire-peek w-full"
-                />
-              </div>
-            </div>
+    <!-- Selected work -->
+    <section id="work" class="scroll-mt-16 py-20 sm:py-32">
+      <Container>
+        <div class="mb-14 flex flex-wrap items-end justify-between gap-6 sm:mb-20" data-reveal>
+          <div>
+            <p class={label}>Selected work</p>
+            <h2 class={`${h2} mt-5`}>
+              Sites built for <span class={serif}>real</span> businesses
+            </h2>
           </div>
-          <div class="flex flex-1 flex-col p-6">
-            <p class="text-xs font-medium text-muted">{p.type}</p>
-            <h3 class="mt-1 text-lg font-semibold">{p.title}</h3>
-            <p class="mt-2 flex-1 text-sm leading-relaxed text-muted">{p.summary}</p>
-            <div class="mt-4 flex items-center justify-between gap-3">
-              <ul class="flex flex-wrap gap-1.5">
-                {p.stack.slice(0, 2).map((s) => (
-                  <li class="rounded-full bg-surface-2 px-2.5 py-1 text-xs">{s}</li>
-                ))}
-              </ul>
-              <a
-                href={p.url}
-                target="_blank"
-                rel="noopener"
-                class="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-accent hover:underline"
-                aria-label={`Visit ${p.title}`}
-              >
-                Visit <Icon name="arrow-up-right" size={14} />
-              </a>
-            </div>
-          </div>
-        </li>
-      ))}
-      <li
-        class="hire-ink relative isolate flex flex-col justify-between overflow-hidden rounded-2xl p-7 text-white"
-        data-reveal
-      >
-        <div
-          class="absolute -right-16 -bottom-16 -z-10 size-60 rounded-full bg-[#575eec]/50 blur-3xl"
-          aria-hidden="true"
-        ></div>
-        <div>
-          <p class="text-xs font-medium text-zinc-400">Publication, built and run by me</p>
-          <h3 class="mt-1 text-2xl font-semibold">{SITE.name}</h3>
-          <p class="mt-3 text-sm leading-relaxed text-zinc-300">
-            The site you are on. Designed and built in Astro and Tailwind CSS: static pages on
-            Cloudflare, generated social images, instant search, JSON-LD schema, sitemaps and RSS,
-            and a newsletter and lead form on a Cloudflare Worker.
+          <p class="max-w-sm text-muted">
+            Mostly telehealth and service businesses in the US, where speed and search traffic
+            decide how many visitors become customers.
           </p>
         </div>
-        <a
-          href="/blog"
-          class="mt-6 inline-flex items-center gap-1 text-sm font-medium text-[#9aa6ff] hover:underline"
-        >
-          Read the blog <Icon name="arrow-right" size={14} />
-        </a>
-      </li>
-    </ul>
-  </Section>
 
-  <!-- Services -->
-  <Section id="services" class="scroll-mt-20 border-t border-line bg-surface/50">
-    <div data-reveal>
-      <SectionHeader
-        eyebrow="Services"
-        title="What I can build for you"
-        description="Every project starts with a free project plan and a fixed quote, so you know the scope and the price before any work starts."
-      />
-    </div>
-    <ul class="grid items-center gap-6 lg:grid-cols-3">
-      {offers.map((offer) => {
-        const dark = Boolean(offer.featured);
-        return (
-          <li
-            class:list={[
-              'relative flex flex-col rounded-2xl p-7 transition duration-300 hover:-translate-y-1',
-              dark
-                ? 'hire-ink text-white shadow-[0_30px_60px_-20px_rgb(87_94_236/0.6)] ring-1 ring-[#575eec]/60 lg:py-12'
-                : 'border border-line bg-surface hover:shadow-lg',
-            ]}
-            data-reveal
-          >
-            {dark && (
-              <span class="absolute -top-3 left-7 rounded-full bg-gradient-to-r from-[#575eec] to-[#8b5cf6] px-3 py-1 text-xs font-medium text-white">
-                Recommended
-              </span>
-            )}
-            <span
-              class:list={[
-                'grid size-11 place-items-center rounded-xl',
-                dark ? 'bg-white/10 text-[#9aa6ff]' : 'bg-accent-soft text-accent',
-              ]}
-            >
-              <Icon name={offer.icon} size={22} />
-            </span>
-            <h3 class="mt-5 text-xl font-semibold">{offer.title}</h3>
-            <p class:list={['mt-2 text-sm', dark ? 'text-zinc-300' : 'text-muted']}>
-              {offer.forWho}
-            </p>
-            <ul class="mt-6 flex-1 space-y-3 text-sm">
-              {offer.included.map((item) => (
-                <li class="flex gap-2.5">
-                  <Icon
-                    name="check"
-                    size={18}
-                    class:list={['shrink-0', dark ? 'text-[#9aa6ff]' : 'text-emerald-500']}
+        <!-- Featured case study -->
+        <article class="group" data-reveal>
+          <div class="hire-panel relative aspect-[4/3] overflow-hidden rounded-3xl sm:aspect-[16/8]">
+            {migrations.slice(0, 3).map((p, i) => (
+              <figure
+                class:list={[
+                  'hire-frame absolute overflow-hidden rounded-xl bg-white shadow-[0_40px_80px_-30px_rgb(0_0_0/0.8)]',
+                  i === 0 && 'top-[12%] left-[6%] w-[44%] sm:w-[30%]',
+                  i === 1 && 'top-[20%] right-[6%] w-[44%] sm:right-auto sm:left-[37%] sm:w-[30%]',
+                  i === 2 && 'top-[12%] right-[6%] hidden w-[30%] sm:block',
+                ]}
+                style={`--float:${i * 1.5}s`}
+                aria-hidden="true"
+              >
+                <div class="flex h-6 items-center gap-1.5 bg-zinc-100 px-2.5">
+                  <span class="size-1.5 rounded-full bg-zinc-300"></span>
+                  <span class="size-1.5 rounded-full bg-zinc-300"></span>
+                  <span class="size-1.5 rounded-full bg-zinc-300"></span>
+                  <span class="ml-1.5 truncate text-[10px] text-zinc-500">{host(p.url)}</span>
+                </div>
+                <div class="aspect-[3/4] overflow-hidden">
+                  <img
+                    src={p.image}
+                    alt=""
+                    width="720"
+                    height="1800"
+                    loading="lazy"
+                    decoding="async"
+                    class="hire-autoscroll w-full"
+                    style={`--delay:${i * -5}s`}
                   />
+                </div>
+              </figure>
+            ))}
+          </div>
+          <div class="mt-8 grid gap-8 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <p class="text-sm text-muted">{caseStudy.eyebrow} · WordPress to Astro</p>
+              <h3 class="mt-3 text-3xl leading-tight font-medium tracking-[-0.02em] text-balance sm:text-4xl">
+                {caseStudy.title}
+              </h3>
+              <p class="mt-4 leading-relaxed text-pretty text-muted">{caseStudy.summary}</p>
+            </div>
+            <div>
+              <ul class="divide-y divide-line border-y border-line">
+                {caseStudy.did.map((item, i) => (
+                  <li class="flex gap-5 py-4">
+                    <span class="font-mono text-sm text-accent">{pad(i + 1)}</span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              {caseStudy.results.length > 0 && (
+                <dl class="mt-6 grid grid-cols-3 gap-4">
+                  {caseStudy.results.map((r) => (
+                    <div class="flex flex-col-reverse">
+                      <dt class="text-xs text-muted">{r.label}</dt>
+                      <dd class="text-3xl font-medium">{r.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+              <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+                {migrations.map((p) => (
+                  <li>
+                    <a
+                      href={p.url}
+                      target="_blank"
+                      rel="noopener"
+                      class="hire-link inline-flex items-center gap-1"
+                    >
+                      {p.title} <Icon name="arrow-up-right" size={14} />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project grid -->
+        <ul class="mt-20 grid gap-x-8 gap-y-16 sm:mt-28 md:grid-cols-2">
+          {otherWork.map((p, i) => (
+            <li class:list={['group', i % 2 === 1 && 'md:mt-24']} data-reveal>
+              <a
+                href={p.url}
+                target="_blank"
+                rel="noopener"
+                class="block focus-visible:outline-none"
+                aria-label={`${p.title}: ${p.type} (opens the live site)`}
+              >
+                <div class="hire-panel relative aspect-[4/3] overflow-hidden rounded-3xl transition-transform duration-500 group-hover:scale-[0.985]">
+                  <div class="absolute inset-x-[10%] top-[10%] bottom-0 overflow-hidden rounded-t-xl bg-white shadow-[0_30px_60px_-20px_rgb(0_0_0/0.8)]">
+                    <div class="flex h-6 items-center gap-1.5 bg-zinc-100 px-2.5">
+                      <span class="size-1.5 rounded-full bg-zinc-300"></span>
+                      <span class="size-1.5 rounded-full bg-zinc-300"></span>
+                      <span class="size-1.5 rounded-full bg-zinc-300"></span>
+                      <span class="ml-1.5 truncate text-[10px] text-zinc-500">{host(p.url)}</span>
+                    </div>
+                    <img
+                      src={p.image}
+                      alt=""
+                      width="720"
+                      height="1800"
+                      loading="lazy"
+                      decoding="async"
+                      class="hire-peek w-full"
+                    />
+                  </div>
+                  <span class="absolute top-5 right-5 grid size-11 scale-75 place-items-center rounded-full bg-fg text-bg opacity-0 transition duration-300 group-hover:scale-100 group-hover:opacity-100 group-focus-visible:scale-100 group-focus-visible:opacity-100">
+                    <Icon name="arrow-up-right" size={18} />
+                  </span>
+                </div>
+                <div class="mt-5 flex items-baseline justify-between gap-4">
+                  <h3 class="text-2xl font-medium tracking-[-0.02em]">
+                    <span class="mr-2 font-mono text-sm text-muted">({pad(i + 1)})</span>
+                    {p.title}
+                  </h3>
+                  <p class="text-right text-sm text-muted">{p.stack[0]}</p>
+                </div>
+                <p class="mt-2 max-w-md text-sm leading-relaxed text-muted">{p.summary}</p>
+              </a>
+            </li>
+          ))}
+          <li class="md:mt-24" data-reveal>
+            <a href="/blog" class="group block">
+              <div class="hire-panel relative flex aspect-[4/3] flex-col justify-end overflow-hidden rounded-3xl p-8 transition-transform duration-500 group-hover:scale-[0.985]">
+                <span class={`${serif} text-6xl sm:text-7xl`}>{SITE.name}</span>
+                <span class="mt-3 max-w-sm text-sm text-muted">
+                  The site you’re on. Designed, built and run by me.
+                </span>
+              </div>
+              <div class="mt-5 flex items-baseline justify-between gap-4">
+                <h3 class="text-2xl font-medium tracking-[-0.02em]">
+                  <span class="mr-2 font-mono text-sm text-muted">
+                    ({pad(otherWork.length + 1)})
+                  </span>
+                  {SITE.name}
+                </h3>
+                <p class="text-sm text-muted">Astro</p>
+              </div>
+              <p class="mt-2 max-w-md text-sm leading-relaxed text-muted">
+                Static pages on Cloudflare, generated social images, instant search, JSON-LD schema,
+                RSS, and a newsletter and lead form on a Cloudflare Worker.
+              </p>
+            </a>
+          </li>
+        </ul>
+      </Container>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="scroll-mt-16 border-t border-line py-20 sm:py-32">
+      <Container class="grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+        <div class="lg:sticky lg:top-24 lg:self-start" data-reveal>
+          <p class={label}>Services</p>
+          <h2 class={`${h2} mt-5`}>
+            What I can <span class={serif}>build</span> for you
+          </h2>
+          <p class="mt-6 max-w-sm leading-relaxed text-muted">
+            Every project starts with a free project plan and a fixed quote, so you know the scope
+            and the price before any work starts.
+          </p>
+          <a href="#start" class="hire-btn group mt-8">
+            Get a free plan
+            <span class="hire-btn-icon">
+              <Icon name="arrow-up-right" size={18} />
+            </span>
+          </a>
+        </div>
+
+        <div>
+          <ol class="border-t border-line">
+            {offers.map((offer, i) => (
+              <li class="border-b border-line py-10" data-reveal>
+                <div class="flex items-start gap-6 sm:gap-10">
+                  <span class={`${serif} text-5xl leading-none text-accent sm:text-6xl`}>
+                    {pad(i + 1)}
+                  </span>
+                  <div class="flex-1">
+                    <div class="flex flex-wrap items-baseline justify-between gap-3">
+                      <h3 class="text-2xl font-medium tracking-[-0.02em] sm:text-3xl">
+                        {offer.title}
+                      </h3>
+                      {offer.featured && (
+                        <span class="rounded-full border border-accent/50 px-3 py-1 text-xs text-accent">
+                          Recommended
+                        </span>
+                      )}
+                    </div>
+                    <p class="mt-2 text-muted">{offer.forWho}</p>
+                    <ul class="mt-6 grid gap-x-8 gap-y-2.5 text-sm sm:grid-cols-2">
+                      {offer.included.map((item) => (
+                        <li class="flex gap-2.5">
+                          <Icon name="check" size={16} class="mt-0.5 shrink-0 text-accent" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                    <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+                      <span class="text-fg">{offer.priceFrom ?? 'Fixed quote'}</span>
+                      <span class="text-muted">{offer.timeline}</span>
+                      <a href="#start" class="hire-link ml-auto" data-need={offer.id}>
+                        Get a quote →
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <ul class="mt-10 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2">
+            {extras.map((item) => (
+              <li class="bg-bg p-6" data-reveal>
+                <p class="flex items-center gap-2 font-medium">
+                  <Icon name={item.icon} size={18} class="text-accent" />
+                  {item.title}
+                </p>
+                <p class="mt-2 text-sm leading-relaxed text-muted">{item.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Container>
+    </section>
+
+    <!-- Standards -->
+    <section class="border-t border-line py-20 sm:py-32">
+      <Container>
+        <div class="max-w-3xl" data-reveal>
+          <p class={label}>Standards</p>
+          <h2 class={`${h2} mt-5`}>
+            Built the way a <span class={serif}>tech lead</span> builds
+          </h2>
+          <p class="mt-6 max-w-xl leading-relaxed text-muted">
+            I lead a front-end team day to day. Your project gets the same checks I expect from my
+            developers.
+          </p>
+        </div>
+        <ul class="mt-14 grid gap-px overflow-hidden rounded-3xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+          {standards.map((item, i) => (
+            <li class="group bg-bg p-8 transition-colors hover:bg-surface" data-reveal>
+              <div class="flex items-center justify-between">
+                <span class="grid size-11 place-items-center rounded-full border border-line text-accent transition group-hover:border-accent">
+                  <Icon name={item.icon} size={20} />
+                </span>
+                <span class="font-mono text-xs text-muted">{pad(i + 1)}</span>
+              </div>
+              <h3 class="mt-10 text-xl font-medium">{item.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted">{item.text}</p>
+            </li>
+          ))}
+        </ul>
+      </Container>
+    </section>
+
+    <!-- Process -->
+    <section id="process" class="scroll-mt-16 border-t border-line py-20 sm:py-32">
+      <Container>
+        <div data-reveal>
+          <p class={label}>Process</p>
+          <h2 class={`${h2} mt-5`}>
+            From brief to <span class={serif}>launch</span>
+          </h2>
+        </div>
+        <ol class="mt-14 grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+          {process.map((step, i) => (
+            <li class="border-t border-line pt-6" data-reveal style={`--d:${i * 90}ms`}>
+              <span class={`${serif} text-5xl text-accent`}>{pad(i + 1)}</span>
+              <h3 class="mt-6 text-xl font-medium">{step.title}</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted">{step.text}</p>
+            </li>
+          ))}
+        </ol>
+      </Container>
+    </section>
+
+    {testimonials.length > 0 && (
+      <section class="border-t border-line py-20 sm:py-32">
+        <Container>
+          <p class={label}>Reviews</p>
+          <ul class="mt-10 grid gap-12 md:grid-cols-2">
+            {testimonials.map((t) => (
+              <li data-reveal>
+                <blockquote class={`${serif} text-3xl leading-snug text-pretty`}>
+                  “{t.quote}”
+                </blockquote>
+                <p class="mt-6 text-sm">
+                  <span class="font-medium">{t.name}</span>
+                  <span class="text-muted">
+                    {' '}
+                    · {t.detail} · via {t.source}
+                  </span>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
+    )}
+
+    <!-- About -->
+    <section class="border-t border-line py-20 sm:py-32">
+      <Container class="grid gap-14 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+        <div data-reveal>
+          <div class="hire-panel overflow-hidden rounded-3xl p-3">
+            <img
+              src={HIRE.photo}
+              alt={HIRE.name}
+              width="256"
+              height="256"
+              loading="lazy"
+              class="aspect-square w-full rounded-2xl object-cover grayscale transition duration-700 hover:grayscale-0"
+            />
+          </div>
+          <p class="mt-5 text-xl font-medium">{HIRE.name}</p>
+          <p class="text-muted">{HIRE.role}, EnactOn Technologies</p>
+        </div>
+        <div data-reveal>
+          <p class={label}>About</p>
+          <h2 class={`${h2} mt-5`}>
+            Two-plus years of <span class={serif}>shipping</span> websites
+          </h2>
+          <ol class="mt-12 border-t border-line">
+            {PORTFOLIO.experience.map((job) => (
+              <li class="grid gap-2 border-b border-line py-6 sm:grid-cols-[10rem_1fr]">
+                <p class="text-sm text-muted">
+                  {job.start} – {job.end}
+                </p>
+                <div>
+                  <h3 class="font-medium">
+                    {job.role} <span class="text-muted">· {job.company}</span>
+                  </h3>
+                  <p class="mt-1 text-sm leading-relaxed text-muted">{job.points[0]}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p class="mt-6 text-sm text-muted">
+            {PORTFOLIO.education.map((e) => `${e.degree}, ${e.school}`).join(' · ')}
+          </p>
+          <ul class="mt-10 flex flex-wrap gap-2">
+            {toolkit.map((tool) => (
+              <li class="rounded-full border border-line px-4 py-2 text-sm transition hover:border-accent hover:text-accent">
+                {tool}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Container>
+    </section>
+
+    {articles.length > 0 && (
+      <section class="border-t border-line py-20 sm:py-32">
+        <Container>
+          <div class="mb-12 flex flex-wrap items-end justify-between gap-6" data-reveal>
+            <div>
+              <p class={label}>Writing</p>
+              <h2 class={`${h2} mt-5`}>
+                Notes from <span class={serif}>client work</span>
+              </h2>
+            </div>
+            <a href="/blog" class="hire-link">
+              View all posts →
+            </a>
+          </div>
+          <PostGrid posts={articles.slice(0, 3)} />
+        </Container>
+      </section>
+    )}
+
+    <!-- FAQ -->
+    <section id="faq" class="scroll-mt-16 border-t border-line py-20 sm:py-32">
+      <Container class="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+        <div data-reveal>
+          <p class={label}>FAQ</p>
+          <h2 class={`${h2} mt-5`}>
+            Questions <span class={serif}>clients</span> ask
+          </h2>
+        </div>
+        <div class="border-t border-line">
+          {faq.map((item) => (
+            <details class="group border-b border-line">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-lg font-medium">
+                {item.question}
+                <span class="grid size-9 shrink-0 place-items-center rounded-full border border-line transition group-open:rotate-45 group-open:border-accent group-open:text-accent">
+                  <Icon name="plus" size={16} />
+                </span>
+              </summary>
+              <p class="max-w-2xl pb-6 leading-relaxed text-muted">{item.answer}</p>
+            </details>
+          ))}
+        </div>
+      </Container>
+    </section>
+
+    <!-- Contact -->
+    <section
+      id="start"
+      class="relative isolate scroll-mt-16 overflow-hidden border-t border-line py-20 sm:py-32"
+    >
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+        <div class="hire-glow absolute -bottom-1/2 -left-1/4 size-[56rem] rounded-full"></div>
+        <div class="hire-noise absolute inset-0"></div>
+      </div>
+      <Container>
+        <h2
+          class="max-w-[14ch] text-[clamp(2.75rem,8vw,7rem)] leading-[0.95] font-medium tracking-[-0.045em]"
+          data-reveal
+        >
+          Have a project in mind? <span class={`${serif} text-accent`}>Let’s talk.</span>
+        </h2>
+        <div class="mt-16 grid items-start gap-12 lg:grid-cols-[1fr_34rem]">
+          <div data-reveal>
+            <p class="max-w-md text-lg leading-relaxed text-muted">
+              Share your Figma file, current site or a short brief. I read every request myself and
+              reply with:
+            </p>
+            <ul class="mt-8 border-t border-line">
+              {[
+                'Page-by-page scope and what’s included',
+                'The stack I recommend: React, Astro or WordPress',
+                'A timeline with milestones',
+                'A fixed price, with no obligation',
+              ].map((item, i) => (
+                <li class="flex gap-5 border-b border-line py-4">
+                  <span class="font-mono text-sm text-accent">{pad(i + 1)}</span>
                   {item}
                 </li>
               ))}
             </ul>
-            <div
-              class:list={[
-                'mt-7 flex items-end justify-between gap-3 border-t pt-5',
-                dark ? 'border-white/15' : 'border-line',
-              ]}
-            >
-              <div>
-                <p class="font-semibold">{offer.priceFrom ?? 'Fixed quote'}</p>
-                <p class:list={['text-xs', dark ? 'text-zinc-400' : 'text-muted']}>
-                  {offer.timeline}
-                </p>
-              </div>
-              <a
-                href="#start"
-                class:list={[
-                  'inline-flex items-center gap-1 text-sm font-medium hover:underline',
-                  dark ? 'text-[#9aa6ff]' : 'text-accent',
-                ]}
-                data-need={offer.id}
-              >
-                Get a quote <Icon name="arrow-right" size={14} />
+            <p class="mt-8 text-sm text-muted">
+              Prefer email? Write to{' '}
+              <a href={`mailto:${LEGAL.email}`} class="hire-link text-fg">
+                {LEGAL.email}
               </a>
-            </div>
-          </li>
-        );
-      })}
-    </ul>
-    <ul class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {extras.map((item) => (
-        <li class={`${card} p-5 transition hover:border-accent/50`} data-reveal>
-          <p class="flex items-center gap-2 font-semibold">
-            <Icon name={item.icon} size={18} class="text-accent" />
-            {item.title}
-          </p>
-          <p class="mt-2 text-sm leading-relaxed text-muted">{item.text}</p>
-        </li>
-      ))}
-    </ul>
-  </Section>
-
-  <!-- Standards -->
-  <Section>
-    <div data-reveal>
-      <SectionHeader
-        eyebrow="Standards"
-        title="What every project includes"
-        description="I lead a front-end team day to day. Your project gets the same checks I expect from my developers."
-      />
-    </div>
-    <ul class="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-      {standards.map((item) => (
-        <li class="flex gap-4" data-reveal>
-          <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-[#575eec] to-[#8b5cf6] text-white shadow-[0_10px_24px_-10px_rgb(87_94_236/0.8)]">
-            <Icon name={item.icon} size={20} />
-          </span>
-          <div>
-            <h3 class="font-semibold">{item.title}</h3>
-            <p class="mt-1 text-sm leading-relaxed text-muted">{item.text}</p>
-          </div>
-        </li>
-      ))}
-    </ul>
-  </Section>
-
-  <!-- Process -->
-  <Section id="process" class="scroll-mt-20 border-t border-line">
-    <div data-reveal>
-      <SectionHeader eyebrow="Process" title="How a project runs" />
-    </div>
-    <ol class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-      {process.map((step, i) => (
-        <li class={`${card} relative overflow-hidden p-6`} data-reveal>
-          <span class="hire-accent-solid text-5xl font-semibold tracking-tight">
-            {String(i + 1).padStart(2, '0')}
-          </span>
-          <h3 class="mt-4 font-semibold">{step.title}</h3>
-          <p class="mt-2 text-sm leading-relaxed text-muted">{step.text}</p>
-        </li>
-      ))}
-    </ol>
-  </Section>
-
-  {testimonials.length > 0 && (
-    <Section class="border-t border-line">
-      <SectionHeader eyebrow="Reviews" title="What clients say" />
-      <ul class="grid gap-6 md:grid-cols-2">
-        {testimonials.map((t) => (
-          <li class={`${card} p-7`} data-reveal>
-            <blockquote class="text-lg leading-relaxed text-pretty">“{t.quote}”</blockquote>
-            <p class="mt-5 text-sm">
-              <span class="font-semibold">{t.name}</span>
-              <span class="text-muted">
-                {' '}
-                · {t.detail} · via {t.source}
-              </span>
+              , or{' '}
+              <a href={HIRE.upworkUrl} target="_blank" rel="noopener" class="hire-link text-fg">
+                hire me on Upwork
+              </a>
+              .
             </p>
-          </li>
-        ))}
-      </ul>
-    </Section>
-  )}
-
-  <!-- Experience and toolkit -->
-  <Section class="border-t border-line bg-surface/50">
-    <div class="grid gap-12 lg:grid-cols-2">
-      <div data-reveal>
-        <SectionHeader eyebrow="Experience" title="Background" />
-        <ol class="relative space-y-8 border-l border-line pl-6">
-          {PORTFOLIO.experience.map((job, i) => (
-            <li class="relative">
-              <span
-                class:list={[
-                  'absolute top-1.5 -left-[1.95rem] size-3 rounded-full border-2 border-accent',
-                  i === 0 ? 'bg-accent ring-4 ring-accent/20' : 'bg-bg',
-                ]}
-                aria-hidden="true"
-              ></span>
-              <p class="text-sm text-muted">
-                {job.start} – {job.end}
-              </p>
-              <h3 class="mt-1 font-semibold">
-                {job.role} <span class="font-normal text-muted">· {job.company}</span>
-              </h3>
-              <ul class="mt-2 space-y-1 text-sm leading-relaxed text-muted">
-                {job.points.slice(0, 3).map((point) => (
-                  <li>{point}</li>
-                ))}
-              </ul>
-            </li>
-          ))}
-        </ol>
-        <p class="mt-8 text-sm text-muted">
-          {PORTFOLIO.education.map((e) => `${e.degree}, ${e.school}`).join(' · ')}
-        </p>
-      </div>
-      <div data-reveal>
-        <SectionHeader eyebrow="Toolkit" title="Tools I work with" />
-        <dl class="space-y-5">
-          {toolkit.map((group) => (
-            <div>
-              <dt class="text-sm font-semibold">{group.name}</dt>
-              <dd class="mt-2 flex flex-wrap gap-2">
-                {group.items.map((item) => (
-                  <span class="rounded-full border border-line bg-surface px-3 py-1.5 text-sm transition hover:border-accent hover:text-accent">
-                    {item}
-                  </span>
-                ))}
-              </dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    </div>
-  </Section>
-
-  {articles.length > 0 && (
-    <Section class="border-t border-line">
-      <SectionHeader
-        eyebrow="Writing"
-        title="Articles I’ve written"
-        description="Front-end techniques I use in client projects."
-        action={{ label: 'View all posts', href: '/blog' }}
-      />
-      <PostGrid posts={articles.slice(0, 3)} />
-    </Section>
-  )}
-
-  <!-- FAQ -->
-  <Section id="faq" class="scroll-mt-20 border-t border-line">
-    <div class="grid gap-10 lg:grid-cols-[20rem_1fr]">
-      <SectionHeader eyebrow="FAQ" title="Questions clients ask" />
-      <div class="space-y-3">
-        {faq.map((item) => (
-          <details class={`${card} group p-5 transition open:border-accent/50`}>
-            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">
-              {item.question}
-              <Icon
-                name="plus"
-                size={18}
-                class="shrink-0 text-muted transition-transform group-open:rotate-45 group-open:text-accent"
-              />
-            </summary>
-            <p class="mt-3 text-sm leading-relaxed text-muted">{item.answer}</p>
-          </details>
-        ))}
-      </div>
-    </div>
-  </Section>
-
-  <!-- Contact -->
-  <section
-    id="start"
-    class="hire-ink relative isolate scroll-mt-20 overflow-hidden py-16 text-white sm:py-24"
-  >
-    <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
-      <div class="hire-drift absolute top-1/4 -left-40 size-[36rem] rounded-full bg-[#575eec]/35 blur-[150px]"></div>
-      <div class="hire-grid absolute inset-0 opacity-60"></div>
-    </div>
-    <Container class="grid items-start gap-12 lg:grid-cols-[1fr_34rem]">
-      <div data-reveal>
-        <p class="text-xs font-semibold tracking-[0.18em] text-[#9aa6ff] uppercase">
-          Start a project
-        </p>
-        <h2 class="mt-3 text-4xl leading-[1.08] font-semibold tracking-tight text-balance sm:text-5xl">
-          Get a free project plan and a <span class="hire-accent">fixed quote</span>
-        </h2>
-        <p class="mt-5 max-w-xl leading-relaxed text-pretty text-zinc-300">
-          Tell me what you need and share your Figma file or current site if you have one. I read
-          every request myself and reply with:
-        </p>
-        <ul class="mt-6 space-y-3">
-          {[
-            'Page-by-page scope and what’s included',
-            'The stack I recommend: React, Astro or WordPress',
-            'A timeline with milestones',
-            'A fixed price, with no obligation',
-          ].map((item) => (
-            <li class="flex gap-3">
-              <span class="grid size-6 shrink-0 place-items-center rounded-full bg-gradient-to-br from-[#575eec] to-[#8b5cf6] text-white">
-                <Icon name="check" size={14} />
-              </span>
-              {item}
-            </li>
-          ))}
-        </ul>
-        <div class="mt-9 flex items-center gap-3">
-          <img
-            src={HIRE.photo}
-            alt=""
-            width="256"
-            height="256"
-            loading="lazy"
-            class="size-12 rounded-full object-cover ring-2 ring-white/20"
-          />
-          <p class="text-sm leading-tight text-zinc-300">
-            <span class="block font-medium text-white">{HIRE.name}</span>
-            {HIRE.role}
-          </p>
+          </div>
+          <div data-reveal>
+            <LeadForm />
+          </div>
         </div>
-        <p class="mt-8 text-sm text-zinc-400">
-          Prefer email? Write to{' '}
-          <a href={`mailto:${LEGAL.email}`} class="text-white underline underline-offset-4">
-            {LEGAL.email}
-          </a>
-          , or{' '}
-          <a
-            href={HIRE.upworkUrl}
-            target="_blank"
-            rel="noopener"
-            class="text-white underline underline-offset-4"
-          >
-            hire me on Upwork
-          </a>
-          .
-        </p>
-      </div>
-      <div class="text-fg shadow-[0_30px_80px_-20px_rgb(0_0_0/0.6)]" data-reveal>
-        <LeadForm />
-      </div>
-    </Container>
-  </section>
+      </Container>
+    </section>
+  </div>
 </BaseLayout>
 
 <style is:global>
-  .hire-ink {
-    background-color: #0b0d13;
+  .hire-glow {
+    background: radial-gradient(
+      closest-side,
+      color-mix(in oklch, var(--accent) 22%, transparent),
+      transparent
+    );
   }
-  .hire-grid {
-    background-image:
-      linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
-    background-size: 64px 64px;
-    mask-image: radial-gradient(ellipse 75% 65% at 60% 30%, #000 15%, transparent 75%);
+  .hire-noise {
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
-  .hire-accent {
-    background: linear-gradient(90deg, #9aa6ff, #c4b5fd 45%, #8b9dff 70%, #9aa6ff);
-    background-size: 200% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  .hire-panel {
+    background:
+      radial-gradient(
+        120% 90% at 50% 0%,
+        color-mix(in oklch, var(--accent) 22%, transparent),
+        transparent 60%
+      ),
+      var(--surface);
+    box-shadow: inset 0 0 0 1px var(--line);
   }
-  .hire-accent-solid {
-    background: linear-gradient(135deg, #575eec, #8b5cf6);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  .hire-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    height: 3.5rem;
+    padding: 0 0.5rem 0 1.75rem;
+    border-radius: 999px;
+    background: var(--fg);
+    color: var(--bg);
+    font-weight: 500;
+    transition: transform 0.2s ease;
+  }
+  .hire-btn:hover {
+    transform: translateY(-2px);
+  }
+  .hire-btn-icon {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 999px;
+    background: var(--accent);
+    color: var(--accent-fg);
+    transition: transform 0.3s ease;
+  }
+  .hire-btn:hover .hire-btn-icon {
+    transform: rotate(45deg);
+  }
+  .hire-btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    height: 3.5rem;
+    padding: 0 1.75rem;
+    border-radius: 999px;
+    box-shadow: inset 0 0 0 1px var(--line);
+    font-weight: 500;
+    transition: box-shadow 0.2s ease;
+  }
+  .hire-btn-ghost:hover {
+    box-shadow: inset 0 0 0 1px var(--fg);
+  }
+  .hire-btn:focus-visible,
+  .hire-btn-ghost:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 4px var(--ring);
+  }
+  .hire-link {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    transition: background-size 0.3s ease;
+  }
+  .hire-link:hover,
+  .hire-link:focus-visible {
+    background-size: 100% 1px;
   }
   /* Card screenshots: hovering scrolls the full-page capture from top to bottom. */
   .hire-peek {
@@ -734,41 +723,31 @@ const card = 'rounded-2xl border border-line bg-surface';
   }
   .group:hover .hire-peek,
   .group:focus-within .hire-peek {
-    transform: translateY(-70%);
-    transition-duration: 7s;
+    transform: translateY(-65%);
+    transition-duration: 8s;
   }
 
   @media (prefers-reduced-motion: no-preference) {
     .hire-in {
-      animation: hire-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+      animation: hire-up 1s cubic-bezier(0.16, 1, 0.3, 1) both;
       animation-delay: var(--d, 0ms);
-    }
-    .hire-accent {
-      animation: hire-shimmer 6s linear infinite;
     }
     .hire-ping {
       animation: hire-ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
     }
-    .hire-drift {
-      animation: hire-drift 18s ease-in-out infinite alternate;
-    }
-    .hire-drift-slow {
-      animation: hire-drift 26s ease-in-out infinite alternate-reverse;
+    .hire-glow {
+      animation: hire-drift 20s ease-in-out infinite alternate;
     }
     .hire-frame {
-      animation: hire-float 7s ease-in-out infinite;
+      animation: hire-float 8s ease-in-out infinite;
       animation-delay: var(--float, 0s);
     }
-    /* Hero and case study frames scroll on their own, like someone reading the page. */
     .hire-autoscroll {
-      animation: hire-scroll 16s ease-in-out infinite;
+      animation: hire-scroll 18s ease-in-out infinite;
       animation-delay: var(--delay, 0s);
     }
-    .hire-autoscroll-tall {
-      animation-name: hire-scroll-tall;
-    }
     .hire-marquee-track {
-      animation: hire-marquee 40s linear infinite;
+      animation: hire-marquee 50s linear infinite;
     }
     .hire-marquee:hover .hire-marquee-track {
       animation-play-state: paused;
@@ -776,10 +755,10 @@ const card = 'rounded-2xl border border-line bg-surface';
     /* Scroll reveal: only hidden once the script has confirmed it can show them again. */
     .hire-motion [data-reveal] {
       opacity: 0;
-      transform: translateY(24px);
+      transform: translateY(32px);
       transition:
-        opacity 0.7s ease,
-        transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+        opacity 0.9s ease,
+        transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
       transition-delay: var(--d, 0ms);
     }
     .hire-motion [data-reveal].is-in {
@@ -791,12 +770,7 @@ const card = 'rounded-2xl border border-line bg-surface';
   @keyframes hire-up {
     from {
       opacity: 0;
-      transform: translateY(20px);
-    }
-  }
-  @keyframes hire-shimmer {
-    to {
-      background-position: -200% 0;
+      transform: translateY(28px);
     }
   }
   @keyframes hire-ping {
@@ -808,28 +782,15 @@ const card = 'rounded-2xl border border-line bg-surface';
   }
   @keyframes hire-drift {
     to {
-      transform: translate(-60px, 40px) scale(1.08);
+      transform: translate(-80px, 60px) scale(1.1);
     }
   }
   @keyframes hire-float {
     50% {
-      translate: 0 -10px;
+      translate: 0 -12px;
     }
   }
   @keyframes hire-scroll {
-    0%,
-    12% {
-      transform: translateY(0);
-    }
-    50%,
-    62% {
-      transform: translateY(-70%);
-    }
-    100% {
-      transform: translateY(0);
-    }
-  }
-  @keyframes hire-scroll-tall {
     0%,
     12% {
       transform: translateY(0);
@@ -850,7 +811,7 @@ const card = 'rounded-2xl border border-line bg-surface';
 </style>
 
 <script>
-  // "Get a quote" on a service card pre-ticks that need in the form.
+  // "Get a quote" on a service pre-ticks that need in the form.
   document.addEventListener('click', (event) => {
     const link = (event.target as HTMLElement | null)?.closest<HTMLAnchorElement>('a[data-need]');
     if (!link) return;
@@ -882,7 +843,7 @@ const card = 'rounded-2xl border border-line bg-surface';
           observer?.unobserve(entry.target);
         }
       },
-      { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+      { rootMargin: '0px 0px -8% 0px', threshold: 0.06 },
     );
     items.forEach((el) => observer?.observe(el));
     root.classList.add('hire-motion');
