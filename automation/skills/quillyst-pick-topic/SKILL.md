@@ -1,8 +1,9 @@
 ---
 name: quillyst-pick-topic
 description: >-
-  Picks one trending Quillyst topic in the assigned category with real
-  search demand and ranking potential. Use at the start of each morning or
+  Picks one Quillyst topic in an in-scope web category (web development,
+  design for developers, AI workflows for developers) with real search
+  demand and ranking potential. Use at the start of each morning or
   evening daily publish run, before research or writing.
 ---
 
@@ -12,23 +13,36 @@ description: >-
 
 One topic that can rank (search demand + durable angle) and can earn (buying intent when category allows).
 
+## Scope (web only, since 2026-12-20)
+
+Write **only** about web development, Astro, CSS, web performance and Core Web Vitals, web design
+for developers, and practical AI workflows for developers. This overrides any older rule about
+rotating across all categories.
+
+- In-scope categories: `web-development`, `design`, `ai` (developer workflows only).
+- Never: health, finance, lifestyle, business, productivity, travel, legal or general news.
+  `technology` only when the topic is squarely one of the in-scope subjects.
+
 ## Steps
 
 1. `pnpm install --frozen-lockfile` if needed. On `main`: `git pull --ff-only`.
 2. Today’s date = Asia/Kolkata `YYYY-MM-DD`. Run = **morning** if UTC hour &lt; 06, else **evening**.
-3. Category: `pnpm next:category` (must write in that category). Only if nothing workable: `pnpm next:category --skip <id>`.
+3. Category: `pnpm next:category`. If it assigns an out-of-scope category, run
+   `pnpm next:category --skip <id>` until it gives an in-scope one, listing every skipped id in one
+   comma-separated value (`--skip health,finance`). Also skip an in-scope category if nothing
+   workable exists in it. Note every skip, with the reason, in the run log.
 4. Scan existing `src/content/blog/` (titles, categories, tags, dates) — no near-duplicates, including today’s other run.
-5. Collect 6–10 trending candidates **in that category** (Google Trends RSS `geo=US|IN|GB`, category news queries). Weight morning = overnight IN/GB/US; evening = US morning then GB.
+5. Collect 6–10 candidates **in that category and in scope**: developer questions with steady
+   search demand (People also ask, related searches, framework docs and changelogs, Google Trends
+   RSS `geo=US|IN|GB`). Trending items are fine only when they lead to a durable how-to angle.
 6. Choose **one** that:
    - Matches assigned category
    - Has clear search interest
-   - Allows explainer / how-to / comparison / “what it means for you” (not a news copy)
+   - Is an evergreen how-to guide, comparison or troubleshooting post (prefer these over news)
    - Stays useful after the news cycle
-   - Prefer buying-intent angles in web-development, design, ai, technology, productivity, business when a real product fit exists
-7. Skip country-specific personal-finance topics dominated by banks, government sites and large
-   finance publishers (for example UK Premium Bonds or ISA limits: Quillyst's posts ranked 50–90).
-   In Finance, choose questions a small independent site can realistically win.
-8. Keep a runner-up. Never pick: tragedies/crime victims, elections/war, celebrity gossip, adult/gambling/weapons, get-rich-quick/crypto hype/stock picks, weak medical claims, unverifiable topics.
+   - Can link to 3–4 related Quillyst web posts
+   - Prefer buying-intent angles (tools, hosting, courses) when a real product fit exists
+7. Keep a runner-up. Never pick: tragedies/crime victims, elections/war, celebrity gossip, adult/gambling/weapons, get-rich-quick/crypto hype/stock picks, weak medical claims, unverifiable topics.
 
 ## Output
 

@@ -7,16 +7,24 @@ Quillyst publishes **twice a day, one article per run**. Full instructions live 
 | Morning | 06:30        | 01:00        |
 | Evening | 17:30        | 12:00        |
 
-## Category focus
+## Topic scope (web only)
 
-Web development and design are Quillyst's core (decided 2026-12-17 after the first Search
-Console review). `pnpm next:category` applies this automatically:
+Since 2026-12-20, Quillyst writes **only** about web development, Astro, CSS, web performance
+and Core Web Vitals, web design for developers, and practical AI workflows for developers. This
+replaces the earlier rotation across all categories.
 
-- **Morning run:** Web Development or Design, whichever is more due.
-- **Evening run:** the other seven categories in rotation.
-
-Either run falls back to the other group only when its own group is all skipped or already
-published today. `--any` ignores the focus; `--run morning|evening` overrides the run.
+- **In scope:** `web-development`, `design` (web design for developers) and `ai` (practical AI
+  workflows for developers only, not general AI news).
+- **Never:** health, finance, lifestyle, business, productivity, travel, legal or general news.
+  `technology` is out of scope unless the topic is squarely one of the in-scope subjects above.
+- `pnpm next:category` still picks the run's category (morning favours Web Development and
+  Design, evening starts with the other categories). When it assigns an out-of-scope one, run
+  `pnpm next:category --skip <id>` until it gives an in-scope category. Put every id to skip in
+  one comma-separated list (`--skip health,finance`), and note the skips in the log.
+- Prefer evergreen how-to guides, comparisons and troubleshooting over news.
+- Link to related Quillyst web posts.
+- Keep the full page title under 60 characters including " · Quillyst". The site appends
+  " · Quillyst" to `metaTitle`, so `metaTitle` must be **48 characters or fewer**.
 
 ## How to run
 

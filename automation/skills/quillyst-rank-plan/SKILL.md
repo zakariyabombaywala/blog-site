@@ -86,7 +86,7 @@ trust + links**; this skill controls the first three for every article.
    - **Freshness hooks**: which facts must carry "as of <Month YYYY>".
    - **Internal links**: 3–4 existing Quillyst posts in the same or related category plus the
      category page `/<category>`; note which cluster this post strengthens.
-   - **Titles**: 2 `metaTitle` options (30–60 chars ideal, keyword first, specific benefit,
+   - **Titles**: 2 `metaTitle` options (30–48 chars, since the site appends " · Quillyst" and the full title must stay under 60; keyword first, specific benefit,
      year or number only when true and useful) and 1 `metaDescription` (120–160 chars,
      answers "why this result"). Pick the one that stands out most against the top 10 titles.
    - **Slug**: short, contains the primary keyword's main words, no stop-word padding.
