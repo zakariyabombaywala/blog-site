@@ -1,0 +1,251 @@
+---
+/**
+ * Project request form for /hire. Posts to /api/lead (worker/index.js), the same endpoint as
+ * the /lp/hire form, so leads land in D1 and the owner gets an email. Works with the site's
+ * light and dark themes. Without UTM parameters the lead is tagged utm_source=hire-page.
+ */
+import Icon from '@/components/ui/Icon.astro';
+import { HIRE, LEGAL } from '@/config/site';
+
+const needs = [
+  { id: 'landing', label: 'Landing page' },
+  { id: 'website', label: 'Business website' },
+  { id: 'migration', label: 'WordPress to Astro' },
+  { id: 'react', label: 'React front-end' },
+  { id: 'speed', label: 'Speed or SEO fix' },
+  { id: 'automation', label: 'Automation' },
+];
+
+const input =
+  'h-12 w-full rounded-xl border border-line bg-bg px-4 text-[15px] text-fg transition outline-none placeholder:text-muted/70 focus:border-accent focus:ring-4 focus:ring-ring aria-[invalid=true]:border-red-500';
+const label = 'grid gap-2 text-sm font-medium';
+const error = 'hidden text-[13px] font-normal text-red-600 dark:text-red-400';
+---
+
+<div class="rounded-3xl border border-line bg-surface p-6 shadow-sm sm:p-8">
+  <form id="hire-lead-form" novalidate class="grid gap-5" data-state="idle">
+    <div class="grid gap-5 sm:grid-cols-2">
+      <label class={label}>
+        Your name
+        <input
+          name="name"
+          required
+          maxlength="100"
+          autocomplete="name"
+          placeholder="Jane Smith"
+          class={input}
+        />
+        <span class={error} data-error="name">
+          Please tell me your name.
+        </span>
+      </label>
+      <label class={label}>
+        Email
+        <input
+          name="email"
+          type="email"
+          required
+          maxlength="254"
+          autocomplete="email"
+          placeholder="jane@company.com"
+          class={input}
+        />
+        <span class={error} data-error="email">
+          Enter a valid email so I can reply.
+        </span>
+      </label>
+    </div>
+
+    <label class={label}>
+      <span>
+        Figma file or current website <span class="font-normal text-muted">(optional)</span>
+      </span>
+      <input name="link" type="url" maxlength="500" placeholder="https://" class={input} />
+      <span class={error} data-error="link">
+        That doesn’t look like a link. Start with https://
+      </span>
+    </label>
+
+    <fieldset class="grid gap-2.5">
+      <legend class="mb-2.5 text-sm font-medium">What do you need?</legend>
+      <div class="flex flex-wrap gap-2">
+        {needs.map((n) => (
+          <label class="cursor-pointer rounded-full border border-line bg-bg px-3.5 py-2 text-sm transition select-none hover:border-fg/30 has-checked:border-accent has-checked:bg-accent-soft has-checked:text-accent has-focus-visible:ring-4 has-focus-visible:ring-ring">
+            <input type="checkbox" name="needs" value={n.id} class="sr-only" />
+            {n.label}
+          </label>
+        ))}
+      </div>
+      <span class={error} data-error="needs">
+        Pick at least one.
+      </span>
+    </fieldset>
+
+    <div class="grid gap-5 sm:grid-cols-2">
+      <label class={label}>
+        Budget
+        <select name="budget" class={input}>
+          <option value="">Not sure yet</option>
+          <option>Under $500</option>
+          <option>$500 – $1,500</option>
+          <option>$1,500 – $5,000</option>
+          <option>$5,000+</option>
+        </select>
+      </label>
+      <label class={label}>
+        Timeline
+        <select name="timeline" class={input}>
+          <option value="">Flexible</option>
+          <option>ASAP</option>
+          <option>Within a month</option>
+          <option>1–3 months</option>
+        </select>
+      </label>
+    </div>
+
+    <label class={label}>
+      <span>
+        Anything else? <span class="font-normal text-muted">(optional)</span>
+      </span>
+      <textarea
+        name="message"
+        rows="3"
+        maxlength="2000"
+        placeholder="Goals, deadline, pages, tools to connect…"
+        class={`${input} h-auto py-3`}
+      ></textarea>
+    </label>
+
+    <!-- Honeypot: hidden from people, bots fill it. -->
+    <input
+      type="text"
+      name="company"
+      tabindex="-1"
+      autocomplete="off"
+      class="hidden"
+      aria-hidden="true"
+    />
+
+    <button
+      type="submit"
+      class="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-fg px-6 text-base font-medium text-bg shadow-sm transition-all duration-200 hover:bg-accent hover:text-accent-fg focus-visible:ring-4 focus-visible:ring-ring focus-visible:outline-none active:scale-[0.98] disabled:opacity-60"
+    >
+      <span data-label>Get my free project plan</span>
+      <Icon name="arrow-right" size={18} />
+    </button>
+
+    <p class={`${error} text-center`} data-error="form" role="alert">
+      Something went wrong. Please email {LEGAL.email} instead.
+    </p>
+    <p class="flex items-center justify-center gap-2 text-[13px] text-muted">
+      <Icon name="lock" size={14} /> Only used to reply to you. No spam, no mailing list.
+    </p>
+  </form>
+
+  <div id="hire-lead-success" hidden tabindex="-1" class="py-4 text-center outline-none">
+    <span class="mx-auto grid size-14 place-items-center rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
+      <Icon name="check" size={28} />
+    </span>
+    <h3 class="mt-5 text-2xl font-semibold tracking-tight">Thanks, your request is in.</h3>
+    <p class="mx-auto mt-3 max-w-sm text-pretty text-muted">
+      I’ll read it myself and reply to <strong data-email class="text-fg"></strong> with a project
+      plan and a fixed quote.
+    </p>
+    <a
+      href={HIRE.upworkUrl}
+      target="_blank"
+      rel="noopener"
+      class="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:underline"
+    >
+      Prefer Upwork? Message me there <Icon name="arrow-up-right" size={14} />
+    </a>
+  </div>
+</div>
+
+<script>
+  const EMAIL_RE = /^[^\s@<>"']+@[^\s@<>"']+\.[a-z]{2,}$/i;
+  const LINK_RE = /^https?:\/\/\S+\.\S+/i;
+
+  type Field = 'name' | 'email' | 'link' | 'needs' | 'form';
+
+  const showError = (form: HTMLFormElement, field: Field, on: boolean) => {
+    form.querySelector<HTMLElement>(`[data-error="${field}"]`)?.classList.toggle('hidden', !on);
+    const control = form.querySelector<HTMLInputElement>(`[name="${field}"]`);
+    if (control && field !== 'needs') control.setAttribute('aria-invalid', String(on));
+  };
+
+  // Bound once at document level, so it keeps working across ClientRouter page swaps.
+  document.addEventListener('submit', async (event) => {
+    const form = event.target;
+    if (!(form instanceof HTMLFormElement) || form.id !== 'hire-lead-form') return;
+    event.preventDefault();
+    if (form.dataset.state === 'sending') return;
+
+    const data = new FormData(form);
+    const value = (key: string) => String(data.get(key) ?? '').trim();
+    const lead = {
+      name: value('name'),
+      email: value('email').toLowerCase(),
+      link: value('link'),
+      needs: data.getAll('needs').map(String),
+      budget: value('budget'),
+      timeline: value('timeline'),
+      message: value('message'),
+      company: value('company'),
+    };
+
+    const problems: Field[] = [];
+    if (!lead.name) problems.push('name');
+    if (!EMAIL_RE.test(lead.email)) problems.push('email');
+    if (lead.link && !LINK_RE.test(lead.link)) problems.push('link');
+    if (lead.needs.length === 0) problems.push('needs');
+    (['name', 'email', 'link', 'needs', 'form'] as Field[]).forEach((f) =>
+      showError(form, f, problems.includes(f)),
+    );
+    if (problems.length) {
+      const first = problems[0] === 'needs' ? 'needs' : problems[0];
+      form.querySelector<HTMLInputElement>(`[name="${first}"]`)?.focus();
+      return;
+    }
+
+    const params = new URLSearchParams(location.search);
+    const label = form.querySelector<HTMLElement>('[data-label]');
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+    form.dataset.state = 'sending';
+    if (button) button.disabled = true;
+    if (label) label.textContent = 'Sending…';
+
+    try {
+      const res = await fetch('/api/lead', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          ...lead,
+          utm_source: params.get('utm_source') || 'hire-page',
+          utm_medium: params.get('utm_medium') || '',
+          utm_campaign: params.get('utm_campaign') || '',
+          gclid: params.get('gclid') || '',
+        }),
+      });
+      const result = (await res.json().catch(() => ({}))) as { ok?: boolean };
+      if (!res.ok || !result.ok) throw new Error('lead failed');
+
+      const w = window as unknown as { dataLayer?: unknown[] };
+      w.dataLayer?.push({ event: 'generate_lead', form: 'hire-page', needs: lead.needs.join(',') });
+
+      const success = document.getElementById('hire-lead-success');
+      const email = success?.querySelector<HTMLElement>('[data-email]');
+      if (email) email.textContent = lead.email;
+      form.hidden = true;
+      if (success) {
+        success.hidden = false;
+        success.focus();
+      }
+    } catch {
+      showError(form, 'form', true);
+      form.dataset.state = 'idle';
+      if (button) button.disabled = false;
+      if (label) label.textContent = 'Get my free project plan';
+    }
+  });
+</script>

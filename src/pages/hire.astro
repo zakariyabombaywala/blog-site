@@ -1,269 +1,482 @@
 ---
-import PageLayout from '@/layouts/PageLayout.astro';
+/**
+ * /hire: the page that turns Quillyst readers into web development clients.
+ * Copy lives in src/config/hire-page.ts, projects and roles in src/config/portfolio.ts.
+ * The contact form posts to /api/lead (see src/components/hire/LeadForm.astro).
+ */
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Container from '@/components/ui/Container.astro';
 import Section from '@/components/ui/Section.astro';
 import SectionHeader from '@/components/ui/SectionHeader.astro';
 import Button from '@/components/ui/Button.astro';
 import Icon from '@/components/ui/Icon.astro';
 import PostGrid from '@/components/blog/PostGrid.astro';
-import HireCTA from '@/components/hire/HireCTA.astro';
+import LeadForm from '@/components/hire/LeadForm.astro';
 import { HIRE, LEGAL, SITE, SOCIAL_LINKS } from '@/config/site';
+import { HIRE_PAGE } from '@/config/hire-page';
+import { PORTFOLIO } from '@/config/portfolio';
 import { getAllPosts } from '@/lib/posts';
 import type { PageMeta } from '@/lib/routes';
 import { faqPageSchema, profilePageSchema } from '@/lib/schema';
 
 /** Used for this page's <title> and for /sitemap, /sitemaps.xml and /llms.txt. */
 export const meta: PageMeta = {
-  title: 'Get a High-Performing Website Without the Development Hassle',
+  title: 'Hire Muhammad Zakariya: React, Astro & WordPress Developer',
   description:
-    'Turn your Figma designs into a fast, polished website that works across every device. Get clean code and strong Core Web Vitals without juggling multiple developers.',
+    'Front-end tech lead building fast, SEO-ready React, Astro and WordPress sites from Figma. 9 client sites shipped, 4 WordPress to Astro migrations.',
   order: 40,
 };
 
-const articles = (await getAllPosts()).filter((post) => post.author.id === HIRE.authorId);
 const site = Astro.site ?? new URL(Astro.url.origin);
+const articles = (await getAllPosts()).filter((post) => post.author.id === HIRE.authorId);
 const linkedin = SOCIAL_LINKS.find((link) => link.icon === 'linkedin');
+const github = SOCIAL_LINKS.find((link) => link.icon === 'github');
+const { caseStudy, offers, extras, standards, process, testimonials, faq, proof } = HIRE_PAGE;
 
-/** Career summary, from the CV and Upwork profile. */
-const experience = [
-  {
-    role: 'Front-End Tech Lead',
-    where: 'EnactOn Technologies',
-    when: 'Oct 2026 – present',
-    text: 'Leads front-end delivery across React, Astro and WordPress projects: technical decisions, code review and mentoring developers.',
-  },
-  {
-    role: 'Front-End Developer',
-    where: 'EnactOn Technologies',
-    when: 'Jun 2024 – Sep 2026',
-    text: 'Built and launched marketing websites in WordPress, React and Astro, including Astro sites tuned for Core Web Vitals, with on-page SEO, custom WordPress themes and plugin work.',
-  },
-  {
-    role: 'Freelance web developer',
-    where: 'Upwork',
-    when: 'Ongoing',
-    text: 'Figma-to-website builds, WordPress-to-Astro migrations, speed fixes and CRM automations for clients worldwide.',
-  },
+const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
+const migrations = PORTFOLIO.projects.filter((p) => p.category === 'migration');
+const otherWork = PORTFOLIO.projects.filter((p) => p.category !== 'migration');
+
+/** Every service on the page, for the OfferCatalog in the JSON-LD. */
+const services = [
+  ...offers.map((o) => ({ title: o.title, description: o.forWho })),
+  ...extras.map((e) => ({ title: e.title, description: e.text })),
 ];
 
-const faq = [
+const toolkit = [
+  { name: 'Front-end', items: ['React.js', 'Astro.js', 'JavaScript (ES6+)', 'HTML5', 'CSS3'] },
+  { name: 'Styling', items: ['Tailwind CSS', 'SCSS / Sass', 'Bootstrap', 'Grid and Flexbox'] },
   {
-    question: 'How much does a website cost?',
-    answer:
-      'It depends on the number of pages, the design and any integrations. After reviewing your design or brief, I send a fixed quote or an hourly estimate through Upwork before any work starts, so the cost is clear up front.',
+    name: 'WordPress',
+    items: ['Custom and child themes', 'Plugins (PHP, JS)', 'Bricks', 'Kadence', 'Elementor'],
   },
   {
-    question: 'How long does a project take?',
-    answer:
-      'A landing page usually takes a few days and a multi-page site a few weeks. You get a timeline with the quote, and previews along the way so you can check progress.',
+    name: 'SEO and analytics',
+    items: ['Technical SEO', 'JSON-LD schema', 'Open Graph', 'GTM', 'PostHog A/B tests'],
   },
-  {
-    question: 'Can you move my WordPress site to Astro without losing SEO?',
-    answer:
-      'Yes. I keep your URLs or add permanent redirects, carry over titles, descriptions and structured data, and check the new site in Search Console after launch, so rankings are protected while the site gets much faster.',
-  },
-  {
-    question: 'Which time zones do you work with?',
-    answer:
-      'I am based in India (IST) and work with clients in the US, UK, EU and Australia, with overlapping hours for calls and quick replies to messages.',
-  },
-  {
-    question: 'Do you help after launch?',
-    answer:
-      'Yes. Fixes, content updates and new features after launch can be arranged as hourly or ongoing work, agreed through Upwork.',
-  },
+  { name: 'Workflow', items: ['Figma to code', 'Git and GitHub', 'AI-assisted development'] },
 ];
+
+const eyebrow = 'text-xs font-semibold tracking-[0.18em] text-accent uppercase';
+const card = 'rounded-2xl border border-line bg-surface';
 ---
 
-<PageLayout
-  title={`Hire ${HIRE.name}`}
-  description={`Freelance React, Astro and WordPress development and automation from the developer who built ${SITE.name}.`}
-  metaTitle={meta.title}
-  metaDescription={meta.description}
-  eyebrow="Work with me"
+<BaseLayout
+  title={meta.title}
+  description={meta.description}
+  showAds={false}
   schema={[
-    ...profilePageSchema('/hire', `Hire ${HIRE.name}`, site),
+    ...profilePageSchema('/hire', `Hire ${HIRE.name}`, site, services),
     faqPageSchema(faq, '/hire', site),
   ]}
 >
-  <div slot="header" class="mt-8 flex flex-wrap gap-3">
-    <Button href={HIRE.upworkUrl} target="_blank" rel="noopener" size="lg">
-      Hire me on Upwork <Icon name="arrow-up-right" size={18} />
-    </Button>
-    <Button href="#services" variant="secondary" size="lg">
-      See services
-    </Button>
-  </div>
+  <!-- Hero -->
+  <header class="relative isolate overflow-hidden border-b border-line">
+    <div class="bg-grid absolute inset-0 -z-10" aria-hidden="true"></div>
+    <div
+      class="absolute -top-32 right-[-10%] -z-10 size-[28rem] rounded-full bg-accent/15 blur-3xl"
+      aria-hidden="true"
+    ></div>
+    <Container class="grid items-center gap-12 py-14 sm:py-20 lg:grid-cols-[1fr_22rem] lg:gap-16">
+      <div class="animate-fade-up">
+        <span class="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3 py-1 text-xs font-medium">
+          <span class="size-2 rounded-full bg-emerald-500"></span> Available for freelance projects
+        </span>
+        <h1 class="mt-5 text-4xl font-semibold tracking-tight text-balance sm:text-6xl">
+          {HIRE_PAGE.headline}
+        </h1>
+        <p class="mt-5 max-w-2xl text-lg leading-relaxed text-pretty text-muted">
+          {HIRE_PAGE.intro}
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <Button href="#start" size="lg">
+            Get a free project plan <Icon name="arrow-right" size={18} />
+          </Button>
+          <Button href="#work" variant="secondary" size="lg">
+            See my work
+          </Button>
+        </div>
+        <ul class="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted">
+          <li class="flex items-center gap-1.5">
+            <Icon name="check" size={16} class="text-emerald-500" /> Fixed quote before work starts
+          </li>
+          <li class="flex items-center gap-1.5">
+            <Icon name="check" size={16} class="text-emerald-500" /> You own all the code
+          </li>
+          <li class="flex items-center gap-1.5">
+            <Icon name="check" size={16} class="text-emerald-500" /> US, UK, EU and AU clients
+          </li>
+        </ul>
+      </div>
 
-  <Section spacing="sm">
-    <img
-      src={HIRE.photo}
-      alt={HIRE.name}
-      width="256"
-      height="256"
-      class="mb-8 size-28 rounded-full object-cover ring-4 ring-accent/30"
-    />
-    <div class="prose-blog">
-      <p>
-        I'm {HIRE.name}, a {HIRE.role}. {HIRE.summary}
-      </p>
-      <p>
-        You are looking at my work right now: {SITE.name} is an Astro and Tailwind CSS site I
-        designed and built, with generated social images, full-text search, RSS and automatic
-        sitemaps. My Upwork portfolio has more live client sites, including WordPress-to-Astro
-        migrations.
-      </p>
+      <aside class={`${card} animate-fade-up p-6 shadow-sm`} aria-label="About me">
+        <div class="flex items-center gap-4">
+          <img
+            src={HIRE.photo}
+            alt={HIRE.name}
+            width="256"
+            height="256"
+            fetchpriority="high"
+            class="size-20 rounded-2xl object-cover ring-4 ring-accent/20"
+          />
+          <div>
+            <p class="font-semibold">{HIRE.name}</p>
+            <p class="text-sm text-muted">{HIRE.role}</p>
+            <p class="text-sm text-muted">Surat, India (IST)</p>
+          </div>
+        </div>
+        <dl class="mt-6 grid grid-cols-2 gap-3">
+          {proof.map((item) => (
+            <div class="flex flex-col-reverse rounded-xl bg-surface-2 p-3">
+              <dt class="text-xs leading-snug text-muted">{item.label}</dt>
+              <dd class="text-xl font-semibold tracking-tight">{item.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <div class="mt-5 flex flex-wrap gap-2 text-sm">
+          {linkedin && (
+            <a
+              href={linkedin.href}
+              target="_blank"
+              rel="noopener"
+              class="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 hover:border-fg/30"
+            >
+              <Icon name="linkedin" size={15} /> LinkedIn
+            </a>
+          )}
+          {github && (
+            <a
+              href={github.href}
+              target="_blank"
+              rel="noopener"
+              class="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 hover:border-fg/30"
+            >
+              <Icon name="github" size={15} /> GitHub
+            </a>
+          )}
+          <a
+            href={HIRE.upworkUrl}
+            target="_blank"
+            rel="noopener"
+            class="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 hover:border-fg/30"
+          >
+            <Icon name="briefcase" size={15} /> Upwork
+          </a>
+        </div>
+      </aside>
+    </Container>
+
+    <!-- Sites shipped -->
+    <div class="border-t border-line bg-surface/60">
+      <Container class="flex flex-wrap items-center gap-x-6 gap-y-2 py-5 text-sm text-muted">
+        <span class="font-medium text-fg">Sites I’ve shipped:</span>
+        {PORTFOLIO.projects.map((p) => (
+          <span>{host(p.url)}</span>
+        ))}
+      </Container>
     </div>
+  </header>
+
+  <!-- Selected work -->
+  <Section id="work" class="scroll-mt-20">
+    <SectionHeader
+      eyebrow="Selected work"
+      title="Real sites for real businesses"
+      description="Mostly telehealth and service businesses in the US, where page speed and search traffic decide how many visitors become customers."
+    />
+
+    <article class={`${card} grid overflow-hidden lg:grid-cols-[1.1fr_1fr]`}>
+      <div class="p-6 sm:p-10">
+        <p class={eyebrow}>{caseStudy.eyebrow}</p>
+        <h3 class="mt-3 text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
+          {caseStudy.title}
+        </h3>
+        <p class="mt-4 leading-relaxed text-pretty text-muted">{caseStudy.summary}</p>
+        <ul class="mt-6 space-y-3">
+          {caseStudy.did.map((item) => (
+            <li class="flex gap-3">
+              <Icon name="check" size={20} class="mt-0.5 shrink-0 text-emerald-500" />
+              {item}
+            </li>
+          ))}
+        </ul>
+        {caseStudy.results.length > 0 && (
+          <dl class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {caseStudy.results.map((r) => (
+              <div class="flex flex-col-reverse rounded-xl bg-surface-2 p-4">
+                <dt class="text-xs text-muted">{r.label}</dt>
+                <dd class="text-2xl font-semibold">{r.value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+        <ul class="mt-8 flex flex-wrap gap-2">
+          {migrations.map((p) => (
+            <li>
+              <a
+                href={p.url}
+                target="_blank"
+                rel="noopener"
+                class="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-sm hover:border-fg/30"
+              >
+                {p.title} <Icon name="arrow-up-right" size={14} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div
+        class="relative hidden min-h-[26rem] overflow-hidden bg-surface-2 lg:block"
+        aria-hidden="true"
+      >
+        {migrations.slice(0, 2).map((p, i) => (
+          <img
+            src={p.image}
+            alt=""
+            width="720"
+            height="1800"
+            loading="lazy"
+            decoding="async"
+            class:list={[
+              'absolute w-[58%] rounded-xl border border-line shadow-xl',
+              i === 0 ? 'top-10 left-8' : 'top-24 right-8',
+            ]}
+          />
+        ))}
+      </div>
+    </article>
+
+    <ul class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {otherWork.map((p) => (
+        <li class={`${card} group flex flex-col overflow-hidden`}>
+          <div class="aspect-[4/3] overflow-hidden border-b border-line bg-surface-2">
+            <img
+              src={p.image}
+              alt={`Home page of ${p.title}`}
+              width="720"
+              height="1800"
+              loading="lazy"
+              decoding="async"
+              class="w-full object-cover object-top transition-transform duration-500 group-hover:-translate-y-4"
+            />
+          </div>
+          <div class="flex flex-1 flex-col p-6">
+            <p class="text-xs font-medium text-muted">{p.type}</p>
+            <h3 class="mt-1 text-lg font-semibold">{p.title}</h3>
+            <p class="mt-2 flex-1 text-sm leading-relaxed text-muted">{p.summary}</p>
+            <div class="mt-4 flex items-center justify-between gap-3">
+              <ul class="flex flex-wrap gap-1.5">
+                {p.stack.slice(0, 2).map((s) => (
+                  <li class="rounded-full bg-surface-2 px-2.5 py-1 text-xs">{s}</li>
+                ))}
+              </ul>
+              <a
+                href={p.url}
+                target="_blank"
+                rel="noopener"
+                class="inline-flex shrink-0 items-center gap-1 text-sm font-medium text-accent hover:underline"
+                aria-label={`Visit ${p.title}`}
+              >
+                Visit <Icon name="arrow-up-right" size={14} />
+              </a>
+            </div>
+          </div>
+        </li>
+      ))}
+      <li class={`${card} flex flex-col justify-between bg-accent-soft/40 p-6`}>
+        <div>
+          <p class="text-xs font-medium text-muted">Publication, built and run by me</p>
+          <h3 class="mt-1 text-lg font-semibold">{SITE.name} (this site)</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">
+            Designed and built in Astro and Tailwind CSS: static pages on Cloudflare, generated
+            social images, instant search, JSON-LD schema, sitemaps and RSS, and a newsletter and
+            lead form on a Cloudflare Worker.
+          </p>
+        </div>
+        <a
+          href="/blog"
+          class="mt-4 inline-flex items-center gap-1 text-sm font-medium text-accent hover:underline"
+        >
+          Read the blog <Icon name="arrow-right" size={14} />
+        </a>
+      </li>
+    </ul>
   </Section>
 
-  <Section id="services" class="scroll-mt-20">
-    <SectionHeader eyebrow="Services" title="What I Can Build for You" />
-    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {HIRE.services.map((service) => (
-        <li class="rounded-2xl border border-line bg-surface p-6">
-          <span class="grid size-10 place-items-center rounded-xl bg-accent-soft text-accent">
-            <Icon name={service.icon} size={20} />
+  <!-- Services -->
+  <Section id="services" class="scroll-mt-20 border-t border-line bg-surface/50">
+    <SectionHeader
+      eyebrow="Services"
+      title="What I can build for you"
+      description="Every project starts with a free project plan and a fixed quote, so you know the scope and the price before any work starts."
+    />
+    <ul class="grid gap-6 lg:grid-cols-3">
+      {offers.map((offer) => (
+        <li
+          class:list={[
+            card,
+            'relative flex flex-col p-7',
+            offer.featured && 'border-accent/60 ring-4 ring-accent/10',
+          ]}
+        >
+          {offer.featured && (
+            <span class="absolute -top-3 left-7 rounded-full bg-accent px-3 py-1 text-xs font-medium text-accent-fg">
+              Recommended
+            </span>
+          )}
+          <span class="grid size-11 place-items-center rounded-xl bg-accent-soft text-accent">
+            <Icon name={offer.icon} size={22} />
           </span>
-          <h3 class="mt-4 font-semibold">{service.title}</h3>
-          <p class="mt-2 text-sm leading-relaxed text-muted">{service.description}</p>
+          <h3 class="mt-5 text-xl font-semibold">{offer.title}</h3>
+          <p class="mt-2 text-sm text-muted">{offer.forWho}</p>
+          <ul class="mt-6 flex-1 space-y-3 text-sm">
+            {offer.included.map((item) => (
+              <li class="flex gap-2.5">
+                <Icon name="check" size={18} class="shrink-0 text-emerald-500" />
+                {item}
+              </li>
+            ))}
+          </ul>
+          <div class="mt-7 flex items-end justify-between gap-3 border-t border-line pt-5">
+            <div>
+              <p class="font-semibold">{offer.priceFrom ?? 'Fixed quote'}</p>
+              <p class="text-xs text-muted">{offer.timeline}</p>
+            </div>
+            <a
+              href="#start"
+              class="inline-flex items-center gap-1 text-sm font-medium text-accent hover:underline"
+              data-need={offer.id}
+            >
+              Get a quote <Icon name="arrow-right" size={14} />
+            </a>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {extras.map((item) => (
+        <li class={`${card} p-5`}>
+          <p class="flex items-center gap-2 font-semibold">
+            <Icon name={item.icon} size={18} class="text-accent" />
+            {item.title}
+          </p>
+          <p class="mt-2 text-sm leading-relaxed text-muted">{item.text}</p>
         </li>
       ))}
     </ul>
   </Section>
 
-  <Section spacing="sm">
-    <div class="grid gap-10 lg:grid-cols-2">
-      <div>
-        <SectionHeader eyebrow="Why Me" title="Why Clients Hire Me" />
-        <ul class="space-y-3">
-          {HIRE.reasons.map((reason) => (
-            <li class="flex gap-3 text-muted">
-              <Icon name="check" size={20} class="mt-0.5 shrink-0 text-emerald-500" />
-              {reason}
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div>
-        <SectionHeader eyebrow="Process" title="How I Work" />
-        <ol class="space-y-4">
-          {HIRE.process.map((step, index) => (
-            <li class="flex gap-4">
-              <span class="grid size-8 shrink-0 place-items-center rounded-full border border-line text-sm font-semibold">
-                {index + 1}
-              </span>
-              <div>
-                <p class="font-semibold">{step.title}</p>
-                <p class="text-sm text-muted">{step.description}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </div>
-  </Section>
-
-  <Section spacing="sm">
-    <SectionHeader eyebrow="Stack" title="Tools I Use" />
-    <ul class="flex flex-wrap gap-2">
-      {HIRE.stack.map((tool) => (
-        <li class="rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm">{tool}</li>
+  <!-- Standards -->
+  <Section>
+    <SectionHeader
+      eyebrow="Standards"
+      title="What every project includes"
+      description="I lead a front-end team day to day. Your project gets the same checks I expect from my developers."
+    />
+    <ul class="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+      {standards.map((item) => (
+        <li class="flex gap-4">
+          <span class="grid size-10 shrink-0 place-items-center rounded-xl border border-line bg-surface text-accent">
+            <Icon name={item.icon} size={20} />
+          </span>
+          <div>
+            <h3 class="font-semibold">{item.title}</h3>
+            <p class="mt-1 text-sm leading-relaxed text-muted">{item.text}</p>
+          </div>
+        </li>
       ))}
     </ul>
   </Section>
 
-  <Section spacing="sm">
-    <SectionHeader eyebrow="Experience" title="Background" />
-    <ol class="space-y-4">
-      {experience.map((item) => (
-        <li class="rounded-2xl border border-line bg-surface p-6">
-          <p class="flex flex-wrap items-baseline justify-between gap-2">
-            <span class="font-semibold">
-              {item.role} <span class="font-normal text-muted">· {item.where}</span>
-            </span>
-            <span class="text-sm text-muted">{item.when}</span>
-          </p>
-          <p class="mt-2 text-sm leading-relaxed text-muted">{item.text}</p>
+  <!-- Process -->
+  <Section id="process" class="scroll-mt-20 border-t border-line">
+    <SectionHeader eyebrow="Process" title="How a project runs" />
+    <ol class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+      {process.map((step, i) => (
+        <li class={`${card} p-6`}>
+          <span class="font-mono text-sm text-accent">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="mt-3 font-semibold">{step.title}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">{step.text}</p>
         </li>
       ))}
     </ol>
   </Section>
 
-  <Section spacing="sm">
-    <SectionHeader eyebrow="Selected work" title="Projects You Can Check" />
-    <div class="grid gap-4 md:grid-cols-2">
-      <div class="rounded-2xl border border-line bg-surface p-6">
-        <h3 class="font-semibold">{SITE.name} (this site)</h3>
-        <p class="mt-2 text-sm leading-relaxed text-muted">
-          Designed and built from scratch with Astro and Tailwind CSS: static pages served from
-          Cloudflare, animated SVG cover illustrations, instant site search, structured data for
-          Google, automatic sitemaps and RSS, and a newsletter signup running on a Cloudflare
-          Worker.
+  {testimonials.length > 0 && (
+    <Section class="border-t border-line">
+      <SectionHeader eyebrow="Reviews" title="What clients say" />
+      <ul class="grid gap-6 md:grid-cols-2">
+        {testimonials.map((t) => (
+          <li class={`${card} p-7`}>
+            <blockquote class="text-lg leading-relaxed text-pretty">“{t.quote}”</blockquote>
+            <p class="mt-5 text-sm">
+              <span class="font-semibold">{t.name}</span>
+              <span class="text-muted">
+                {' '}
+                · {t.detail} · via {t.source}
+              </span>
+            </p>
+          </li>
+        ))}
+      </ul>
+    </Section>
+  )}
+
+  <!-- Experience and toolkit -->
+  <Section class="border-t border-line bg-surface/50">
+    <div class="grid gap-12 lg:grid-cols-2">
+      <div>
+        <SectionHeader eyebrow="Experience" title="Background" />
+        <ol class="relative space-y-8 border-l border-line pl-6">
+          {PORTFOLIO.experience.map((job) => (
+            <li class="relative">
+              <span
+                class="absolute top-1.5 -left-[1.95rem] size-3 rounded-full border-2 border-accent bg-bg"
+                aria-hidden="true"
+              ></span>
+              <p class="text-sm text-muted">
+                {job.start} – {job.end}
+              </p>
+              <h3 class="mt-1 font-semibold">
+                {job.role} <span class="font-normal text-muted">· {job.company}</span>
+              </h3>
+              <ul class="mt-2 space-y-1 text-sm leading-relaxed text-muted">
+                {job.points.slice(0, 3).map((point) => (
+                  <li>{point}</li>
+                ))}
+              </ul>
+            </li>
+          ))}
+        </ol>
+        <p class="mt-8 text-sm text-muted">
+          {PORTFOLIO.education.map((e) => `${e.degree}, ${e.school}`).join(' · ')}
         </p>
-        <a href="/" class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent">
-          Explore the site <Icon name="arrow-right" size={14} />
-        </a>
       </div>
-      <div class="rounded-2xl border border-line bg-surface p-6">
-        <h3 class="font-semibold">Client websites</h3>
-        <p class="mt-2 text-sm leading-relaxed text-muted">
-          My Upwork portfolio shows live client sites built in WordPress, React and Astro, including
-          WordPress-to-Astro migrations, with screenshots and links to each project.
-        </p>
-        <a
-          href={HIRE.upworkUrl}
-          target="_blank"
-          rel="noopener"
-          class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent"
-        >
-          View the portfolio on Upwork <Icon name="arrow-up-right" size={14} />
-        </a>
+      <div>
+        <SectionHeader eyebrow="Toolkit" title="Tools I work with" />
+        <dl class="space-y-5">
+          {toolkit.map((group) => (
+            <div>
+              <dt class="text-sm font-semibold">{group.name}</dt>
+              <dd class="mt-2 flex flex-wrap gap-2">
+                {group.items.map((item) => (
+                  <span class="rounded-full border border-line bg-surface px-3 py-1.5 text-sm">
+                    {item}
+                  </span>
+                ))}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </div>
-  </Section>
-
-  <Section spacing="sm">
-    <SectionHeader eyebrow="FAQ" title="Questions Clients Ask" />
-    <div class="space-y-3">
-      {faq.map((item) => (
-        <details class="group rounded-2xl border border-line bg-surface p-5">
-          <summary class="cursor-pointer list-none font-semibold">{item.question}</summary>
-          <p class="mt-3 text-sm leading-relaxed text-muted">{item.answer}</p>
-        </details>
-      ))}
-    </div>
-  </Section>
-
-  <Section spacing="sm">
-    <SectionHeader eyebrow="Contact" title="Start a Project" />
-    <p class="text-muted">
-      The quickest way to start is a message on Upwork with your design, current site or a short
-      brief. You can also email{' '}
-      <a href={`mailto:${LEGAL.email}`} class="text-fg underline underline-offset-4">
-        {LEGAL.email}
-      </a>
-      {linkedin && (
-        <>
-          {' '}
-          or connect on{' '}
-          <a
-            href={linkedin.href}
-            target="_blank"
-            rel="noopener"
-            class="text-fg underline underline-offset-4"
-          >
-            LinkedIn
-          </a>
-        </>
-      )}
-      .
-    </p>
   </Section>
 
   {articles.length > 0 && (
-    <Section>
+    <Section class="border-t border-line">
       <SectionHeader
         eyebrow="Writing"
-        title="Articles I've Written"
+        title="Articles I’ve written"
         description="Front-end techniques I use in client projects."
         action={{ label: 'View all posts', href: '/blog' }}
       />
@@ -271,7 +484,85 @@ const faq = [
     </Section>
   )}
 
-  <Section spacing="sm">
-    <HireCTA placement="hire-page" />
+  <!-- FAQ -->
+  <Section id="faq" class="scroll-mt-20 border-t border-line">
+    <div class="grid gap-10 lg:grid-cols-[20rem_1fr]">
+      <SectionHeader eyebrow="FAQ" title="Questions clients ask" />
+      <div class="space-y-3">
+        {faq.map((item) => (
+          <details class={`${card} group p-5`}>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">
+              {item.question}
+              <Icon
+                name="plus"
+                size={18}
+                class="shrink-0 text-muted transition-transform group-open:rotate-45"
+              />
+            </summary>
+            <p class="mt-3 text-sm leading-relaxed text-muted">{item.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
   </Section>
-</PageLayout>
+
+  <!-- Contact -->
+  <section id="start" class="scroll-mt-20 border-t border-line bg-surface/50 py-14 sm:py-20">
+    <Container class="grid items-start gap-12 lg:grid-cols-[1fr_34rem]">
+      <div>
+        <p class={eyebrow}>Start a project</p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
+          Get a free project plan and a fixed quote
+        </h2>
+        <p class="mt-4 max-w-xl leading-relaxed text-pretty text-muted">
+          Tell me what you need and share your Figma file or current site if you have one. I read
+          every request myself and reply with:
+        </p>
+        <ul class="mt-6 space-y-3">
+          {[
+            'Page-by-page scope and what’s included',
+            'The stack I recommend: React, Astro or WordPress',
+            'A timeline with milestones',
+            'A fixed price, with no obligation',
+          ].map((item) => (
+            <li class="flex gap-3">
+              <span class="grid size-6 shrink-0 place-items-center rounded-full bg-accent text-accent-fg">
+                <Icon name="check" size={14} />
+              </span>
+              {item}
+            </li>
+          ))}
+        </ul>
+        <p class="mt-8 text-sm text-muted">
+          Prefer email? Write to{' '}
+          <a href={`mailto:${LEGAL.email}`} class="text-fg underline underline-offset-4">
+            {LEGAL.email}
+          </a>
+          , or{' '}
+          <a
+            href={HIRE.upworkUrl}
+            target="_blank"
+            rel="noopener"
+            class="text-fg underline underline-offset-4"
+          >
+            hire me on Upwork
+          </a>
+          .
+        </p>
+      </div>
+      <LeadForm />
+    </Container>
+  </section>
+</BaseLayout>
+
+<script>
+  // "Get a quote" on a service card pre-ticks that need in the form.
+  document.addEventListener('click', (event) => {
+    const link = (event.target as HTMLElement | null)?.closest<HTMLAnchorElement>('a[data-need]');
+    if (!link) return;
+    const box = document.querySelector<HTMLInputElement>(
+      `#hire-lead-form input[name="needs"][value="${link.dataset.need}"]`,
+    );
+    if (box) box.checked = true;
+  });
+</script>

@@ -194,7 +194,13 @@ export function postSchema(post: Post, site: URL): Node[] {
 }
 
 /** /hire: a profile page whose main subject is the Person, including the services offered. */
-export function profilePageSchema(path: string, name: string, site: URL): Node[] {
+export function profilePageSchema(
+  path: string,
+  name: string,
+  site: URL,
+  /** Services shown on the page; defaults to HIRE.services. */
+  services: readonly { title: string; description: string }[] = HIRE.services,
+): Node[] {
   const url = abs(path, site);
   return [
     {
@@ -210,7 +216,7 @@ export function profilePageSchema(path: string, name: string, site: URL): Node[]
       '@type': 'OfferCatalog',
       '@id': `${url}#services`,
       name: `Services by ${HIRE.name}`,
-      itemListElement: HIRE.services.map((service) => ({
+      itemListElement: services.map((service) => ({
         '@type': 'Offer',
         offeredBy: { '@id': personId(site) },
         itemOffered: {
