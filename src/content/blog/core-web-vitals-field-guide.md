@@ -115,6 +115,8 @@ Google's documentation on [Core Web Vitals in Search](https://developers.google.
 4. Add the web-vitals library so you get your own field data without waiting for CrUX.
 5. Re-check after 28 days, when the CrUX window has fully rolled over.
 
+If the real problem is how much JavaScript your framework ships, see how [Astro and Next.js compare for content sites](/web-development/astro-vs-nextjs-content-sites).
+
 ## FAQ
 
 ### Why Is My Lighthouse Score Green but Search Console Shows Failing URLs?

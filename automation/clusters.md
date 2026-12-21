@@ -20,8 +20,9 @@ Main query area: building fast sites with Astro, Core Web Vitals, images, loadin
   - /web-development/jpeg-xl-browser-support-how-to-use
   - /web-development/fetch-streaming-uploads-browser-support
   - /web-development/upgrade-nextjs-before-december-15
+  - /web-development/astro-vs-nextjs-content-sites
 - Gaps to fill next: an Astro performance pillar-level guide (image optimisation, fonts, hydration
-  directives), LCP and INP troubleshooting, Astro vs Next.js for content sites, caching on
+  directives), LCP and INP troubleshooting, caching on
   Cloudflare.
 
 ## 2. Modern CSS architecture
