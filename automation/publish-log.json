@@ -559,5 +559,19 @@
     "words": 1273,
     "sources": 4,
     "live": "yes"
+  },
+  {
+    "date": "2026-12-21",
+    "time": "06:40",
+    "run": "morning",
+    "status": "published",
+    "title": "Astro vs Next.js for Content Sites: Which Should You Pick?",
+    "slug": "astro-vs-nextjs-content-sites",
+    "category": "web-development",
+    "url": "https://quillyst.com/web-development/astro-vs-nextjs-content-sites",
+    "words": 1552,
+    "sources": 3,
+    "live": "yes",
+    "note": "editor: PASS after 1 round (2 major fixed); queue topic astro-vs-nextjs-content-sites; winnability 7; no category skips; monetize skipped"
   }
 ]
