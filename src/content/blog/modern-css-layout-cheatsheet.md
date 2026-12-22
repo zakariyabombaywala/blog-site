@@ -160,6 +160,7 @@ The card aligns with its neighbours, switches to a side-by-side layout when its 
 - **You're toggling classes with JavaScript to reflect state:** try `:has()`.
 - **You're maintaining a spacing or radius scale by hand:** move it into design tokens, as described in [building a design system that lasts](/design/building-a-design-system-that-lasts).
 - **Headings break awkwardly:** `text-wrap: balance`, and see [typography for the web](/design/typography-for-the-web) for line length and rhythm.
+- **Text sizes jump at every breakpoint:** make them fluid with `clamp()`, using the formula in [CSS clamp font size: a fluid formula you can reuse](/design/fluid-typography-css-clamp).
 
 Most layouts in 2026 need no layout JavaScript at all. When you find yourself writing some, it's worth checking whether one of these features has already solved the problem.
 
