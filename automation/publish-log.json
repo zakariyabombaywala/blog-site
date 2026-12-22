@@ -573,5 +573,19 @@
     "sources": 3,
     "live": "yes",
     "note": "editor: PASS after 1 round (2 major fixed); queue topic astro-vs-nextjs-content-sites; winnability 7; no category skips; monetize skipped"
+  },
+  {
+    "date": "2026-12-22",
+    "time": "06:46",
+    "run": "morning",
+    "status": "published",
+    "title": "CSS Clamp Font Size: A Fluid Formula You Can Reuse",
+    "slug": "fluid-typography-css-clamp",
+    "category": "design",
+    "url": "https://quillyst.com/design/fluid-typography-css-clamp",
+    "words": 1476,
+    "sources": 3,
+    "live": "yes",
+    "note": "Queue topic fluid-typography-css-clamp, winnability 7, editor: PASS after 1 round (3 fixed). No category skips."
   }
 ]
