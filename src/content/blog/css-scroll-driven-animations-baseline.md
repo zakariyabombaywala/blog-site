@@ -1,8 +1,8 @@
 ---
 title: 'CSS Scroll-Driven Animations Are Now in Every Major Browser: How to Use Them Safely'
 description: 'Firefox 159 completed browser support for scroll-linked CSS animations. Here is how scroll() and view() work, what you can replace in JavaScript, and where they still fall short.'
-metaTitle: 'CSS Scroll-Driven Animations: Baseline Guide and Examples'
-metaDescription: 'Scroll-driven animations now work in Chrome, Safari and Firefox. Learn animation-timeline, scroll(), view() and animation-range with safe, accessible examples.'
+metaTitle: 'CSS Scroll-Driven Animations: scroll() and view()'
+metaDescription: 'Use animation-timeline, scroll(), view() and animation-range to build a reading-progress bar and reveal effects in CSS, with reduced-motion checks.'
 pubDate: 2026-12-05
 category: web-development
 tags: [CSS, Animation, Accessibility, Browser Support]

@@ -73,7 +73,7 @@
     {
       "id": "astro-vs-nextjs-content-sites",
       "rank": 2,
-      "status": "queued",
+      "status": "used",
       "category": "web-development",
       "cluster": "astro-performance",
       "isPillar": false,
@@ -104,8 +104,8 @@
       ],
       "cannibalisation": "upgrade-nextjs-before-december-15 is a security-update post, not a framework comparison.",
       "addedAt": "2026-12-20",
-      "usedAt": null,
-      "usedSlug": null,
+      "usedAt": "2026-12-21",
+      "usedSlug": "astro-vs-nextjs-content-sites",
       "dropReason": null
     },
     {
@@ -144,7 +144,7 @@
     {
       "id": "css-nesting-vs-sass",
       "rank": 4,
-      "status": "queued",
+      "status": "used",
       "category": "web-development",
       "cluster": "modern-css",
       "isPillar": false,
@@ -175,8 +175,8 @@
       ],
       "cannibalisation": "modern-css-layout-cheatsheet covers layout, not nesting.",
       "addedAt": "2026-12-20",
-      "usedAt": null,
-      "usedSlug": null,
+      "usedAt": "2026-12-23",
+      "usedSlug": "css-nesting-vs-sass",
       "dropReason": null
     },
     {
@@ -215,7 +215,7 @@
     {
       "id": "fluid-typography-css-clamp",
       "rank": 6,
-      "status": "queued",
+      "status": "used",
       "category": "design",
       "cluster": "modern-css",
       "isPillar": false,
@@ -245,8 +245,8 @@
       ],
       "cannibalisation": "typography-for-the-web ranks for 'web font size'; this post targets the clamp() technique only and links to it.",
       "addedAt": "2026-12-20",
-      "usedAt": null,
-      "usedSlug": null,
+      "usedAt": "2026-12-22",
+      "usedSlug": "fluid-typography-css-clamp",
       "dropReason": null
     },
     {

@@ -1,8 +1,8 @@
 ---
 title: 'Design Tokens Now Have a Stable Format: What the DTCG 2025.10 Spec Means for Your Design System'
 description: 'The Design Tokens Community Group published its first stable spec, 2025.10. Here is what is in it, what it is not, and how to adopt it in a real design system.'
-metaTitle: 'Design Tokens Format (DTCG 2025.10): A Practical Guide'
-metaDescription: 'The first stable design tokens spec is out. Learn the JSON format, aliases, groups and color syntax, plus how to migrate a design system without breaking builds.'
+metaTitle: 'DTCG 2025.10 Design Tokens: Format and Migration'
+metaDescription: 'What the first stable Design Tokens spec contains: $value, groups, aliases and color syntax, where tools stand, and how to migrate gradually.'
 pubDate: 2026-12-10
 category: design
 tags: [Design Tokens, Design Systems, Figma, CSS]

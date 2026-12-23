@@ -1,8 +1,8 @@
 ---
 title: Accessible Color Palettes with OKLCH
 description: 'Why HSL makes contrast unpredictable, how OKLCH fixes it, and a step-by-step method for building color scales that pass WCAG in light and dark themes.'
-metaTitle: 'OKLCH for Accessible Color: A Smarter Way to Choose Colors'
-metaDescription: 'Why do some color combinations look right but fail accessibility checks? Learn how OKLCH gives you more control over color and helps create readable interfaces.'
+metaTitle: 'OKLCH Color Scales That Pass WCAG Contrast'
+metaDescription: 'Build accessible color scales in OKLCH step by step: fixed lightness stops, chroma shaping, dark mode, and why you still verify WCAG contrast.'
 pubDate: 2026-10-24
 updatedDate: 2026-11-30
 author: zakariya

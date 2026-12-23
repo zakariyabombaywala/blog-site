@@ -1,8 +1,8 @@
 ---
 title: 'Astro Islands in Practice: Shipping Less JavaScript'
 description: 'How Astro islands hydrate only the parts of a page that need JavaScript, which client directive to pick, and the trade-offs to plan for.'
-metaTitle: 'Astro Islands: Build Interactive Websites with Less JavaScript'
-metaDescription: 'Learn how Astro Islands add interactivity without loading unnecessary JavaScript. Build faster websites, improve performance, and keep your code efficient.'
+metaTitle: 'Astro Islands: Hydrate Only What Needs JavaScript'
+metaDescription: 'How Astro islands work, which client directive to pick (load, idle, visible), how server islands fit in, and the trade-offs to plan for as a site grows.'
 pubDate: 2026-11-10
 updatedDate: 2026-11-30
 author: zakariya

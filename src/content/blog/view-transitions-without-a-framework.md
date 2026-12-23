@@ -1,8 +1,8 @@
 ---
 title: View Transitions Without a Framework
 description: 'How the View Transitions API animates page changes on plain multi-page sites, when to use the CSS-only version or Astro, and the details to get right.'
-metaTitle: Build Smooth Page Transitions with Vanilla JavaScript
-metaDescription: 'Make website navigation feel more fluid without adding a heavy framework. Learn to use the View Transitions API for smoother page changes and better experiences.'
+metaTitle: 'View Transitions API Without a Framework'
+metaDescription: "Animate page changes on a plain multi-page site with one CSS rule, morph shared elements, or use Astro's ClientRouter. Includes reduced-motion handling."
 pubDate: 2026-09-15
 updatedDate: 2026-11-30
 author: zakariya
