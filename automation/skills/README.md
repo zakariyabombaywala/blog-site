@@ -19,8 +19,9 @@ Focused skills for the three-times-a-week article autopilot. Add each folder’s
 
 Weekly (separate from the daily run):
 
-- `quillyst-keyword-queue` (Sunday) reads Search Console through Rampify, sizes keywords and writes the ranked topic queue in `automation/topic-queue.json`. `quillyst-pick-topic` takes from it every morning (`pnpm topic:next`).
-- `quillyst-rank-refresh` (Monday) improves articles already ranking on page two, fixes low-CTR titles and adds internal links.
+- `quillyst-seo-agent` (Monday) measures past changes, improves metas and internal links, and refills the topic queue with `quillyst-keyword-queue` when it runs low.
+- `quillyst-promo-scout` (Wednesday) finds discussions worth joining and drafts replies for the owner to post.
+- `quillyst-rank-refresh` (Friday, the content agent) gives up to two existing posts a real update.
 
 ## Covers
 

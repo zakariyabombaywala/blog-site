@@ -5,8 +5,8 @@ description: >-
   sizes a small set of candidate keywords, groups in-scope topics into the
   clusters in automation/clusters.md, checks them against existing posts for
   cannibalisation, and writes the ranked topic queue in
-  automation/topic-queue.json that quillyst-pick-topic takes from. Use once a
-  week (Sunday) or when asked to refill or rebuild the topic queue. Not part of
+  automation/topic-queue.json that quillyst-pick-topic takes from. Run by
+  quillyst-seo-agent (Monday) when the queue runs low, or when asked to refill or rebuild the topic queue. Not part of
   the daily publish run.
 ---
 

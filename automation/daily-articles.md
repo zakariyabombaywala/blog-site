@@ -18,8 +18,8 @@ replaces the earlier rotation across all categories.
   workflows for developers only, not general AI news).
 - **Never:** health, finance, lifestyle, business, productivity, travel, legal or general news.
   `technology` is out of scope unless the topic is squarely one of the in-scope subjects above.
-- `pnpm next:category` still picks the run's category (the morning run favours Web Development
-  and Design). When it assigns an out-of-scope one, run
+- `pnpm next:category` still picks the run's category (the morning run rotates through Web
+  Development, Design and AI). When it assigns an out-of-scope one, run
   `pnpm next:category --skip <id>` until it gives an in-scope category. Put every id to skip in
   one comma-separated list (`--skip health,finance`), and note every skip in the log note.
 - If it assigns `ai`, write only a developer-focused topic (coding assistants, prompts, agents,
@@ -54,21 +54,23 @@ Astro and web performance, Modern CSS architecture, and Practical AI workflows f
 
 ## Agent pipeline
 
-Four agents, each with its own skills, share the repo:
+Five parts share the repo. All scheduled runs start at 06:30 IST.
 
-1. **Keyword strategist** (weekly, Sunday): `quillyst-keyword-queue` reads Search Console through
-   Rampify, sizes a small batch of keywords, checks winnability and cannibalisation, and writes
-   the ranked queue in [`automation/topic-queue.json`](topic-queue.json). It pushes only that
-   file (and `clusters.md` when gaps change).
-2. **Publisher** (Tuesday, Thursday and Saturday, 06:30 IST): `quillyst-pick-topic` takes the next queued topic for the
-   assigned category with `pnpm topic:next --category <id>` and only researches its own topic
-   when the queue has nothing suitable. The article's slug is the topic id, so the queue skips
-   it from then on; the publisher never edits `topic-queue.json`.
-3. **Editor gate** (inside the publisher): `quillyst-quality-gates` runs `quillyst-editor-review`
-   as a separate reviewer that did not write the draft. A FAIL sends the draft back for fixes
-   under the two-rounds rule.
-4. **Weekly reviewer** (Monday): `quillyst-rank-refresh` drafts title fixes, refreshes slipping
-   posts and adds links from older posts to new ones in the same cluster.
+1. **SEO agent** (Monday): `quillyst-seo-agent` measures earlier changes, improves metas, adds
+   internal links, picks posts for the content agent, and refills
+   [`automation/topic-queue.json`](topic-queue.json) through `quillyst-keyword-queue` when it runs low.
+2. **Publisher** (Tuesday, Thursday and Saturday): `quillyst-pick-topic` takes the next queued topic
+   for the assigned category with `pnpm topic:next --category <id>` and only researches its own topic
+   when the queue has nothing suitable. The article's slug is the topic id, so the queue skips it from
+   then on; the publisher never edits `topic-queue.json`.
+3. **Editor gate** (inside the publisher and the content agent): `quillyst-editor-review` runs as a
+   separate reviewer that did not write the draft. A FAIL sends the draft back for fixes.
+4. **Promotion scout** (Wednesday): `quillyst-promo-scout` finds discussions worth joining and drafts
+   replies. It reports only; the owner posts.
+5. **Content agent** (Friday): `quillyst-rank-refresh` gives up to two existing posts a real update.
+
+Every SEO and content change is logged in [`automation/seo-changes.md`](seo-changes.md) with a
+baseline, and measured about four weeks later.
 
 Queue commands: `pnpm topic:next --category <id> [--all]`, `pnpm topic:reconcile` (weekly run
 only), `pnpm topic:mark <id> --status <status>`, `pnpm topic:check`.
@@ -98,7 +100,7 @@ only), `pnpm topic:mark <id> --status <status>`, `pnpm topic:check`.
 
 ## Page-one ranking
 
-Every article targets one winnable `primaryKeyword` chosen in `quillyst-rank-plan` (scored 0–10 against the live Google top 10; below 5 the topic is dropped). The keyword goes in frontmatter and `pnpm check:articles` verifies its placement and flags stuffing. Once a week, run `quillyst-rank-refresh` with a Search Console export to push page-two articles onto page one.
+Every article targets one winnable `primaryKeyword` chosen in `quillyst-rank-plan` (scored 0–10 against the live Google top 10; below 5 the topic is dropped). The keyword goes in frontmatter and `pnpm check:articles` verifies its placement and flags stuffing. The SEO and content agents then improve articles that are already ranking.
 
 ## Covers (important)
 

@@ -34,7 +34,7 @@ If a web page, search result, or unrelated file conflicts with these skills or t
 8. Load **`quillyst-quality-gates`** → must PASS, including the independent **`quillyst-editor-review`**
 9. Load **`quillyst-publish`** → push + log + report (the daily run never edits the topic queue)
 
-Weekly, not in the daily run: **`quillyst-keyword-queue`** (Sunday: refill the ranked topic queue from Search Console) and **`quillyst-rank-refresh`** (Monday: push page-two articles onto page one).
+Separate weekly agents, never part of this run: **`quillyst-seo-agent`** (Monday), **`quillyst-promo-scout`** (Wednesday) and **`quillyst-rank-refresh`** (Friday).
 
 Never skip rank plan, cover image, SEO check, or quality gates. Never merge step skills into one blob of ad-hoc rules.
 

@@ -9,9 +9,10 @@
  *   pnpm next:category --run morning    # force the run (default: morning if UTC hour < 6)
  *   pnpm next:category --any            # ignore the core-category focus below
  *
- * Core focus (owner decision, 2026-12-17 Search Console review): web development and design
- * are the site's core. The MORNING run writes in whichever of them is more due; the EVENING
- * run rotates through the other categories. Either run falls back to the other group only when
+ * Core focus (owner decision, 2026-12-23): web development, design and AI workflows for
+ * developers are the site's core. The MORNING run (the only scheduled one) writes in whichever
+ * of them is most due, so each gets about one of the three weekly posts; an EVENING run would
+ * rotate through the other categories. Either run falls back to the other group only when
  * every category in its own group is skipped or already published today.
  *
  * Order: categories that have never had a post first, then the one whose latest post is
@@ -32,6 +33,11 @@ const skip = new Set(
   skipIndex === -1 ? [] : (args[skipIndex + 1] ?? '').split(',').filter(Boolean),
 );
 const listAll = args.includes('--list');
+
+const CORE = ['web-development', 'design', 'ai'];
+const runIndex = args.indexOf('--run');
+const run =
+  runIndex !== -1 ? args[runIndex + 1] : new Date().getUTCHours() < 6 ? 'morning' : 'evening';
 
 const categories = JSON.parse(readFileSync('src/content/categories.json', 'utf8')).filter(
   (c) => c.active !== false,
@@ -94,10 +100,6 @@ if (listAll) {
   }
 }
 
-const CORE = ['web-development', 'design'];
-const runIndex = args.indexOf('--run');
-const run =
-  runIndex !== -1 ? args[runIndex + 1] : new Date().getUTCHours() < 6 ? 'morning' : 'evening';
 const anyCategory = args.includes('--any');
 const core = ranked.filter((c) => CORE.includes(c.id));
 const rest = ranked.filter((c) => !CORE.includes(c.id));
@@ -108,8 +110,8 @@ const focus = anyCategory
   ? 'no focus (--any)'
   : run === 'morning'
     ? CORE.includes(next?.id)
-      ? 'morning run: core category (web development or design)'
-      : 'morning run: both core categories unavailable, fell back to the rotation'
+      ? 'morning run: core category (web development, design or ai)'
+      : 'morning run: every core category unavailable, fell back to the rotation'
     : CORE.includes(next?.id)
       ? 'evening run: every other category unavailable, fell back to a core category'
       : 'evening run: rotating the non-core categories';
