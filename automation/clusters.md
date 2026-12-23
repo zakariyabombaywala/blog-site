@@ -43,7 +43,8 @@ accessible UI for developers.
   - /design/wcag-2-2-target-size-minimum
   - /design/ada-title-ii-web-design-agency-contractors
   - /design/fluid-typography-css-clamp
-- Gaps to fill next: container queries, cascade layers, `:has()` patterns, CSS nesting, CSS
+  - /web-development/css-nesting-vs-sass
+- Gaps to fill next: container queries, cascade layers, `:has()` patterns, CSS
   custom properties architecture, Tailwind v4 vs plain CSS.
 
 ## 3. Practical AI workflows for developers
