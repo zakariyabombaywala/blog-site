@@ -32,7 +32,7 @@ rotating across all categories.
 ## Steps
 
 1. `pnpm install --frozen-lockfile` if needed. On `main`: `git pull --ff-only`.
-2. Today’s date = Asia/Kolkata `YYYY-MM-DD`. Run = **morning** (the only daily run, 06:30 IST).
+2. Today’s date = Asia/Kolkata `YYYY-MM-DD`. Run = **morning** (the only run of the day, 06:30 IST).
 3. Category: `pnpm next:category`. If it assigns an out-of-scope category, run
    `pnpm next:category --skip <id>` until it gives an in-scope one, listing every skipped id in one
    comma-separated value (`--skip health,finance`). Also skip an in-scope category if nothing

@@ -52,7 +52,7 @@ Severity: **BLOCKER** stops publishing, **MAJOR** must be fixed, **MINOR** is op
    logic, correct language tag. Run JS/TS snippets with Node where they can run there, and check
    HTML/CSS for obvious syntax errors. APIs and attributes must exist in the current official
    docs. Code that deletes data, leaks secrets or disables security is a BLOCKER.
-4. **No thin or filler sections (MAJOR).** Each `##` section opens with a direct answer and then
+4. **No thin or filler sections (MAJOR).** Each `##` section gets to the point and
    adds something specific (a step, an example, a number, a trade-off). Flag sections that only
    restate the heading, generic advice that fits any topic ("test thoroughly", "stay updated"),
    repeated points, and template blocks that are present only because every post has them. The
@@ -70,7 +70,11 @@ Severity: **BLOCKER** stops publishing, **MAJOR** must be fixed, **MINOR** is op
 8. **Links (MINOR, MAJOR if broken or misleading).** 3–4 internal links including the cluster
    pillar with a descriptive anchor; external links go to primary or authoritative sources and
    support the sentence they sit in.
-9. **Readability (MINOR).** Plain, specific sentences; no banned filler phrases; no em dashes.
+9. **Natural writing (MAJOR when it runs through the article, otherwise MINOR).** Check the draft
+   against "Natural writing" in `automation/skills/quillyst-write-post/SKILL.md` and compare its
+   structure with the three newest posts. Flag a copied skeleton, sections that all open the same
+   way, bold-label bullet runs, stock phrasing, no clear position, and a summary ending. No em
+   dashes.
 
 Verdict: `PASS` when there are no BLOCKER or MAJOR findings, otherwise `FAIL`.
 

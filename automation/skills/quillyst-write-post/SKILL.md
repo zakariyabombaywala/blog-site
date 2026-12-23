@@ -38,13 +38,14 @@ coverAlt: 'Will be finalized with the real photo in quillyst-cover-image'
 
 - 1,200–1,800 words; open with 2–3 sentences that answer the query
 - ≥3 `##` sections; no `#` in body
-- Open every `##` section with a direct 1–2 sentence answer, then the depth (easy for readers
-  and for AI Overviews to quote)
+- Answer the main query directly near the top (and in the snippet section from the rank brief).
+  Other sections get to the point quickly but do not all open the same way
 - Code topics: real, working examples based on official docs; run JS/TS snippets with Node when
   they can run there and fix any that fail
 - Comparing options: include a comparison table
 - Pillar articles may run longer than 1,800 words to cover the cluster's main query fully
-- Optional Key takeaways, tables, steps; optional `## FAQ` (2–4 real questions)
+- Optional tables, steps, `## FAQ` (2–4 real questions the article has not already answered). Leave
+  out any block the topic does not need
 - End with practical next steps, not a rehash
 - Voice: plain, specific, contractions, active voice; no banned filler (`delve`, `game-changer`, `in today’s fast-paced`…)
 - No em dashes (`—`); no first-person testing claims; never invent screenshots, benchmarks or
@@ -53,6 +54,27 @@ coverAlt: 'Will be finalized with the real photo in quillyst-cover-image'
 - Links: 3–4 internal (existing paths, no trailing slash), including the cluster pillar with a
   descriptive anchor; 2–3 external authoritative only
 - Leave affiliate products to `quillyst-monetize` (or a clearly marked stub section if research said yes)
+
+## Natural writing (required)
+
+The article should read like a knowledgeable developer explaining something to a colleague.
+
+- **Vary the shape.** Before writing, open the three newest posts in `src/content/blog/`. Do not
+  reuse their section order, heading patterns, opening move or closing move.
+- **Vary the rhythm.** Mix short and long sentences, and one-line paragraphs with longer ones.
+- **Take a position.** Say "use X unless you need Y" and why. Do not balance every option evenly.
+- **Be specific.** Prefer exact property names, version numbers, real error messages from docs or
+  issue trackers, and edge cases over general advice.
+- **Prefer prose to bullets.** Use a list only for steps or items a reader will scan. Avoid runs of
+  bullets that each start with a bold label, and avoid grouping everything in threes.
+- **Cut stock phrasing**: scene-setting intros ("In modern web development"), "it's not just X,
+  it's Y", "whether you're a beginner or", "it's worth noting", "in conclusion", rhetorical
+  questions as transitions, and closing paragraphs that summarize the article.
+- **Stay honest.** Natural does not mean pretending. No invented personal stories, clients, tests or
+  opinions attributed to a person, and never set `author` to a real person.
+
+Then do one **editing pass**: read the draft from the top, and rewrite or delete every sentence that
+could appear unchanged in an article on a different topic.
 
 ## After write
 

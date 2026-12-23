@@ -1,6 +1,6 @@
 # Daily articles runbook
 
-Quillyst publishes **once a day, one article per run** (changed from twice a day on 2026-12-20). Full instructions live in **separate skills** under `automation/skills/` — do not collapse them into one mega-prompt.
+Quillyst publishes **three times a week, one article per run** (Tuesday, Thursday and Saturday; changed from once a day on 2026-12-23). Full instructions live in **separate skills** under `automation/skills/` — do not collapse them into one mega-prompt.
 
 | Run     | Starts (IST) | Starts (UTC) |
 | ------- | ------------ | ------------ |
@@ -43,7 +43,8 @@ Astro and web performance, Modern CSS architecture, and Practical AI workflows f
   the AI workflows cluster; a cluster with no pillar gets its pillar first.
 - Target low-competition, high-intent queries with worldwide English demand (comparisons,
   troubleshooting, benchmarks, how-tos). No country-specific angles, no keyword cannibalization.
-- Open every `##` section with a direct 1–2 sentence answer, then the depth. Use real, working
+- Answer the main query directly near the top. Follow "Natural writing" in `quillyst-write-post`:
+  varied structure, a clear position, specific detail, no stock phrasing. Use real, working
   code (run JS/TS snippets in Node where possible) and a comparison table when comparing options.
 - Never invent screenshots, benchmarks or test results; cite published measurements instead.
 - `metaDescription` about 150–155 characters.
@@ -59,7 +60,7 @@ Four agents, each with its own skills, share the repo:
    Rampify, sizes a small batch of keywords, checks winnability and cannibalisation, and writes
    the ranked queue in [`automation/topic-queue.json`](topic-queue.json). It pushes only that
    file (and `clusters.md` when gaps change).
-2. **Daily publisher** (06:30 IST): `quillyst-pick-topic` takes the next queued topic for the
+2. **Publisher** (Tuesday, Thursday and Saturday, 06:30 IST): `quillyst-pick-topic` takes the next queued topic for the
    assigned category with `pnpm topic:next --category <id>` and only researches its own topic
    when the queue has nothing suitable. The article's slug is the topic id, so the queue skips
    it from then on; the publisher never edits `topic-queue.json`.

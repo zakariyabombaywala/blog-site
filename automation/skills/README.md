@@ -1,6 +1,6 @@
 # Quillyst publishing skills
 
-Focused skills for the once-a-day article autopilot. Add each folder’s `SKILL.md` to Claude as a **separate** skill. Do not merge them into one.
+Focused skills for the three-times-a-week article autopilot. Add each folder’s `SKILL.md` to Claude as a **separate** skill. Do not merge them into one.
 
 ## Order (always)
 
