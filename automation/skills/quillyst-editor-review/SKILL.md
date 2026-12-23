@@ -75,6 +75,10 @@ Severity: **BLOCKER** stops publishing, **MAJOR** must be fixed, **MINOR** is op
    structure with the three newest posts. Flag a copied skeleton, sections that all open the same
    way, bold-label bullet runs, stock phrasing, no clear position, and a summary ending. No em
    dashes.
+10. **Visuals (MAJOR if wrong or unreadable).** Run `pnpm visual:preview <file.svg>` for each SVG in
+    the article and open the PNGs with the Read tool. Text must be readable at phone width with
+    nothing overlapping or clipped. Every value must match the article (a wrong value is a
+    BLOCKER). Flag a graphic that explains nothing, and alt text that misses its main point.
 
 Verdict: `PASS` when there are no BLOCKER or MAJOR findings, otherwise `FAIL`.
 

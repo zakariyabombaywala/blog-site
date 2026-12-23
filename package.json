@@ -17,6 +17,7 @@
     "log:publish": "node scripts/publish-log.mjs",
     "next:category": "node scripts/next-category.mjs",
     "check:links": "node scripts/check-links.mjs",
+    "visual:preview": "node scripts/preview-visual.mjs",
     "topic:next": "node scripts/topic-queue.mjs next",
     "topic:mark": "node scripts/topic-queue.mjs mark",
     "topic:reconcile": "node scripts/topic-queue.mjs reconcile",

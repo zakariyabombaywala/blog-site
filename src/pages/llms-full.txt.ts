@@ -14,8 +14,12 @@ export const meta = {
 
 const isoDate = (date: Date) => date.toISOString().slice(0, 10);
 
-/** Normalize blank lines in the raw Markdown body. */
-const cleanBody = (body: string) => body.replace(/\n{3,}/g, '\n\n').trim();
+/** Swap local images (their source paths mean nothing here) for their alt text, and normalize blank lines. */
+const cleanBody = (body: string) =>
+  body
+    .replace(/!\[([^\]]*)\]\(\.\.\/\.\.\/assets\/[^)]+\)/g, '[Image: $1]')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
 
 export const GET: APIRoute = async ({ site }) => {
   const base = requireSite(site);

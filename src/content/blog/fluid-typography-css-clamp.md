@@ -52,6 +52,8 @@ Multiply the slope by 100 because `1vw` is one hundredth of the viewport width. 
 
 Check it by hand: the slope is (52 − 36) / (1400 − 600) = 0.02, so the `vw` part is 2vw. The intercept is 36 − 0.02 × 600 = 24px, which is 1.5rem. The bounds are 36px = 2.25rem and 52px = 3.25rem.
 
+![Line chart of the worked example: the font size stays at 36px up to a 600px viewport, rises in a straight line, then holds at 52px from 1400px](../../assets/blog/fluid-typography-css-clamp-size-chart.svg)
+
 ## A function that generates the clamp() value
 
 Doing this by hand for every step of a type scale is error-prone, so put it in a function. This JavaScript runs in Node or any browser console:

@@ -375,6 +375,42 @@ for (const file of files) {
         `another post already uses coverHue ${data.coverHue} with this illustration; pick a different hue`,
       );
   }
+  // Visuals inside the body (see automation/skills/quillyst-article-visuals). Code is excluded.
+  const visuals = [
+    ...body
+      .replace(/```[\s\S]*?```/g, ' ')
+      .replace(/`[^`\n]*`/g, ' ')
+      .matchAll(/!\[([^\]]*)\]\(([^)\s]+)[^)]*\)/g),
+  ].map((m) => ({ alt: m[1].trim(), src: m[2] }));
+  if (data && String(data.pubDate) >= '2026-12-24' && !visuals.length)
+    error('add at least 1 useful visual inside the article (quillyst-article-visuals)');
+  if (visuals.length > 3) warn(`${visuals.length} visuals in the body; 1–3 is the target`);
+  for (const { alt, src } of visuals) {
+    if (alt.length < 40 || alt.length > 220)
+      error(`alt text for ${src} is ${alt.length} chars; describe its main point in 40–220`);
+    if (!/^\.\.\/\.\.\/assets\/blog\//.test(src)) {
+      error(`visual ${src} must be a local file under ../../assets/blog/`);
+      continue;
+    }
+    const visualFile = normalize(join(dirname(file), src));
+    if (!existsSync(visualFile)) {
+      error(`visual not found: ${src}`);
+      continue;
+    }
+    if (!basename(src).startsWith(`${slug}-`))
+      error(`name visual ${src} "${slug}-<what-it-shows>"`);
+    if (extname(src) !== '.svg') continue;
+    const svg = readFileSync(visualFile, 'utf8');
+    if (!/viewBox="0 0 600 \d+"/.test(svg)) error(`${src} must use viewBox="0 0 600 <height>"`);
+    if (/<script|<foreignObject|(?:href|src)="(?!#)|url\((?!["']?#)|@import/i.test(svg))
+      error(`${src} must not contain scripts or load external files`);
+    if (svg.includes('—')) error(`${src} contains an em dash (—)`);
+    const sizes = [...svg.matchAll(/font-size\s*[=:]\s*["']?([\d.]+)/g)].map((m) => Number(m[1]));
+    const smallest = Math.min(...sizes);
+    if (smallest < 20) error(`${src} has ${smallest}px text; use 20 or more so phones can show it`);
+    const unsized = [...svg.matchAll(/<text\b[^>]*>/g)].filter((m) => !/font-size/.test(m[0]));
+    if (unsized.length) error(`${src} has ${unsized.length} <text> without a font-size attribute`);
+  }
   if (links.some((href) => href.startsWith('http://'))) warn('use https links');
 
   // Affiliate (Amazon) links: see "Affiliate links" in automation/daily-articles.md.

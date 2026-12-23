@@ -10,10 +10,11 @@ Focused skills for the three-times-a-week article autopilot. Add each folder’s
 4. `quillyst-rank-plan` — page-one keyword choice + rank brief
 5. `quillyst-write-post`
 6. `quillyst-cover-image` — unique **realistic photo** (no repeating illustrations)
-7. `quillyst-monetize`
-8. `quillyst-seo-check` (reads `quillyst-seo-checklist`)
-9. `quillyst-quality-gates` (runs `quillyst-editor-review` as an independent reviewer)
-10. `quillyst-publish`
+7. `quillyst-article-visuals` — 1 to 3 infographics or diagrams inside the article
+8. `quillyst-monetize`
+9. `quillyst-seo-check` (reads `quillyst-seo-checklist`)
+10. `quillyst-quality-gates` (runs `quillyst-editor-review` as an independent reviewer)
+11. `quillyst-publish`
 
 `quillyst-seo-checklist` is the shared Google SEO source of truth.
 

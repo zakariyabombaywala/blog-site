@@ -43,6 +43,8 @@ coverAlt: 'Will be finalized with the real photo in quillyst-cover-image'
 - Code topics: real, working examples based on official docs; run JS/TS snippets with Node when
   they can run there and fix any that fail
 - Comparing options: include a comparison table
+- Plan 1 to 3 visuals inside the body for the parts that are hardest to follow in text. They are
+  drawn in `quillyst-article-visuals`
 - Pillar articles may run longer than 1,800 words to cover the cluster's main query fully
 - Optional tables, steps, `## FAQ` (2–4 real questions the article has not already answered). Leave
   out any block the topic does not need
@@ -78,4 +80,4 @@ could appear unchanged in an article on a different topic.
 
 ## After write
 
-Hand the file path to **`quillyst-cover-image`**, then `quillyst-monetize`, then `quillyst-seo-check`.
+Hand the file path to **`quillyst-cover-image`**, then `quillyst-article-visuals`, `quillyst-monetize`, then `quillyst-seo-check`.

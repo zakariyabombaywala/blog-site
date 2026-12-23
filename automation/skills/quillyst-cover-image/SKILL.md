@@ -53,4 +53,4 @@ If you cannot obtain a rights-safe unique photo → treat like a quality failure
 
 ## Hand off
 
-→ `quillyst-monetize` (then SEO check).
+→ `quillyst-article-visuals`, then `quillyst-monetize` (then SEO check).

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 576" width="600" height="576" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <rect x="1" y="1" width="598" height="574" rx="16" fill="#f8f9fc" stroke="#dcdfe8" stroke-width="2" />
+  <text x="30" y="46" font-size="26" font-weight="700" fill="#1b1f2e" text-anchor="start">Core Web Vitals thresholds</text>
+  <text x="30" y="78" font-size="20" font-weight="400" fill="#565d70" text-anchor="start">Bands are not drawn to scale</text>
+  <text x="30" y="132" font-size="24" font-weight="700" fill="#1b1f2e" text-anchor="start">LCP</text>
+  <text x="92" y="132" font-size="20" font-weight="400" fill="#565d70" text-anchor="start">main content appears</text>
+  <rect x="30" y="148" width="176" height="76" rx="10" fill="#d5f0df" />
+  <text x="118" y="180" font-size="22" font-weight="700" fill="#1b1f2e" text-anchor="middle">≤ 2.5 s</text>
+  <text x="118" y="209" font-size="20" font-weight="400" fill="#1b1f2e" text-anchor="middle">Good</text>
+  <rect x="212" y="148" width="176" height="76" rx="10" fill="#fdebc4" />
+  <text x="300" y="180" font-size="22" font-weight="700" fill="#1b1f2e" text-anchor="middle">2.5–4 s</text>
+  <text x="300" y="209" font-size="20" font-weight="400" fill="#1b1f2e" text-anchor="middle">Needs work</text>
+  <rect x="394" y="148" width="176" height="76" rx="10" fill="#fad9d6" />
+  <text x="482" y="180" font-size="22" font-weight="700" fill="#1b1f2e" text-anchor="middle">> 4 s</text>
+  <text x="482" y="209" font-size="20" font-weight="400" fill="#1b1f2e" text-anchor="middle">Poor</text>
+  <text x="30" y="270" font-size="24" font-weight="700" fill="#1b1f2e" text-anchor="start">INP</text>
+  <text x="92" y="270" font-size="20" font-weight="400" fill="#565d70" text-anchor="start">page responds to input</text>
+  <rect x="30" y="286" width="176" height="76" rx="10" fill="#d5f0df" />
+  <text x="118" y="318" font-size="22" font-weight="700" fill="#1b1f2e" text-anchor="middle">≤ 200 ms</text>
+  <text x="118" y="347" font-size="20" font-weight="400" fill="#1b1f2e" text-anchor="middle">Good</text>
+  <rect x="212" y="286" width="176" height="76" rx="10" fill="#fdebc4" />
+  <text x="300" y="318" font-size="22" font-weight="700" fill="#1b1f2e" text-anchor="middle">200–500 ms</text>
+  <text x="300" y="347" font-size="20" font-weight="400" fill="#1b1f2e" text-anchor="middle">Needs work</text>
+  <rect x="394" y="286" width="176" height="76" rx="10" fill="#fad9d6" />
+  <text x="482" y="318" font-size="22" font-weight="700" fill="#1b1f2e" text-anchor="middle">> 500 ms</text>
+  <text x="482" y="347" font-size="20" font-weight="400" fill="#1b1f2e" text-anchor="middle">Poor</text>
+  <text x="30" y="408" font-size="24" font-weight="700" fill="#1b1f2e" text-anchor="start">CLS</text>
+  <text x="92" y="408" font-size="20" font-weight="400" fill="#565d70" text-anchor="start">layout stays stable</text>
+  <rect x="30" y="424" width="176" height="76" rx="10" fill="#d5f0df" />
+  <text x="118" y="456" font-size="22" font-weight="700" fill="#1b1f2e" text-anchor="middle">≤ 0.1</text>
+  <text x="118" y="485" font-size="20" font-weight="400" fill="#1b1f2e" text-anchor="middle">Good</text>
+  <rect x="212" y="424" width="176" height="76" rx="10" fill="#fdebc4" />
+  <text x="300" y="456" font-size="22" font-weight="700" fill="#1b1f2e" text-anchor="middle">0.1–0.25</text>
+  <text x="300" y="485" font-size="20" font-weight="400" fill="#1b1f2e" text-anchor="middle">Needs work</text>
+  <rect x="394" y="424" width="176" height="76" rx="10" fill="#fad9d6" />
+  <text x="482" y="456" font-size="22" font-weight="700" fill="#1b1f2e" text-anchor="middle">> 0.25</text>
+  <text x="482" y="485" font-size="20" font-weight="400" fill="#1b1f2e" text-anchor="middle">Poor</text>
+  <text x="30" y="548" font-size="20" font-weight="600" fill="#1b1f2e" text-anchor="start">Pass: at least 75% of visits are good on all three</text>
+</svg>

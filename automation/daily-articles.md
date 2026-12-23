@@ -78,8 +78,8 @@ only), `pnpm topic:mark <id> --status <status>`, `pnpm topic:check`.
 ## How to run
 
 1. Load skill **`quillyst-daily-publish`** (`automation/skills/quillyst-daily-publish/SKILL.md`).
-2. Follow its pipeline in this order: **pick → research → rank-plan → write → cover-image → monetize →
-   seo-check → gates → publish**. For each step, load that step’s skill before acting.
+2. Follow its pipeline in this order: **pick → research → rank-plan → write → cover-image →
+   article-visuals → monetize → seo-check → gates → publish**. For each step, load that step’s skill before acting.
 
 > **Scheduled cloud runs:** the skills are not installed there. "Load a skill" means: open
 > `automation/skills/<skill-folder>/SKILL.md` with the Read tool and follow it exactly, one step
@@ -93,6 +93,7 @@ only), `pnpm topic:mark <id> --status <status>`, `pnpm topic:check`.
 | Rank plan       | `quillyst-rank-plan`                                |
 | Write           | `quillyst-write-post`                               |
 | Cover photo     | `quillyst-cover-image`                              |
+| Article visuals | `quillyst-article-visuals`                          |
 | Monetize        | `quillyst-monetize`                                 |
 | SEO audit       | `quillyst-seo-check` + `quillyst-seo-checklist`     |
 | Automate checks | `quillyst-quality-gates` + `quillyst-editor-review` |
@@ -105,6 +106,13 @@ Every article targets one winnable `primaryKeyword` chosen in `quillyst-rank-pla
 ## Covers (important)
 
 New articles need a **unique realistic photo** in `src/assets/blog/<slug>.jpg` (see `quillyst-cover-image`). Do **not** reuse topic illustrations (`illustration:`) — they look the same across posts.
+
+## Visuals inside articles
+
+Every new article has 1 to 3 infographics, diagrams or explanatory photos in the body (see
+`quillyst-article-visuals`). `pnpm visual:preview <file.svg>` renders a graphic at phone width for
+review, and `pnpm check:articles` checks files, alt text and text size. The content agent adds
+visuals to older posts, a few each week.
 
 ## Claude import
 

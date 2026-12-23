@@ -32,6 +32,8 @@ Core Web Vitals are Google's three measurements of how a page feels to real visi
 
 These come from Google's [Web Vitals overview](https://web.dev/articles/vitals). INP replaced First Input Delay as a Core Web Vital in March 2024, because FID only measured the delay before the first interaction and missed slow responses later in a visit.
 
+![Good, needs work and poor bands for LCP, INP and CLS: good means LCP within 2.5 seconds, INP within 200 milliseconds and CLS within 0.1](../../assets/blog/core-web-vitals-field-guide-thresholds.svg)
+
 ## Field Data Versus Lab Data
 
 Field data comes from the [Chrome User Experience Report (CrUX)](https://developer.chrome.com/docs/crux), which aggregates anonymised measurements from Chrome users who have opted in. It reports a rolling 28-day window, so a fix takes up to four weeks to show fully in the numbers. Search Console's Core Web Vitals report uses the same data, grouped by similar URLs.

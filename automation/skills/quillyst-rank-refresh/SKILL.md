@@ -20,7 +20,7 @@ than another new post. Two real improvements beat ten small rewrites.
 - At most **2 posts per run**, only published ones in `web-development`, `design` and `ai`, plus
   `technology` posts on a developer topic. Never touch a post with `draft: true` or remove that line.
 - Skip a post whose content changed in the last 28 days according to `automation/seo-changes.md`. A
-  recent change to metas only does not block a content update.
+  recent change to metas only, or an entry marked "visual only", does not block a content update.
 - **Posts with `author: zakariya` carry a real person's name.** Limit edits to corrected facts, fixed
   code, updated browser support and links. Put larger suggestions in the report for the owner to
   approve. Never add opinions or experience under that name.
@@ -45,6 +45,12 @@ than another new post. Two real improvements beat ten small rewrites.
    padding and repetition. Do not lengthen a post for its own sake. Keep what already ranks: the main
    query stays in the `metaTitle`, the first 100 words and one H2, where it reads naturally.
    Update the metas only if the content no longer matches them.
+   If the post has no visual inside the body, add one with
+   `automation/skills/quillyst-article-visuals/SKILL.md`.
+   **Extra visuals:** also add one visual each to up to 2 other in-scope posts that have none, cluster
+   pillars and posts with the most impressions first. Change nothing else in those posts. This does
+   not count towards the 2 posts per run, the 28-day rule does not block it, and it is allowed on
+   posts by `zakariya`, because it only shows what the text already says.
 5. **Date.** Set `updatedDate` to today only when the content changed in a way a reader would notice.
 6. **Independent review.** Run `automation/skills/quillyst-editor-review/SKILL.md` on each post, and
    fix every BLOCKER and MAJOR finding. If a post still fails after two rounds, revert it.
@@ -52,8 +58,8 @@ than another new post. Two real improvements beat ten small rewrites.
    the report), `pnpm format`, `pnpm check`, `pnpm build`, `pnpm check:links <files>`. Never push a
    failing build.
 8. **Record and push.** Add a row to the change log in `seo-changes.md` with the baseline and a check
-   date 28 days ahead, and remove the queue entry. Stage only the edited posts and
-   `automation/seo-changes.md`. One commit per post, `Refresh: <title>`, pushed to `main` (if
+   date 28 days ahead, and remove the queue entry. Stage only the edited posts,
+   their new visuals in `src/assets/blog/` and `automation/seo-changes.md`. One commit per post, `Refresh: <title>`, pushed to `main` (if
    rejected: `git pull --rebase`, build again, push).
 
 ## Report

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 500" width="600" height="500" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <rect x="1" y="1" width="598" height="498" rx="16" fill="#f8f9fc" stroke="#dcdfe8" stroke-width="2" />
+  <text x="30" y="46" font-size="26" font-weight="700" fill="#1b1f2e" text-anchor="start">How clamp() scales a heading</text>
+  <text x="30" y="78" font-size="20" font-weight="400" fill="#565d70" text-anchor="start">clamp(2.25rem, 2vw + 1.5rem, 3.25rem)</text>
+  <line x1="195" y1="130" x2="195" y2="410" stroke="#a9afc0" stroke-width="2" stroke-dasharray="6 6" />
+  <line x1="445" y1="130" x2="445" y2="410" stroke="#a9afc0" stroke-width="2" stroke-dasharray="6 6" />
+  <path d="M70 120 V410 H570" fill="none" stroke="#565d70" stroke-width="2" />
+  <path d="M70 350 H195 L445 190 H570" fill="none" stroke="#5b4bdb" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" />
+  <circle cx="195" cy="350" r="9" fill="#fff" stroke="#5b4bdb" stroke-width="5" />
+  <circle cx="445" cy="190" r="9" fill="#fff" stroke="#5b4bdb" stroke-width="5" />
+  <text x="84" y="334" font-size="22" font-weight="700" fill="#1b1f2e" text-anchor="start">36px</text>
+  <text x="84" y="382" font-size="20" font-weight="400" fill="#565d70" text-anchor="start">minimum</text>
+  <text x="462" y="174" font-size="22" font-weight="700" fill="#1b1f2e" text-anchor="start">52px</text>
+  <text x="462" y="222" font-size="20" font-weight="400" fill="#565d70" text-anchor="start">maximum</text>
+  <text x="296" y="310" font-size="20" font-weight="400" fill="#565d70" text-anchor="start">grows with</text>
+  <text x="296" y="336" font-size="20" font-weight="700" fill="#5b4bdb" text-anchor="start">2vw + 1.5rem</text>
+  <text x="195" y="440" font-size="20" font-weight="700" fill="#1b1f2e" text-anchor="middle">600px</text>
+  <text x="445" y="440" font-size="20" font-weight="700" fill="#1b1f2e" text-anchor="middle">1400px</text>
+  <text x="320" y="474" font-size="20" font-weight="400" fill="#565d70" text-anchor="middle">Viewport width</text>
+</svg>
