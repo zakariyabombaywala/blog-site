@@ -587,5 +587,19 @@
     "sources": 3,
     "live": "yes",
     "note": "Queue topic fluid-typography-css-clamp, winnability 7, editor: PASS after 1 round (3 fixed). No category skips."
+  },
+  {
+    "date": "2026-12-23",
+    "time": "06:50",
+    "run": "morning",
+    "status": "published",
+    "title": "CSS Nesting vs Sass: What Native Nesting Can and Cannot Do",
+    "slug": "css-nesting-vs-sass",
+    "category": "web-development",
+    "url": "https://quillyst.com/web-development/css-nesting-vs-sass",
+    "words": 2044,
+    "sources": 4,
+    "live": "yes",
+    "note": "Cluster: Modern CSS architecture (cluster post). Winnability 9/10. Editor: PASS after 2 fix rounds. No category skips. Cover: Pexels 574071."
   }
 ]
