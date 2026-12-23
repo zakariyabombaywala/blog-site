@@ -32,6 +32,9 @@ the result. Doing nothing is a valid outcome when the data does not support a ch
 
 ## Steps
 
+Do every step, in order. Metas are only one part of the run: steps 5 and 7 are just as important.
+Skip a step only when its own text allows it or nothing qualifies, and give the reason in the report.
+
 1. **Start.** On `main`: `git pull --ff-only`, `pnpm install --frozen-lockfile`. Read
    `automation/seo-changes.md`, `automation/clusters.md` and `automation/topic-queue.json`.
 2. **Read the data.** `get_search_performance` for `quillyst.com`: `days: 28`,
@@ -43,7 +46,8 @@ the result. Doing nothing is a valid outcome when the data does not support a ch
    empty, compare the page with its baseline and fill in the result: `better`, `worse`, `flat` or
    `too little data` (under 50 impressions), with the new numbers. If a meta change made things
    clearly worse, restore the previous text, which counts towards this week's limit.
-4. **Metas.** For each post you pick, look at the live top 10 for its main query, then write a
+4. **Metas.** For each post you pick, run a WebSearch for its main query and read the
+   titles that rank, then write a
    `metaTitle` of 30 to 49 characters and a `metaDescription` of about 150 to 155. Keep both
    different from `title` and `description`. Do not set `updatedDate` for a change to metas only.
    Pick posts in this order:
@@ -60,7 +64,8 @@ the result. Doing nothing is a valid outcome when the data does not support a ch
    posts worth a real update, each with its main query, position, impressions and what the page
    lacks compared with the pages above it. Prefer positions 8 to 30 with rising impressions, then
    cluster pillars. Leave unfinished entries in place.
-8. **Record.** Add one row per changed page to `seo-changes.md`, with the old text of any meta.
+8. **Record.** Add one row per changed page to `seo-changes.md`, with the full old text of
+   any `metaTitle` and `metaDescription`, so it can be restored without searching git history.
 9. **Check.** `pnpm check:articles <changed files>` (fix every error your change caused; list older
    errors in the report), `pnpm topic:check`, `pnpm format`, `pnpm check`, `pnpm build`,
    `pnpm check:links <changed files>`. Never push a failing build.
@@ -69,6 +74,8 @@ the result. Doing nothing is a valid outcome when the data does not support a ch
     `SEO: <YYYY-MM-DD> <summary>` and push to `main` (if rejected: `git pull --rebase`, build again, push).
 
 ## Report
+
+Start with one line per step (3 to 7): done, with the count, or skipped, with the reason. Then:
 
 Clicks, impressions and average position against the previous report; results of earlier changes;
 each change with old and new text and the reason; indexing problems worth the owner's attention;
