@@ -21,6 +21,14 @@ try {
 const { SITE_URL } = process.env;
 const isBuild = process.argv.includes('build');
 
+/**
+ * Only `main` is indexable. Cloudflare Workers Builds sets WORKERS_CI_BRANCH (Pages sets
+ * CF_PAGES_BRANCH), so preview builds of `dev` or any other branch default to noindex.
+ * An explicit ROBOTS_NOINDEX=true/false always wins.
+ */
+const ciBranch = process.env.WORKERS_CI_BRANCH || process.env.CF_PAGES_BRANCH;
+const isPreviewBranch = Boolean(ciBranch) && ciBranch !== 'main';
+
 if (isBuild && !SITE_URL) {
   console.warn(
     '\n[site] SITE_URL is not set — absolute URLs will point to http://localhost:4321.\n' +
@@ -35,6 +43,14 @@ export default defineConfig({
   trailingSlash: 'never',
   env: {
     schema: {
+      // Same flag as parkingmd-astro: true → every page gets `noindex, nofollow` and
+      // robots.txt serves `Disallow: /` with no Sitemap line.
+      ROBOTS_NOINDEX: envField.boolean({
+        context: 'server',
+        access: 'public',
+        optional: true,
+        default: isPreviewBranch,
+      }),
       // GTM / PostHog — same pattern as parkingmd-astro. Set in Cloudflare Build variables.
       PUBLIC_GTM_ID: envField.string({ context: 'client', access: 'public', optional: true }),
       PUBLIC_GTM_HOST: envField.string({

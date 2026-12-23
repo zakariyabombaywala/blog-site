@@ -15,26 +15,29 @@ interface Props {
   page: Page<Post>;
 }
 
-const META_TITLE = 'Read, Learn & Build Better Websites | Quillyst';
-const META_DESCRIPTION =
-  'Learn how to build faster, more accessible, and better-designed websites with practical guides covering Astro, CSS, web performance, and modern development.';
-
 /**
  * Listing metadata per generated page. /blog is a main page; /blog/2, /blog/3 … are left
  * out of every listing (incl. sitemaps.xml): their posts are already listed individually.
+ * Exports are hoisted out of the frontmatter, so the strings must live inside this function.
  */
 export const sitemapMeta: SitemapMetaFn<Props> = ({ props: { page } }) =>
   page.currentPage === 1
-    ? { title: META_TITLE, description: META_DESCRIPTION, lastModified: 'content', order: 10 }
+    ? {
+        title: 'Read, Learn & Build Better Websites | Quillyst',
+        description:
+          'Learn how to build faster, more accessible, and better-designed websites with practical guides covering Astro, CSS, web performance, and modern development.',
+        lastModified: 'content',
+        order: 10,
+      }
     : { title: `Blog — Page ${page.currentPage}`, index: false };
 
 const { page } = Astro.props;
-const first = page.currentPage === 1;
+const meta = await sitemapMeta({ params: Astro.params, props: { page } });
 ---
 
 <BlogArchive
   page={page}
   sort="newest"
-  title={first ? META_TITLE : `Blog — Page ${page.currentPage}`}
-  description={first ? META_DESCRIPTION : undefined}
+  title={meta.title}
+  description={page.currentPage === 1 ? meta.description : undefined}
 />

@@ -1,6 +1,7 @@
 ---
 import { ClientRouter } from 'astro:transitions';
 import { PUBLIC_GOOGLE_SITE_VERIFICATION } from 'astro:env/client';
+import { ROBOTS_NOINDEX } from 'astro:env/server';
 import { OG_IMAGE_SIZE as OG_SIZE, SITE, THEME } from '@/config/site';
 import { siteSchema } from '@/lib/schema';
 import ThemeScript from './ThemeScript.astro';
@@ -68,7 +69,11 @@ const jsonLd = JSON.stringify({
 <link rel="canonical" href={canonicalURL} />
 <meta
   name="robots"
-  content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'}
+  content={ROBOTS_NOINDEX
+    ? 'noindex, nofollow'
+    : noindex
+      ? 'noindex, follow'
+      : 'index, follow, max-image-preview:large, max-snippet:-1'}
 />
 {googleSiteVerification && (
   <meta name="google-site-verification" content={googleSiteVerification} />
