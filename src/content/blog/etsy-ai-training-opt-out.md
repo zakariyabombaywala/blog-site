@@ -10,6 +10,7 @@ category: business
 tags: [Etsy, AI Policy, Ecommerce, Small Business]
 cover: ../../assets/blog/etsy-ai-training-opt-out.jpg
 coverAlt: 'Overhead view of unglazed handmade ceramic mugs, cups and bowls on a worn dark workshop table, representing the craft work sellers list on Etsy'
+draft: true
 ---
 
 Can you opt out of Etsy AI training? For most sellers, not in any simple way. Etsy's revised Terms of Use apply from December 16, 2026, and they still let Etsy and its partners use your listing content to develop and train AI. The November rewrite added a promise about copycat models, but it did not add an off switch.

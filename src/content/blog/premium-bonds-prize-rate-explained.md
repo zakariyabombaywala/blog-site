@@ -10,6 +10,7 @@ tags: [Savings, Premium Bonds, UK Personal Finance, Interest Rates]
 illustration: finance
 coverAlt: 'Finance illustration with a 50/30/20 budget chart, a compound growth curve and a savings goal bar, for an article on Premium Bonds prize rates'
 coverHue: 120
+draft: true
 ---
 
 Premium Bonds pay a 4.35% prize fund rate in the December 2026 draw, but that figure is an average across every bond, not interest you are guaranteed to receive. With odds of 21,000 to 1 per £1 bond each month, a small holding often wins nothing for months, while a full £50,000 holding lands close to the average.

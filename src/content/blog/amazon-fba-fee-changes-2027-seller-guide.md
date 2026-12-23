@@ -9,6 +9,7 @@ tags: [Amazon FBA, Ecommerce, Small Business, Marketplace Fees]
 coverHue: 60
 illustration: business
 coverAlt: 'Business illustration with a rising fee chart and a stack of shipping boxes, for an article on Amazon FBA fee changes in 2027'
+draft: true
 ---
 
 Amazon will raise Fulfillment by Amazon (FBA) fees by about $0.19 per unit on average from January 15, 2027, according to [its November 5 announcement to sellers](https://sellingpartners.aboutamazon.com/update-to-us-referral-and-fulfillment-by-amazon-fees-for-2027). That sounds small, but Amazon itself says the change varies by product, size and price, and a second wave of storage changes lands on February 1.

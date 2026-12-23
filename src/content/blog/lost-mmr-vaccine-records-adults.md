@@ -9,6 +9,7 @@ category: health
 tags: [Measles, Vaccines, Public Health, Adult Health]
 cover: ../../assets/blog/lost-mmr-vaccine-records-adults.jpg
 coverAlt: 'Close-up of small glass vaccine vials lying beside a syringe on a table, representing an adult checking or renewing MMR vaccination'
+draft: true
 ---
 
 If "lost my MMR vaccine records" is the search that brought you here, you do not have to guess whether you are protected. Check your state immunization registry and old doctors, schools or employers first. If nothing turns up, a measles antibody blood test or simply getting another MMR dose are both accepted routes, and the CDC says an extra dose does no harm.

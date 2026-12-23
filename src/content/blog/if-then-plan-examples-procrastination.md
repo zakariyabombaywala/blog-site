@@ -9,6 +9,7 @@ category: productivity
 tags: [Procrastination, Habits, Goal Setting, Focus]
 cover: ../../assets/blog/if-then-plan-examples-procrastination.jpg
 coverAlt: 'Laptop, a white coffee mug, a notepad with a pen and a phone resting on a wooden desk, for an article on if-then plan examples for procrastination'
+draft: true
 ---
 
 The best if-then plan examples for procrastination all follow one pattern: "If [specific moment], then I will [first small action]." For instance, "If I sit down after lunch, then I will open the report and write one paragraph." Deciding the trigger and the first step in advance means you don't have to find motivation at the moment you're avoiding the task.

@@ -9,6 +9,7 @@ tags: [Remote Work, Hybrid Work, Focus, Research]
 coverAlt: 'Productivity illustration of a checklist and focus timer, for an article on a study linking work-from-home days to steadier energy and goal progress'
 illustration: productivity
 coverHue: 200
+draft: true
 ---
 
 A peer-reviewed study of 219 hybrid workers found that on days they worked from home, their energy stayed about a third steadier, and they made faster progress on their goals. The twist is that home days didn't give people more energy. They gave people fewer swings in it, and that steadiness is what the researchers link to getting more done.

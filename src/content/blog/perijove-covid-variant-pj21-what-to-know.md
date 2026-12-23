@@ -11,6 +11,7 @@ tags: [COVID-19, Public Health, Seasonal Illness, Vaccines]
 illustration: health
 coverHue: 20
 coverAlt: 'Health illustration with a virus particle and a shield, for an article on the PJ.2.1 Perijove COVID variant and what to do this winter'
+draft: true
 ---
 
 If everyone around you seems to be sick right now, you're not imagining it. COVID infections were estimated to be growing in 47 US states as of December 2, according to CDC figures reported by NBC's Today, while flu is also climbing. A new, heavily mutated variant called PJ.2.1, nicknamed "Perijove," is part of the story. Perijove COVID symptoms look like those of other COVID strains and the flu, and so far there's no sign it makes people sicker.

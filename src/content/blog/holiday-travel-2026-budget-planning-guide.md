@@ -9,6 +9,7 @@ tags: [Travel, Holiday Planning, Budget Travel, Travel Trends]
 coverHue: 160
 illustration: lifestyle
 coverAlt: 'Lifestyle illustration of a suitcase and route map, for an article on 2026 holiday travel trends and planning on a budget'
+draft: true
 ---
 
 Fewer Americans plan to travel this holiday season than at any point since the pandemic, but the ones who are going expect to take more trips and spend more on the biggest one. According to [Deloitte's 2026 Holiday Travel Survey](https://www.deloitte.com/us/en/about/press-room/deloitte-holiday-travelers-adjust-budgets.html), 47% of Americans expect to travel between Thanksgiving and mid-January, down 7 points from last year. If you're still deciding, the numbers point to a clear approach: be deliberate about when, how long and where you go.

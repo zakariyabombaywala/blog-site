@@ -9,6 +9,7 @@ category: lifestyle
 tags: [Travel, Flight Refunds, Winter Storm, Holiday Travel]
 cover: ../../assets/blog/flight-canceled-winter-storm-refund.jpg
 coverAlt: 'White passenger airplane parked on a snow-covered airport tarmac, for an article on refunds and rebooking when a flight is canceled due to winter storm'
+draft: true
 ---
 
 With a flight canceled due to winter storm weather, a US airline owes you a full cash refund when you decide not to fly, even on a nonrefundable ticket. It does not owe you a hotel or meals for weather, because those promises usually cover only disruptions the airline controls. Forecasters say a Christmas-week storm could cause significant delays in the central and eastern US from December 22 to 24, so it helps to know the rules before you are standing in a rebooking line.

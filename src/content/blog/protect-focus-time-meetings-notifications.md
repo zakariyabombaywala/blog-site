@@ -9,6 +9,7 @@ tags: [Focus, Deep Work, Meetings, Workplace Research]
 coverHue: 215
 illustration: productivity
 coverAlt: 'Productivity illustration of a calendar block and a focus timer, for an article on protecting daily focus time from meetings and notifications'
+draft: true
 ---
 
 Most people get only two to three hours of genuinely uninterrupted work a day, according to a large 2026 dataset from time-tracking company Hubstaff. The cause isn't laziness or weak willpower. It's a workday built from meetings, messages and app switching, and the fixes that work are mostly about how you schedule, not how hard you try.

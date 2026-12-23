@@ -10,6 +10,7 @@ tags: [Flu, Vaccines, Public Health, Seasonal Illness]
 illustration: health
 coverHue: 160
 coverAlt: 'Health illustration with a thermometer and a shield, for an article on the early 2026-27 flu season and what to do about it'
+draft: true
 ---
 
 Flu activity in the United States is climbing earlier than usual this season, and it has now stayed above the national baseline for several weeks. The good news: the CDC still rates severity as low, and it is not too late to get vaccinated. This guide explains what the numbers say and what is worth doing this week.

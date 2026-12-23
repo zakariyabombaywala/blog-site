@@ -9,6 +9,7 @@ category: health
 tags: [Melatonin, Sleep, Heart Health, Supplements]
 cover: ../../assets/blog/melatonin-heart-failure-risk.jpg
 coverAlt: 'Bed with dark linen beside a wooden nightstand in a quiet bedroom, illustrating the nightly routine behind long-term melatonin use'
+draft: true
 ---
 
 Does melatonin cause heart failure? Nobody knows yet. A large records study found that adults with insomnia who used melatonin for a year or more were diagnosed with heart failure more often, but the study cannot show that the supplement was the reason. If you take it occasionally, nothing here is a reason to panic. If you take it every night, it is a good reason to talk to your doctor.
