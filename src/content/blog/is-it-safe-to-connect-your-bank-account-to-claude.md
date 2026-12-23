@@ -1,8 +1,8 @@
 ---
 title: 'Is It Safe to Connect Your Bank Account to Claude or ChatGPT? What They Can See and How to Disconnect'
 description: 'Claude and ChatGPT can now read your bank transactions through Plaid. Here is what each one sees, what the real privacy trade-offs are, and the exact steps to unlink and clean up.'
-metaTitle: 'Is It Safe to Connect Your Bank Account to Claude?'
-metaDescription: 'Claude and ChatGPT can read your bank data through Plaid. What each can see, what stays after you unlink, and a short checklist before you connect.'
+metaTitle: 'Is It Safe to Connect Your Bank Account to Claude? What It Sees'
+metaDescription: 'Claude can read your bank data through Plaid but cannot move money. The real risk is privacy: what it sees, what stays after you unlink, and how to disconnect.'
 primaryKeyword: 'is it safe to connect your bank account to claude'
 pubDate: 2026-12-10
 category: ai

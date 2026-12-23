@@ -9,6 +9,7 @@ category: lifestyle
 tags: [Travel, Flight Refunds, Passenger Rights, Europe]
 cover: ../../assets/blog/flight-refund-through-travel-agent-eu.jpg
 coverAlt: 'Wall of airport departure boards listing flights, check-in status and delays, for an article on getting a flight refund through a travel agent'
+draft: true
 ---
 
 If your flight is cancelled and you bought the ticket through an online travel agency, you can still claim a full refund, but the money often takes longer because it passes through two companies. A flight refund through a travel agent is already covered by EU air passenger rules, and a new regulation will put a firm 14-day limit on it, including the agency's fee. Those new deadlines are not live yet, so here is what to rely on today.

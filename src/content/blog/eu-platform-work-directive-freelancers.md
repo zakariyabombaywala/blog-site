@@ -9,6 +9,7 @@ tags: [Freelancing, EU Regulation, Gig Economy, Employment Law]
 illustration: business
 coverAlt: 'Business illustration with a growth chart and a handshake, for an article on the EU Platform Work Directive and what it means for freelancers'
 coverHue: 40
+draft: true
 ---
 
 The EU's deadline for turning the Platform Work Directive into national law passed on 2 December 2026. The directive creates a rebuttable presumption that some platform workers are employees, and it adds the first EU-wide rules on how platforms use algorithms to manage people. Many member states are still behind, so the practical effect for freelancers will arrive country by country, not in a single day.

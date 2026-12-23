@@ -1,0 +1,661 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-20",
+  "generatedBy": "quillyst-keyword-queue",
+  "market": "US English volumes (DataForSEO via Rampify) used as the worldwide proxy",
+  "searchConsole": {
+    "window": "28 days to 2026-12-17",
+    "clicks": 14,
+    "impressions": 1661,
+    "avgPosition": 27.07,
+    "note": "Almost no in-scope query data yet; best web signals: 'astro islands' (pos 45), 'less vs astro' (pos 7), 'dtcg 2025.10' (pos 6)."
+  },
+  "creditsSpent": 4,
+  "clusters": [
+    {
+      "id": "astro-performance",
+      "name": "Astro and web performance",
+      "pillarUrl": "/web-development/core-web-vitals-field-guide",
+      "pillarLive": true
+    },
+    {
+      "id": "modern-css",
+      "name": "Modern CSS architecture",
+      "pillarUrl": "/web-development/modern-css-layout-cheatsheet",
+      "pillarLive": true
+    },
+    {
+      "id": "ai-workflows",
+      "name": "Practical AI workflows for developers",
+      "pillarUrl": null,
+      "pillarLive": false,
+      "note": "Pillar planned as topic ai-coding-assistants-web-project-guide; pillarUrl of its cluster posts assumes that slug, update it if the slug changes."
+    }
+  ],
+  "topics": [
+    {
+      "id": "ai-coding-assistants-web-project-guide",
+      "rank": 1,
+      "status": "queued",
+      "category": "ai",
+      "cluster": "ai-workflows",
+      "isPillar": true,
+      "workingTitle": "How to use AI coding assistants in a real web project",
+      "primaryKeyword": "how to use ai coding assistants",
+      "relatedKeywords": [
+        "ai coding assistant",
+        "best ai coding assistant",
+        "ai pair programming",
+        "ai coding workflow"
+      ],
+      "intent": "guide",
+      "volume": {
+        "primary": null,
+        "competition": null,
+        "source": "google-ads-us",
+        "checkedAt": "2026-12-20"
+      },
+      "winnability": "possible",
+      "why": "The cluster has no pillar yet; the exact phrase is below Google Ads reporting, while the head term 'best ai coding assistant' (720/month, low competition) is held by listicles, so a workflow guide fills a different intent.",
+      "angle": "End-to-end workflow drawn from this site's own agent pipeline: AGENTS.md, skills, review gates, testing AI-written code and where assistants fail. Links out to every future cluster post.",
+      "pillarUrl": null,
+      "internalLinks": [
+        "/ai",
+        "/web-development/astro-islands-in-practice",
+        "/web-development/core-web-vitals-field-guide"
+      ],
+      "cannibalisation": "Existing ai posts are consumer topics (ChatGPT screen sharing, Claude bank safety); none targets developer workflows.",
+      "addedAt": "2026-12-20",
+      "usedAt": null,
+      "usedSlug": null,
+      "dropReason": null
+    },
+    {
+      "id": "astro-vs-nextjs-content-sites",
+      "rank": 2,
+      "status": "queued",
+      "category": "web-development",
+      "cluster": "astro-performance",
+      "isPillar": false,
+      "workingTitle": "Astro vs Next.js for content sites and blogs",
+      "primaryKeyword": "astro vs next.js",
+      "relatedKeywords": [
+        "astro vs nextjs",
+        "astro vs next.js for blog",
+        "astro or next.js",
+        "next.js vs astro performance"
+      ],
+      "intent": "comparison",
+      "volume": {
+        "primary": null,
+        "competition": null,
+        "source": "google-ads-us",
+        "checkedAt": "2026-12-20"
+      },
+      "winnability": "strong",
+      "why": "Top 10 is mostly dev.to posts and small blogs plus LogRocket and Vercel; no official doc owns the comparison. Google Ads groups the spelling variants, so volume shows blank.",
+      "angle": "Quillyst runs on Astro 7, so show the real build output, JS shipped per page and Core Web Vitals approach, with a comparison table and published benchmarks only.",
+      "pillarUrl": "/web-development/core-web-vitals-field-guide",
+      "internalLinks": [
+        "/web-development/core-web-vitals-field-guide",
+        "/web-development/astro-islands-in-practice",
+        "/web-development/upgrade-nextjs-before-december-15",
+        "/web-development"
+      ],
+      "cannibalisation": "upgrade-nextjs-before-december-15 is a security-update post, not a framework comparison.",
+      "addedAt": "2026-12-20",
+      "usedAt": null,
+      "usedSlug": null,
+      "dropReason": null
+    },
+    {
+      "id": "claude-code-hooks-examples",
+      "rank": 3,
+      "status": "queued",
+      "category": "ai",
+      "cluster": "ai-workflows",
+      "isPillar": false,
+      "workingTitle": "Claude Code hooks: practical examples for a web project",
+      "primaryKeyword": "claude code hooks",
+      "relatedKeywords": [
+        "claude code hooks examples",
+        "pretooluse hook",
+        "posttooluse hook",
+        "claude code format on save"
+      ],
+      "intent": "how-to",
+      "volume": {
+        "primary": 2900,
+        "competition": "LOW",
+        "source": "google-ads-us",
+        "checkedAt": "2026-12-20"
+      },
+      "winnability": "possible",
+      "why": "Official docs lead, but dev.to, DataCamp and several small GitHub Pages guides also rank; 2,900/month with low competition.",
+      "angle": "Copy-paste hooks for a web repo: run Prettier after edits, block writes to secrets, run astro check before stop. Each snippet tested against the current hooks docs.",
+      "pillarUrl": "/ai/ai-coding-assistants-web-project-guide",
+      "internalLinks": ["/ai", "/web-development/astro-islands-in-practice"],
+      "cannibalisation": "None found.",
+      "addedAt": "2026-12-20",
+      "usedAt": null,
+      "usedSlug": null,
+      "dropReason": null
+    },
+    {
+      "id": "css-nesting-vs-sass",
+      "rank": 4,
+      "status": "queued",
+      "category": "web-development",
+      "cluster": "modern-css",
+      "isPillar": false,
+      "workingTitle": "Native CSS nesting vs Sass: what changes and how to migrate",
+      "primaryKeyword": "css nesting vs sass",
+      "relatedKeywords": [
+        "css nesting",
+        "native css nesting",
+        "css nesting browser support",
+        "do i still need sass"
+      ],
+      "intent": "comparison",
+      "volume": {
+        "primary": null,
+        "competition": null,
+        "source": "google-ads-us",
+        "checkedAt": "2026-12-20"
+      },
+      "winnability": "possible",
+      "why": "'css nesting' (480/month, low competition) is held by MDN and Chrome docs; the Sass comparison and migration angle is a narrower query where blogs still rank.",
+      "angle": "Side-by-side syntax table, the & differences that break Sass habits, and a runnable before/after migration of a real component.",
+      "pillarUrl": "/web-development/modern-css-layout-cheatsheet",
+      "internalLinks": [
+        "/web-development/modern-css-layout-cheatsheet",
+        "/web-development/css-anchor-positioning",
+        "/design/design-tokens-w3c-stable-format-guide",
+        "/web-development"
+      ],
+      "cannibalisation": "modern-css-layout-cheatsheet covers layout, not nesting.",
+      "addedAt": "2026-12-20",
+      "usedAt": null,
+      "usedSlug": null,
+      "dropReason": null
+    },
+    {
+      "id": "how-to-write-agents-md",
+      "rank": 5,
+      "status": "queued",
+      "category": "ai",
+      "cluster": "ai-workflows",
+      "isPillar": false,
+      "workingTitle": "How to write an AGENTS.md file, with a real example",
+      "primaryKeyword": "how to write agents.md",
+      "relatedKeywords": [
+        "agents.md",
+        "agents.md example",
+        "agents.md vs claude.md",
+        "agents.md best practices"
+      ],
+      "intent": "how-to",
+      "volume": {
+        "primary": null,
+        "competition": null,
+        "source": "google-ads-us",
+        "checkedAt": "2026-12-20"
+      },
+      "winnability": "possible",
+      "why": "'agents.md' gets 3,600/month (low competition) but is navigational to the spec site; the how-to SERP is dev.to, vendor blogs and personal sites.",
+      "angle": "Walk through this repo's own AGENTS.md and skills folder: what to put in, what to leave out, how agents read it.",
+      "pillarUrl": "/ai/ai-coding-assistants-web-project-guide",
+      "internalLinks": ["/ai", "/web-development/astro-islands-in-practice"],
+      "cannibalisation": "None found.",
+      "addedAt": "2026-12-20",
+      "usedAt": null,
+      "usedSlug": null,
+      "dropReason": null
+    },
+    {
+      "id": "fluid-typography-css-clamp",
+      "rank": 6,
+      "status": "queued",
+      "category": "design",
+      "cluster": "modern-css",
+      "isPillar": false,
+      "workingTitle": "Fluid typography with CSS clamp(): a formula you can reuse",
+      "primaryKeyword": "css clamp font size",
+      "relatedKeywords": [
+        "fluid typography css",
+        "clamp font size calculator",
+        "responsive font size css"
+      ],
+      "intent": "how-to",
+      "volume": {
+        "primary": 30,
+        "competition": "LOW",
+        "source": "google-ads-us",
+        "checkedAt": "2026-12-20"
+      },
+      "winnability": "strong",
+      "why": "Low-volume, low-competition how-to where the results are mostly small blogs and calculators.",
+      "angle": "Derive the clamp() formula, give a small JS function that outputs it (run in Node), and show accessible minimums.",
+      "pillarUrl": "/web-development/modern-css-layout-cheatsheet",
+      "internalLinks": [
+        "/web-development/modern-css-layout-cheatsheet",
+        "/design/typography-for-the-web",
+        "/design/accessible-color-with-oklch",
+        "/design"
+      ],
+      "cannibalisation": "typography-for-the-web ranks for 'web font size'; this post targets the clamp() technique only and links to it.",
+      "addedAt": "2026-12-20",
+      "usedAt": null,
+      "usedSlug": null,
+      "dropReason": null
+    },
+    {
+      "id": "lazy-loading-images-lcp",
+      "rank": 7,
+      "status": "queued",
+      "category": "web-development",
+      "cluster": "astro-performance",
+      "isPillar": false,
+      "workingTitle": "Lazy loading images without hurting LCP (and when to use fetchpriority)",
+      "primaryKeyword": "lazy loading images lcp",
+      "relatedKeywords": [
+        "lazy loading images",
+        "fetchpriority",
+        "fetchpriority high lcp image",
+        "how to improve lcp"
+      ],
+      "intent": "troubleshooting",
+      "volume": {
+        "primary": null,
+        "competition": null,
+        "source": "google-ads-us",
+        "checkedAt": "2026-12-20"
+      },
+      "winnability": "possible",
+      "why": "web.dev owns 'lazy loading images' (390/month); the troubleshooting variant about lazy loading slowing LCP still shows Shopify, Drupal and plugin pages.",
+      "angle": "Decision table for hero vs below-the-fold images, with the Astro <Image> settings this site uses.",
+      "pillarUrl": "/web-development/core-web-vitals-field-guide",
+      "internalLinks": [
+        "/web-development/core-web-vitals-field-guide",
+        "/web-development/jpeg-xl-browser-support-how-to-use",
+        "/web-development/astro-islands-in-practice",
+        "/web-development"
+      ],
+      "cannibalisation": "core-web-vitals-field-guide covers LCP broadly; this goes deep on one cause and links back.",
+      "addedAt": "2026-12-20",
+      "usedAt": null,
+      "usedSlug": null,
+      "dropReason": null
+    },
+    {
+      "id": "container-queries-vs-media-queries",
+      "rank": 8,
+      "status": "queued",
+      "category": "web-development",
+      "cluster": "modern-css",
+      "isPillar": false,
+      "workingTitle": "Container queries vs media queries: when to use each",
+      "primaryKeyword": "container queries vs media queries",
+      "relatedKeywords": [
+        "css container queries",
+        "container query units",
+        "container queries example"
+      ],
+      "intent": "comparison",
+      "volume": {
+        "primary": 10,
+        "competition": "LOW",
+        "source": "google-ads-us",
+        "checkedAt": "2026-12-20"
+      },
+      "winnability": "possible",
+      "why": "'css container queries' (320/month) is held by MDN, Smashing and Josh Comeau; the comparison query is small and less contested.",
+      "angle": "One card component built both ways, with a when-to-use table.",
+      "pillarUrl": "/web-development/modern-css-layout-cheatsheet",
+      "internalLinks": [
+        "/web-development/modern-css-layout-cheatsheet",
+        "/web-development/css-anchor-positioning",
+        "/design/building-a-design-system-that-lasts",
+        "/web-development"
+      ],
+      "cannibalisation": "Listed as a gap in clusters.md; no existing post.",
+      "addedAt": "2026-12-20",
+      "usedAt": null,
+      "usedSlug": null,
+      "dropReason": null
+    },
+    {
+      "id": "popover-api-accessible-menu",
+      "rank": 9,
+      "status": "queued",
+      "category": "design",
+      "cluster": "modern-css",
+      "isPillar": false,
+      "workingTitle": "Build an accessible dropdown with the Popover API",
+      "primaryKeyword": "popover api",
+      "relatedKeywords": ["popover api dropdown", "html popover attribute", "popover vs dialog"],
+      "intent": "how-to",
+      "volume": {
+        "primary": 210,
+        "competition": "LOW",
+        "source": "google-ads-us",
+        "checkedAt": "2026-12-20"
+      },
+      "winnability": "possible",
+      "why": "210/month with low competition; docs rank first, but an accessibility-first build guide is a gap.",
+      "angle": "Accessible menu with keyboard behaviour, anchor positioning and a popover vs dialog table.",
+      "pillarUrl": "/web-development/modern-css-layout-cheatsheet",
+      "internalLinks": [
+        "/web-development/modern-css-layout-cheatsheet",
+        "/web-development/css-anchor-positioning",
+        "/design/wcag-2-2-target-size-minimum",
+        "/design"
+      ],
+      "cannibalisation": "css-anchor-positioning mentions positioning only; this is about the popover element.",
+      "addedAt": "2026-12-20",
+      "usedAt": null,
+      "usedSlug": null,
+      "dropReason": null
+    },
+    {
+      "id": "astro-performance-checklist",
+      "rank": 10,
+      "status": "queued",
+      "category": "web-development",
+      "cluster": "astro-performance",
+      "isPillar": false,
+      "workingTitle": "Astro performance checklist: images, fonts and hydration",
+      "primaryKeyword": "astro performance",
+      "relatedKeywords": [
+        "astro image optimization",
+        "astro client directives",
+        "astro fonts",
+        "astro lighthouse score"
+      ],
+      "intent": "guide",
+      "volume": {
+        "primary": 40,
+        "competition": "LOW",
+        "source": "google-ads-us",
+        "checkedAt": "2026-12-20"
+      },
+      "winnability": "strong",
+      "why": "Small but clean query set (astro performance 40, image optimization 20, client directives 10, all low competition); results are thin.",
+      "angle": "The gap clusters.md names: one checklist covering images, font loading and hydration directives, using this site's config.",
+      "pillarUrl": "/web-development/core-web-vitals-field-guide",
+      "internalLinks": [
+        "/web-development/core-web-vitals-field-guide",
+        "/web-development/astro-islands-in-practice",
+        "/web-development/view-transitions-without-a-framework",
+        "/web-development"
+      ],
+      "cannibalisation": "astro-islands-in-practice covers hydration only; link to it for depth.",
+      "addedAt": "2026-12-20",
+      "usedAt": null,
+      "usedSlug": null,
+      "dropReason": null
+    },
+    {
+      "id": "claude-code-vs-cursor-web-developers",
+      "rank": 11,
+      "status": "queued",
+      "category": "ai",
+      "cluster": "ai-workflows",
+      "isPillar": false,
+      "workingTitle": "Claude Code vs Cursor for web developers",
+      "primaryKeyword": "claude code vs cursor",
+      "relatedKeywords": ["cursor vs claude code", "claude code or cursor", "cursor vs copilot"],
+      "intent": "comparison",
+      "volume": {
+        "primary": 5400,
+        "competition": "LOW",
+        "source": "google-ads-us",
+        "checkedAt": "2026-12-20"
+      },
+      "winnability": "possible",
+      "why": "Big demand (5,400/month average, 2,400 last month) and low ad competition; IONOS, Vercel and DataCamp lead, but dev.to and small blogs also rank.",
+      "angle": "Compare by workflow for a web repo, with a feature table from official docs. No first-person testing claims; cite published comparisons only.",
+      "pillarUrl": "/ai/ai-coding-assistants-web-project-guide",
+      "internalLinks": ["/ai"],
+      "cannibalisation": "None found.",
+      "addedAt": "2026-12-20",
+      "usedAt": null,
+      "usedSlug": null,
+      "dropReason": null
+    },
+    {
+      "id": "cascade-layers-tailwind-v4",
+      "rank": 12,
+      "status": "queued",
+      "category": "web-development",
+      "cluster": "modern-css",
+      "isPillar": false,
+      "workingTitle": "CSS cascade layers with Tailwind v4, explained",
+      "primaryKeyword": "css cascade layers tailwind",
+      "relatedKeywords": ["css cascade layers", "tailwind v4 layers", "@layer css"],
+      "intent": "explainer",
+      "volume": {
+        "primary": null,
+        "competition": null,
+        "source": "google-ads-us",
+        "checkedAt": "2026-12-20"
+      },
+      "winnability": "strong",
+      "why": "Results are mixed small blogs, Medium and course pages; 'css cascade layers' itself is 40/month, low competition.",
+      "angle": "This site uses Tailwind v4; show how its layers order and how to slot custom CSS in safely.",
+      "pillarUrl": "/web-development/modern-css-layout-cheatsheet",
+      "internalLinks": [
+        "/web-development/modern-css-layout-cheatsheet",
+        "/design/design-tokens-w3c-stable-format-guide",
+        "/design/building-a-design-system-that-lasts",
+        "/web-development"
+      ],
+      "cannibalisation": "Listed as a gap in clusters.md; no existing post.",
+      "addedAt": "2026-12-20",
+      "usedAt": null,
+      "usedSlug": null,
+      "dropReason": null
+    },
+    {
+      "id": "design-tokens-css-custom-properties",
+      "rank": 13,
+      "status": "queued",
+      "category": "design",
+      "cluster": "modern-css",
+      "isPillar": false,
+      "workingTitle": "Turn design tokens into CSS custom properties",
+      "primaryKeyword": "design tokens css custom properties",
+      "relatedKeywords": ["css custom properties", "css variables design system", "dtcg to css"],
+      "intent": "how-to",
+      "volume": {
+        "primary": null,
+        "competition": null,
+        "source": "google-ads-us",
+        "checkedAt": "2026-12-20"
+      },
+      "winnability": "possible",
+      "why": "'css custom properties' is 170/month with low competition; the token-to-CSS workflow is a narrower gap, and the DTCG post already ranks 6th for 'dtcg 2025.10'.",
+      "angle": "Convert a DTCG token file to custom properties with a short Node script, plus naming rules.",
+      "pillarUrl": "/web-development/modern-css-layout-cheatsheet",
+      "internalLinks": [
+        "/web-development/modern-css-layout-cheatsheet",
+        "/design/design-tokens-w3c-stable-format-guide",
+        "/design/building-a-design-system-that-lasts",
+        "/design"
+      ],
+      "cannibalisation": "design-tokens-w3c-stable-format-guide explains the format; this post covers using it in CSS.",
+      "addedAt": "2026-12-20",
+      "usedAt": null,
+      "usedSlug": null,
+      "dropReason": null
+    },
+    {
+      "id": "css-has-selector-patterns",
+      "rank": 14,
+      "status": "queued",
+      "category": "web-development",
+      "cluster": "modern-css",
+      "isPillar": false,
+      "workingTitle": "CSS :has() patterns you can use today",
+      "primaryKeyword": "css has selector examples",
+      "relatedKeywords": ["css has selector", "css parent selector", "has() browser support"],
+      "intent": "how-to",
+      "volume": {
+        "primary": null,
+        "competition": null,
+        "source": "google-ads-us",
+        "checkedAt": "2026-12-20"
+      },
+      "winnability": "possible",
+      "why": "'css has selector' is 140/month; Chrome, WebKit, LogRocket and Ahmad Shadeed lead, so a pattern library angle is needed.",
+      "angle": "Eight copy-paste patterns (form validation, card states, quantity queries) with fallbacks.",
+      "pillarUrl": "/web-development/modern-css-layout-cheatsheet",
+      "internalLinks": [
+        "/web-development/modern-css-layout-cheatsheet",
+        "/web-development/css-playing-pseudo-class-media-states",
+        "/web-development"
+      ],
+      "cannibalisation": "css-playing-pseudo-class-media-states covers a different pseudo-class.",
+      "addedAt": "2026-12-20",
+      "usedAt": null,
+      "usedSlug": null,
+      "dropReason": null
+    },
+    {
+      "id": "astro-content-collections-guide",
+      "rank": 15,
+      "status": "queued",
+      "category": "web-development",
+      "cluster": "astro-performance",
+      "isPillar": false,
+      "workingTitle": "Astro content collections: schemas, loaders and common errors",
+      "primaryKeyword": "astro content collections",
+      "relatedKeywords": [
+        "astro content collections schema",
+        "astro glob loader",
+        "astro content config"
+      ],
+      "intent": "how-to",
+      "volume": {
+        "primary": 90,
+        "competition": "LOW",
+        "source": "google-ads-us",
+        "checkedAt": "2026-12-20"
+      },
+      "winnability": "possible",
+      "why": "90/month, low competition; Astro docs rank first, but error-fixing content is thin.",
+      "angle": "This site's real content.config.ts, with the schema errors it catches and how to fix them.",
+      "pillarUrl": "/web-development/core-web-vitals-field-guide",
+      "internalLinks": [
+        "/web-development/astro-islands-in-practice",
+        "/web-development/core-web-vitals-field-guide",
+        "/web-development"
+      ],
+      "cannibalisation": "None found.",
+      "addedAt": "2026-12-20",
+      "usedAt": null,
+      "usedSlug": null,
+      "dropReason": null
+    },
+    {
+      "id": "ai-code-review-checklist",
+      "rank": 16,
+      "status": "queued",
+      "category": "ai",
+      "cluster": "ai-workflows",
+      "isPillar": false,
+      "workingTitle": "AI code review checklist for pull requests",
+      "primaryKeyword": "ai code review checklist",
+      "relatedKeywords": [
+        "ai code review",
+        "review ai generated code",
+        "how to test ai generated code"
+      ],
+      "intent": "how-to",
+      "volume": {
+        "primary": null,
+        "competition": null,
+        "source": "google-ads-us",
+        "checkedAt": "2026-12-20"
+      },
+      "winnability": "possible",
+      "why": "'ai code review' is 1,300/month but medium competition and vendor-heavy; the checklist variant targets reviewers rather than tool buyers.",
+      "angle": "A printable checklist with examples of the bugs AI-written code tends to have.",
+      "pillarUrl": "/ai/ai-coding-assistants-web-project-guide",
+      "internalLinks": ["/ai"],
+      "cannibalisation": "None found.",
+      "addedAt": "2026-12-20",
+      "usedAt": null,
+      "usedSlug": null,
+      "dropReason": null
+    },
+    {
+      "id": "css-subgrid-examples",
+      "rank": 17,
+      "status": "queued",
+      "category": "design",
+      "cluster": "modern-css",
+      "isPillar": false,
+      "workingTitle": "CSS subgrid: aligning cards and forms",
+      "primaryKeyword": "css subgrid",
+      "relatedKeywords": [
+        "css subgrid example",
+        "subgrid browser support",
+        "grid-template-rows subgrid"
+      ],
+      "intent": "how-to",
+      "volume": {
+        "primary": 320,
+        "competition": "LOW",
+        "source": "google-ads-us",
+        "checkedAt": "2026-12-20"
+      },
+      "winnability": "possible",
+      "why": "320/month, low competition. SERP not checked this week; rank-plan must confirm before writing.",
+      "angle": "Two real layouts (card rows, label/input forms) with visual before/after.",
+      "pillarUrl": "/web-development/modern-css-layout-cheatsheet",
+      "internalLinks": [
+        "/web-development/modern-css-layout-cheatsheet",
+        "/design/building-a-design-system-that-lasts",
+        "/design"
+      ],
+      "cannibalisation": "modern-css-layout-cheatsheet mentions grid; check its subgrid section and narrow if needed.",
+      "addedAt": "2026-12-20",
+      "usedAt": null,
+      "usedSlug": null,
+      "dropReason": null
+    },
+    {
+      "id": "preload-fonts-performance",
+      "rank": 18,
+      "status": "queued",
+      "category": "web-development",
+      "cluster": "astro-performance",
+      "isPillar": false,
+      "workingTitle": "Preload fonts without hurting performance",
+      "primaryKeyword": "preload fonts",
+      "relatedKeywords": ["font-display swap", "font loading performance", "preload web fonts"],
+      "intent": "how-to",
+      "volume": {
+        "primary": 20,
+        "competition": "LOW",
+        "source": "google-ads-us",
+        "checkedAt": "2026-12-20"
+      },
+      "winnability": "possible",
+      "why": "Small, low-competition query; SERP not checked this week.",
+      "angle": "When preload helps and when it delays LCP, with this site's Fontsource setup.",
+      "pillarUrl": "/web-development/core-web-vitals-field-guide",
+      "internalLinks": [
+        "/web-development/core-web-vitals-field-guide",
+        "/design/typography-for-the-web",
+        "/web-development"
+      ],
+      "cannibalisation": "typography-for-the-web is about type choices, not loading.",
+      "addedAt": "2026-12-20",
+      "usedAt": null,
+      "usedSlug": null,
+      "dropReason": null
+    }
+  ]
+}

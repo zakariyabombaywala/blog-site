@@ -1,23 +1,25 @@
 ---
-title: 'Can You Opt Out of Etsy AI Training? What Sellers Can Do Before December 16'
-description: 'Etsy rewrote its AI clause after sellers started closing shops, but the permission to train on listings stays. Here is what the terms say, what the opt-out options really are, and a short checklist.'
+title: 'Can You Opt Out of Etsy AI Training? What Sellers Can Do Now'
+description: 'Etsy rewrote its AI clause after sellers started closing shops, but the permission to train on listings stays, and the new terms now apply. What they say, the real opt-out options, and a checklist.'
 metaTitle: 'Can You Opt Out of Etsy AI Training? Seller Guide'
-metaDescription: 'Etsy’s revised terms take effect December 16, 2026. See what changed, whether a real opt-out exists, and the steps sellers can take to protect their work.'
+metaDescription: 'Etsy’s revised terms apply from December 16, 2026. See what changed, whether a real opt-out exists, and the steps sellers can still take to protect their work.'
 primaryKeyword: 'can you opt out of etsy ai training'
 pubDate: 2026-12-11
+updatedDate: 2026-12-17
 category: business
 tags: [Etsy, AI Policy, Ecommerce, Small Business]
 cover: ../../assets/blog/etsy-ai-training-opt-out.jpg
 coverAlt: 'Overhead view of unglazed handmade ceramic mugs, cups and bowls on a worn dark workshop table, representing the craft work sellers list on Etsy'
+draft: true
 ---
 
-Can you opt out of Etsy AI training? For most sellers, not in any simple way. Etsy's revised Terms of Use take effect on December 16, 2026, and they still let Etsy and its partners use your listing content to develop and train AI. The November rewrite added a promise about copycat models, but it did not add an off switch.
+Can you opt out of Etsy AI training? For most sellers, not in any simple way. Etsy's revised Terms of Use apply from December 16, 2026, and they still let Etsy and its partners use your listing content to develop and train AI. The November rewrite added a promise about copycat models, but it did not add an off switch.
 
-This guide explains what changed, what the remaining options are, and what a small shop can sensibly do in the days before the terms start applying.
+This guide explains what changed, what the remaining options are, and what a small shop can sensibly do now that the terms apply.
 
 ## Key takeaways
 
-- The revised terms take effect **December 16, 2026**. The earlier terms apply until then.
+- The revised terms apply from **December 16, 2026**. The earlier terms covered the period up to December 15.
 - Etsy added a promise not to train AI "designed to replace your creativity" or to make copycat items. It did not remove its right to train on seller content.
 - The October wording that tied AI use to "applicable opt-out rights" was dropped in the November version.
 - No account-settings toggle has been reported. Some guides point to emailing Etsy's data protection team, but that route is not confirmed as a full opt-out.
@@ -29,7 +31,7 @@ Etsy published its annual terms update on October 26, 2026. It included a clause
 
 Sellers pushed back. On November 16, Etsy's VP of Customer Operations, James Ossman, said Etsy doesn't train models designed to copy sellers' original work. On November 20, Etsy told The New York Times it would revise the policy. On November 23, it published a rewrite, and its CEO sent a message to sellers saying Etsy does not and will not build copycat tools.
 
-Some well-known shop owners closed their stores in the meantime. The revised terms still take effect on December 16.
+Some well-known shop owners closed their stores in the meantime. The revised terms were still set to take effect on December 16, and no delay was announced.
 
 ## What the revised terms actually say
 
@@ -49,13 +51,13 @@ Two details are worth reading closely. The new promise describes what the models
 There are partial routes, and sellers should understand their limits:
 
 - **Privacy objections.** Etsy's privacy policy describes a right to object to some uses of personal information. That covers personal data, not your product photos and descriptions as a whole, so it may not remove listings from training.
-- **Email the data protection team.** Some seller guides advise emailing Etsy's data protection officer before December 16, asking whether Etsy trains on your information and whether it will stop. One analysis lists dpo@etsy.com as the contact in the privacy policy. Treat this as a documented request, not a guaranteed opt-out, and check the current address in Etsy's privacy policy first.
+- **Email the data protection team.** Some seller guides advise emailing Etsy's data protection officer, asking whether Etsy trains on your information and whether it will stop. One analysis lists dpo@etsy.com as the contact in the privacy policy. Treat this as a documented request, not a guaranteed opt-out, and check the current address in Etsy's privacy policy first.
 - **EU and UK sellers.** Data protection law may give extra objection rights over personal data, though it may not cover all creative content.
 - **Deleting listings or closing your shop.** The terms don't say this ends the licence, and some content may remain after closure. Don't assume deletion undoes past use without a written answer from Etsy.
 
 Etsy has not explained why it removed the opt-out reference, so ask in your request rather than assuming.
 
-## A practical checklist before December 16
+## A practical checklist for sellers now
 
 None of this is legal advice, and a lawyer is the right person if your art is your main income. These steps are cheap and sensible for most shops:
 
@@ -80,8 +82,8 @@ The wider data question isn't unique to Etsy. If you want to see how another com
 **Does Etsy own my listing photos?**
 No. Etsy says it does not claim ownership of your content. But you grant it a perpetual, irrevocable licence to use it, which Etsy can extend to partners and vendors.
 
-**When do the new Etsy terms start?**
-December 16, 2026. The earlier terms apply until then.
+**When did the new Etsy terms start?**
+December 16, 2026. The earlier terms applied up to December 15.
 
 **Will Etsy train AI to copy my designs?**
 Etsy says it won't train models designed to replace your creativity or make copycat items. The wording covers what the models are designed to do, so keep records if you find a suspected copy.

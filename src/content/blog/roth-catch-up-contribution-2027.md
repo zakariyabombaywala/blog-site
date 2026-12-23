@@ -9,6 +9,7 @@ category: finance
 tags: [401(k), Retirement, Roth, Taxes]
 cover: ../../assets/blog/roth-catch-up-contribution-2027.jpg
 coverAlt: 'Older man with glasses and a checked shirt reading a paper statement at a desk, illustrating a review of 401(k) catch-up contribution rules'
+draft: true
 ---
 
 A Roth catch-up contribution in 2027 is mandatory if you are 50 or older and your 2026 Social Security wages from your employer were above $155,000. In that case, the extra amount you save above the regular $25,500 limit has to go into a Roth account, so you lose the upfront tax deduction on that slice. Everyone under the wage line can still choose pre-tax or Roth.

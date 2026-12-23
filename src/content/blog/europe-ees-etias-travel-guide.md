@@ -8,6 +8,7 @@ category: lifestyle
 tags: [Travel, Europe, Border Rules, Holiday Planning]
 coverHue: 345
 coverAlt: 'Lifestyle illustration of a passport and travel route, for an article on the EU Entry/Exit System and ETIAS for travellers'
+draft: true
 ---
 
 If you are flying to Europe from outside the EU, your border check now looks different: the Entry/Exit System (EES) records a facial image and fingerprints instead of stamping your passport. ETIAS, the separate online travel authorisation, is not open yet, so you cannot apply for it and you do not need it. Here is what that means for a winter or spring trip.

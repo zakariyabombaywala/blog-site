@@ -7,9 +7,9 @@ import type { NavItem, SocialLink } from '@/types';
 
 export const SITE = {
   name: 'Quillyst',
-  title: 'Quillyst — Ideas, Guides & Stories Worth Your Time',
+  title: 'Quillyst — Web Development, Performance & AI Guides',
   description:
-    'Stop wasting time figuring out what works. Get practical tech insights, proven development techniques, and clear guides to help you make smarter decisions.',
+    'Practical web development guides on Astro, CSS, site speed, and AI tools. Clear tutorials and real-world insights to help you build faster, better websites.',
   author: 'Quillyst',
   /** Author id (src/content/authors.json) used when a post's frontmatter has no `author`. */
   defaultAuthor: 'quillyst',

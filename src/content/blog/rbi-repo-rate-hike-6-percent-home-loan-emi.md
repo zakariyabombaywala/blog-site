@@ -10,6 +10,7 @@ tags: [RBI, Repo Rate, Home Loans, Interest Rates]
 illustration: finance
 coverAlt: 'Finance illustration with a rising rate curve and a savings goal bar, for an article on how the RBI repo rate hike to 6% affects home loan EMIs'
 coverHue: 75
+draft: true
 ---
 
 The Reserve Bank of India raised its policy repo rate by 50 basis points to 6.00% on 4 December 2026. If you have a floating-rate loan tied to the repo rate, your lender will pass the increase on at your next reset, and the cost lands either in a higher EMI or in a longer loan.

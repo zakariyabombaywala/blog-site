@@ -16,7 +16,11 @@
     "check:articles": "node scripts/check-articles.mjs",
     "log:publish": "node scripts/publish-log.mjs",
     "next:category": "node scripts/next-category.mjs",
-    "check:links": "node scripts/check-links.mjs"
+    "check:links": "node scripts/check-links.mjs",
+    "topic:next": "node scripts/topic-queue.mjs next",
+    "topic:mark": "node scripts/topic-queue.mjs mark",
+    "topic:reconcile": "node scripts/topic-queue.mjs reconcile",
+    "topic:check": "node scripts/topic-queue.mjs check"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.4.10",

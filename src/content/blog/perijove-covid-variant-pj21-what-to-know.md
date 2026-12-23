@@ -1,8 +1,9 @@
 ---
 title: 'Perijove (PJ.2.1): What to Know About the New COVID Variant This Winter'
 description: 'COVID is rising in 47 states just as flu surges. Here is what is known about PJ.2.1, how to tell it from flu, and what the CDC says to do if you test positive.'
-metaTitle: 'Perijove COVID Variant (PJ.2.1): Symptoms and What to Do'
-metaDescription: 'What we know about the PJ.2.1 "Perijove" COVID variant: how fast it is spreading, symptoms, whether vaccines still help, and when to treat or test.'
+metaTitle: 'Perijove COVID (PJ.2.1): Symptoms, Treatment and How Long It Lasts'
+metaDescription: 'Perijove (PJ.2.1) COVID symptoms, how to tell it from flu, the 5 to 7 day antiviral treatment window, and how long you stay contagious, per WHO and CDC guidance.'
+primaryKeyword: 'perijove covid symptoms'
 pubDate: 2026-12-08
 updatedDate: 2026-12-09
 category: health
@@ -10,9 +11,10 @@ tags: [COVID-19, Public Health, Seasonal Illness, Vaccines]
 illustration: health
 coverHue: 20
 coverAlt: 'Health illustration with a virus particle and a shield, for an article on the PJ.2.1 Perijove COVID variant and what to do this winter'
+draft: true
 ---
 
-If everyone around you seems to be sick right now, you're not imagining it. COVID infections were estimated to be growing in 47 US states as of December 2, according to CDC figures reported by NBC's Today, while flu is also climbing. A new, heavily mutated variant called PJ.2.1, nicknamed "Perijove," is part of the story, but so far there's no sign it makes people sicker.
+If everyone around you seems to be sick right now, you're not imagining it. COVID infections were estimated to be growing in 47 US states as of December 2, according to CDC figures reported by NBC's Today, while flu is also climbing. A new, heavily mutated variant called PJ.2.1, nicknamed "Perijove," is part of the story. Perijove COVID symptoms look like those of other COVID strains and the flu, and so far there's no sign it makes people sicker.
 
 ## Key takeaways
 
@@ -103,7 +105,11 @@ There's no evidence so far that it is. The WHO rates the public health risk as l
 
 The coverage reviewed here didn't report any test problems with PJ.2.1, and this article can't confirm test performance for it. If you have symptoms and a home test is negative, the CDC's general advice is to keep following its precautions while you're sick and to consider repeat testing or a clinician visit if you're high risk.
 
-### How long am I contagious?
+### How do you treat Perijove COVID?
+
+The same way as other COVID variants. Most people recover at home with rest, fluids and fever reducers. People at higher risk of severe illness should test early and call a clinician the same day: the CDC's guidance says Paxlovid and molnupiravir must start within 5 days of symptom onset, and remdesivir within 7.
+
+### How long is Perijove contagious?
 
 It varies. The CDC says you can still spread the virus after you feel better, though you are typically less contagious, and people with weakened immune systems can shed virus for longer. That's why it advises extra precautions for 5 days after you return to normal activities.
 

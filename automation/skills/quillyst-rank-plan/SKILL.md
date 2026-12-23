@@ -84,10 +84,11 @@ trust + links**; this skill controls the first three for every article.
      paragraph, or a numbered list / table if the current snippet is a list / table.
    - **FAQ**: 2–4 People also ask questions answered in 2–4 sentences each (`## FAQ`).
    - **Freshness hooks**: which facts must carry "as of <Month YYYY>".
-   - **Internal links**: 3–4 existing Quillyst posts in the same or related category plus the
-     category page `/<category>`; note which cluster this post strengthens.
-   - **Titles**: 2 `metaTitle` options (30–60 chars ideal, keyword first, specific benefit,
-     year or number only when true and useful) and 1 `metaDescription` (120–160 chars,
+   - **Internal links**: the cluster's pillar (from `automation/clusters.md`) with a descriptive
+     anchor, 2–3 related cluster posts, and the category page `/<category>`. A pillar links to
+     its strongest cluster posts instead.
+   - **Titles**: 2 `metaTitle` options (30–49 chars, since the site appends " · Quillyst" and the full title must stay under 60; keyword first, specific benefit,
+     year or number only when true and useful) and 1 `metaDescription` (about 150–155 chars,
      answers "why this result"). Pick the one that stands out most against the top 10 titles.
    - **Slug**: short, contains the primary keyword's main words, no stop-word padding.
 

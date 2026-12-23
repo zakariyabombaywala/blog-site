@@ -9,6 +9,7 @@ category: finance
 tags: [Cash ISA, Savings, UK Personal Finance, Budget 2026]
 cover: ../../assets/blog/cash-isa-limit-2027-stays-20000.jpg
 coverAlt: 'A glass jar of mixed coins with a handwritten House Fund label, representing money saved tax-free in a cash ISA'
+draft: true
 ---
 
 The cash ISA limit 2027 is £20,000 for savers of every age. The planned cut to £12,000 for under-65s, which was due on 6 April 2027, was scrapped in the Budget on 28 October 2026. If you were rushing to move money because of the old plan, you can stop and decide on the merits instead.

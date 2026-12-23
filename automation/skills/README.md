@@ -1,6 +1,6 @@
 # Quillyst publishing skills
 
-Focused skills for the twice-daily article autopilot. Add each folder’s `SKILL.md` to Claude as a **separate** skill. Do not merge them into one.
+Focused skills for the three-times-a-week article autopilot. Add each folder’s `SKILL.md` to Claude as a **separate** skill. Do not merge them into one.
 
 ## Order (always)
 
@@ -12,12 +12,15 @@ Focused skills for the twice-daily article autopilot. Add each folder’s `SKILL
 6. `quillyst-cover-image` — unique **realistic photo** (no repeating illustrations)
 7. `quillyst-monetize`
 8. `quillyst-seo-check` (reads `quillyst-seo-checklist`)
-9. `quillyst-quality-gates`
+9. `quillyst-quality-gates` (runs `quillyst-editor-review` as an independent reviewer)
 10. `quillyst-publish`
 
 `quillyst-seo-checklist` is the shared Google SEO source of truth.
 
-Weekly (separate from the daily run): `quillyst-rank-refresh` improves articles already ranking on page two, fixes low-CTR titles and adds internal links.
+Weekly (separate from the daily run):
+
+- `quillyst-keyword-queue` (Sunday) reads Search Console through Rampify, sizes keywords and writes the ranked topic queue in `automation/topic-queue.json`. `quillyst-pick-topic` takes from it every morning (`pnpm topic:next`).
+- `quillyst-rank-refresh` (Monday) improves articles already ranking on page two, fixes low-CTR titles and adds internal links.
 
 ## Covers
 

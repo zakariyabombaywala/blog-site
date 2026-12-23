@@ -9,6 +9,7 @@ category: business
 tags: [Freelancing, Employment Law, Independent Contractors, Small Business]
 cover: ../../assets/blog/independent-contractor-rule-2027-freelancers.jpg
 coverAlt: 'Hands typing on a silver laptop at a wooden desk in a home office, beside a teal mug and a pen holder, representing freelance work'
+draft: true
 ---
 
 The new federal independent contractor rule 2027 takes effect on January 22. It replaces the Department of Labor's 2024 test with a simpler one built around two questions: who controls the work, and can the worker make or lose money through their own decisions. For most freelancers who already run a real business, little changes on day one. It is still worth checking how your client work actually runs, because practice counts for more than the contract.

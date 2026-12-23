@@ -20,6 +20,9 @@ export const GET: APIRoute = async ({ site }) => {
     title: SITE.name,
     description: SITE.description,
     site,
+    // Match the site's canonical URLs (trailingSlash: 'never'). @astrojs/rss appends "/" by
+    // default, which sent Google to /post/ duplicates that then 301 to /post.
+    trailingSlash: false,
     // RSS <author> must be an email address, so names go in Dublin Core <dc:creator>.
     xmlns: { dc: 'http://purl.org/dc/elements/1.1/' },
     items: posts.map((post) => ({

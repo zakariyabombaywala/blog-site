@@ -9,6 +9,7 @@ category: productivity
 tags: [Planning, Goal Setting, Reflection, Habits]
 cover: ../../assets/blog/personal-year-end-review-one-hour.jpg
 coverAlt: 'Close-up of a hand holding a pen over a notebook page with a handwritten checklist, for an article on doing a personal year-end review'
+draft: true
 ---
 
 A personal year-end review is a short, written look back at your year: what worked, what drained you and what to change. You can do a useful one in 60 minutes. Gather your records, answer a handful of questions, look for patterns, and finish with three concrete goals for next year.
