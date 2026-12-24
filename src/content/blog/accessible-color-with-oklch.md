@@ -56,6 +56,8 @@ The thresholds to check against, from the WCAG guidance on [minimum contrast](ht
 | Large text (24 px, or 18.66 px bold)  | 3:1      | 4.5:1     |
 | UI components and meaningful graphics | 3:1      | -         |
 
+For US state and local government sites, the AA column is a legal requirement with a deadline. Our guide to [ADA Title II for web design agencies](/design/ada-title-ii-web-design-agency-contractors) covers who it applies to and when.
+
 ## Building a Scale Step by Step
 
 ### 1. Pick Lightness Stops Once
@@ -131,7 +133,7 @@ Evil Martians' detailed article on [moving from RGB and HSL to OKLCH](https://ev
 
 A palette that passes on day one can drift as people add colors. Three habits keep it honest:
 
-1. **Document the approved pairs.** List which text tokens may sit on which surface tokens, with their measured ratios, next to the palette itself.
+1. **Document the approved pairs.** List which text tokens may sit on which surface tokens, with their measured ratios, next to the palette itself. For surfaces you can't list in advance, such as tags in user-picked colors, `contrast-color()` can choose black or white text for you, but [set a fallback and check the mid-tones](/design/contrast-color-css-fallback).
 2. **Check in the browser.** Chrome, Edge and Firefox developer tools show the contrast ratio when you inspect a text element, and flag pairs that fail.
 3. **Review new colors like code.** Any new token should arrive with its contrast results against the surfaces it will be used on.
 

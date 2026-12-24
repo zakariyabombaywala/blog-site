@@ -101,3 +101,5 @@ Yes. The browser changes are about decoding, so you need an encoder such as the 
 ## What to do next
 
 Treat JPEG XL as a progressive enhancement. Pick one image-heavy page, convert a handful of JPEGs losslessly, wrap them in `<picture>` with a fallback, and compare real-world transfer sizes. If the savings hold up on your content, extend the approach site-wide. Support is current as of December 2026, but browser versions move quickly, so recheck MDN's compatibility data before you roll it out widely.
+
+The same approach suits other recently supported browser features, such as [fetch streaming uploads](/web-development/fetch-streaming-uploads-browser-support): use them where they work and keep the older path for everyone else.

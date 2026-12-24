@@ -110,7 +110,7 @@ import { ClientRouter } from 'astro:transitions';
 </head>
 ```
 
-In templates, `transition:name` sets a shared element's name, `transition:animate` picks a built-in animation such as `fade` or `slide`, and `transition:persist` keeps an element, such as a playing video, alive across navigations.
+In templates, `transition:name` sets a shared element's name, `transition:animate` picks a built-in animation such as `fade` or `slide`, and `transition:persist` keeps an element, such as a playing video, alive across navigations. If you want that video to look different while it plays, the [CSS `:playing` pseudo-class](/web-development/css-playing-pseudo-class-media-states) does it without event listeners.
 
 ```astro
 <img src={cover} alt="" transition:name={`cover-${slug}`} />

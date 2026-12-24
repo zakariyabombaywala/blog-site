@@ -81,7 +81,7 @@ h1 {
 }
 ```
 
-Calculating these values by hand is tedious. [Utopia](https://utopia.fyi/) generates a fluid type scale from a minimum and maximum viewport width and two ratios. Keep a `rem` part in every `clamp()` formula, as above, so text still responds to the reader's browser zoom.
+Calculating these values by hand is tedious. [Utopia](https://utopia.fyi/) generates a fluid type scale from a minimum and maximum viewport width and two ratios. If you'd rather work out a single value yourself, here is the [CSS clamp() font size formula](/design/fluid-typography-css-clamp). Keep a `rem` part in every `clamp()` formula, as above, so text still responds to the reader's browser zoom.
 
 ## Units and User Settings
 

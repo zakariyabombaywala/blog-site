@@ -97,7 +97,7 @@ Islands aren't free of costs; the costs just move.
 
 - **Many tiny islands each load framework code.** Astro shares framework runtimes between islands of the same framework, but mixing React, Vue and Svelte on one page means three runtimes. Pick one framework for interactive parts unless you have a strong reason not to.
 - **Hydration timing can surprise people.** A `client:visible` widget isn't interactive until it scrolls into view and its code arrives. For something a reader might click immediately after scrolling, `client:idle` is often a better fit.
-- **App-like screens don't fit the model.** A dashboard where almost everything is interactive gains little from islands. Astro still works there, but the payoff comes from content-heavy pages.
+- **App-like screens don't fit the model.** A dashboard where almost everything is interactive gains little from islands. Astro still works there, but the payoff comes from content-heavy pages. If your project sits between the two, our comparison of [Astro and Next.js for content sites](/web-development/astro-vs-nextjs-content-sites) can help you choose.
 
 ## Measuring the Difference
 

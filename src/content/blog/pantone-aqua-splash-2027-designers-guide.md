@@ -67,7 +67,7 @@ Two WCAG 2.2 success criteria cover almost everything here.
 
 ### Interface components and graphics
 
-[SC 1.4.11 Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) requires at least 3:1 against adjacent colors for the visual information needed to identify controls and their states, and for graphical objects needed to understand content. That covers input borders, focus rings, toggle states and chart lines. A pale aqua outline on a white form field is exactly what this criterion catches.
+[SC 1.4.11 Non-text Contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) requires at least 3:1 against adjacent colors for the visual information needed to identify controls and their states, and for graphical objects needed to understand content. That covers input borders, focus rings, toggle states and chart lines. A pale aqua outline on a white form field is exactly what this criterion catches. While you're checking a control, check its size too: WCAG 2.2 also sets a [minimum target size of 24 by 24 CSS pixels](/design/wcag-2-2-target-size-minimum), with a few exceptions.
 
 ### A practical test
 

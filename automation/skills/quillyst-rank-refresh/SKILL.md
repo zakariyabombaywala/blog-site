@@ -20,7 +20,7 @@ than another new post. Two real improvements beat ten small rewrites.
 - At most **2 posts per run**, only published ones in `web-development`, `design` and `ai`, plus
   `technology` posts on a developer topic. Never touch a post with `draft: true` or remove that line.
 - Skip a post whose content changed in the last 28 days according to `automation/seo-changes.md`. A
-  recent change to metas only, or an entry marked "visual only", does not block a content update.
+  recent change to metas only, or an entry marked "visual only" or "links only", does not block a content update.
 - **Posts with `author: zakariya` carry a real person's name.** Limit edits to corrected facts, fixed
   code, updated browser support and links. Put larger suggestions in the report for the owner to
   approve. Never add opinions or experience under that name.

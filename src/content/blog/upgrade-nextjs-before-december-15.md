@@ -51,7 +51,7 @@ One useful precedent: the first scheduled release in July covered both the 16.2 
 
 ## How to upgrade to 16.5 safely
 
-The [Next.js 16.5 release post](https://nextjs.org/blog/next-16-5) gives two routes: let a coding agent do it with `npx next@canary upgrade --agent=latest`, or install it yourself with `npm install next@latest`. Either way, do it on a branch.
+The [Next.js 16.5 release post](https://nextjs.org/blog/next-16-5) gives two routes: let a coding agent do it with `npx next@canary upgrade --agent=latest`, or install it yourself with `npm install next@latest`. Either way, do it on a branch. If an agent does the upgrade, [review its diff before you merge](/ai/ai-coding-assistants-web-project-guide), as you would any other change.
 
 1. **Upgrade on a branch.** Pin the exact version you tested so the later patch is a one-step change.
 2. **Keep React aligned.** Use the React versions the 16.5 release notes call for.

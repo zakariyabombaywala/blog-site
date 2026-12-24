@@ -22,7 +22,7 @@ the result. Doing nothing is a valid outcome when the data does not support a ch
 - **Limits per run:** at most 5 posts with new metas and at most 8 new internal links.
 - **28-day rule:** leave a post's metas alone if `automation/seo-changes.md` shows a meta or content
   change to it in the last 28 days. Google needs time before the result means anything.
-  Entries marked "visual only" do not count.
+  Entries marked "visual only" or "links only" do not count.
 - Never change a slug, URL, `pubDate`, `author`, category, `robots`, redirects or site code. Never
   delete a post. Put such ideas in the report for the owner.
 - A meta must describe what the page really contains. No clickbait, no invented numbers or years.
