@@ -601,5 +601,19 @@
     "sources": 4,
     "live": "yes",
     "note": "Cluster: Modern CSS architecture (cluster post). Winnability 9/10. Editor: PASS after 2 fix rounds. No category skips. Cover: Pexels 574071."
+  },
+  {
+    "date": "2026-12-24",
+    "time": "06:43",
+    "run": "morning",
+    "status": "published",
+    "title": "How to Use AI Coding Assistants in a Real Web Project",
+    "slug": "ai-coding-assistants-web-project-guide",
+    "category": "ai",
+    "url": "https://quillyst.com/ai/ai-coding-assistants-web-project-guide",
+    "words": 2037,
+    "sources": 3,
+    "live": "yes",
+    "note": "AI cluster pillar. Winnability 7. Category ai assigned, no skips. Editor: PASS after 1 round (minor fixes applied). Monetize skipped."
   }
 ]
