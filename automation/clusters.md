@@ -52,8 +52,7 @@ accessible UI for developers.
 Main query area: coding assistants, prompts, agents and automation used in real development
 work.
 
-- **Pillar:** none yet. The next `ai` run writes it: a comprehensive, evergreen guide to using AI
-  coding assistants in a real web project (setup, prompting, review, testing, limits).
+- **Pillar:** [/ai/ai-coding-assistants-web-project-guide](/ai/ai-coding-assistants-web-project-guide)
 - Cluster posts: none yet. (Existing `ai` posts are consumer topics and are not part of this
   cluster.)
 - Gaps to fill next: prompt patterns for refactoring, AI code review checklists, agents for

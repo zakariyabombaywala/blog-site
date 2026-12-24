@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-labelledby="t d">
+  <title id="t">The AI coding assistant loop</title>
+  <desc id="d">Five steps: write a small task, the assistant edits, automated checks run, you read the diff, then merge. Failed checks send the assistant back to edit.</desc>
+  <rect x="1" y="1" width="598" height="598" rx="16" fill="#f8f9fc" stroke="#dcdfe8"/>
+  <g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+    <text x="300" y="46" font-size="26" font-weight="700" text-anchor="middle" fill="#1b1f2e">One safe loop for AI changes</text>
+
+    <rect x="120" y="76" width="360" height="72" rx="12" fill="#e9e6fc" stroke="#5b4bdb" stroke-width="2"/>
+    <text x="150" y="108" font-size="22" font-weight="700" fill="#1b1f2e">1. You: small task</text>
+    <text x="150" y="134" font-size="20" fill="#565d70">goal + the check to run</text>
+
+    <rect x="120" y="190" width="360" height="72" rx="12" fill="#ffffff" stroke="#565d70" stroke-width="2"/>
+    <text x="150" y="222" font-size="22" font-weight="700" fill="#1b1f2e">2. Assistant: edits</text>
+    <text x="150" y="248" font-size="20" fill="#565d70">reads AGENTS.md first</text>
+
+    <rect x="120" y="304" width="360" height="72" rx="12" fill="#fdebc4" stroke="#565d70" stroke-width="2"/>
+    <text x="150" y="336" font-size="22" font-weight="700" fill="#1b1f2e">3. Machine: checks</text>
+    <text x="150" y="362" font-size="20" fill="#565d70">types, tests, build</text>
+
+    <rect x="120" y="418" width="360" height="72" rx="12" fill="#ffffff" stroke="#565d70" stroke-width="2"/>
+    <text x="150" y="450" font-size="22" font-weight="700" fill="#1b1f2e">4. You: read the diff</text>
+    <text x="150" y="476" font-size="20" fill="#565d70">as if a stranger wrote it</text>
+
+    <rect x="120" y="532" width="360" height="48" rx="12" fill="#d5f0df" stroke="#565d70" stroke-width="2"/>
+    <text x="150" y="564" font-size="22" font-weight="700" fill="#1b1f2e">5. Merge</text>
+
+    <g stroke="#1b1f2e" stroke-width="3" fill="none">
+      <path d="M300 148 V190"/><path d="M300 262 V304"/><path d="M300 376 V418"/><path d="M300 490 V532"/>
+    </g>
+    <g fill="#1b1f2e">
+      <path d="M292 182 L300 192 L308 182Z"/><path d="M292 296 L300 306 L308 296Z"/><path d="M292 410 L300 420 L308 410Z"/><path d="M292 524 L300 534 L308 524Z"/>
+    </g>
+
+    <path d="M480 340 H548 V226 H490" stroke="#b3382c" stroke-width="3" fill="none"/>
+    <path d="M492 218 L480 226 L492 234Z" fill="#b3382c"/>
+    <text x="526" y="290" font-size="20" font-weight="700" fill="#b3382c" text-anchor="middle" transform="rotate(-90 526 290)">fail: back to 2</text>
+  </g>
+</svg>
