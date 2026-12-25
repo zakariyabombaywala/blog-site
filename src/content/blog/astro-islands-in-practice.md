@@ -47,6 +47,8 @@ import Comments from '../components/Comments.tsx';
 
 The heading costs nothing. The counter hydrates as soon as the page loads, and the comments widget waits until it scrolls into view. Each island loads its own code and hydrates separately, so a slow component never blocks the others.
 
+![An Astro page where the heading ships no JavaScript, the counter hydrates on load and the comments widget waits until it is in view](../../assets/blog/astro-islands-in-practice-page-and-islands.svg)
+
 ## Choosing a Client Directive
 
 Every directive answers one question: when does this component need to be interactive? The full list lives in the [directives reference](https://docs.astro.build/en/reference/directives-reference/), but five cover nearly every case.

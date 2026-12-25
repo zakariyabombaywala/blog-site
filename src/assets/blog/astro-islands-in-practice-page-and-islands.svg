@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450" role="img" aria-labelledby="t">
+  <title id="t">An Astro page with two islands</title>
+  <rect x="1" y="1" width="598" height="448" rx="16" fill="#f8f9fc" stroke="#dcdfe8" stroke-width="2"/>
+  <text x="40" y="52" font-size="26" font-weight="700" fill="#1b1f2e" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">One page, two islands</text>
+  <rect x="30" y="76" width="540" height="344" rx="12" fill="#ffffff" stroke="#b9bdcc" stroke-width="2"/>
+  <text x="50" y="110" font-size="20" fill="#565d70" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Page HTML, rendered on the server or at build time</text>
+  <rect x="50" y="128" width="500" height="84" rx="10" fill="#ffffff" stroke="#565d70" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="70" y="164" font-size="24" font-weight="700" fill="#1b1f2e" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Static heading</text>
+  <text x="70" y="194" font-size="20" fill="#565d70" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">No JavaScript</text>
+  <rect x="50" y="224" width="500" height="84" rx="10" fill="#e9e6fc" stroke="#5b4bdb" stroke-width="2"/>
+  <text x="70" y="260" font-size="24" font-weight="700" fill="#1b1f2e" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Counter</text>
+  <text x="70" y="290" font-size="20" fill="#565d70" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">client:load, hydrates on page load</text>
+  <rect x="50" y="320" width="500" height="84" rx="10" fill="#e9e6fc" stroke="#5b4bdb" stroke-width="2"/>
+  <text x="70" y="356" font-size="24" font-weight="700" fill="#1b1f2e" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Comments</text>
+  <text x="70" y="386" font-size="20" fill="#565d70" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">client:visible, waits until in view</text>
+</svg>
