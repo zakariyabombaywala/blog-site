@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 540" width="600" height="540" role="img" aria-labelledby="t">
+  <title id="t">Six-step DTCG migration path</title>
+  <rect x="1" y="1" width="598" height="538" rx="16" fill="#f8f9fc" stroke="#dcdfe8" stroke-width="2"/>
+  <text x="40" y="52" font-size="26" font-weight="700" fill="#1b1f2e" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Migrate in six steps</text>
+  <rect x="40" y="84" width="520" height="52" rx="10" fill="#e9e6fc" stroke="#5b4bdb" stroke-width="2"/>
+  <circle cx="76" cy="110" r="16" fill="#5b4bdb"/>
+  <text x="76" y="117" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">1</text>
+  <text x="108" y="117" font-size="22" fill="#1b1f2e" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Inventory your files</text>
+  <rect x="40" y="148" width="520" height="52" rx="10" fill="#e9e6fc" stroke="#5b4bdb" stroke-width="2"/>
+  <circle cx="76" cy="174" r="16" fill="#5b4bdb"/>
+  <text x="76" y="181" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">2</text>
+  <text x="108" y="181" font-size="22" fill="#1b1f2e" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Rename to $-prefixed names</text>
+  <rect x="40" y="212" width="520" height="52" rx="10" fill="#e9e6fc" stroke="#5b4bdb" stroke-width="2"/>
+  <circle cx="76" cy="238" r="16" fill="#5b4bdb"/>
+  <text x="76" y="245" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">3</text>
+  <text x="108" y="245" font-size="22" fill="#1b1f2e" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Fix type names</text>
+  <rect x="40" y="276" width="520" height="52" rx="10" fill="#e9e6fc" stroke="#5b4bdb" stroke-width="2"/>
+  <circle cx="76" cy="302" r="16" fill="#5b4bdb"/>
+  <text x="76" y="309" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">4</text>
+  <text x="108" y="309" font-size="22" fill="#1b1f2e" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Convert dimensions</text>
+  <rect x="40" y="340" width="520" height="52" rx="10" fill="#e9e6fc" stroke="#5b4bdb" stroke-width="2"/>
+  <circle cx="76" cy="366" r="16" fill="#5b4bdb"/>
+  <text x="76" y="373" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">5</text>
+  <text x="108" y="373" font-size="22" fill="#1b1f2e" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Convert colors</text>
+  <rect x="40" y="404" width="520" height="52" rx="10" fill="#d5f0df" stroke="#5b4bdb" stroke-width="2"/>
+  <circle cx="76" cy="430" r="16" fill="#5b4bdb"/>
+  <text x="76" y="437" font-size="20" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">6</text>
+  <text x="108" y="437" font-size="22" fill="#1b1f2e" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Validate and diff outputs</text>
+  <text x="40" y="498" font-size="20" fill="#565d70" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Stop at the step your slowest tool supports.</text>
+</svg>
