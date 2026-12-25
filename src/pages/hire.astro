@@ -1,13 +1,16 @@
 ---
-import PageLayout from '@/layouts/PageLayout.astro';
-import Section from '@/components/ui/Section.astro';
-import SectionHeader from '@/components/ui/SectionHeader.astro';
-import Button from '@/components/ui/Button.astro';
-import Icon from '@/components/ui/Icon.astro';
-import PostGrid from '@/components/blog/PostGrid.astro';
-import HireCTA from '@/components/hire/HireCTA.astro';
-import { HIRE, LEGAL, SITE, SOCIAL_LINKS } from '@/config/site';
-import { getAllPosts } from '@/lib/posts';
+/**
+ * /hire: services page. Leads with the site itself as the work sample, then services, process,
+ * a brief builder and the FAQ. Client sites join the card stack once PORTFOLIO.draft is false.
+ */
+import { Image } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import articleShot from '@/assets/hire/article.webp';
+import blogShot from '@/assets/hire/blog.webp';
+import darkShot from '@/assets/hire/dark.webp';
+import homeShot from '@/assets/hire/home.webp';
+import { PORTFOLIO } from '@/config/portfolio';
+import { HIRE, LEGAL, SOCIAL_LINKS } from '@/config/site';
 import type { PageMeta } from '@/lib/routes';
 import { faqPageSchema, profilePageSchema } from '@/lib/schema';
 
@@ -19,31 +22,14 @@ export const meta: PageMeta = {
   order: 40,
 };
 
-const articles = (await getAllPosts()).filter((post) => post.author.id === HIRE.authorId);
 const site = Astro.site ?? new URL(Astro.url.origin);
 const linkedin = SOCIAL_LINKS.find((link) => link.icon === 'linkedin');
 
-/** Career summary, from the CV and Upwork profile. */
-const experience = [
-  {
-    role: 'Front-End Tech Lead',
-    where: 'EnactOn Technologies',
-    when: 'Oct 2026 – present',
-    text: 'Leads front-end delivery across React, Astro and WordPress projects: technical decisions, code review and mentoring developers.',
-  },
-  {
-    role: 'Front-End Developer',
-    where: 'EnactOn Technologies',
-    when: 'Jun 2024 – Sep 2026',
-    text: 'Built and launched marketing websites in WordPress, React and Astro, including Astro sites tuned for Core Web Vitals, with on-page SEO, custom WordPress themes and plugin work.',
-  },
-  {
-    role: 'Freelance web developer',
-    where: 'Upwork',
-    when: 'Ongoing',
-    text: 'Figma-to-website builds, WordPress-to-Astro migrations, speed fixes and CRM automations for clients worldwide.',
-  },
-];
+/** Follows the same draft switch as /portfolio, so unpublished client work stays private. */
+const featured = ['ParkingMD', 'HouseMaxxing', 'Minimal'];
+const clientWork = PORTFOLIO.draft
+  ? []
+  : PORTFOLIO.projects.filter((project) => featured.includes(project.title));
 
 const faq = [
   {
@@ -74,204 +60,1324 @@ const faq = [
 ];
 ---
 
-<PageLayout
-  title={`Hire ${HIRE.name}`}
-  description={`Freelance React, Astro and WordPress development and automation from the developer who built ${SITE.name}.`}
-  metaTitle={meta.title}
-  metaDescription={meta.description}
-  eyebrow="Work with me"
+<BaseLayout
+  title={meta.title}
+  description={meta.description}
   schema={[
     ...profilePageSchema('/hire', `Hire ${HIRE.name}`, site),
     faqPageSchema(faq, '/hire', site),
   ]}
 >
-  <div slot="header" class="mt-8 flex flex-wrap gap-3">
-    <Button href={HIRE.upworkUrl} target="_blank" rel="noopener" size="lg">
-      Hire me on Upwork <Icon name="arrow-up-right" size={18} />
-    </Button>
-    <Button href="#services" variant="secondary" size="lg">
-      See services
-    </Button>
-  </div>
+  <div class="hire" data-hire-page>
+    <section class="hero on-forest">
+      <div class="wrap">
+        <div>
+          <h1>Your Figma design, live and fast.</h1>
+          <p class="lead">I’m Muhammad Zakariya. I build React, Astro and WordPress sites.</p>
+          <div class="row">
+            <a class="btn btn--go" href="#brief">
+              Start a brief
+            </a>
+            <a class="btn" href={HIRE.upworkUrl} target="_blank" rel="noopener">
+              Hire me on Upwork
+            </a>
+          </div>
+        </div>
+        <div class="fan">
+          <Image
+            class="f1"
+            src={articleShot}
+            alt="A Quillyst article page with an illustrated cover"
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 64rem) 45vw, 80vw"
+            loading="eager"
+          />
+          <Image
+            class="f2"
+            src={darkShot}
+            alt="The Quillyst home page in dark mode"
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 64rem) 45vw, 80vw"
+            loading="eager"
+          />
+          <Image
+            class="f3"
+            src={homeShot}
+            alt="The Quillyst home page in light mode"
+            widths={[480, 800, 1200]}
+            sizes="(min-width: 64rem) 45vw, 80vw"
+            loading="eager"
+            fetchpriority="high"
+          />
+          <img class="face" src={HIRE.photo} width="256" height="256" alt="" />
+        </div>
+      </div>
+    </section>
 
-  <Section spacing="sm">
-    <img
-      src={HIRE.photo}
-      alt={HIRE.name}
-      width="256"
-      height="256"
-      class="mb-8 size-28 rounded-full object-cover ring-4 ring-accent/30"
-    />
-    <div class="prose-blog">
-      <p>
-        I'm {HIRE.name}, a {HIRE.role}. {HIRE.summary}
-      </p>
-      <p>
-        You are looking at my work right now: {SITE.name} is an Astro and Tailwind CSS site I
-        designed and built, with generated social images, full-text search, RSS and automatic
-        sitemaps. My Upwork portfolio has more live client sites, including WordPress-to-Astro
-        migrations.
-      </p>
-    </div>
-  </Section>
+    <section class="sec" id="work">
+      <div class="wrap">
+        <div class="head">
+          <h2>You’re standing in my work</h2>
+          <p class="lead">
+            I designed and built Quillyst from an empty folder, with Astro and Tailwind CSS.
+          </p>
+        </div>
+        <div class="pile">
+          <article class="card" style="--i: 0">
+            <div class="face-in c1">
+              <div class="txt">
+                <h3>A blog that loads as plain pages</h3>
+                <p>
+                  Static files served from Cloudflare, with instant search and automatic sitemaps.
+                </p>
+              </div>
+              <div class="shot">
+                <Image
+                  src={blogShot}
+                  alt="The Quillyst blog page with search and topic filters"
+                  widths={[480, 800, 1200]}
+                  sizes="(min-width: 64rem) 60vw, 92vw"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </article>
+          <article class="card" style="--i: 1">
+            <div class="face-in c2">
+              <div class="txt">
+                <h3>Covers drawn in code</h3>
+                <p>
+                  Article covers like this one are animated SVGs, so they stay sharp at any size.
+                </p>
+              </div>
+              <div class="shot">
+                <Image
+                  src={articleShot}
+                  alt="An article cover drawn as an SVG illustration"
+                  widths={[480, 800, 1200]}
+                  sizes="(min-width: 64rem) 60vw, 92vw"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </article>
+          <article class="card" style="--i: 2">
+            <div class="face-in on-forest">
+              <div class="txt">
+                <h3>Two themes, one codebase</h3>
+                <p>Drag across the real home page to go from light to dark.</p>
+              </div>
+              <div class="shot wipe" id="wipe">
+                <Image
+                  src={homeShot}
+                  alt="Home page in light mode"
+                  widths={[480, 800, 1200]}
+                  sizes="(min-width: 64rem) 60vw, 92vw"
+                  loading="lazy"
+                />
+                <Image
+                  class="over"
+                  src={darkShot}
+                  alt="Home page in dark mode"
+                  widths={[480, 800, 1200]}
+                  sizes="(min-width: 64rem) 60vw, 92vw"
+                  loading="lazy"
+                />
+                <i aria-hidden="true"></i>
+                <input
+                  type="range"
+                  id="wipe-range"
+                  min="0"
+                  max="100"
+                  value="50"
+                  aria-label="Compare light and dark mode"
+                />
+              </div>
+            </div>
+          </article>
+          {clientWork.length > 0 && (
+            <article class="card" style="--i: 3">
+              <div class="face-in c4">
+                <div class="txt">
+                  <h3>Client sites, live now</h3>
+                  <p>Open any of them and check the build yourself.</p>
+                </div>
+                <ul class="clients">
+                  {clientWork.map((project) => (
+                    <li>
+                      <a href={project.url} target="_blank" rel="noopener">
+                        <img src={project.image} width="720" height="1800" alt="" loading="lazy" />
+                        {project.title}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </article>
+          )}
+        </div>
+      </div>
+    </section>
 
-  <Section id="services" class="scroll-mt-20">
-    <SectionHeader eyebrow="Services" title="What I Can Build for You" />
-    <ul class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-      {HIRE.services.map((service) => (
-        <li class="rounded-2xl border border-line bg-surface p-6">
-          <span class="grid size-10 place-items-center rounded-xl bg-accent-soft text-accent">
-            <Icon name={service.icon} size={20} />
-          </span>
-          <h3 class="mt-4 font-semibold">{service.title}</h3>
-          <p class="mt-2 text-sm leading-relaxed text-muted">{service.description}</p>
-        </li>
-      ))}
-    </ul>
-  </Section>
-
-  <Section spacing="sm">
-    <div class="grid gap-10 lg:grid-cols-2">
-      <div>
-        <SectionHeader eyebrow="Why Me" title="Why Clients Hire Me" />
-        <ul class="space-y-3">
-          {HIRE.reasons.map((reason) => (
-            <li class="flex gap-3 text-muted">
-              <Icon name="check" size={20} class="mt-0.5 shrink-0 text-emerald-500" />
-              {reason}
+    <section class="sec" id="services">
+      <div class="wrap">
+        <div class="head">
+          <h2>Three ways to work together</h2>
+        </div>
+        <fieldset class="seg" id="offers">
+          <legend class="sr-only">Service</legend>
+          <label>
+            <input type="radio" name="offer" id="of-new" value="new" checked />
+            <span>New website</span>
+          </label>
+          <label>
+            <input type="radio" name="offer" id="of-move" value="move" />
+            <span>WordPress to Astro</span>
+          </label>
+          <label>
+            <input type="radio" name="offer" id="of-auto" value="auto" />
+            <span>Automation</span>
+          </label>
+        </fieldset>
+        <article class="offer" id="o-new">
+          <div class="say on-forest">
+            <h3>From Figma file to finished site</h3>
+            <p>
+              Responsive builds in React, Astro or WordPress, checked in Chrome, Safari and Firefox.
+            </p>
+          </div>
+          <ol class="flow">
+            <li>
+              <b>Figma</b>
+              <span>Your layouts, type and spacing</span>
             </li>
+            <li>
+              <b>Code</b>
+              <span>Clean components your team can edit</span>
+            </li>
+            <li>
+              <b>Live site</b>
+              <span>Tested on phone, tablet and desktop</span>
+            </li>
+          </ol>
+        </article>
+        <article class="offer" id="o-move">
+          <div class="say c1">
+            <h3>Leave slow pages, keep your rankings</h3>
+            <p>I move the site to Astro and carry your search setup across with it.</p>
+          </div>
+          <ol class="flow">
+            <li>
+              <b>WordPress</b>
+              <span>Your pages, posts and media</span>
+            </li>
+            <li>
+              <b>Redirects</b>
+              <span>Same URLs, or permanent redirects</span>
+            </li>
+            <li>
+              <b>Astro</b>
+              <span>Checked in Search Console after launch</span>
+            </li>
+          </ol>
+        </article>
+        <article class="offer" id="o-auto">
+          <div class="say c2">
+            <h3>Leads that file themselves</h3>
+            <p>I connect your forms to GoHighLevel, Zapier or your own APIs.</p>
+          </div>
+          <ol class="flow">
+            <li>
+              <b>Form</b>
+              <span>A visitor sends an enquiry</span>
+            </li>
+            <li>
+              <b>CRM</b>
+              <span>The contact is saved and tagged</span>
+            </li>
+            <li>
+              <b>Follow-up</b>
+              <span>The next message goes out by itself</span>
+            </li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <section class="band on-forest" id="process">
+      <div class="wrap">
+        <div class="head">
+          <h2>Four steps to launch</h2>
+          <p class="lead">You see previews at every stage.</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <h3>Review</h3>
+            <p>I read your design or brief and ask questions.</p>
+          </li>
+          <li>
+            <h3>Plan</h3>
+            <p>You get a timeline and a fixed quote or estimate.</p>
+          </li>
+          <li>
+            <h3>Build</h3>
+            <p>I share working previews as I go.</p>
+          </li>
+          <li>
+            <h3>Launch</h3>
+            <p>I test on real devices and walk you through it.</p>
+          </li>
+        </ol>
+        <dl class="time">
+          <div>
+            <dt>A landing page usually takes</dt>
+            <dd>A few days</dd>
+          </div>
+          <div>
+            <dt>A multi-page site usually takes</dt>
+            <dd>A few weeks</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="sec" id="brief">
+      <div class="wrap">
+        <div class="head">
+          <h2>Write your brief in a minute</h2>
+          <p class="lead">Tap your answers and the message writes itself.</p>
+        </div>
+        <div class="brief">
+          <form id="form">
+            <fieldset>
+              <legend>What do you need?</legend>
+              <div class="chips">
+                <label>
+                  <input type="checkbox" name="need" id="n1" value="a new website" checked />
+                  <span>New website</span>
+                </label>
+                <label>
+                  <input type="checkbox" name="need" id="n2" value="a WordPress to Astro move" />
+                  <span>WordPress to Astro</span>
+                </label>
+                <label>
+                  <input type="checkbox" name="need" id="n3" value="CRM automation" />
+                  <span>CRM automation</span>
+                </label>
+                <label>
+                  <input type="checkbox" name="need" id="n4" value="speed and SEO fixes" />
+                  <span>Speed and SEO fixes</span>
+                </label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>What do you have so far?</legend>
+              <div class="chips">
+                <label>
+                  <input type="radio" name="have" id="h1" value="a Figma design" checked />
+                  <span>Figma design</span>
+                </label>
+                <label>
+                  <input type="radio" name="have" id="h2" value="an existing site" />
+                  <span>Existing site</span>
+                </label>
+                <label>
+                  <input type="radio" name="have" id="h3" value="just an idea" />
+                  <span>Just an idea</span>
+                </label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>When do you want it live?</legend>
+              <div class="chips">
+                <label>
+                  <input type="radio" name="when" id="w1" value="as soon as possible" />
+                  <span>As soon as possible</span>
+                </label>
+                <label>
+                  <input
+                    type="radio"
+                    name="when"
+                    id="w2"
+                    value="in the next month or two"
+                    checked
+                  />
+                  <span>Next month or two</span>
+                </label>
+                <label>
+                  <input type="radio" name="when" id="w3" value="whenever it’s ready" />
+                  <span>No rush</span>
+                </label>
+              </div>
+            </fieldset>
+            <div>
+              <label class="lab" for="more">
+                Anything else?
+              </label>
+              <textarea
+                id="more"
+                name="more"
+                maxlength="400"
+                placeholder="A link to your site or design"
+              ></textarea>
+            </div>
+          </form>
+          <div class="note">
+            <output id="msg" for="form">
+              Hi Zakariya, I need a new website. I have a Figma design and want it live in the next
+              month or two.
+            </output>
+            <div>
+              <div class="row">
+                <button class="btn btn--go" type="button" id="copy">
+                  Copy message
+                </button>
+                <a class="btn" href={HIRE.upworkUrl} target="_blank" rel="noopener">
+                  Open Upwork
+                </a>
+              </div>
+              <p id="copied" role="status">
+                Copy it, then paste it into an Upwork message. Nothing is sent from this page.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="about">
+      <div class="wrap about">
+        <img
+          src={HIRE.photo}
+          width="256"
+          height="256"
+          alt="Portrait of Muhammad Zakariya"
+          loading="lazy"
+        />
+        <div>
+          <h2>One developer, start to finish</h2>
+          <p class="lead">
+            I’m based in India, with hours that overlap the US, UK, EU and Australia.
+          </p>
+          <ul class="jobs">
+            <li>
+              <b>Front-End Tech Lead</b>
+              <span>EnactOn Technologies</span>
+              <span>Since October 2026</span>
+            </li>
+            <li>
+              <b>Front-End Developer</b>
+              <span>EnactOn Technologies</span>
+              <span>June 2024 to September 2026</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="faq">
+      <div class="wrap faq">
+        <h2>Before you ask</h2>
+        <div>
+          {faq.map((item) => (
+            <details>
+              <summary>{item.question}</summary>
+              <p>{item.answer}</p>
+            </details>
           ))}
+        </div>
+      </div>
+    </section>
+    <section class="close on-forest" data-hire-cta="hire-page">
+      <div class="wrap">
+        <h2>Got a design? Let’s build it.</h2>
+        <div class="row">
+          <a class="btn btn--go" href="#brief">
+            Start a brief
+          </a>
+          <a class="btn" href={HIRE.upworkUrl} target="_blank" rel="noopener">
+            Hire me on Upwork
+          </a>
+        </div>
+        <ul>
+          <li>
+            <a href={`mailto:${LEGAL.email}`}>{LEGAL.email}</a>
+          </li>
+          {linkedin && (
+            <li>
+              <a href={linkedin.href} target="_blank" rel="noopener">
+                LinkedIn
+              </a>
+            </li>
+          )}
+          <li>
+            <a href="/blog">Articles</a>
+          </li>
         </ul>
       </div>
-      <div>
-        <SectionHeader eyebrow="Process" title="How I Work" />
-        <ol class="space-y-4">
-          {HIRE.process.map((step, index) => (
-            <li class="flex gap-4">
-              <span class="grid size-8 shrink-0 place-items-center rounded-full border border-line text-sm font-semibold">
-                {index + 1}
-              </span>
-              <div>
-                <p class="font-semibold">{step.title}</p>
-                <p class="text-sm text-muted">{step.description}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </div>
-  </Section>
+    </section>
+  </div>
+</BaseLayout>
 
-  <Section spacing="sm">
-    <SectionHeader eyebrow="Stack" title="Tools I Use" />
-    <ul class="flex flex-wrap gap-2">
-      {HIRE.stack.map((tool) => (
-        <li class="rounded-full border border-line bg-surface px-3.5 py-1.5 text-sm">{tool}</li>
-      ))}
-    </ul>
-  </Section>
+<script>
+  /** Page behaviour. Re-runs on every visit because ClientRouter swaps pages in place. */
+  function initHire() {
+    const page = document.querySelector<HTMLElement>('[data-hire-page]');
+    if (!page) return;
+    const all = <T extends Element>(selector: string) => [...page.querySelectorAll<T>(selector)];
+    const one = <T extends Element>(selector: string) => page.querySelector<T>(selector)!;
+    const life = new AbortController();
+    const { signal } = life;
+    document.addEventListener('astro:before-swap', () => life.abort(), { once: true });
 
-  <Section spacing="sm">
-    <SectionHeader eyebrow="Experience" title="Background" />
-    <ol class="space-y-4">
-      {experience.map((item) => (
-        <li class="rounded-2xl border border-line bg-surface p-6">
-          <p class="flex flex-wrap items-baseline justify-between gap-2">
-            <span class="font-semibold">
-              {item.role} <span class="font-normal text-muted">· {item.where}</span>
-            </span>
-            <span class="text-sm text-muted">{item.when}</span>
-          </p>
-          <p class="mt-2 text-sm leading-relaxed text-muted">{item.text}</p>
-        </li>
-      ))}
-    </ol>
-  </Section>
+    // Stacking cards, adapted from Khoa Phan's component on 21st.dev: earlier cards shrink back.
+    const pile = one<HTMLElement>('.pile');
+    const cards = all<HTMLElement>('.card');
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const wide = window.matchMedia('(min-width: 64.01rem)');
+    let queued = false;
+    const stack = () => {
+      queued = false;
+      const box = pile.getBoundingClientRect();
+      const last = cards[cards.length - 1]!.offsetHeight;
+      const progress = Math.min(1, Math.max(0, (88 - box.top) / (box.height - last)));
+      cards.forEach((card, index) => {
+        const from = index / cards.length;
+        const amount = Math.max(0, (progress - from) / (1 - from));
+        const scale =
+          wide.matches && !still.matches ? 1 - (cards.length - 1 - index) * 0.03 * amount : 1;
+        const face = card.firstElementChild as HTMLElement;
+        face.style.transform = scale === 1 ? '' : `scale(${scale.toFixed(4)})`;
+      });
+    };
+    const queue = () => {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(stack);
+    };
+    window.addEventListener('scroll', queue, { passive: true, signal });
+    window.addEventListener('resize', queue, { signal });
+    stack();
 
-  <Section spacing="sm">
-    <SectionHeader eyebrow="Selected work" title="Projects You Can Check" />
-    <div class="grid gap-4 md:grid-cols-2">
-      <div class="rounded-2xl border border-line bg-surface p-6">
-        <h3 class="font-semibold">{SITE.name} (this site)</h3>
-        <p class="mt-2 text-sm leading-relaxed text-muted">
-          Designed and built from scratch with Astro and Tailwind CSS: static pages served from
-          Cloudflare, animated SVG cover illustrations, instant site search, structured data for
-          Google, automatic sitemaps and RSS, and a newsletter signup running on a Cloudflare
-          Worker.
-        </p>
-        <a href="/" class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent">
-          Explore the site <Icon name="arrow-right" size={14} />
-        </a>
-      </div>
-      <div class="rounded-2xl border border-line bg-surface p-6">
-        <h3 class="font-semibold">Client websites</h3>
-        <p class="mt-2 text-sm leading-relaxed text-muted">
-          My Upwork portfolio shows live client sites built in WordPress, React and Astro, including
-          WordPress-to-Astro migrations, with screenshots and links to each project.
-        </p>
-        <a
-          href={HIRE.upworkUrl}
-          target="_blank"
-          rel="noopener"
-          class="mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-accent"
-        >
-          View the portfolio on Upwork <Icon name="arrow-up-right" size={14} />
-        </a>
-      </div>
-    </div>
-  </Section>
+    // Light and dark comparison.
+    const wipe = one<HTMLElement>('.wipe');
+    const range = one<HTMLInputElement>('#wipe-range');
+    range.addEventListener('input', () => wipe.style.setProperty('--x', `${range.value}%`));
 
-  <Section spacing="sm">
-    <SectionHeader eyebrow="FAQ" title="Questions Clients Ask" />
-    <div class="space-y-3">
-      {faq.map((item) => (
-        <details class="group rounded-2xl border border-line bg-surface p-5">
-          <summary class="cursor-pointer list-none font-semibold">{item.question}</summary>
-          <p class="mt-3 text-sm leading-relaxed text-muted">{item.answer}</p>
-        </details>
-      ))}
-    </div>
-  </Section>
+    // Services: a radio group, so arrow keys move between the offers.
+    const showOffer = () => {
+      const value = one<HTMLInputElement>('[name="offer"]:checked').value;
+      all<HTMLElement>('.offer').forEach((panel) => {
+        panel.hidden = panel.id !== `o-${value}`;
+      });
+    };
+    all<HTMLInputElement>('[name="offer"]').forEach((input) =>
+      input.addEventListener('change', showOffer),
+    );
+    showOffer();
 
-  <Section spacing="sm">
-    <SectionHeader eyebrow="Contact" title="Start a Project" />
-    <p class="text-muted">
-      The quickest way to start is a message on Upwork with your design, current site or a short
-      brief. You can also email{' '}
-      <a href={`mailto:${LEGAL.email}`} class="text-fg underline underline-offset-4">
-        {LEGAL.email}
-      </a>
-      {linkedin && (
-        <>
-          {' '}
-          or connect on{' '}
-          <a
-            href={linkedin.href}
-            target="_blank"
-            rel="noopener"
-            class="text-fg underline underline-offset-4"
-          >
-            LinkedIn
-          </a>
-        </>
-      )}
-      .
-    </p>
-  </Section>
+    // Brief: the answers write a message to copy. Nothing is sent from the page.
+    const form = one<HTMLFormElement>('#form');
+    const message = one<HTMLOutputElement>('#msg');
+    const list = (items: string[]) =>
+      items.length < 2 ? items.join('') : `${items.slice(0, -1).join(', ')} and ${items.at(-1)}`;
+    const write = () => {
+      const data = new FormData(form);
+      const need = data.getAll('need').map(String);
+      const more = String(data.get('more') ?? '').trim();
+      message.textContent = `Hi Zakariya, I need ${need.length ? list(need) : 'help with a website'}. I have ${data.get('have')} and want it live ${data.get('when')}.${more ? `\n\n${more}` : ''}`;
+    };
+    form.addEventListener('input', write);
+    form.addEventListener('submit', (event) => event.preventDefault());
+    write();
+    one<HTMLButtonElement>('#copy').addEventListener('click', async () => {
+      let copied = true;
+      try {
+        await navigator.clipboard.writeText(message.textContent ?? '');
+      } catch {
+        copied = false;
+      }
+      one<HTMLElement>('#copied').textContent = copied
+        ? 'Copied. Paste it into an Upwork message to send it.'
+        : 'Your browser blocked copying. Select the message and copy it by hand.';
+    });
+  }
 
-  {articles.length > 0 && (
-    <Section>
-      <SectionHeader
-        eyebrow="Writing"
-        title="Articles I've Written"
-        description="Front-end techniques I use in client projects."
-        action={{ label: 'View all posts', href: '/blog' }}
-      />
-      <PostGrid posts={articles.slice(0, 3)} />
-    </Section>
-  )}
+  document.addEventListener('astro:page-load', initHire);
+</script>
 
-  <Section spacing="sm">
-    <HireCTA placement="hire-page" />
-  </Section>
-</PageLayout>
+<style>
+  /* The site palette from global.css, plus the deeper forest and sage fields this page uses. */
+  .hire {
+    --color-paper: var(--bg);
+    --color-paper-2: var(--surface-2);
+    --color-ink: var(--fg);
+    --color-muted: var(--muted);
+    --color-rule: var(--line-strong);
+    --color-card: var(--surface);
+    --color-focus: var(--accent);
+    --color-coral: var(--coral);
+    --color-on-coral: var(--on-coral);
+    --color-forest: #173d2c;
+    --color-on-forest: #f6f8f4;
+    --color-soft-forest: #c9d6c6;
+    --color-sage: #b9c6a2;
+    --color-on-sage: #1e2b24;
+    --shade: rgb(10 24 17 / 0.34);
+    --font-head: var(--font-serif);
+    --space-2xs: 4px;
+    --space-xs: 8px;
+    --space-sm: 12px;
+    --space-md: 16px;
+    --space-lg: 24px;
+    --space-xl: 40px;
+    --space-2xl: 64px;
+    --space-3xl: 96px;
+    --gap: 136px;
+    --r-lg: 28px;
+    --r-md: 14px;
+    --r-sm: 10px;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  :global(.dark) .hire {
+    --color-forest: #1d4a36;
+    --color-sage: #33443a;
+    --color-on-sage: #e4ebe6;
+  }
+  .hire :is(h1, h2, h3) {
+    font-family: var(--font-head);
+    font-weight: 700;
+    font-variation-settings:
+      'SOFT' 0,
+      'WONK' 1;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+    text-wrap: balance;
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+  h2 {
+    font-size: clamp(2.5rem, 5.4vw, 4.75rem);
+    max-width: 15ch;
+  }
+  h3 {
+    font-size: clamp(1.75rem, 3vw, 2.75rem);
+  }
+  .hire h3 {
+    line-height: 1.08;
+  }
+  a,
+  button,
+  summary,
+  input,
+  textarea {
+    outline-offset: 3px;
+  }
+  .hire :focus-visible {
+    outline: 3px solid var(--color-focus);
+  }
+  .wrap {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+    padding-inline: var(--space-xl);
+  }
+  .lead {
+    font-size: clamp(1.125rem, 1.5vw, 1.375rem);
+    line-height: 1.5;
+    max-width: 46ch;
+  }
+  section {
+    scroll-margin-top: 72px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    padding: 0 var(--space-lg);
+    border: 2px solid var(--color-ink);
+    border-radius: var(--r-sm);
+    background: transparent;
+    color: var(--color-ink);
+    font: 600 1rem/1 var(--font-sans);
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .btn:hover {
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+  .btn:active {
+    transform: translateY(1px);
+  }
+  .btn:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .btn--go {
+    background: var(--color-coral);
+    border-color: var(--color-coral);
+    color: var(--color-on-coral);
+  }
+  .btn--go:hover {
+    background: var(--color-on-forest);
+    border-color: var(--color-on-forest);
+    color: var(--color-forest);
+  }
+  .on-forest {
+    background: var(--color-forest);
+    color: var(--color-on-forest);
+    --color-focus: var(--color-coral);
+  }
+  .on-forest .btn:not(.btn--go) {
+    border-color: var(--color-on-forest);
+    color: var(--color-on-forest);
+  }
+  .on-forest .btn:not(.btn--go):hover {
+    background: var(--color-on-forest);
+    color: var(--color-forest);
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-sm);
+  }
+  .sec {
+    padding-top: var(--gap);
+  }
+
+  .hero {
+    overflow: clip;
+  }
+  .hero .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    gap: var(--space-2xl);
+    align-items: center;
+    min-height: min(calc(100svh - 73px), 860px);
+    padding-block: var(--space-xl);
+  }
+  .hero h1 {
+    font-size: clamp(3rem, 6.7vw, 6.75rem);
+    line-height: 1.02;
+  }
+  .hero .lead {
+    margin-block: var(--space-lg) var(--space-xl);
+    color: var(--color-soft-forest);
+  }
+  .fan {
+    position: relative;
+    aspect-ratio: 1/1;
+    min-width: 0;
+    width: 118%;
+  }
+  .fan img {
+    position: absolute;
+    border-radius: var(--r-md);
+    box-shadow: 0 24px 48px -16px var(--shade);
+  }
+  .fan .f1 {
+    width: 72%;
+    left: 26%;
+    top: 0;
+    transform: rotate(9deg);
+    animation: deal 0.8s var(--ease) both;
+  }
+  .fan .f2 {
+    width: 76%;
+    left: 14%;
+    top: 24%;
+    transform: rotate(1deg);
+    animation: deal 0.8s var(--ease) 0.07s both;
+  }
+  .fan .f3 {
+    width: 80%;
+    left: 0;
+    top: 49%;
+    transform: rotate(-7deg);
+    animation: deal 0.8s var(--ease) 0.14s both;
+  }
+  .fan .face {
+    width: 25%;
+    left: 2%;
+    top: 8%;
+    border-radius: 50%;
+    border: 6px solid var(--color-coral);
+    box-shadow: none;
+    aspect-ratio: 1;
+    object-fit: cover;
+  }
+  @keyframes deal {
+    from {
+      transform: translateY(24%) rotate(0deg);
+    }
+  }
+
+  .head {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: var(--space-xl);
+    align-items: end;
+    margin-bottom: var(--space-2xl);
+  }
+  .pile {
+    display: grid;
+    gap: var(--space-xl);
+  }
+  .card {
+    position: sticky;
+    top: calc(88px + var(--i) * 18px);
+  }
+  .face-in {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: var(--space-xl);
+    align-items: stretch;
+    padding: var(--space-xl);
+    border-radius: var(--r-lg);
+    min-height: min(600px, calc(100svh - 170px));
+    transform-origin: 50% 0;
+  }
+  .txt {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-lg);
+  }
+  .txt p {
+    font-size: 1.125rem;
+    max-width: 34ch;
+  }
+  .shot {
+    align-self: center;
+    border-radius: var(--r-md);
+    overflow: hidden;
+    aspect-ratio: 1200/810;
+  }
+  .shot img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 0 0;
+  }
+  .c1 {
+    background: var(--color-sage);
+    color: var(--color-on-sage);
+  }
+  .c2 {
+    background: var(--color-coral);
+    color: var(--color-on-coral);
+    --color-focus: var(--color-on-coral);
+  }
+  .c4 {
+    background: var(--color-paper-2);
+    color: var(--color-ink);
+  }
+  .clients {
+    align-self: center;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-md);
+  }
+  .clients a {
+    display: block;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .clients a:hover {
+    text-decoration: underline;
+  }
+  .clients img {
+    width: 100%;
+    aspect-ratio: 3/5;
+    object-fit: cover;
+    object-position: 0 0;
+    border-radius: var(--r-md);
+    margin-bottom: var(--space-sm);
+  }
+  .wipe {
+    --x: 50%;
+    position: relative;
+    touch-action: pan-y;
+  }
+  .wipe .over {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(0 0 0 var(--x));
+  }
+  .wipe i {
+    position: absolute;
+    inset-block: 0;
+    left: var(--x);
+    width: 4px;
+    margin-left: -2px;
+    background: var(--color-coral);
+  }
+  .wipe i::after {
+    content: 'Drag';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    padding: var(--space-sm) var(--space-md);
+    border-radius: var(--r-sm);
+    background: var(--color-coral);
+    color: var(--color-on-coral);
+    font: 600 0.9375rem/1 var(--font-sans);
+  }
+  .wipe input {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+  }
+  .wipe:has(:focus-visible) {
+    outline: 3px solid var(--color-coral);
+    outline-offset: 4px;
+  }
+
+  .seg {
+    display: inline-flex;
+    flex-wrap: wrap;
+    padding: var(--space-2xs);
+    gap: var(--space-2xs);
+    border: 0;
+    border-radius: 18px;
+    background: var(--color-paper-2);
+    margin-bottom: var(--space-lg);
+  }
+  .seg label {
+    position: relative;
+    cursor: pointer;
+  }
+  .seg input,
+  .chips input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+  }
+  .seg span {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 0 var(--space-lg);
+    border-radius: var(--r-md);
+    font-weight: 600;
+  }
+  .seg span:hover {
+    background: var(--color-rule);
+  }
+  .seg input:checked + span {
+    background: var(--color-forest);
+    color: var(--color-on-forest);
+  }
+  .seg input:active + span {
+    transform: translateY(1px);
+  }
+  .seg label:has(:focus-visible),
+  .chips label:has(:focus-visible) {
+    border-radius: var(--r-md);
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+  .offer {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    min-height: 480px;
+  }
+  .offer + .offer {
+    margin-top: var(--space-lg);
+  }
+  .offer > * {
+    padding: var(--space-2xl) var(--space-xl);
+  }
+  .offer .say {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-xl);
+  }
+  .offer .say p {
+    font-size: 1.1875rem;
+    max-width: 36ch;
+  }
+  .flow {
+    display: grid;
+    align-content: center;
+    gap: var(--space-sm);
+    background: var(--color-paper-2);
+    color: var(--color-ink);
+  }
+  .flow li {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: var(--space-lg);
+    align-items: baseline;
+    padding: var(--space-lg);
+    background: var(--color-card);
+    border-radius: var(--r-md);
+  }
+  .flow b {
+    font: 700 clamp(1.375rem, 2vw, 1.875rem)/1.1 var(--font-head);
+    letter-spacing: -0.02em;
+  }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    counter-reset: s;
+  }
+  .steps li {
+    counter-increment: s;
+    padding: var(--space-lg) var(--space-lg) 0;
+    border-left: 2px solid var(--color-soft-forest);
+  }
+  .steps li::before {
+    content: counter(s);
+    display: block;
+    font: 700 clamp(4rem, 8vw, 7.5rem)/0.9 var(--font-head);
+    color: var(--color-coral);
+    margin-bottom: var(--space-xl);
+  }
+  .steps h3 {
+    font-size: 1.75rem;
+    margin-bottom: var(--space-xs);
+  }
+  .band {
+    margin-top: var(--gap);
+    padding-block: var(--space-3xl);
+  }
+  .time {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-xl);
+    margin-top: var(--space-3xl);
+  }
+  .time div {
+    border-top: 2px solid var(--color-soft-forest);
+    padding-top: var(--space-md);
+  }
+  .time dt {
+    color: var(--color-soft-forest);
+  }
+  .time dd {
+    font: 700 clamp(2rem, 4vw, 3.5rem)/1.05 var(--font-head);
+    letter-spacing: -0.03em;
+  }
+
+  .brief {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    background: var(--color-coral);
+    color: var(--color-on-coral);
+    --color-focus: var(--color-on-coral);
+  }
+  .brief form {
+    padding: var(--space-2xl) var(--space-xl);
+    display: grid;
+    gap: var(--space-xl);
+  }
+  .brief legend,
+  .brief .lab {
+    font-weight: 600;
+    font-size: 1.1875rem;
+    margin-bottom: var(--space-sm);
+    padding: 0;
+    display: block;
+  }
+  .brief fieldset {
+    border: 0;
+    min-width: 0;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+  .chips label {
+    position: relative;
+    cursor: pointer;
+  }
+  .chips span {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+    padding: 0 var(--space-md);
+    border: 2px solid var(--color-on-coral);
+    border-radius: var(--r-sm);
+    font-weight: 400;
+  }
+  .chips span:hover {
+    text-decoration: underline;
+  }
+  .chips input:checked + span {
+    background: var(--color-on-coral);
+    color: var(--color-coral);
+    font-weight: 600;
+  }
+  .brief textarea {
+    width: 100%;
+    min-height: 112px;
+    padding: var(--space-md);
+    border: 2px solid var(--color-on-coral);
+    border-radius: var(--r-sm);
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    resize: vertical;
+  }
+  .brief textarea::placeholder {
+    color: inherit;
+    opacity: 0.8;
+  }
+  .note {
+    background: var(--color-forest);
+    color: var(--color-on-forest);
+    padding: var(--space-2xl) var(--space-xl);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--space-xl);
+    --color-focus: var(--color-coral);
+  }
+  .note output {
+    display: block;
+    white-space: pre-line;
+    font: 600 clamp(1.25rem, 1.8vw, 1.625rem)/1.4 var(--font-head);
+    overflow-wrap: anywhere;
+  }
+  .note .btn:not(.btn--go) {
+    border-color: var(--color-on-forest);
+    color: var(--color-on-forest);
+  }
+  .note .btn:not(.btn--go):hover {
+    background: var(--color-on-forest);
+    color: var(--color-forest);
+  }
+  .note p {
+    margin-top: var(--space-md);
+    color: var(--color-soft-forest);
+    font-size: 0.9375rem;
+  }
+
+  .about {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: var(--space-2xl);
+    align-items: center;
+  }
+  .about img {
+    width: 100%;
+    max-width: 340px;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 10px solid var(--color-sage);
+  }
+  .about .lead {
+    margin-block: var(--space-lg);
+  }
+  .jobs {
+    border-top: 2px solid var(--color-ink);
+  }
+  .jobs li {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr);
+    gap: var(--space-md);
+    padding-block: var(--space-md);
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .jobs b {
+    font-weight: 600;
+  }
+  .faq {
+    display: grid;
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: var(--space-2xl);
+    align-items: start;
+  }
+  .faq h2 {
+    font-size: clamp(2.25rem, 4vw, 3.75rem);
+  }
+  .faq details {
+    border-bottom: 1px solid var(--color-rule);
+  }
+  .faq details:first-child {
+    border-top: 2px solid var(--color-ink);
+  }
+  summary {
+    cursor: pointer;
+    padding-block: var(--space-lg);
+    font-weight: 600;
+    font-size: 1.25rem;
+    line-height: 1.35;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-lg);
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '+';
+    font: 600 1.75rem/1 var(--font-sans);
+    color: var(--color-focus);
+  }
+  details[open] summary::after {
+    content: '−';
+  }
+  summary:hover {
+    text-decoration: underline;
+  }
+  details p {
+    padding-bottom: var(--space-lg);
+    max-width: 62ch;
+  }
+  .close {
+    margin-top: var(--gap);
+    padding-block: var(--space-3xl);
+  }
+  .close h2 {
+    font-size: clamp(3rem, 10vw, 9.5rem);
+    max-width: none;
+    margin-bottom: var(--space-xl);
+  }
+  .close ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs) var(--space-xl);
+    margin-top: var(--space-3xl);
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--color-soft-forest);
+  }
+  .close li a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    text-decoration: underline;
+  }
+  @media (max-width: 64rem) {
+    .hire {
+      --gap: 88px;
+    }
+    .wrap {
+      padding-inline: var(--space-xl);
+    }
+    .hero .wrap,
+    .head,
+    .face-in,
+    .offer,
+    .brief,
+    .faq,
+    .about {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .hero .wrap {
+      min-height: 0;
+      gap: var(--space-xl);
+      padding-block: var(--space-2xl);
+    }
+    .hero h1 {
+      font-size: clamp(3rem, 13.5vw, 6.5rem);
+    }
+    .fan {
+      width: 100%;
+      max-width: 600px;
+      margin-inline: auto;
+    }
+    .head {
+      gap: var(--space-md);
+      margin-bottom: var(--space-xl);
+    }
+    .face-in {
+      min-height: 0;
+    }
+    .card {
+      position: static;
+    }
+    .steps {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: var(--space-xl);
+    }
+    .about img {
+      max-width: 260px;
+    }
+    .faq {
+      gap: var(--space-lg);
+    }
+    .offer {
+      min-height: 0;
+    }
+  }
+  @media (max-width: 40rem) {
+    .hire {
+      --gap: 72px;
+      --space-2xl: 40px;
+      --space-3xl: 64px;
+      --r-lg: 20px;
+    }
+    .wrap {
+      padding-inline: 20px;
+    }
+    .face-in,
+    .offer > *,
+    .brief form,
+    .note {
+      padding: var(--space-lg) var(--space-md);
+    }
+    .flow li {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xs);
+      padding: var(--space-md);
+    }
+    .time {
+      grid-template-columns: minmax(0, 1fr);
+      margin-top: var(--space-2xl);
+    }
+    .steps li {
+      padding-inline: var(--space-md);
+    }
+    .seg {
+      display: flex;
+    }
+    .seg label {
+      flex: 1 1 100%;
+    }
+    .seg span {
+      justify-content: center;
+    }
+    .jobs li {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fan img {
+      animation: none;
+    }
+  }
+  @media (max-width: 22rem) {
+    .wrap {
+      padding-inline: var(--space-sm);
+    }
+    .row .btn {
+      padding-inline: var(--space-md);
+    }
+    .chips span {
+      padding-inline: var(--space-sm);
+    }
+  }
+</style>
