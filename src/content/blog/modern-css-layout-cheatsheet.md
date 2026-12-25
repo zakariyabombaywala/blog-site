@@ -61,6 +61,8 @@ Cards in a row rarely have equal amounts of text, so titles, excerpts and button
 
 Each card spans three rows of the outer grid, then adopts those rows. If one card's title wraps to three lines, every card in that row gets a taller title row, and the footers stay aligned.
 
+![Three cards each span three rows of the outer grid with subgrid, so their image, body and footer rows line up across the row](../../assets/blog/modern-css-layout-cheatsheet-subgrid-rows.svg)
+
 **Use it when** sibling components need their internal parts to line up. It also works for columns, which makes form labels and inputs align across nested fieldsets.
 
 ## :has(): The Parent Selector

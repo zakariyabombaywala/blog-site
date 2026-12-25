@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 470" width="600" height="470" role="img" aria-labelledby="t">
+  <title id="t">Cards sharing rows with subgrid</title>
+  <rect x="1" y="1" width="598" height="468" rx="16" fill="#f8f9fc" stroke="#dcdfe8" stroke-width="2"/>
+  <text x="40" y="52" font-size="26" font-weight="700" fill="#1b1f2e" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Subgrid: cards share rows</text>
+  <rect x="40" y="76" width="160" height="70" fill="#e9e6fc" stroke="#5b4bdb" stroke-width="2"/>
+  <text x="120" y="118" font-size="22" text-anchor="middle" fill="#1b1f2e" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">image</text>
+  <rect x="40" y="146" width="160" height="110" fill="#ffffff" stroke="#5b4bdb" stroke-width="2"/>
+  <text x="120" y="208" font-size="22" text-anchor="middle" fill="#1b1f2e" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">body</text>
+  <rect x="40" y="256" width="160" height="56" fill="#e9e6fc" stroke="#5b4bdb" stroke-width="2"/>
+  <text x="120" y="291" font-size="22" text-anchor="middle" fill="#1b1f2e" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">footer</text>
+  <rect x="220" y="76" width="160" height="70" fill="#e9e6fc" stroke="#5b4bdb" stroke-width="2"/>
+  <text x="300" y="118" font-size="22" text-anchor="middle" fill="#1b1f2e" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">image</text>
+  <rect x="220" y="146" width="160" height="110" fill="#ffffff" stroke="#5b4bdb" stroke-width="2"/>
+  <text x="300" y="208" font-size="22" text-anchor="middle" fill="#1b1f2e" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">body</text>
+  <rect x="220" y="256" width="160" height="56" fill="#e9e6fc" stroke="#5b4bdb" stroke-width="2"/>
+  <text x="300" y="291" font-size="22" text-anchor="middle" fill="#1b1f2e" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">footer</text>
+  <rect x="400" y="76" width="160" height="70" fill="#e9e6fc" stroke="#5b4bdb" stroke-width="2"/>
+  <text x="480" y="118" font-size="22" text-anchor="middle" fill="#1b1f2e" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">image</text>
+  <rect x="400" y="146" width="160" height="110" fill="#ffffff" stroke="#5b4bdb" stroke-width="2"/>
+  <text x="480" y="208" font-size="22" text-anchor="middle" fill="#1b1f2e" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">body</text>
+  <rect x="400" y="256" width="160" height="56" fill="#e9e6fc" stroke="#5b4bdb" stroke-width="2"/>
+  <text x="480" y="291" font-size="22" text-anchor="middle" fill="#1b1f2e" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">footer</text>
+  <text x="40" y="350" font-size="20" font-weight="700" fill="#1b1f2e" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">.card { grid-row: span 3;</text>
+  <text x="40" y="378" font-size="20" font-weight="700" fill="#1b1f2e" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">  grid-template-rows: subgrid; }</text>
+  <text x="40" y="420" font-size="20" fill="#565d70" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Each card spans 3 outer rows, so parts line up.</text>
+  <text x="40" y="446" font-size="20" fill="#565d70" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Rows are drawn to illustrate, not to scale.</text>
+</svg>
