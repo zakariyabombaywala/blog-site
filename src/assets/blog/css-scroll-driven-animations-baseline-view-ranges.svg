@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 410" width="600" height="410" role="img" aria-labelledby="t">
+  <title id="t">Named animation-range values on a view() timeline</title>
+  <rect x="1" y="1" width="598" height="408" rx="16" fill="#f8f9fc" stroke="#dcdfe8" stroke-width="2"/>
+  <text x="40" y="48" font-size="26" font-weight="700" fill="#1b1f2e" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">view() animation ranges</text>
+  <text x="40" y="80" font-size="20" fill="#565d70" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">Not to scale. Time runs left to right.</text>
+  <line x1="200" y1="106" x2="200" y2="348" stroke="#b9bdcc" stroke-width="2" stroke-dasharray="6 6"/>
+  <line x1="400" y1="106" x2="400" y2="348" stroke="#b9bdcc" stroke-width="2" stroke-dasharray="6 6"/>
+  <rect x="40" y="106" width="520" height="48" rx="8" fill="#e9e6fc" stroke="#5b4bdb" stroke-width="2"/>
+  <text x="300" y="138" font-size="22" font-weight="700" text-anchor="middle" fill="#1b1f2e" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">cover (whole crossing)</text>
+  <rect x="40" y="172" width="160" height="48" rx="8" fill="#e9e6fc" stroke="#5b4bdb" stroke-width="2"/>
+  <rect x="40" y="172" width="96" height="48" rx="8" fill="#5b4bdb"/>
+  <text x="88" y="204" font-size="22" font-weight="700" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">entry</text>
+  <text x="212" y="204" font-size="20" fill="#565d70" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">= entry 0% entry 60%</text>
+  <rect x="200" y="238" width="200" height="48" rx="8" fill="#e9e6fc" stroke="#5b4bdb" stroke-width="2"/>
+  <text x="300" y="270" font-size="22" font-weight="700" text-anchor="middle" fill="#1b1f2e" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">contain</text>
+  <rect x="400" y="304" width="160" height="48" rx="8" fill="#e9e6fc" stroke="#5b4bdb" stroke-width="2"/>
+  <text x="480" y="336" font-size="22" font-weight="700" text-anchor="middle" fill="#1b1f2e" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">exit</text>
+  <text x="40" y="386" font-size="20" fill="#565d70" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">first pixel in</text>
+  <text x="560" y="386" font-size="20" text-anchor="end" fill="#565d70" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">last pixel out</text>
+</svg>
