@@ -615,5 +615,19 @@
     "sources": 3,
     "live": "yes",
     "note": "AI cluster pillar. Winnability 7. Category ai assigned, no skips. Editor: PASS after 1 round (minor fixes applied). Monetize skipped."
+  },
+  {
+    "date": "2026-12-26",
+    "time": "06:46",
+    "run": "morning",
+    "status": "published",
+    "title": "Build an Accessible Dropdown Menu with the Popover API",
+    "slug": "popover-api-accessible-menu",
+    "category": "design",
+    "url": "https://quillyst.com/design/popover-api-accessible-menu",
+    "words": 1400,
+    "sources": 3,
+    "live": "yes",
+    "note": "queue topic popover-api-accessible-menu; cluster modern-css (cluster post); winnability 8; editor: PASS after 1 round (6 fixed); no category skips"
   }
 ]
