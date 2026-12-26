@@ -107,6 +107,8 @@ These don't get headlines, but they delete a lot of old code.
 
 [`text-wrap`](https://developer.mozilla.org/en-US/docs/Web/CSS/text-wrap) needs a note. `balance` evens out the line lengths of short blocks such as headings, and browsers limit how many lines it considers, so don't apply it to long paragraphs. `pretty` targets orphaned last words in body text. Both are progressive enhancements: browsers that don't support them simply wrap text normally.
 
+Floating UI has its own native route now too: the `popover` attribute covers dropdowns without a positioning library, and our guide to a [popover API dropdown menu](/design/popover-api-accessible-menu) shows how to keep one accessible.
+
 ## Putting It Together: A Card that Adapts Anywhere
 
 Here is a component that uses most of this cheatsheet at once.

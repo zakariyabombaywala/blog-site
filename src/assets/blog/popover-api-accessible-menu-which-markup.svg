@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 620" width="600" height="620" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" role="img" aria-label="Decision flow for choosing dropdown markup">
+  <rect x="1" y="1" width="598" height="618" rx="16" fill="#f8f9fc" stroke="#dcdfe8"/>
+  <text x="300" y="46" font-size="26" font-weight="700" fill="#1b1f2e" text-anchor="middle">Which markup for the dropdown?</text>
+
+  <rect x="20" y="74" width="330" height="64" rx="12" fill="#e9e6fc" stroke="#5b4bdb" stroke-width="2"/>
+  <text x="185" y="113" font-size="22" font-weight="600" fill="#1b1f2e" text-anchor="middle">Is the page behind blocked?</text>
+
+  <line x1="350" y1="106" x2="400" y2="106" stroke="#565d70" stroke-width="2"/>
+  <text x="358" y="96" font-size="20" fill="#565d70">Yes</text>
+  <rect x="400" y="74" width="180" height="64" rx="12" fill="#fdebc4" stroke="#dcdfe8"/>
+  <text x="490" y="102" font-size="22" font-weight="700" fill="#1b1f2e" text-anchor="middle">dialog</text>
+  <text x="490" y="126" font-size="20" fill="#1b1f2e" text-anchor="middle">showModal()</text>
+
+  <line x1="185" y1="138" x2="185" y2="190" stroke="#565d70" stroke-width="2"/>
+  <text x="197" y="170" font-size="20" fill="#565d70">No</text>
+
+  <rect x="20" y="190" width="330" height="64" rx="12" fill="#e9e6fc" stroke="#5b4bdb" stroke-width="2"/>
+  <text x="185" y="229" font-size="22" font-weight="600" fill="#1b1f2e" text-anchor="middle">Are the items links to pages?</text>
+
+  <line x1="110" y1="254" x2="110" y2="310" stroke="#565d70" stroke-width="2"/>
+  <text x="122" y="288" font-size="20" fill="#565d70">Yes</text>
+  <line x1="260" y1="254" x2="260" y2="282" stroke="#565d70" stroke-width="2"/>
+  <line x1="260" y1="282" x2="440" y2="282" stroke="#565d70" stroke-width="2"/>
+  <line x1="440" y1="282" x2="440" y2="310" stroke="#565d70" stroke-width="2"/>
+  <text x="272" y="272" font-size="20" fill="#565d70">No, commands</text>
+
+  <rect x="20" y="310" width="270" height="280" rx="12" fill="#d5f0df" stroke="#dcdfe8"/>
+  <text x="155" y="346" font-size="22" font-weight="700" fill="#1b1f2e" text-anchor="middle">Disclosure</text>
+  <text x="155" y="384" font-size="20" fill="#1b1f2e" text-anchor="middle">Button + aria-expanded</text>
+  <text x="155" y="414" font-size="20" fill="#1b1f2e" text-anchor="middle">popover list of links</text>
+  <text x="155" y="454" font-size="20" fill="#1b1f2e" text-anchor="middle">No role="menu"</text>
+  <text x="155" y="484" font-size="20" fill="#1b1f2e" text-anchor="middle">Tab works as is</text>
+  <text x="155" y="514" font-size="20" fill="#1b1f2e" text-anchor="middle">Arrow keys optional</text>
+
+  <rect x="310" y="310" width="270" height="280" rx="12" fill="#fdebc4" stroke="#dcdfe8"/>
+  <text x="445" y="346" font-size="22" font-weight="700" fill="#1b1f2e" text-anchor="middle">Menu</text>
+  <text x="445" y="384" font-size="20" fill="#1b1f2e" text-anchor="middle">role="menu" and</text>
+  <text x="445" y="414" font-size="20" fill="#1b1f2e" text-anchor="middle">role="menuitem"</text>
+  <text x="445" y="454" font-size="20" fill="#1b1f2e" text-anchor="middle">aria-haspopup="menu"</text>
+  <text x="445" y="484" font-size="20" fill="#1b1f2e" text-anchor="middle">Arrow keys, Home, End</text>
+  <text x="445" y="514" font-size="20" fill="#1b1f2e" text-anchor="middle">are required</text>
+</svg>

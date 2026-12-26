@@ -44,6 +44,7 @@ accessible UI for developers.
   - /design/ada-title-ii-web-design-agency-contractors
   - /design/fluid-typography-css-clamp
   - /web-development/css-nesting-vs-sass
+  - /design/popover-api-accessible-menu
 - Gaps to fill next: container queries, cascade layers, `:has()` patterns, CSS
   custom properties architecture, Tailwind v4 vs plain CSS.
 
