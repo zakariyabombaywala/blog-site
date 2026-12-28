@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-20",
+  "generatedAt": "2026-12-28",
   "generatedBy": "quillyst-keyword-queue",
   "market": "US English volumes (DataForSEO via Rampify) used as the worldwide proxy",
   "searchConsole": {
@@ -10,7 +10,7 @@
     "avgPosition": 27.07,
     "note": "Almost no in-scope query data yet; best web signals: 'astro islands' (pos 45), 'less vs astro' (pos 7), 'dtcg 2025.10' (pos 6)."
   },
-  "creditsSpent": 4,
+  "creditsSpent": 8,
   "clusters": [
     {
       "id": "astro-performance",
@@ -653,6 +653,38 @@
       ],
       "cannibalisation": "typography-for-the-web is about type choices, not loading.",
       "addedAt": "2026-12-20",
+      "usedAt": null,
+      "usedSlug": null,
+      "dropReason": null
+    },
+    {
+      "id": "css-text-wrap-balance-pretty",
+      "rank": 19,
+      "status": "queued",
+      "category": "design",
+      "cluster": "modern-css",
+      "isPillar": false,
+      "workingTitle": "CSS text-wrap: balance and pretty for headings and paragraphs",
+      "primaryKeyword": "css text-wrap balance",
+      "relatedKeywords": ["text-wrap pretty", "balance headings css", "css orphans headings"],
+      "intent": "how-to",
+      "volume": {
+        "primary": 40,
+        "competition": "LOW",
+        "source": "google-ads-us",
+        "checkedAt": "2026-12-28"
+      },
+      "winnability": "possible",
+      "why": "Chrome and MDN docs lead the results, but individual developer blogs and LogRocket also rank, so a focused how-to with before/after examples can compete.",
+      "angle": "Show balance versus pretty on real headings and paragraphs, when not to use balance, and a typography fallback; ties into the site's typography posts.",
+      "pillarUrl": "/web-development/modern-css-layout-cheatsheet",
+      "internalLinks": [
+        "/design/typography-for-the-web",
+        "/design/fluid-typography-css-clamp",
+        "/web-development/modern-css-layout-cheatsheet"
+      ],
+      "cannibalisation": "Checked against typography-for-the-web and fluid-typography-css-clamp; neither targets line-breaking.",
+      "addedAt": "2026-12-28",
       "usedAt": null,
       "usedSlug": null,
       "dropReason": null
