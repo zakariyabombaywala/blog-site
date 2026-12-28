@@ -36,7 +36,7 @@
     {
       "id": "ai-coding-assistants-web-project-guide",
       "rank": 1,
-      "status": "queued",
+      "status": "used",
       "category": "ai",
       "cluster": "ai-workflows",
       "isPillar": true,
@@ -66,8 +66,8 @@
       ],
       "cannibalisation": "Existing ai posts are consumer topics (ChatGPT screen sharing, Claude bank safety); none targets developer workflows.",
       "addedAt": "2026-12-20",
-      "usedAt": null,
-      "usedSlug": null,
+      "usedAt": "2026-12-24",
+      "usedSlug": "ai-coding-assistants-web-project-guide",
       "dropReason": null
     },
     {
@@ -327,7 +327,7 @@
     {
       "id": "popover-api-accessible-menu",
       "rank": 9,
-      "status": "queued",
+      "status": "used",
       "category": "design",
       "cluster": "modern-css",
       "isPillar": false,
@@ -353,8 +353,8 @@
       ],
       "cannibalisation": "css-anchor-positioning mentions positioning only; this is about the popover element.",
       "addedAt": "2026-12-20",
-      "usedAt": null,
-      "usedSlug": null,
+      "usedAt": "2026-12-26",
+      "usedSlug": "popover-api-accessible-menu",
       "dropReason": null
     },
     {
