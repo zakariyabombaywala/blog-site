@@ -63,7 +63,7 @@ Google's guide to [optimising LCP](https://web.dev/articles/optimize-lcp) splits
 **Fixes that work:**
 
 - **Make the LCP image discoverable early.** Put it in the HTML as an `<img>` rather than a CSS background or something injected by JavaScript, so the browser's preload scanner finds it immediately.
-- **Never lazy-load it.** `loading="lazy"` on the hero image delays the most important download on the page. Add `fetchpriority="high"` instead.
+- **Never lazy-load it.** `loading="lazy"` on the hero image delays the most important download on the page. Add `fetchpriority="high"` instead; the details, including the Astro `priority` prop, are in [lazy loading images without hurting LCP](/web-development/lazy-loading-images-lcp).
 - **Serve the right size and format.** Responsive `srcset` sizes and AVIF or WebP files cut download time on phones.
 - **Reduce server response time.** Static pages from a CDN have a head start. Slow time to first byte delays everything after it.
 - **Avoid render-blocking resources.** Large stylesheets and synchronous scripts in the `<head>` hold up the first paint.
