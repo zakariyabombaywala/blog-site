@@ -629,5 +629,19 @@
     "sources": 3,
     "live": "yes",
     "note": "queue topic popover-api-accessible-menu; cluster modern-css (cluster post); winnability 8; editor: PASS after 1 round (6 fixed); no category skips"
+  },
+  {
+    "date": "2026-12-29",
+    "time": "06:48",
+    "run": "morning",
+    "status": "published",
+    "title": "Lazy Loading Images Without Hurting LCP",
+    "slug": "lazy-loading-images-lcp",
+    "category": "web-development",
+    "url": "https://quillyst.com/web-development/lazy-loading-images-lcp",
+    "words": 1393,
+    "sources": 3,
+    "live": "yes",
+    "note": "editor: PASS after 2 fix rounds; winnability 7; no category skips"
   }
 ]
