@@ -6,7 +6,7 @@ import { OG_IMAGE_SIZE as OG_SIZE, SITE, THEME } from '@/config/site';
 import { siteSchema } from '@/lib/schema';
 import ThemeScript from './ThemeScript.astro';
 import interLatin from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
-import serifItalicLatin from '@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2?url';
+import serifLatin from '@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2?url';
 
 const googleSiteVerification = PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() || '';
 
@@ -69,11 +69,13 @@ const jsonLd = JSON.stringify({
 <link rel="canonical" href={canonicalURL} />
 <meta
   name="robots"
-  content={ROBOTS_NOINDEX
-    ? 'noindex, nofollow'
-    : noindex
-      ? 'noindex, follow'
-      : 'index, follow, max-image-preview:large, max-snippet:-1'}
+  content={
+    ROBOTS_NOINDEX
+      ? 'noindex, nofollow'
+      : noindex
+        ? 'noindex, follow'
+        : 'index, follow, max-image-preview:large, max-snippet:-1'
+  }
 />
 {googleSiteVerification && (
   <meta name="google-site-verification" content={googleSiteVerification} />
@@ -87,7 +89,7 @@ const jsonLd = JSON.stringify({
 <link rel="manifest" href="/site.webmanifest" />
 <!-- Preload the fonts used above the fold so the hero text doesn't reflow when they swap in. -->
 <link rel="preload" href={interLatin} as="font" type="font/woff2" crossorigin />
-<link rel="preload" href={serifItalicLatin} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={serifLatin} as="font" type="font/woff2" crossorigin />
 <link rel="sitemap" type="application/xml" href="/sitemaps.xml" />
 <link rel="alternate" type="application/rss+xml" title={`${SITE.name} RSS feed`} href={rssURL} />
 

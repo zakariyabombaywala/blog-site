@@ -23,6 +23,8 @@ export const SITE = {
    * / Search reviewers don’t land on near-empty “under construction” category pages.
    */
   minListedCategoryPosts: 3,
+  /** A tag gets its own /tags/… page (and links to it) once this many posts use it. */
+  minTagPosts: 2,
 } as const;
 
 /**

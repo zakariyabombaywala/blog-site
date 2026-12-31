@@ -122,6 +122,7 @@ export async function getRelatedPosts(post: Post, limit = 3): Promise<Post[]> {
     .map(({ post: p }) => p);
 }
 
+/** Tags with their own page. Tags used by a single post would only repeat that post. */
 export async function getAllTags(): Promise<TagSummary[]> {
   const posts = await getAllPosts();
   const counts = new Map<string, number>();
@@ -129,6 +130,7 @@ export async function getAllTags(): Promise<TagSummary[]> {
     for (const tag of post.tags) counts.set(tag, (counts.get(tag) ?? 0) + 1);
   }
   return [...counts.entries()]
+    .filter(([, count]) => count >= SITE.minTagPosts)
     .map(([name, count]) => ({ name, slug: slugify(name), count }))
     .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name));
 }

@@ -7,7 +7,7 @@ interface Props {
 }
 
 const { headings } = Astro.props;
-const items = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
+const items = headings.filter((h) => h.depth === 2);
 ---
 
 {items.length > 0 && (
@@ -21,10 +21,7 @@ const items = headings.filter((h) => h.depth >= 2 && h.depth <= 3);
           <a
             href={`#${heading.slug}`}
             data-toc-link={heading.slug}
-            class:list={[
-              '-ml-px block border-l-2 border-transparent py-1 text-muted transition-colors hover:text-fg data-[active]:border-accent data-[active]:font-medium data-[active]:text-fg',
-              heading.depth === 3 ? 'pl-7' : 'pl-4',
-            ]}
+            class="-ml-px block border-l-2 border-transparent py-1 pl-4 text-muted transition-colors hover:text-fg data-[active]:border-accent data-[active]:font-medium data-[active]:text-fg"
           >
             {heading.text}
           </a>

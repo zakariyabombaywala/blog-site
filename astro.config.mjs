@@ -99,6 +99,8 @@ export default defineConfig({
       wrap: false,
     },
   },
+  // ~20 KiB of CSS: inlining it saves phones a render-blocking round trip.
+  build: { inlineStylesheets: 'always' },
   prefetch: {
     prefetchAll: true,
     defaultStrategy: 'hover',

@@ -5,6 +5,10 @@
  * enable European regulations inside the AdSense dashboard — even before ads
  * are approved.
  *
+ * The script is ~260 KiB and delayed the main content by several seconds on phones, so it loads
+ * on the visitor's first interaction instead of during page load. The meta tag keeps the site
+ * verifiable for AdSense without running the script.
+ *
  * The publisher id defaults to Quillyst's in astro.config.mjs; a build variable
  * PUBLIC_ADSENSE_CLIENT=ca-pub-… overrides it.
  */
@@ -14,14 +18,26 @@ const client = PUBLIC_ADSENSE_CLIENT?.trim() || '';
 const enabled = Boolean(client);
 ---
 
-{
-  enabled && (
-    <script
-      is:inline
-      async
-      src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}`}
-      crossorigin="anonymous"
-      data-ad-client={client}
-    />
-  )
-}
+{enabled && (
+  <>
+    <meta name="google-adsense-account" content={client} />
+    <script is:inline define:vars={{ client }}>
+      // Guard: ClientRouter can re-run inline head scripts; load AdSense once per tab.
+      if (!window.__adsenseArmed) {
+        window.__adsenseArmed = true;
+        const events = ['scroll', 'pointerdown', 'touchstart', 'keydown'];
+        const load = () => {
+          events.forEach((name) => window.removeEventListener(name, load));
+          const script = document.createElement('script');
+          script.async = true;
+          script.crossOrigin = 'anonymous';
+          script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${client}`;
+          // Anchor ads only at the bottom, so they never push the page down.
+          script.dataset.overlays = 'bottom';
+          document.head.append(script);
+        };
+        events.forEach((name) => window.addEventListener(name, load, { passive: true }));
+      }
+    </script>
+  </>
+)}

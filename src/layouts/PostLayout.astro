@@ -21,6 +21,7 @@ import HireCTA from '@/components/hire/HireCTA.astro';
 import HireCard from '@/components/hire/HireCard.astro';
 import { SITE } from '@/config/site';
 import { postSchema } from '@/lib/schema';
+import { getAllTags } from '@/lib/posts';
 import { formatDate, slugify } from '@/lib/utils';
 import type { Heading, Post } from '@/types';
 
@@ -33,6 +34,7 @@ interface Props {
 const { post, headings, related } = Astro.props;
 const { author } = post;
 const url = new URL(Astro.url.pathname, Astro.site);
+const linkedTags = new Set((await getAllTags()).map((tag) => tag.name));
 const ymylCategory = post.category.id === 'finance' || post.category.id === 'health';
 const ymylLabel = post.category.id === 'health' ? 'medical' : 'financial';
 ---
@@ -175,7 +177,11 @@ const ymylLabel = post.category.id === 'health' ? 'medical' : 'financial';
           <div class="flex flex-wrap items-center justify-between gap-4">
             <div class="flex flex-wrap gap-2">
               {post.tags.map((tag) => (
-                <Badge label={`#${tag}`} href={`/tags/${slugify(tag)}`} variant="outline" />
+                <Badge
+                  label={`#${tag}`}
+                  href={linkedTags.has(tag) ? `/tags/${slugify(tag)}` : undefined}
+                  variant="outline"
+                />
               ))}
             </div>
             <ShareLinks title={post.title} url={url} />
