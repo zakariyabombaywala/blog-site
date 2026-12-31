@@ -1,0 +1,42 @@
+---
+/**
+ * Compact article row (Figma "Post row"): square cover, coral category, Fraunces title and
+ * short date. Used by the list view on /blog. Hover tints the row and greens the title;
+ * pressed deepens the tint. The whole row is one link.
+ */
+import type { Post } from '@/types';
+import PostCover from './PostCover.astro';
+
+interface Props {
+  post: Post;
+}
+
+const { post } = Astro.props;
+const shortDate = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric' }).format(
+  post.publishedAt,
+);
+---
+
+<a
+  href={post.url}
+  class="group flex cursor-pointer items-center gap-3.5 bg-surface p-4 transition-colors duration-150 ease-out hover:bg-surface-2 focus-visible:bg-surface-2 focus-visible:shadow-[inset_0_0_0_2px_var(--accent)] focus-visible:outline-none active:bg-hover"
+>
+  <span class="block size-[92px] shrink-0 overflow-hidden rounded-xl bg-surface-2">
+    <PostCover post={post} sizes="92px" class="size-full" />
+  </span>
+  <span class="flex min-w-0 flex-1 flex-col gap-1.5">
+    <span class="text-[11px] leading-[normal] font-semibold tracking-[0.06em] text-coral-fg uppercase">
+      {post.category.name}
+    </span>
+    <span class="serif-wonk line-clamp-3 text-[17px] leading-[1.28] text-fg transition-colors duration-150 ease-out group-hover:text-accent group-focus-visible:text-accent">
+      {post.title}
+    </span>
+    <span class="text-xs leading-[normal] text-muted">
+      <time datetime={post.publishedAt.toISOString()}>{shortDate}</time>
+      <span class="mx-1.5" aria-hidden="true">
+        ·
+      </span>
+      {post.readingTime} min read
+    </span>
+  </span>
+</a>

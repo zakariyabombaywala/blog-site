@@ -7,6 +7,8 @@ import '@fontsource-variable/inter';
 import '@fontsource-variable/jetbrains-mono';
 import '@fontsource/instrument-serif/400.css';
 import '@fontsource/instrument-serif/400-italic.css';
+// All axes (opsz, wght, SOFT, WONK): the redesign sets WONK 1, see .serif-wonk in global.css.
+import '@fontsource-variable/fraunces/full.css';
 import '@/styles/global.css';
 
 import BaseHead, { type Props as HeadProps } from '@/components/seo/BaseHead.astro';
@@ -30,6 +32,8 @@ type Props = HeadProps & {
    * focused chrome (used by paid-ad landing pages under /lp).
    */
   minimal?: boolean;
+  /** Show the footer's newsletter card. Off on pages that place their own signup. */
+  newsletter?: boolean;
   /** Ignore the visitor's saved theme and always render this one (ad landing pages). */
   forceTheme?: 'light' | 'dark';
 };
@@ -38,6 +42,7 @@ const {
   showAnalytics = true,
   showAds = true,
   minimal = false,
+  newsletter = true,
   forceTheme,
   ...headProps
 } = Astro.props;
@@ -53,6 +58,7 @@ const gtmHost = PUBLIC_GTM_HOST?.trim() || 'www.googletagmanager.com';
   lang={SITE.locale.split('-')[0]}
   class:list={[theme === 'dark' && 'dark']}
   data-force-theme={forceTheme}
+  data-palette={minimal ? 'classic' : undefined}
 >
   <head>
     <BaseHead {...headProps} />
@@ -77,7 +83,7 @@ const gtmHost = PUBLIC_GTM_HOST?.trim() || 'www.googletagmanager.com';
     <main id="main" class="flex-1">
       <slot />
     </main>
-    {!minimal && <Footer />}
+    {!minimal && <Footer newsletter={newsletter} />}
     {!minimal && <SearchDialog />}
     {!minimal && <HirePopup />}
   </body>

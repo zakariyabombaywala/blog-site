@@ -1,16 +1,30 @@
 ---
-/** Site logo: the brand mark (src/lib/brand.ts) plus the site name. */
+/** Site logo from the Sage Notebook design: the Feather Q mark (src/lib/brand.ts) plus the site name in Fraunces. */
 import { SITE } from '@/config/site';
 import { brandMarkSvg } from '@/lib/brand';
 
-// The logo renders more than once per page (header + footer); give each gradient its own id.
+interface Props {
+  /** `footer` keeps the 22px wordmark the design uses there. */
+  placement?: 'header' | 'footer';
+}
+
+const { placement = 'header' } = Astro.props;
+// The logo renders more than once per page (header, mobile menu, footer); give each its own ids.
 const markId = `quill-${Math.random().toString(36).slice(2, 8)}`;
 ---
 
-<a href="/" class="group inline-flex items-center gap-2.5" aria-label={`${SITE.name} home`}>
+<a href="/" class="group inline-flex items-center gap-2" aria-label={`${SITE.name} home`}>
   <span
-    class="block size-8 shrink-0 drop-shadow-sm transition-transform duration-300 group-hover:-rotate-6 [&>svg]:size-full"
-    set:html={brandMarkSvg({ id: markId })}
+    class="block size-[34px] shrink-0 transition-transform duration-300 group-hover:-rotate-6 md:size-[38px] [&>svg]:size-full"
+    aria-hidden="true"
+    set:html={brandMarkSvg({ id: markId, background: false })}
   />
-  <span class="font-display text-2xl leading-none tracking-tight">{SITE.name}</span>
+  <span
+    class:list={[
+      'serif-wonk leading-none text-fg',
+      placement === 'footer' ? 'text-[22px]' : 'text-[21px] md:text-[23px]',
+    ]}
+  >
+    {SITE.name}
+  </span>
 </a>

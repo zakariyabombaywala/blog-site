@@ -8,6 +8,7 @@ interface Props extends HTMLAttributes<'div'> {
 const { as: Tag = 'div', class: className, ...rest } = Astro.props;
 ---
 
-<Tag class:list={['mx-auto w-full max-w-content-sm px-4 md:max-w-content', className]} {...rest}>
+<!-- 1200px of content with the Figma gutters: 20px on phones, 40px from tablet up (120px at 1440). -->
+<Tag class:list={['mx-auto w-full max-w-[1280px] px-5 md:px-10', className]} {...rest}>
   <slot />
 </Tag>

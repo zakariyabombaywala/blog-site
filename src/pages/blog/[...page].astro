@@ -1,17 +1,12 @@
 ---
 import type { GetStaticPaths, Page } from 'astro';
-import PageLayout from '@/layouts/PageLayout.astro';
-import Section from '@/components/ui/Section.astro';
-import PostGrid from '@/components/blog/PostGrid.astro';
-import TagList from '@/components/blog/TagList.astro';
-import Pagination from '@/components/blog/Pagination.astro';
+import BlogArchive from '@/components/blog/BlogArchive.astro';
 import { SITE } from '@/config/site';
-import { getActiveCategories, getAllPosts } from '@/lib/posts';
+import { getAllPosts } from '@/lib/posts';
 import type { SitemapMetaFn } from '@/lib/routes';
-import { collectionPageSchema } from '@/lib/schema';
 import type { Post } from '@/types';
 
-/** Generates /blog, /blog/2, /blog/3 ... */
+/** Generates /blog, /blog/2, /blog/3 ... newest first. /blog/oldest holds the reverse order. */
 export const getStaticPaths = (async ({ paginate }) => {
   return paginate(await getAllPosts(), { pageSize: SITE.postsPerPage });
 }) satisfies GetStaticPaths;
@@ -23,6 +18,7 @@ interface Props {
 /**
  * Listing metadata per generated page. /blog is a main page; /blog/2, /blog/3 … are left
  * out of every listing (incl. sitemaps.xml): their posts are already listed individually.
+ * Exports are hoisted out of the frontmatter, so the strings must live inside this function.
  */
 export const sitemapMeta: SitemapMetaFn<Props> = ({ props: { page } }) =>
   page.currentPage === 1
@@ -36,77 +32,12 @@ export const sitemapMeta: SitemapMetaFn<Props> = ({ props: { page } }) =>
     : { title: `Blog — Page ${page.currentPage}`, index: false };
 
 const { page } = Astro.props;
-const site = Astro.site ?? new URL(Astro.url.origin);
-const categories = await getActiveCategories();
-const title = page.currentPage === 1 ? 'All Posts' : `All Posts — Page ${page.currentPage}`;
-const metaTitle =
-  page.currentPage === 1
-    ? 'Web Development & AI Blog: Astro, CSS & Speed | Quillyst'
-    : `Blog — Page ${page.currentPage}`;
-const description =
-  page.currentPage === 1
-    ? 'Articles, guides and deep dives across every topic we cover.'
-    : undefined;
-const metaDescription =
-  page.currentPage === 1
-    ? 'Browse practical tutorials and deep dives on Astro, custom CSS, web performance, technical SEO, and modern AI workflows built for developers and creators.'
-    : undefined;
+const meta = await sitemapMeta({ params: Astro.params, props: { page } });
 ---
 
-<PageLayout
-  title={title}
-  description={description}
-  metaTitle={metaTitle}
-  metaDescription={metaDescription}
-  eyebrow="The blog"
-  schema={collectionPageSchema(
-    {
-      name: metaTitle,
-      description: metaDescription,
-      path: Astro.url.pathname,
-      items: page.data.map((post) => ({ name: post.title, path: post.url })),
-      breadcrumb: [
-        { name: 'Home', path: '/' },
-        { name: 'Blog', path: '/blog' },
-      ],
-    },
-    site,
-  )}
->
-  <div slot="header" class="mt-8">
-    <TagList
-      label="Categories"
-      items={categories.map((c) => ({ name: c.name, href: `/${c.id}`, count: c.count }))}
-      allHref="/blog"
-    />
-  </div>
-
-  {page.currentPage === 1 && (
-    <Section spacing="sm">
-      <div class="prose-blog">
-        <p>
-          This is the full archive of {SITE.name} articles, newest first. {SITE.name} publishes
-          practical, well-researched guides across{' '}
-          <a href="/categories">{categories.length} sections</a>, from web development, design, AI
-          and technology to business, productivity, personal finance, health and lifestyle.
-        </p>
-        <p>
-          Every article links to the sources behind it, shows when it was published and is updated
-          when the facts change. Use the category links above to browse one section, search with
-          Ctrl K, or start with the latest posts below. New articles are added twice a day.
-        </p>
-      </div>
-    </Section>
-  )}
-
-  <Section>
-    <PostGrid posts={page.data} />
-    <Pagination
-      basePath="/blog"
-      currentPage={page.currentPage}
-      lastPage={page.lastPage}
-      prevUrl={page.url.prev}
-      nextUrl={page.url.next}
-    />
-  </Section>
-</PageLayout>
+<BlogArchive
+  page={page}
+  sort="newest"
+  title={meta.title}
+  description={page.currentPage === 1 ? meta.description : undefined}
+/>

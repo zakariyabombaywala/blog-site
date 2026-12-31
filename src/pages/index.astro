@@ -2,12 +2,11 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import Hero from '@/components/sections/Hero.astro';
 import TopicGrid from '@/components/sections/TopicGrid.astro';
-import Section from '@/components/ui/Section.astro';
+import Container from '@/components/ui/Container.astro';
 import SectionHeader from '@/components/ui/SectionHeader.astro';
-import FeaturedPost from '@/components/blog/FeaturedPost.astro';
-import PostGrid from '@/components/blog/PostGrid.astro';
+import PostCard from '@/components/blog/PostCard.astro';
 import HireCTA from '@/components/hire/HireCTA.astro';
-import { getAllPosts, getAuthors, getListedCategories } from '@/lib/posts';
+import { getAllPosts, getListedCategories } from '@/lib/posts';
 import type { PageMeta } from '@/lib/routes';
 
 /** Listing metadata for /sitemap, /sitemaps.xml and /llms.txt (see src/lib/routes.ts). */
@@ -19,52 +18,56 @@ export const meta: PageMeta = {
   order: 0,
 };
 
-const [posts, categories, authors] = await Promise.all([
-  getAllPosts(),
-  getListedCategories(),
-  getAuthors(),
-]);
-const latestPost = posts[0];
-const latest = posts.slice(1, 7);
+const [posts, categories] = await Promise.all([getAllPosts(), getListedCategories()]);
+const [featured, ...rest] = posts;
+// Figma shows three recent posts on phones and desktop, and a 2×2 grid on tablets.
+const recent = rest.slice(0, 4);
 ---
 
+<!-- Layout follows Figma "Quillyst Redesign — Sage Notebook" (Home: desktop 4:207, tablet 4:437, mobile 4:679). -->
 <BaseLayout>
-  <Hero postCount={posts.length} categoryCount={categories.length} authors={authors} />
+  <Hero categoryCount={categories.length} featured={featured} />
 
-  {latestPost && (
-    <Section spacing="sm">
-      <FeaturedPost post={latestPost} />
-    </Section>
+  {recent.length > 0 && (
+    <section class="pt-4 pb-14 md:pb-18 xl:pt-10 xl:pb-24">
+      <Container>
+        <SectionHeader
+          eyebrow="Latest"
+          title="Recently published"
+          action={{ label: 'View all articles', shortLabel: 'View all', href: '/blog' }}
+        />
+        <div class="grid gap-5 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
+          {recent.map((post, index) => (
+            <div class:list={[index === 3 && 'hidden md:block lg:hidden']}>
+              <PostCard post={post} />
+            </div>
+          ))}
+        </div>
+      </Container>
+    </section>
   )}
 
-  <Section>
-    <SectionHeader
-      eyebrow="Latest"
-      title="Recently Published"
-      description="Fresh writing on the ideas and trends worth knowing about."
-      action={{ label: 'View all posts', href: '/blog' }}
-    />
-    <PostGrid posts={latest} />
-  </Section>
+  <section class="bg-surface-2 py-14 md:py-18 xl:py-24">
+    <Container>
+      <SectionHeader
+        eyebrow="Topics"
+        title="Browse by category"
+        action={{ label: 'All categories', href: '/categories' }}
+      />
+      <TopicGrid
+        items={categories.map((c) => ({
+          name: c.name,
+          href: `/${c.id}`,
+          count: c.count,
+          description: c.description,
+        }))}
+      />
+    </Container>
+  </section>
 
-  <Section>
-    <SectionHeader
-      eyebrow="Explore"
-      title="Browse by Category"
-      action={{ label: 'All categories', href: '/categories' }}
-    />
-    <TopicGrid
-      icon="folder"
-      items={categories.map((c) => ({
-        name: c.name,
-        href: `/${c.id}`,
-        count: c.count,
-        description: c.description,
-      }))}
-    />
-  </Section>
-
-  <Section spacing="sm">
-    <HireCTA placement="home" />
-  </Section>
+  <section class="pt-14 pb-8 md:pt-18 md:pb-12 xl:pt-24">
+    <Container>
+      <HireCTA placement="home" />
+    </Container>
+  </section>
 </BaseLayout>

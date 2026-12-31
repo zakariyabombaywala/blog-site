@@ -32,7 +32,7 @@ export const SITE = {
  */
 export const THEME = {
   default: 'light',
-  browserColors: { light: '#fafafc', dark: '#14151c' },
+  browserColors: { light: '#f6f8f4', dark: '#121815' },
 } as const satisfies {
   default: 'light' | 'dark';
   browserColors: Record<'light' | 'dark', string>;
@@ -89,8 +89,8 @@ export const ROBOTS: {
 /** Dimensions of generated social cards (src/lib/og.ts). */
 export const OG_IMAGE_SIZE = { width: 1200, height: 630 } as const;
 
+/** Primary navigation. No "Home" item: the logo links home. */
 export const NAV_ITEMS: NavItem[] = [
-  { label: 'Home', href: '/' },
   { label: 'Blog', href: '/blog' },
   { label: 'Categories', href: '/categories' },
   { label: 'About', href: '/about' },
@@ -111,6 +111,18 @@ export const HIRE = {
   /** Digits only, country code included (used for wa.me links). */
   whatsapp: '919825735313',
   pitch: 'Need a fast website like this one?',
+  /** Short pitch and checklist for the dark "Work with me" card (HireCTA). */
+  cta: {
+    summary:
+      'I turn Figma designs into fast React, Astro or WordPress sites, and connect them to your CRM and tools.',
+    highlights: [
+      'Pixel-accurate Figma to code',
+      'Fast, SEO-friendly builds',
+      'CRM and form integrations',
+    ],
+    /** One-line version for the compact sidebar card on /blog. */
+    short: 'Figma to React, Astro or WordPress, connected to your tools.',
+  },
   summary:
     'I build React, Astro and WordPress sites from your Figma designs, then connect them to your CRM and tools so leads and data flow automatically.',
   services: [
@@ -223,32 +235,51 @@ export const SOCIAL_LINKS: SocialLink[] = [
   { label: 'RSS feed', href: '/rss.xml', icon: 'rss' },
 ];
 
+/** Blog archive (/blog) content that is curated by hand rather than computed. */
+export const BLOG = {
+  /** "Popular:" shortcuts under the search field; each opens search with that query. */
+  popularSearches: ['AI agents', 'CSS layout', 'Freelancers'],
+  /**
+   * "Popular this month" sidebar, in order. The site has no view counts at build time, so
+   * update these slugs from GA4 (Reports > Pages and screens) at the start of each month.
+   * Unknown or removed slugs are skipped.
+   */
+  popular: [
+    'gemini-agent-tab-not-showing',
+    'roth-catch-up-contribution-2027',
+    'css-anchor-positioning',
+    'personal-year-end-review-one-hour',
+    'flight-refund-through-travel-agent-eu',
+  ],
+} as const;
+
+/** Footer columns (Figma "Footer"). Contact and Sitemap stay linked for readers and reviewers. */
 export const FOOTER_LINKS: { title: string; links: NavItem[] }[] = [
   {
     title: 'Explore',
     links: [
-      { label: 'All posts', href: '/blog' },
+      { label: 'Blog', href: '/blog' },
       { label: 'Categories', href: '/categories' },
-      { label: 'Topics', href: '/tags' },
       { label: 'About', href: '/about' },
+      { label: 'RSS feed', href: '/rss.xml' },
+    ],
+  },
+  {
+    title: 'Work with me',
+    links: [
       { label: 'Hire me', href: '/hire' },
+      { label: 'Services', href: '/hire#services' },
+      { label: 'Upwork profile', href: HIRE.upworkUrl },
+      { label: 'Contact', href: '/contact' },
     ],
   },
   {
     title: 'Legal',
     links: [
-      { label: 'Privacy Policy', href: '/privacy-policy' },
-      { label: 'Terms of Use', href: '/terms' },
-      { label: 'Disclaimer', href: '/disclaimer' },
-      { label: 'Contact', href: '/contact' },
-    ],
-  },
-  {
-    title: 'Resources',
-    links: [
-      { label: 'RSS feed', href: '/rss.xml' },
+      { label: 'Privacy policy', href: '/privacy-policy' },
+      { label: 'Terms', href: '/terms' },
+      { label: 'Affiliate disclosure', href: '/disclaimer#affiliate-disclosure' },
       { label: 'Sitemap', href: '/sitemap' },
-      { label: 'XML sitemap', href: '/sitemaps.xml' },
     ],
   },
 ];

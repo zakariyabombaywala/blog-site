@@ -1,5 +1,10 @@
 ---
-import Icon from '@/components/ui/Icon.astro';
+/**
+ * Archive pagination (Figma "Pagination"): outlined Previous / Next buttons and numbered
+ * page buttons with ellipses (1 2 3 … 12). Used by /blog, category and topic archives.
+ * Below the tablet breakpoint the numbers collapse to "Page x of y".
+ */
+import Arrow from '@/components/ui/Arrow.astro';
 
 interface Props {
   currentPage: number;
@@ -8,9 +13,10 @@ interface Props {
   nextUrl?: string;
   /** Base path for numbered links; page 1 maps to the base itself. */
   basePath: string;
+  class?: string;
 }
 
-const { currentPage, lastPage, basePath } = Astro.props;
+const { currentPage, lastPage, basePath, class: className } = Astro.props;
 
 /** Strip trailing slashes so links match canonical URLs (no redirect on the host). */
 const withoutSlash = (url: string) =>
@@ -19,53 +25,84 @@ const base = withoutSlash(basePath);
 const pageUrl = (page: number) => withoutSlash(page === 1 ? base : `${base}/${page}`);
 const prevUrl = Astro.props.prevUrl && withoutSlash(Astro.props.prevUrl);
 const nextUrl = Astro.props.nextUrl && withoutSlash(Astro.props.nextUrl);
-const pages = Array.from({ length: lastPage }, (_, i) => i + 1);
+
+/** First, last and the current page's neighbours; a one-page gap shows the page, longer gaps "…". */
+function pageItems(): (number | 'gap')[] {
+  const wanted = new Set([1, lastPage, currentPage - 1, currentPage, currentPage + 1]);
+  if (currentPage === 1) wanted.add(3);
+  if (currentPage === lastPage) wanted.add(lastPage - 2);
+  const pages = [...wanted].filter((p) => p >= 1 && p <= lastPage).sort((a, b) => a - b);
+  const items: (number | 'gap')[] = [];
+  pages.forEach((page, i) => {
+    const prev = pages[i - 1];
+    if (prev !== undefined && page - prev === 2) items.push(prev + 1);
+    else if (prev !== undefined && page - prev > 2) items.push('gap');
+    items.push(page);
+  });
+  return items;
+}
 
 const navBtn =
-  'inline-flex h-10 items-center gap-1.5 rounded-full border border-line px-4 text-sm font-medium transition-colors';
+  'inline-flex h-11 items-center gap-2 rounded-[10px] border px-[21px] text-[15px] font-medium whitespace-nowrap transition-[background-color,border-color,color,box-shadow] duration-150 ease-out';
+const navEnabled =
+  'cursor-pointer border-fg text-fg hover:bg-hover active:border-accent active:bg-accent-soft active:text-accent focus-visible:shadow-[0_0_0_3px_var(--ring)] focus-visible:outline-none';
+const navDisabled = 'cursor-not-allowed border-line text-muted opacity-60';
 ---
 
 {lastPage > 1 && (
-  <nav aria-label="Pagination" class="mt-16 flex items-center justify-between gap-4">
+  <nav
+    aria-label="Pagination"
+    class:list={['flex items-center justify-between gap-4 border-t border-line pt-6', className]}
+  >
     {prevUrl ? (
-      <a href={prevUrl} class:list={[navBtn, 'hover:bg-surface-2']} rel="prev">
-        <Icon name="chevron-left" size={16} /> Newer
+      <a href={prevUrl} rel="prev" class:list={[navBtn, navEnabled]}>
+        <Arrow direction="left" /> Previous
       </a>
     ) : (
-      <span class:list={[navBtn, 'pointer-events-none opacity-40']} aria-hidden="true">
-        <Icon name="chevron-left" size={16} /> Newer
+      <span class:list={[navBtn, navDisabled]} aria-disabled="true">
+        <Arrow direction="left" /> Previous
       </span>
     )}
 
-    <ol class="hidden items-center gap-1 sm:flex">
-      {pages.map((page) => (
-        <li>
-          <a
-            href={pageUrl(page)}
-            aria-current={page === currentPage ? 'page' : undefined}
-            class:list={[
-              'grid size-10 place-items-center rounded-full text-sm font-medium tabular-nums transition-colors',
-              page === currentPage
-                ? 'bg-fg text-bg'
-                : 'text-muted hover:bg-surface-2 hover:text-fg',
-            ]}
+    <ol class="hidden items-center gap-1 md:flex">
+      {pageItems().map((item) =>
+        item === 'gap' ? (
+          <li
+            class="grid h-[42px] w-[30px] place-items-center text-[15px] font-medium text-muted"
+            aria-hidden="true"
           >
-            {page}
-          </a>
-        </li>
-      ))}
+            …
+          </li>
+        ) : (
+          <li>
+            <a
+              href={pageUrl(item)}
+              aria-current={item === currentPage ? 'page' : undefined}
+              aria-label={`Page ${item}`}
+              class:list={[
+                'grid size-[42px] cursor-pointer place-items-center rounded-[10px] text-[15px] tabular-nums transition-[background-color,color,box-shadow] duration-150 ease-out focus-visible:shadow-[0_0_0_3px_var(--ring)] focus-visible:outline-none',
+                item === currentPage
+                  ? 'bg-accent font-semibold text-accent-fg'
+                  : 'font-medium text-fg hover:bg-hover active:bg-accent-soft',
+              ]}
+            >
+              {item}
+            </a>
+          </li>
+        ),
+      )}
     </ol>
-    <p class="text-sm text-muted sm:hidden">
+    <p class="text-sm text-muted md:hidden">
       Page {currentPage} of {lastPage}
     </p>
 
     {nextUrl ? (
-      <a href={nextUrl} class:list={[navBtn, 'hover:bg-surface-2']} rel="next">
-        Older <Icon name="chevron-right" size={16} />
+      <a href={nextUrl} rel="next" class:list={[navBtn, navEnabled]}>
+        Next <Arrow />
       </a>
     ) : (
-      <span class:list={[navBtn, 'pointer-events-none opacity-40']} aria-hidden="true">
-        Older <Icon name="chevron-right" size={16} />
+      <span class:list={[navBtn, navDisabled]} aria-disabled="true">
+        Next <Arrow />
       </span>
     )}
   </nav>

@@ -1,7 +1,12 @@
 ---
 import type { HTMLAttributes } from 'astro/types';
 
-type Variant = 'primary' | 'secondary' | 'ghost';
+/**
+ * Buttons from the Sage Notebook design: `primary` (brand green), `secondary` (outlined),
+ * `accent` (coral) and `inverse` (outlined, for dark cards), plus a plain `ghost`.
+ * Hover / pressed / focus follow Figma "Components — Light" (150ms ease-out).
+ */
+type Variant = 'primary' | 'secondary' | 'accent' | 'inverse' | 'ghost';
 type Size = 'sm' | 'md' | 'lg';
 
 type Props = {
@@ -15,18 +20,23 @@ type Props = {
 const { variant = 'primary', size = 'md', href, class: className, ...rest } = Astro.props;
 
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-full font-medium whitespace-nowrap transition-all duration-200 disabled:pointer-events-none disabled:opacity-50 active:scale-[0.98]';
+  'inline-flex cursor-pointer items-center justify-center gap-2 rounded-[10px] font-medium whitespace-nowrap transition-[background-color,border-color,color,opacity,box-shadow] duration-150 ease-out select-none focus-visible:shadow-[0_0_0_3px_var(--ring)] focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50';
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-fg text-bg hover:bg-accent hover:text-accent-fg shadow-sm',
-  secondary: 'border border-line bg-surface text-fg hover:border-fg/30 hover:bg-surface-2',
-  ghost: 'text-muted hover:bg-surface-2 hover:text-fg',
+  primary: 'bg-accent text-accent-fg hover:bg-accent-hover active:bg-accent-pressed',
+  secondary:
+    'border border-fg text-fg hover:bg-hover active:border-accent active:bg-accent-soft active:text-accent',
+  accent:
+    'bg-coral font-semibold text-on-coral hover:bg-coral-hover active:bg-coral-hover active:opacity-88',
+  inverse:
+    'border border-inverse-line bg-inverse text-inverse-fg hover:border-inverse-line-strong hover:bg-inverse-hover active:border-inverse-line-strong active:bg-inverse-hover',
+  ghost: 'text-muted hover:bg-hover hover:text-fg active:bg-accent-soft',
 };
 
 const sizes: Record<Size, string> = {
-  sm: 'h-9 px-4 text-sm',
-  md: 'h-11 px-5 text-sm',
-  lg: 'h-12 px-7 text-base',
+  sm: 'h-10 px-4 text-sm',
+  md: 'h-11 px-[22px] text-[15px]',
+  lg: 'h-[50px] px-[26px] text-base',
 };
 
 const classes = [base, variants[variant], sizes[size], className];
