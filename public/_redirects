@@ -1,3 +1,64 @@
 # Cloudflare static redirects (also applied in `pnpm dev` by src/integrations/redirects.ts).
 # Format: <from> <to> <status>
 /sitemap.xml /sitemaps.xml 301
+
+# Retired tag pages (tags used by one post): 301 to that post, or to the matching category.
+# A rule is dropped at build time once its tag has a page again.
+/tags/4k /technology/best-buy-4k-blu-ray-return 301
+/tags/agentsmd /ai/ai-coding-assistants-web-project-guide 301
+/tags/ai-agents /ai/gemini-agent-tab-not-showing 301
+/tags/ai-safety /ai/ai-found-cryptography-weaknesses-what-to-do 301
+/tags/android /technology/chatgpt-android-app-crashing-fix 301
+/tags/automation /ai/claude-code-hooks-examples 301
+/tags/branding /design/pantone-aqua-splash-2027-designers-guide 301
+/tags/browser-security /technology/chrome-160-windows-10-1809-update 301
+/tags/buying-guide /technology/memory-shortage-phone-laptop-prices-2027 301
+/tags/chatbots /ai/character-ai-bankruptcy-chat-privacy 301
+/tags/chrome /technology/chrome-160-windows-10-1809-update 301
+/tags/claude /ai/is-it-safe-to-connect-your-bank-account-to-claude 301
+/tags/claude-code /ai/claude-code-hooks-examples 301
+/tags/code-review /ai/ai-coding-assistants-web-project-guide 301
+/tags/compliance /design/ada-title-ii-web-design-agency-contractors 301
+/tags/cybersecurity /ai/ai-found-cryptography-weaknesses-what-to-do 301
+/tags/data-privacy /ai/character-ai-bankruptcy-chat-privacy 301
+/tags/design /design 301
+/tags/design-tokens /design/design-tokens-w3c-stable-format-guide 301
+/tags/design-trends /design/pantone-aqua-splash-2027-designers-guide 301
+/tags/developer-tools /technology/ty-1-0-python-type-checker 301
+/tags/fetch-api /web-development/fetch-streaming-uploads-browser-support 301
+/tags/figma /design/design-tokens-w3c-stable-format-guide 301
+/tags/front-end-architecture /design/building-a-design-system-that-lasts 301
+/tags/frontend /web-development/css-nesting-vs-sass 301
+/tags/gemini /ai/gemini-agent-tab-not-showing 301
+/tags/google /ai/gemini-agent-tab-not-showing 301
+/tags/home-theater /technology/best-buy-4k-blu-ray-return 301
+/tags/hooks /ai/claude-code-hooks-examples 301
+/tags/laptops /technology/memory-shortage-phone-laptop-prices-2027 301
+/tags/layout /web-development/modern-css-layout-cheatsheet 301
+/tags/lcp /web-development/lazy-loading-images-lcp 301
+/tags/memory-shortage /technology/memory-shortage-phone-laptop-prices-2027 301
+/tags/mobile-apps /technology/chatgpt-android-app-crashing-fix 301
+/tags/open-source /technology/ty-1-0-python-type-checker 301
+/tags/openai /ai/chatgpt-screen-sharing-desktop 301
+/tags/personal-finance /ai/is-it-safe-to-connect-your-bank-account-to-claude 301
+/tags/physical-media /technology/best-buy-4k-blu-ray-return 301
+/tags/popover-api /design/popover-api-accessible-menu 301
+/tags/post-quantum /ai/ai-found-cryptography-weaknesses-what-to-do 301
+/tags/python /technology/ty-1-0-python-type-checker 301
+/tags/react /web-development/upgrade-nextjs-before-december-15 301
+/tags/sass /web-development/css-nesting-vs-sass 301
+/tags/selectors /web-development/css-playing-pseudo-class-media-states 301
+/tags/seo /web-development/core-web-vitals-field-guide 301
+/tags/smartphones /technology/memory-shortage-phone-laptop-prices-2027 301
+/tags/software-updates /technology/chrome-160-windows-10-1809-update 301
+/tags/streaming /technology/best-buy-4k-blu-ray-return 301
+/tags/streams /web-development/fetch-streaming-uploads-browser-support 301
+/tags/testing /ai/ai-coding-assistants-web-project-guide 301
+/tags/type-checking /technology/ty-1-0-python-type-checker 301
+/tags/typography /design/fluid-typography-css-clamp 301
+/tags/ui-design /design/wcag-2-2-target-size-minimum 301
+/tags/video /web-development/css-playing-pseudo-class-media-states 301
+/tags/voice-ai /ai/chatgpt-screen-sharing-desktop 301
+/tags/web-design /design/ada-title-ii-web-design-agency-contractors 301
+/tags/web-standards /technology/post-quantum-encryption-explained 301
+/tags/windows-10 /technology/chrome-160-windows-10-1809-update 301

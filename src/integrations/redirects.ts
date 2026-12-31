@@ -7,7 +7,7 @@
  *
  * Supported lines: `<from> <to> [status]`, exact paths only (no `*` or `:placeholders`).
  */
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { AstroIntegration } from 'astro';
 
@@ -50,7 +50,7 @@ export default function redirectsIntegration(): AstroIntegration {
         });
       },
 
-      'astro:build:done': ({ logger }) => {
+      'astro:build:done': ({ dir, logger }) => {
         const rules = readRules(file);
         for (const rule of rules) {
           const invalid =
@@ -62,7 +62,17 @@ export default function redirectsIntegration(): AstroIntegration {
             throw new Error(`Unsupported line in public/_redirects: ${JSON.stringify(rule)}`);
           }
         }
-        logger.info(`${rules.length} redirect(s) in _redirects`);
+
+        // Cloudflare applies a redirect even when a page exists at that URL, so drop rules whose
+        // source was built as a page (e.g. a retired tag that a second post now uses).
+        const isBuilt = ({ from }: Rule) =>
+          [`.${from}.html`, `.${from}/index.html`].some((path) => existsSync(new URL(path, dir)));
+        const active = rules.filter((rule) => !isBuilt(rule));
+        if (active.length < rules.length) {
+          const lines = active.map(({ from, to, status }) => `${from} ${to} ${status}`);
+          writeFileSync(new URL('_redirects', dir), `${lines.join('\n')}\n`);
+        }
+        logger.info(`${active.length} of ${rules.length} redirect(s) active in _redirects`);
       },
     },
   };
