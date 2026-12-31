@@ -1,0 +1,154 @@
+---
+/**
+ * "Was this article helpful?" at the end of each article. A click saves an anonymous vote;
+ * the optional message updates the same record. Handled by /api/feedback (worker/index.js).
+ */
+import Icon from '@/components/ui/Icon.astro';
+import Button from '@/components/ui/Button.astro';
+
+interface Props {
+  /** Article path, e.g. /design/my-post */
+  page: string;
+}
+
+const { page } = Astro.props;
+
+const voteBtn =
+  'inline-flex h-11 items-center gap-2 rounded-full border border-line bg-bg px-5 text-sm font-medium transition-colors hover:border-fg/30 aria-pressed:border-accent aria-pressed:bg-accent-soft aria-pressed:text-accent disabled:opacity-60';
+---
+
+<section
+  data-feedback={page}
+  aria-labelledby="feedback-title"
+  class="rounded-2xl border border-line bg-surface p-6"
+>
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <h2 id="feedback-title" class="text-lg font-semibold tracking-tight">
+      Was this article helpful?
+    </h2>
+    <div class="flex gap-2">
+      <button type="button" class={voteBtn} data-feedback-vote="yes" aria-pressed="false">
+        <Icon name="thumbs-up" size={16} /> Yes
+      </button>
+      <button type="button" class={voteBtn} data-feedback-vote="no" aria-pressed="false">
+        <Icon name="thumbs-down" size={16} /> No
+      </button>
+    </div>
+  </div>
+
+  <form data-feedback-form class="mt-5" hidden>
+    <!-- Honeypot: hidden from people, filled in by bots. -->
+    <div class="hidden" aria-hidden="true">
+      <label>
+        Company <input type="text" name="company" tabindex="-1" autocomplete="off" />
+      </label>
+    </div>
+    <label for="feedback-message" data-feedback-label class="text-sm font-medium">
+      What were you trying to find?
+    </label>
+    <textarea
+      id="feedback-message"
+      name="message"
+      rows="3"
+      maxlength="1000"
+      required
+      aria-describedby="feedback-note"
+      class="mt-2 block w-full rounded-xl border border-line bg-bg px-4 py-3 text-base transition outline-none focus:border-accent focus:ring-4 focus:ring-ring sm:text-sm"
+    ></textarea>
+    <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
+      <p id="feedback-note" class="text-xs text-muted">
+        Optional and anonymous. Please leave out personal details.{' '}
+        <a
+          href="/privacy-policy#article-feedback"
+          class="underline underline-offset-2 hover:text-fg"
+        >
+          Privacy
+        </a>
+      </p>
+      <Button type="submit" size="sm">
+        Send feedback
+      </Button>
+    </div>
+  </form>
+
+  <p data-feedback-status class="text-sm text-muted not-empty:mt-4" role="status"></p>
+</section>
+
+<script>
+  // Delegated on document, so it keeps working after ClientRouter page changes.
+  const ids = new WeakMap<HTMLElement, string>();
+  const ERROR = 'Sorry, that did not send. Please try again in a moment.';
+
+  async function send(root: HTMLElement, vote: string, message = '', company = '') {
+    // One id per page view, so a changed vote or a message updates the same record.
+    const id = ids.get(root) ?? crypto.randomUUID();
+    ids.set(root, id);
+    const response = await fetch('/api/feedback', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ id, page: root.dataset.feedback, vote, message, company }),
+    });
+    if (!response.ok) throw new Error(`feedback ${response.status}`);
+  }
+
+  const setStatus = (root: HTMLElement, text: string) => {
+    root.querySelector('[data-feedback-status]')!.textContent = text;
+  };
+
+  document.addEventListener('click', async (event) => {
+    const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-feedback-vote]');
+    const root = button?.closest<HTMLElement>('[data-feedback]');
+    if (!button || !root || button.getAttribute('aria-pressed') === 'true') return;
+
+    const vote = button.dataset.feedbackVote!;
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-feedback-vote]')];
+    buttons.forEach((b) => (b.disabled = true));
+    setStatus(root, '');
+    try {
+      await send(root, vote);
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+      root.querySelector('[data-feedback-label]')!.textContent =
+        vote === 'yes' ? 'Anything we should add?' : 'What were you trying to find?';
+      root.querySelector<HTMLFormElement>('[data-feedback-form]')!.hidden = false;
+      setStatus(root, 'Thanks, your vote is saved.');
+    } catch {
+      setStatus(root, ERROR);
+    } finally {
+      buttons.forEach((b) => (b.disabled = false));
+      button.focus({ preventScroll: true });
+    }
+  });
+
+  // Capture phase: otherwise ClientRouter intercepts the submit and navigates.
+  document.addEventListener(
+    'submit',
+    async (event) => {
+      const form = event.target as HTMLFormElement;
+      const root = form.closest<HTMLElement>('[data-feedback]');
+      if (!root) return;
+      event.preventDefault();
+      event.stopPropagation();
+
+      const data = new FormData(form);
+      const message = String(data.get('message') ?? '').trim();
+      const vote = root.querySelector<HTMLElement>('[data-feedback-vote][aria-pressed="true"]');
+      if (!message || !vote) return;
+
+      const submit = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+      submit.disabled = true;
+      setStatus(root, 'Sending…');
+      try {
+        await send(root, vote.dataset.feedbackVote!, message, String(data.get('company') ?? ''));
+        form.remove();
+        root.querySelectorAll<HTMLButtonElement>('[data-feedback-vote]').forEach((b) => {
+          b.disabled = true;
+        });
+        setStatus(root, 'Thank you. We read every message.');
+      } catch {
+        submit.disabled = false;
+        setStatus(root, ERROR);
+      }
+    },
+    true,
+  );
+</script>

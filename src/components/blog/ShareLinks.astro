@@ -12,43 +12,76 @@ const encodedTitle = encodeURIComponent(title);
 
 const targets = [
   {
-    label: 'Share on X',
-    icon: 'x',
-    href: `https://x.com/intent/post?text=${encodedTitle}&url=${encodedUrl}`,
-  },
-  {
     label: 'Share on LinkedIn',
     icon: 'linkedin',
     href: `https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`,
   },
+  {
+    label: 'Share on X',
+    icon: 'x',
+    href: `https://x.com/intent/post?text=${encodedTitle}&url=${encodedUrl}`,
+  },
 ] as const;
 
 const btn =
-  'grid size-9 place-items-center rounded-full border border-line text-muted transition-colors hover:border-fg/30 hover:text-fg';
+  'grid size-10 place-items-center rounded-full border border-line text-muted transition-colors hover:border-fg/30 hover:text-fg';
 ---
 
-<div class="flex items-center gap-2">
-  <span class="mr-1 text-sm text-muted">Share</span>
-  {targets.map((t) => (
-    <a href={t.href} target="_blank" rel="noopener noreferrer" class={btn}>
-      <Icon name={t.icon} size={16} label={t.label} />
-    </a>
-  ))}
-  <button type="button" class={btn} data-copy-link={url.toString()}>
-    <Icon name="link" size={16} label="Copy link" />
-  </button>
+<div data-share data-share-url={url.toString()} data-share-title={title}>
+  <div class="flex flex-wrap items-center gap-2">
+    <span class="mr-1 text-sm text-muted">Share</span>
+    {targets.map((t) => (
+      <a href={t.href} target="_blank" rel="noopener noreferrer" class={btn} title={t.label}>
+        <Icon name={t.icon} size={16} label={t.label} />
+      </a>
+    ))}
+    <!-- Instagram has no web address for sharing a link, so this uses the phone's share menu,
+         or copies the link and opens Instagram on a computer. -->
+    <button type="button" class={btn} data-share-instagram title="Share on Instagram">
+      <Icon name="instagram" size={16} label="Share on Instagram" />
+    </button>
+    <button
+      type="button"
+      class="inline-flex h-10 items-center gap-2 rounded-full border border-line px-4 text-sm text-muted transition-colors hover:border-fg/30 hover:text-fg"
+      data-share-copy
+    >
+      <Icon name="link" size={16} /> Copy link
+    </button>
+  </div>
+  <p data-share-status class="text-sm text-muted not-empty:mt-2" role="status"></p>
 </div>
 
 <script>
   document.addEventListener('click', async (event) => {
-    const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-copy-link]');
-    if (!button) return;
-    try {
-      await navigator.clipboard.writeText(button.dataset.copyLink!);
-      button.classList.add('text-accent!', 'border-accent!');
-      setTimeout(() => button.classList.remove('text-accent!', 'border-accent!'), 1500);
-    } catch {
-      /* clipboard blocked — no-op */
+    const button = (event.target as HTMLElement).closest<HTMLButtonElement>(
+      '[data-share-copy], [data-share-instagram]',
+    );
+    const root = button?.closest<HTMLElement>('[data-share]');
+    if (!button || !root) return;
+
+    const url = root.dataset.shareUrl!;
+    const status = root.querySelector<HTMLElement>('[data-share-status]')!;
+    const instagram = 'shareInstagram' in button.dataset;
+
+    // Phones and tablets: the system share menu lists Instagram when the app is installed.
+    if (instagram && 'share' in navigator && matchMedia('(pointer: coarse)').matches) {
+      try {
+        await navigator.share({ title: root.dataset.shareTitle, url });
+        return;
+      } catch (err) {
+        if ((err as Error).name === 'AbortError') return; // closed the menu
+      }
     }
+
+    try {
+      await navigator.clipboard.writeText(url);
+    } catch {
+      status.textContent = `Copy this link: ${url}`;
+      return;
+    }
+    status.textContent = instagram
+      ? 'Link copied. Paste it into an Instagram message or story.'
+      : 'Link copied.';
+    if (instagram) window.open('https://www.instagram.com/', '_blank', 'noopener');
   });
 </script>

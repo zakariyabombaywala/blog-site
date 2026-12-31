@@ -24,8 +24,8 @@ const mail = `mailto:${LEGAL.email}`;
     This Privacy Policy explains what information {SITE.name} (“we”, “us”) collects when you visit
     <a href="/">quillyst.com</a> (the “Site”), how we use it, who we share it with and the choices
     you have. We keep data collection to a minimum: the Site has no user accounts and no comments.
-    Forms on the Site (newsletter signup and project/hire inquiries) only store the details you
-    choose to submit.
+    Forms on the Site (newsletter signup, project/hire inquiries and article feedback) only store
+    the details you choose to submit.
   </p>
 
   <h2 id="who-we-are">Who we are</h2>
@@ -94,6 +94,15 @@ const mail = `mailto:${LEGAL.email}`;
     also send you a short acknowledgment email confirming we received your message. We use this
     information only to follow up on your inquiry and never sell it. To ask us to delete an inquiry,
     email <a href={mail}>{LEGAL.email}</a>.
+  </p>
+
+  <h2 id="article-feedback">Article feedback</h2>
+  <p>
+    If you use the “Was this article helpful?” box, we store your answer, any message you write, the
+    article it is about and the time in a Cloudflare D1 database. If you write a message, we also
+    email a copy to ourselves. We do not store your name, email address, IP address or location with
+    it, so please leave personal details out of the message. We use feedback only to improve our
+    articles.
   </p>
 
   <h2 id="cookies">Cookies</h2>
@@ -248,6 +257,7 @@ const mail = `mailto:${LEGAL.email}`;
     </li>
     <li>Emails are kept only as long as needed to handle your message and any follow-up.</li>
     <li>Newsletter addresses are kept until you unsubscribe or ask us to delete them.</li>
+    <li>Article feedback is kept for as long as it helps us improve the article.</li>
     <li>Cloudflare keeps technical logs for short periods according to its own policy.</li>
   </ul>
 

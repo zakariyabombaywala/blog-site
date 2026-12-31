@@ -13,8 +13,13 @@
  *   - stores the lead in D1 (`leads` table)
  *   - emails full details to NOTIFY_TO (Reply-To = submitter)
  *   - sends a short acknowledgment to the submitter
+ *
+ * POST /api/feedback  JSON from the article feedback box { id, page, vote, message?, company }
+ *   - stores the anonymous vote in D1 (`feedback` table); a repeat `id` updates the same row
+ *   - emails NOTIFY_TO only when the reader wrote a message
  */
 import { EmailMessage } from 'cloudflare:email';
+import { feedbackText, parseFeedback } from './feedback.js';
 import { leadAckText, leadText, parseLead } from './lead.js';
 
 const SITE = 'Quillyst';
@@ -58,10 +63,7 @@ async function readBody(request) {
 function buildMessage(to, subject, text, opts = {}) {
   const id = `${crypto.randomUUID()}@quillyst.com`;
   const encodedSubject = `=?UTF-8?B?${btoa(String.fromCharCode(...new TextEncoder().encode(subject)))}?=`;
-  const headers = [
-    `From: ${SITE} <${FROM}>`,
-    `To: <${to}>`,
-  ];
+  const headers = [`From: ${SITE} <${FROM}>`, `To: <${to}>`];
   if (opts.replyTo) headers.push(`Reply-To: <${opts.replyTo}>`);
   headers.push(
     `Subject: ${encodedSubject}`,
@@ -292,6 +294,55 @@ async function createLead(request, env, ctx) {
   return json({ ok: true });
 }
 
+const FEEDBACK_SCHEMA = `CREATE TABLE IF NOT EXISTS feedback (
+  id TEXT PRIMARY KEY,
+  created_at TEXT NOT NULL,
+  page TEXT NOT NULL,
+  vote TEXT NOT NULL,
+  message TEXT
+)`;
+
+async function saveFeedback(request, env, ctx) {
+  if (request.method !== 'POST') return json({ ok: false, error: 'method_not_allowed' }, 405);
+  const data = await request.json().catch(() => null);
+  if (!data || typeof data !== 'object') return json({ ok: false, error: 'bad_request' }, 400);
+  // Pretend success to bots so they don't retry.
+  if (data.company) return json({ ok: true });
+
+  const { feedback, error } = parseFeedback(data);
+  if (error) return json({ ok: false, error }, 400);
+  if (!env.DB) return json({ ok: false, error: 'not_configured' }, 503);
+
+  await env.DB.prepare(FEEDBACK_SCHEMA).run();
+  await env.DB.prepare(
+    `INSERT INTO feedback (id, created_at, page, vote, message) VALUES (?, ?, ?, ?, ?)
+     ON CONFLICT(id) DO UPDATE SET vote = excluded.vote,
+       message = COALESCE(excluded.message, message)`,
+  )
+    .bind(
+      feedback.id,
+      new Date().toISOString(),
+      feedback.page,
+      feedback.vote,
+      feedback.message || null,
+    )
+    .run();
+
+  if (feedback.message && env.SEND_EMAIL && env.NOTIFY_TO) {
+    const mail = buildMessage(
+      env.NOTIFY_TO,
+      `Article feedback: ${feedback.page}`,
+      feedbackText(feedback),
+    );
+    ctx.waitUntil(
+      env.SEND_EMAIL.send(new EmailMessage(FROM, env.NOTIFY_TO, mail)).catch((err) =>
+        console.error('feedback notify', err),
+      ),
+    );
+  }
+  return json({ ok: true });
+}
+
 export default {
   /** @param {Request} request */
   async fetch(request, env, ctx) {
@@ -302,6 +353,9 @@ export default {
       }
       if (pathname === '/api/lead' || pathname === '/api/lead/') {
         return await createLead(request, env, ctx);
+      }
+      if (pathname === '/api/feedback' || pathname === '/api/feedback/') {
+        return await saveFeedback(request, env, ctx);
       }
       if (pathname.startsWith('/api/')) return json({ ok: false, error: 'not_found' }, 404);
       // Pages live at slash-less URLs. The assets layer's own trailing-slash redirect is a 307,

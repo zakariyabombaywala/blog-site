@@ -14,6 +14,7 @@ import PostGrid from '@/components/blog/PostGrid.astro';
 import AuthorCard from '@/components/blog/AuthorCard.astro';
 import TableOfContents from '@/components/blog/TableOfContents.astro';
 import ReadingProgress from '@/components/blog/ReadingProgress.astro';
+import ArticleFeedback from '@/components/blog/ArticleFeedback.astro';
 import ShareLinks from '@/components/blog/ShareLinks.astro';
 import PostCover from '@/components/blog/PostCover.astro';
 import HireCTA from '@/components/hire/HireCTA.astro';
@@ -170,6 +171,7 @@ const ymylLabel = post.category.id === 'health' ? 'medical' : 'financial';
         </div>
 
         <footer class="mt-14 space-y-8 border-t border-line pt-8" data-pagefind-ignore>
+          <ArticleFeedback page={url.pathname} />
           <div class="flex flex-wrap items-center justify-between gap-4">
             <div class="flex flex-wrap gap-2">
               {post.tags.map((tag) => (

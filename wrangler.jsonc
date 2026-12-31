@@ -19,6 +19,7 @@
   // Shared D1 DB for:
   //   - `subscribers` — newsletter signups (/api/subscribe)
   //   - `leads` — hire popup + /lp/hire form (/api/lead)
+  //   - `feedback` — article votes and messages (/api/feedback)
   "d1_databases": [
     {
       "binding": "DB",

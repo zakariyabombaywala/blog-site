@@ -9,6 +9,7 @@
  *
  * Also stands in for `/api/lead` (the /lp/hire form): leads are validated the same way
  * as the Worker and saved to `.data/leads.json`.
+ * And for `/api/feedback` (article feedback box), saved to `.data/feedback.json`.
  */
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -178,6 +179,39 @@ export default function newsletterIntegration(): AstroIntegration {
             return json(res, { ok: true });
           } catch (err) {
             logger.error(`Lead failed: ${err}`);
+            return json(res, { ok: false, error: 'server_error' }, 500);
+          }
+        });
+
+        const feedbackStore = join(root, '.data', 'feedback.json');
+        server.middlewares.use(async (req, res, next) => {
+          const path = (req.url ?? '/').split('?')[0];
+          if (path !== '/api/feedback' && path !== '/api/feedback/') return next();
+          if (req.method !== 'POST') {
+            return json(res, { ok: false, error: 'method_not_allowed' }, 405);
+          }
+          try {
+            const data = JSON.parse((await readRaw(req)) || '{}') as Record<string, unknown>;
+            if (data.company) return json(res, { ok: true });
+            // Same validation as production (worker/index.js).
+            const { parseFeedback } = (await import('../../worker/feedback.js')) as {
+              parseFeedback: (d: unknown) => { feedback?: { id: string }; error?: string };
+            };
+            const { feedback, error } = parseFeedback(data);
+            if (error || !feedback) return json(res, { ok: false, error }, 400);
+            const rows = existsSync(feedbackStore)
+              ? (JSON.parse(readFileSync(feedbackStore, 'utf8')) as { id: string }[])
+              : [];
+            const others = rows.filter((row) => row.id !== feedback.id);
+            mkdirSync(dirname(feedbackStore), { recursive: true });
+            writeFileSync(
+              feedbackStore,
+              `${JSON.stringify([...others, { ...feedback, created_at: new Date().toISOString() }], null, 2)}\n`,
+              'utf8',
+            );
+            return json(res, { ok: true });
+          } catch (err) {
+            logger.error(`Feedback failed: ${err}`);
             return json(res, { ok: false, error: 'server_error' }, 500);
           }
         });
