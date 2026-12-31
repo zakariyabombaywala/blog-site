@@ -1,0 +1,89 @@
+---
+/**
+ * Analytics consent. PostHog (Analytics.astro) starts only after "Accept"; the same choice is
+ * passed to Google Consent Mode as `analytics_storage`. Ads are not covered: AdSense shows its
+ * own Google-certified message where one is required.
+ *
+ * The choice is kept in localStorage (`analytics-consent`: granted | denied). Any element with
+ * `data-consent-open` (footer, privacy policy) shows the banner again so it can be changed.
+ */
+import Button from '@/components/ui/Button.astro';
+import { PUBLIC_GTM_ID, PUBLIC_POSTHOG_KEY } from 'astro:env/client';
+
+const enabled = Boolean(PUBLIC_GTM_ID?.trim() || PUBLIC_POSTHOG_KEY?.trim());
+---
+
+{enabled && (
+  <section
+    id="consent-banner"
+    aria-labelledby="consent-title"
+    tabindex="-1"
+    hidden
+    class="fixed inset-x-4 bottom-4 z-50 rounded-2xl border border-line bg-surface p-5 text-fg shadow-2xl outline-none sm:right-auto sm:max-w-[26rem]"
+  >
+    <h2 id="consent-title" class="text-base font-semibold">
+      Can we measure how the site performs?
+    </h2>
+    <p class="mt-2 text-sm leading-relaxed text-muted">
+      With your OK, we use PostHog to see which pages people visit and how well the website works.
+      If you decline, we turn off Google Analytics cookies too. The site works the same either way.{' '}
+      <a href="/privacy-policy#analytics" class="text-fg underline underline-offset-4">
+        Privacy policy
+      </a>
+    </p>
+    <div class="mt-4 grid grid-cols-2 gap-3">
+      <Button type="button" variant="secondary" size="sm" data-consent-choice="denied">
+        Decline
+      </Button>
+      <Button type="button" variant="secondary" size="sm" data-consent-choice="granted">
+        Accept
+      </Button>
+    </div>
+  </section>
+)}
+
+<script>
+  const KEY = 'analytics-consent';
+  type Choice = 'granted' | 'denied';
+  type Consent = { set: (choice: Choice) => void };
+
+  const banner = () => document.getElementById('consent-banner');
+  const stored = () => {
+    try {
+      return localStorage.getItem(KEY);
+    } catch {
+      return null;
+    }
+  };
+
+  // Listeners are delegated and bound once, so they survive ClientRouter page swaps.
+  document.addEventListener('click', (event) => {
+    const target = event.target as Element | null;
+
+    if (target?.closest('[data-consent-open]')) {
+      const el = banner();
+      if (!el) return;
+      el.hidden = false;
+      el.focus();
+      return;
+    }
+
+    const choice = target?.closest<HTMLElement>('[data-consent-choice]')?.dataset.consentChoice;
+    if (choice !== 'granted' && choice !== 'denied') return;
+    try {
+      localStorage.setItem(KEY, choice);
+    } catch {
+      /* storage unavailable: the choice lasts for this page only */
+    }
+    const el = banner();
+    if (el) el.hidden = true;
+    (window as unknown as { __consent?: Consent }).__consent?.set(choice);
+  });
+
+  const showIfUndecided = () => {
+    const el = banner();
+    if (el && !stored()) el.hidden = false;
+  };
+  showIfUndecided();
+  document.addEventListener('astro:page-load', showIfUndecided);
+</script>

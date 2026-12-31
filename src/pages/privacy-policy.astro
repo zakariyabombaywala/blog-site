@@ -21,7 +21,7 @@ const mail = `mailto:${LEGAL.email}`;
   metaDescription={meta.description}
 >
   <p>
-    This Privacy Policy explains what information {SITE.name} (“we”, “us”) collects when you visit
+    This Privacy Policy explains what information {SITE.name} (“we”, “us”) collects when you visit{' '}
     <a href="/">quillyst.com</a> (the “Site”), how we use it, who we share it with and the choices
     you have. We keep data collection to a minimum: the Site has no user accounts and no comments.
     Forms on the Site (newsletter signup, project/hire inquiries and article feedback) only store
@@ -45,12 +45,22 @@ const mail = `mailto:${LEGAL.email}`;
 
   <h3>Information collected automatically</h3>
   <ul>
+    <li id="analytics">
+      <strong>PostHog analytics, only with your consent.</strong> We use PostHog for one purpose: to
+      understand how our website performs. If you choose “Accept” in our cookie message, PostHog
+      records the pages you view, how you arrived, how long you stay, your clicks and other
+      interactions, your device and browser type, and your IP address, which it uses to estimate
+      your location. It gives your browser a random ID so that repeat visits can be counted. We do
+      not record videos of your visits, use this data for advertising, sell it, or try to identify
+      you. If you decline or do not choose, PostHog is not loaded and collects nothing.
+    </li>
     <li>
-      <strong>Analytics.</strong> We use Google Analytics 4, loaded through Google Tag Manager, to
-      understand how the Site is used. It records pages viewed, how you arrived (for example from a
-      search engine), approximate location at city or country level, device and browser type, and
-      interactions such as scrolling, site searches and clicks on links to other websites. Google
-      Analytics 4 does not log or store full IP addresses. We do not use it to identify you.
+      <strong>Google Analytics.</strong> We use Google Analytics 4, loaded through Google Tag
+      Manager, to understand how the Site is used. It records pages viewed, how you arrived (for
+      example from a search engine), approximate location at city or country level, device and
+      browser type, and interactions such as scrolling, site searches and clicks on links to other
+      websites. Google Analytics 4 does not log or store full IP addresses. We do not use it to
+      identify you.
     </li>
     <li>
       <strong>Hosting and security.</strong> The Site is delivered by Cloudflare. To serve pages and
@@ -59,7 +69,7 @@ const mail = `mailto:${LEGAL.email}`;
     </li>
     <li>
       <strong>Advertising.</strong> If advertising is shown on the Site, Google AdSense and its
-      partners may collect information as described in the <a href="#advertising">advertising</a>
+      partners may collect information as described in the <a href="#advertising">advertising</a>{' '}
       section below.
     </li>
   </ul>
@@ -71,6 +81,10 @@ const mail = `mailto:${LEGAL.email}`;
       saved in your browser’s local storage. It never leaves your device.
     </li>
     <li>
+      <strong>Analytics choice.</strong> Your “Accept” or “Decline” is saved in your browser’s local
+      storage so we do not ask on every page.
+    </li>
+    <li>
       <strong>Site search.</strong> Search runs entirely in your browser. Your search terms are not
       sent to us, although Google Analytics may record that a search took place.
     </li>
@@ -78,7 +92,7 @@ const mail = `mailto:${LEGAL.email}`;
 
   <h2 id="newsletter">Newsletter</h2>
   <p>
-    If you sign up for our newsletter, we send your email address to
+    If you sign up for our newsletter, we send your email address to{' '}
     <a href="https://buttondown.com/">Buttondown</a>, which hosts the mailing list and sends the
     issues (including a confirmation email when you subscribe). We also keep a backup copy of the
     address, signup date, the page you signed up on and your approximate country (from Cloudflare)
@@ -133,7 +147,7 @@ const mail = `mailto:${LEGAL.email}`;
           <code>ph_*</code>
         </td>
         <td>PostHog</td>
-        <td>Product and web analytics (page views, interactions)</td>
+        <td>Measuring how the website performs. Set only if you accept analytics</td>
         <td>Up to 1 year</td>
       </tr>
       <tr>
@@ -159,12 +173,20 @@ const mail = `mailto:${LEGAL.email}`;
     although analytics and ad personalisation will not.
   </p>
   <p>
+    <strong>Your analytics choice:</strong> PostHog runs only if you accept. If you decline, Google
+    Analytics cookies are turned off too. You can change your mind at any time:{' '}
+    <button type="button" data-consent-open class="cursor-pointer text-accent underline">
+      open cookie settings
+    </button>
+    . If you withdraw your consent, we stop PostHog and delete its cookies from your browser.
+  </p>
+  <p>
     <strong>Visitors in the European Economic Area, the United Kingdom and Switzerland:</strong>
-    analytics and advertising cookies are turned off by default using Google Consent Mode. In that
-    state Google Analytics receives only anonymous signals without cookies, and ads are not
-    personalised. When advertising is enabled, we use a Google-certified consent message (Google
-    AdSense Privacy &amp; Messaging, or another certified CMP) so these cookies are used only after
-    you agree, and you can change your choice at any time.
+    Google’s analytics and advertising cookies are turned off by default using Google Consent Mode
+    until you agree. In that state Google Analytics receives only anonymous signals without cookies,
+    and ads are not personalised. When advertising is enabled, we use a Google-certified consent
+    message (Google AdSense Privacy &amp; Messaging, or another certified CMP) so these cookies are
+    used only after you agree, and you can change your choice at any time.
   </p>
 
   <h2 id="advertising">Advertising</h2>
@@ -214,7 +236,7 @@ const mail = `mailto:${LEGAL.email}`;
   <h2 id="how-we-use-information">How we use information</h2>
   <ul>
     <li>To deliver the Site and keep it secure.</li>
-    <li>To understand which content is useful and improve it.</li>
+    <li>To understand how the website performs, which content is useful, and improve both.</li>
     <li>To show advertising that helps keep the Site free.</li>
     <li>To reply to your messages and handle your requests.</li>
     <li>To meet legal obligations.</li>
@@ -238,6 +260,18 @@ const mail = `mailto:${LEGAL.email}`;
       </a>
     </li>
     <li>
+      <strong>PostHog</strong> (website analytics, only with your consent):{' '}
+      <a href="https://posthog.com/privacy" rel="noopener">
+        PostHog Privacy Policy
+      </a>
+    </li>
+    <li>
+      <strong>Buttondown</strong> (newsletter):{' '}
+      <a href="https://buttondown.com/legal/privacy" rel="noopener">
+        Buttondown Privacy Policy
+      </a>
+    </li>
+    <li>
       <strong>Cloudflare</strong> (hosting, security and email forwarding):{' '}
       <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">
         Cloudflare Privacy Policy
@@ -255,6 +289,7 @@ const mail = `mailto:${LEGAL.email}`;
     <li>
       Google Analytics data is kept for {LEGAL.analyticsRetention}, then deleted automatically.
     </li>
+    <li>PostHog data is kept only as long as we need it to understand how the website performs.</li>
     <li>Emails are kept only as long as needed to handle your message and any follow-up.</li>
     <li>Newsletter addresses are kept until you unsubscribe or ask us to delete them.</li>
     <li>Article feedback is kept for as long as it helps us improve the article.</li>

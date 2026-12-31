@@ -53,7 +53,8 @@ const thirdPartyConfig = {
 
   /**
    * PostHog init options (key + api_host come from env).
-   * Session replay also needs “Record user sessions” on in PostHog project settings.
+   * Loaded only after the visitor accepts analytics (ConsentBanner.astro).
+   * Session replay stays off: the privacy policy says visits are not recorded.
    */
   posthog: {
     options: {
@@ -62,7 +63,7 @@ const thirdPartyConfig = {
       capture_pageview: true,
       capture_pageleave: true,
       autocapture: true,
-      disable_session_recording: false,
+      disable_session_recording: true,
     } as Record<string, unknown>,
   },
 } as const;

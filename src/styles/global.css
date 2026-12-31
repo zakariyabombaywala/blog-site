@@ -267,6 +267,11 @@
     @apply decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent;
   }
 
+  /* Wide tables scroll inside themselves instead of pushing the page sideways on phones. */
+  .prose-blog :where(table) {
+    @apply max-md:block max-md:overflow-x-auto;
+  }
+
   .prose-blog :where(code):not(:where(pre *)) {
     @apply rounded-md bg-surface-2 px-1.5 py-0.5 font-mono text-[0.875em] font-medium;
   }

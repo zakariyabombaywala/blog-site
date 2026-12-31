@@ -240,18 +240,19 @@ export const SOCIAL_LINKS: SocialLink[] = [
 /** Blog archive (/blog) content that is curated by hand rather than computed. */
 export const BLOG = {
   /** "Popular:" shortcuts under the search field; each opens search with that query. */
-  popularSearches: ['AI agents', 'CSS layout', 'Freelancers'],
+  popularSearches: ['AI agents', 'CSS layout', 'Core Web Vitals'],
   /**
    * "Popular this month" sidebar, in order. The site has no view counts at build time, so
    * update these slugs from GA4 (Reports > Pages and screens) at the start of each month.
+   * December 2026: the live posts with the most Google impressions, within the site's topics.
    * Unknown or removed slugs are skipped.
    */
   popular: [
     'gemini-agent-tab-not-showing',
-    'roth-catch-up-contribution-2027',
-    'css-anchor-positioning',
-    'personal-year-end-review-one-hour',
-    'flight-refund-through-travel-agent-eu',
+    'astro-islands-in-practice',
+    'design-tokens-w3c-stable-format-guide',
+    'modern-css-layout-cheatsheet',
+    'view-transitions-without-a-framework',
   ],
 } as const;
 

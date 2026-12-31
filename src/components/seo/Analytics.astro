@@ -66,6 +66,31 @@ const posthogOptionsJson = JSON.stringify({
       /* storage unavailable */
     }
     window.__skipAnalytics = isLocal || isIgnored;
+
+    // The visitor's choice from ConsentBanner.astro. Nothing stored means "not asked yet".
+    var choice = null;
+    try {
+      choice = localStorage.getItem('analytics-consent');
+    } catch (e) {
+      /* storage unavailable */
+    }
+    window.__consent = window.__consent || {
+      granted: choice === 'granted',
+      denied: choice === 'denied',
+      google: function () {
+        if (!window.dataLayer || (!this.granted && !this.denied)) return;
+        (function () {
+          window.dataLayer.push(arguments);
+        })('consent', 'update', { analytics_storage: this.granted ? 'granted' : 'denied' });
+      },
+      set: function (value) {
+        this.granted = value === 'granted';
+        this.denied = !this.granted;
+        this.google();
+        if (this.granted && window.__startPosthog) window.__startPosthog();
+        if (this.denied && window.__stopPosthog) window.__stopPosthog();
+      },
+    };
   })();
 </script>}
 
@@ -92,6 +117,8 @@ const posthogOptionsJson = JSON.stringify({
       ad_personalization: 'granted',
       analytics_storage: 'granted',
     });
+    // A saved choice wins over the regional defaults above.
+    window.__consent.google();
 
     (function (w, d, s, l, i) {
       w[l] = w[l] || [];
@@ -111,12 +138,16 @@ const posthogOptionsJson = JSON.stringify({
   data-cfasync="false"
   define:vars={{ posthogKey, posthogOptionsJson }}
 >
-  (function () {
+  // Runs only after the visitor accepts analytics: no PostHog script, cookie or request before that.
+  window.__startPosthog = function () {
     if (window.__posthogLoaded) return;
 
     if (window.__skipAnalytics) return;
 
     window.__posthogLoaded = true;
+
+    // Forget an opt-out left by an earlier "Decline", now that the visitor has accepted.
+    clearPosthogStorage(/^__ph_opt_in_out_/);
 
     /* eslint-disable -- vendor (PostHog) snippet */
     !(function (t, e) {
@@ -179,5 +210,37 @@ const posthogOptionsJson = JSON.stringify({
         /* analytics must never break navigation */
       }
     });
-  })();
+  };
+
+  // Withdrawn consent: stop capturing, delete what PostHog stored, and reload without it.
+  window.__stopPosthog = function () {
+    try {
+      if (window.__posthogLoaded) window.posthog.opt_out_capturing();
+    } catch (e) {
+      /* still clear the stored data below */
+    }
+    clearPosthogStorage(/^ph_/);
+    if (window.__posthogLoaded) window.location.reload();
+  };
+
+  function clearPosthogStorage(pattern) {
+    [window.localStorage, window.sessionStorage].forEach(function (store) {
+      try {
+        Object.keys(store).forEach(function (key) {
+          if (pattern.test(key) && key !== 'ph_ignore') store.removeItem(key);
+        });
+      } catch (e) {
+        /* storage unavailable */
+      }
+    });
+    document.cookie.split('; ').forEach(function (pair) {
+      var name = pair.split('=')[0];
+      if (!pattern.test(name)) return;
+      var expired = name + '=; Max-Age=0; path=/';
+      document.cookie = expired;
+      document.cookie = expired + '; domain=.' + window.location.hostname.replace(/^www\./, '');
+    });
+  }
+
+  if (window.__consent.granted) window.__startPosthog();
 </script>}

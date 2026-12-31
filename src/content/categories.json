@@ -44,7 +44,7 @@
   {
     "id": "technology",
     "name": "Technology",
-    "description": "Gadgets, software and the tech trends shaping how we live and work.",
+    "description": "Software, browsers, security and the technology changes that affect the people who build and use websites.",
     "illustration": "technology",
     "hue": 200,
     "active": true,
