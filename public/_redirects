@@ -62,3 +62,10 @@
 /tags/web-design /design/ada-title-ii-web-design-agency-contractors 301
 /tags/web-standards /technology/post-quantum-encryption-explained 301
 /tags/windows-10 /technology/chrome-160-windows-10-1809-update 301
+
+# Retired categories (no published posts). A rule is dropped at build time once the category has a page again.
+/business / 301
+/finance / 301
+/health / 301
+/lifestyle / 301
+/productivity / 301
