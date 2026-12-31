@@ -79,16 +79,15 @@ const inputClass =
     </div>
   )}
 
-  <div
-    class:list={['flex w-full flex-col', band ? 'gap-2.5 xl:w-[460px] xl:shrink-0' : 'contents']}
-  >
+  <div class:list={[band ? 'flex w-full flex-col gap-2.5 xl:w-[460px] xl:shrink-0' : 'contents']}>
     <form
       data-newsletter-form
       action="/api/subscribe"
       method="post"
       class:list={[
         'flex w-full flex-col',
-        banner && 'gap-2.5 pt-2 md:w-auto md:flex-row md:items-center md:pt-3',
+        banner &&
+          'items-stretch gap-2.5 pt-2 md:w-fit md:max-w-full md:flex-row md:items-center md:justify-center md:self-center md:pt-3',
         variant === 'card' && 'gap-3',
         band && 'gap-2.5 md:flex-row',
       ]}
