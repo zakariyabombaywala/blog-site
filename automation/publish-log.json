@@ -643,5 +643,19 @@
     "sources": 3,
     "live": "yes",
     "note": "editor: PASS after 2 fix rounds; winnability 7; no category skips"
+  },
+  {
+    "date": "2026-12-31",
+    "time": "06:47",
+    "run": "morning",
+    "status": "published",
+    "title": "Claude Code Hooks Examples for an Astro or Web Project",
+    "slug": "claude-code-hooks-examples",
+    "category": "ai",
+    "url": "https://quillyst.com/ai/claude-code-hooks-examples",
+    "words": 1369,
+    "sources": 3,
+    "live": "yes",
+    "note": "Assigned ai (no skips). Cluster: AI workflows (cluster post). Queue topic claude-code-hooks-examples; winnability 6 (narrowed to 'claude code hooks examples'). Editor: FAIL round 1 (1 major, 3 minor), all fixed, not re-reviewed. Pillar link replaced the /ai category link there to stay within the 4-link limit."
   }
 ]
