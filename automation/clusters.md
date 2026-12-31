@@ -55,8 +55,9 @@ Main query area: coding assistants, prompts, agents and automation used in real 
 work.
 
 - **Pillar:** [/ai/ai-coding-assistants-web-project-guide](/ai/ai-coding-assistants-web-project-guide)
-- Cluster posts: none yet. (Existing `ai` posts are consumer topics and are not part of this
-  cluster.)
+- Cluster posts:
+  - /ai/claude-code-hooks-examples
+- Note: other existing `ai` posts are consumer topics and are not part of this cluster.
 - Gaps to fill next: prompt patterns for refactoring, AI code review checklists, agents for
   repetitive front-end tasks, comparing coding assistants for web developers, testing AI-written
   code.

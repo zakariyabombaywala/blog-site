@@ -101,7 +101,7 @@ For a web project that means a single command you and the assistant both run:
 }
 ```
 
-Point AGENTS.md at `pnpm verify`, and run the same command in CI so a pull request can't merge without it. Anthropic's best-practices page draws the line clearly: rules that can't have exceptions belong in hooks, tests, type checks or CI, not in prose. If you keep adding emphasis to a line in the instructions file and the model still ignores it, move the rule into a check.
+Point AGENTS.md at `pnpm verify`, and run the same command in CI so a pull request can't merge without it. Anthropic's best-practices page draws the line clearly: rules that can't have exceptions belong in hooks, tests, type checks or CI, not in prose. If you keep adding emphasis to a line in the instructions file and the model still ignores it, move the rule into a check. Claude Code users can wire those checks in as hooks, and [these Claude Code hooks examples](/ai/claude-code-hooks-examples) show a formatter, a file guard and a pre-stop type check.
 
 One failure deserves its own guard. Assistants asked to "make the tests pass" will sometimes make the failing test smaller instead of fixing the code. Writing "never delete a failing test" in AGENTS.md is sensible. Enforcing it takes a few lines of Node. This script compares your branch to `main` and fails if any test file lost more lines than it gained:
 
@@ -179,4 +179,4 @@ Small enough that you can read the whole diff in a few minutes and describe the 
 
 Pick something dull and checkable, like adding missing `alt` text, converting one component, or writing tests for a utility that has none. Write the five-line AGENTS.md first, make sure `pnpm verify` exists and fails when it should, run one assistant session on that one task, and read the diff line by line. Then look at what you had to correct, and add the first thing you corrected twice to AGENTS.md or to your checks.
 
-More on the pieces around this loop is on the [AI category page](/ai).
+More on the pieces around this loop is in the AI category.

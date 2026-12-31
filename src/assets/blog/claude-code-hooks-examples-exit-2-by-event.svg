@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="520" viewBox="0 0 600 520" role="img" aria-label="What exit code 2 does in PreToolUse, PostToolUse and Stop hooks">
+  <rect x="1" y="1" width="598" height="518" rx="16" fill="#f8f9fc" stroke="#dcdfe8"/>
+  <text x="300" y="46" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="24" font-weight="700" fill="#1b1f2e">What exit 2 does, by event</text>
+
+  <rect x="24" y="72" width="552" height="124" rx="12" fill="#fad9d6" stroke="#dcdfe8"/>
+  <text x="42" y="106" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="24" font-weight="700" fill="#1b1f2e">PreToolUse</text>
+  <text x="42" y="138" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="21" fill="#1b1f2e">Runs before the tool call.</text>
+  <text x="42" y="168" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="21" font-weight="700" fill="#1b1f2e">Exit 2: call is blocked.</text>
+  <text x="42" y="184" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="20" fill="#565d70">Claude reads your stderr.</text>
+
+  <rect x="24" y="212" width="552" height="124" rx="12" fill="#fdebc4" stroke="#dcdfe8"/>
+  <text x="42" y="246" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="24" font-weight="700" fill="#1b1f2e">PostToolUse</text>
+  <text x="42" y="278" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="21" fill="#1b1f2e">Runs after the tool call.</text>
+  <text x="42" y="308" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="21" font-weight="700" fill="#1b1f2e">Exit 2: cannot undo the edit.</text>
+  <text x="42" y="324" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="20" fill="#565d70">Claude still sees your stderr.</text>
+
+  <rect x="24" y="352" width="552" height="124" rx="12" fill="#d5f0df" stroke="#dcdfe8"/>
+  <text x="42" y="386" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="24" font-weight="700" fill="#1b1f2e">Stop</text>
+  <text x="42" y="418" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="21" fill="#1b1f2e">Runs when Claude finishes.</text>
+  <text x="42" y="448" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="21" font-weight="700" fill="#1b1f2e">Exit 2: Claude keeps working.</text>
+  <text x="42" y="464" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="20" fill="#565d70">Check stop_hook_active first.</text>
+
+  <text x="300" y="503" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="20" fill="#565d70">Exit 0 means no objection.</text>
+</svg>
