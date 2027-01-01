@@ -53,7 +53,7 @@ const thirdPartyConfig = {
 
   /**
    * PostHog init options (key + api_host come from env).
-   * Loaded only after the visitor accepts analytics (ConsentBanner.astro).
+   * Loads for every visitor; in Europe it stores nothing on the device (Analytics.astro).
    * Session replay stays off: the privacy policy says visits are not recorded.
    */
   posthog: {

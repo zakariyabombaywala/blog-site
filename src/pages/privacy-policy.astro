@@ -46,13 +46,12 @@ const mail = `mailto:${LEGAL.email}`;
   <h3>Information collected automatically</h3>
   <ul>
     <li id="analytics">
-      <strong>PostHog analytics, only with your consent.</strong> We use PostHog for one purpose: to
-      understand how our website performs. If you choose “Accept” in our cookie message, PostHog
-      records the pages you view, how you arrived, how long you stay, your clicks and other
-      interactions, your device and browser type, and your IP address, which it uses to estimate
-      your location. It gives your browser a random ID so that repeat visits can be counted. We do
-      not record videos of your visits, use this data for advertising, sell it, or try to identify
-      you. If you decline or do not choose, PostHog is not loaded and collects nothing.
+      <strong>PostHog analytics.</strong> We use PostHog for one purpose: to understand how our
+      website performs. It records the pages you view, how you arrived, how long you stay, your
+      clicks and other interactions, your device and browser type, and your IP address, which it
+      uses to estimate your location. It uses a random ID to count visits. We do not record videos
+      of your visits, use this data for advertising, sell it, or try to identify you. You can{' '}
+      <a href="/privacy-policy?ph_ignore=1#your-choice">turn analytics off in this browser</a>.
     </li>
     <li>
       <strong>Google Analytics.</strong> We use Google Analytics 4, loaded through Google Tag
@@ -81,8 +80,8 @@ const mail = `mailto:${LEGAL.email}`;
       saved in your browser’s local storage. It never leaves your device.
     </li>
     <li>
-      <strong>Analytics choice.</strong> Your “Accept” or “Decline” is saved in your browser’s local
-      storage so we do not ask on every page.
+      <strong>Analytics choice.</strong> If you turn analytics off, that choice is saved in your
+      browser’s local storage.
     </li>
     <li>
       <strong>Site search.</strong> Search runs entirely in your browser. Your search terms are not
@@ -147,7 +146,7 @@ const mail = `mailto:${LEGAL.email}`;
           <code>ph_*</code>
         </td>
         <td>PostHog</td>
-        <td>Measuring how the website performs. Set only if you accept analytics</td>
+        <td>Measuring how the website performs. Not used for visitors in Europe</td>
         <td>Up to 1 year</td>
       </tr>
       <tr>
@@ -172,21 +171,21 @@ const mail = `mailto:${LEGAL.email}`;
     You can block or delete cookies in your browser settings. The Site still works without them,
     although analytics and ad personalisation will not.
   </p>
-  <p>
-    <strong>Your analytics choice:</strong> PostHog runs only if you accept. If you decline, Google
-    Analytics cookies are turned off too. You can change your mind at any time:{' '}
-    <button type="button" data-consent-open class="cursor-pointer text-accent underline">
-      open cookie settings
-    </button>
-    . If you withdraw your consent, we stop PostHog and delete its cookies from your browser.
+  <p id="your-choice">
+    <strong>Your analytics choice:</strong> to stop PostHog and Google Analytics in this browser,
+    open <a href="/privacy-policy?ph_ignore=1#your-choice">this opt-out link</a> once. To turn them
+    back on, open <a href="/privacy-policy?ph_ignore=0#your-choice">this opt-in link</a>. Opting out
+    does not delete cookies that are already stored; you can do that in your browser settings.
   </p>
   <p>
     <strong>Visitors in the European Economic Area, the United Kingdom and Switzerland:</strong>
     Google’s analytics and advertising cookies are turned off by default using Google Consent Mode
-    until you agree. In that state Google Analytics receives only anonymous signals without cookies,
-    and ads are not personalised. When advertising is enabled, we use a Google-certified consent
-    message (Google AdSense Privacy &amp; Messaging, or another certified CMP) so these cookies are
-    used only after you agree, and you can change your choice at any time.
+    until you agree, and PostHog runs without cookies or other storage on your device. We recognise
+    these visitors by their approximate region or browser time zone. In that state Google Analytics
+    receives only anonymous signals without cookies, and ads are not personalised. When advertising
+    is enabled, we use a Google-certified consent message (Google AdSense Privacy &amp; Messaging,
+    or another certified CMP) so these cookies are used only after you agree, and you can change
+    your choice at any time.
   </p>
 
   <h2 id="advertising">Advertising</h2>
@@ -243,8 +242,8 @@ const mail = `mailto:${LEGAL.email}`;
   </ul>
   <p>
     Where the EU or UK General Data Protection Regulation applies, we rely on our legitimate
-    interests to run and secure the Site and to answer messages, and on your consent for analytics
-    and advertising cookies where consent is required.
+    interests to run and secure the Site, to measure how it performs and to answer messages, and on
+    your consent for analytics and advertising cookies where consent is required.
   </p>
 
   <h2 id="sharing">Who we share information with</h2>
@@ -260,7 +259,7 @@ const mail = `mailto:${LEGAL.email}`;
       </a>
     </li>
     <li>
-      <strong>PostHog</strong> (website analytics, only with your consent):{' '}
+      <strong>PostHog</strong> (website analytics):{' '}
       <a href="https://posthog.com/privacy" rel="noopener">
         PostHog Privacy Policy
       </a>
