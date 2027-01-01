@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 420" width="600" height="420" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <rect x="1" y="1" width="598" height="418" rx="16" fill="#f8f9fc" stroke="#dcdfe8" stroke-width="2" />
+  <text x="30" y="46" font-size="26" font-weight="700" fill="#1b1f2e" text-anchor="start">A 1.25 type scale</text>
+  <text x="30" y="78" font-size="20" font-weight="400" fill="#565d70" text-anchor="start">16px base, each step times 1.25</text>
+  <rect x="30" y="110" width="160" height="40" rx="8" fill="#e9e6fc" stroke="#5b4bdb" stroke-width="2" />
+  <text x="206" y="138" font-size="22" font-weight="700" fill="#1b1f2e" text-anchor="start">16px</text>
+  <rect x="30" y="170" width="200" height="40" rx="8" fill="#e9e6fc" stroke="#5b4bdb" stroke-width="2" />
+  <text x="246" y="198" font-size="22" font-weight="700" fill="#1b1f2e" text-anchor="start">20px</text>
+  <rect x="30" y="230" width="250" height="40" rx="8" fill="#e9e6fc" stroke="#5b4bdb" stroke-width="2" />
+  <text x="296" y="258" font-size="22" font-weight="700" fill="#1b1f2e" text-anchor="start">25px</text>
+  <rect x="30" y="290" width="310" height="40" rx="8" fill="#e9e6fc" stroke="#5b4bdb" stroke-width="2" />
+  <text x="356" y="318" font-size="22" font-weight="700" fill="#1b1f2e" text-anchor="start">31px</text>
+  <rect x="30" y="350" width="390" height="40" rx="8" fill="#5b4bdb" stroke="#5b4bdb" stroke-width="2" />
+  <text x="436" y="378" font-size="22" font-weight="700" fill="#1b1f2e" text-anchor="start">39px</text>
+</svg>

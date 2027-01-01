@@ -64,6 +64,8 @@ Readers also need room to adjust. WCAG's [text spacing criterion](https://www.w3
 
 Random heading sizes look unplanned. A modular scale multiplies each step by the same ratio, so sizes feel related. With a 1.25 ratio and a 16 px base, the steps are roughly 16, 20, 25, 31 and 39 px. Larger ratios such as 1.333 suit editorial layouts with big headlines; smaller ones such as 1.2 work better in dense interfaces.
 
+![Bars showing a 1.25 type scale from a 16px base: 16, 20, 25, 31 and 39 pixels, each step 1.25 times the last](../../assets/blog/typography-for-the-web-type-scale.svg)
+
 ### Make the Scale Fluid
 
 [`clamp()`](https://developer.mozilla.org/en-US/docs/Web/CSS/clamp) lets a size grow with the viewport between a minimum and a maximum, so you don't need breakpoints for every heading:
