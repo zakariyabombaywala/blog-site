@@ -28,6 +28,8 @@ This guide explains how the API works, the two ways to use it on a content site 
 
 When a transition starts, the browser takes a snapshot of the current state, updates the page, then takes a snapshot of the new state. It builds a tree of pseudo-elements from the two snapshots and animates them with ordinary CSS animations. The [MDN overview of the View Transition API](https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API) and the [CSS specification](https://www.w3.org/TR/css-view-transitions-1/) describe the model in full.
 
+![Four steps of a view transition: snapshot the old page, update it, snapshot the new state, then animate with CSS](../../assets/blog/view-transitions-without-a-framework-four-steps.svg)
+
 The pseudo-elements you'll style most are:
 
 - `::view-transition-old(root)`: the snapshot of the outgoing page.
