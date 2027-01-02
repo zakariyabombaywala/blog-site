@@ -105,7 +105,7 @@ These don't get headlines, but they delete a lot of old code.
 
 [Logical properties](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_logical_properties_and_values) are worth adopting even on English-only sites. `padding-inline` and `margin-block` say what you mean, and the layout flips correctly if the site ever adds Arabic or Hebrew.
 
-[`text-wrap`](https://developer.mozilla.org/en-US/docs/Web/CSS/text-wrap) needs a note. `balance` evens out the line lengths of short blocks such as headings, and browsers limit how many lines it considers, so don't apply it to long paragraphs. `pretty` targets orphaned last words in body text. Both are progressive enhancements: browsers that don't support them simply wrap text normally.
+[`text-wrap`](https://developer.mozilla.org/en-US/docs/Web/CSS/text-wrap) needs a note. `balance` evens out the line lengths of short blocks such as headings, and browsers limit how many lines it considers, so don't apply it to long paragraphs. `pretty` targets orphaned last words in body text. Both are progressive enhancements: browsers that don't support them simply wrap text normally. Our guide to [text-wrap balance vs pretty](/design/css-text-wrap-balance-pretty) covers the line limits and where each value belongs.
 
 Floating UI has its own native route now too: the `popover` attribute covers dropdowns without a positioning library, and our guide to a [popover API dropdown menu](/design/popover-api-accessible-menu) shows how to keep one accessible.
 

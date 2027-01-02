@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 520" width="600" height="520" role="img" aria-label="Decision flow for choosing a text-wrap value">
+<rect x="1" y="1" width="598" height="518" rx="16" fill="#f8f9fc" stroke="#dcdfe8" stroke-width="2"/>
+<text x="24" y="42" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="24" font-weight="700" fill="#1b1f2e">Which text-wrap value?</text>
+<g font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" fill="#1b1f2e">
+<rect x="24" y="66" width="552" height="64" rx="12" fill="#e9e6fc" stroke="#5b4bdb" stroke-width="2"/>
+<text font-size="20" x="44" y="94" font-weight="600">Heading, caption or quote</text>
+<text font-size="20" x="44" y="118" fill="#565d70">Short, about 6 lines or fewer</text>
+<text font-size="20" x="556" y="110" text-anchor="end" font-weight="700" fill="#5b4bdb">balance</text>
+<rect x="24" y="150" width="552" height="64" rx="12" fill="#e9e6fc" stroke="#5b4bdb" stroke-width="2"/>
+<text font-size="20" x="44" y="178" font-weight="600">Body paragraph or list item</text>
+<text font-size="20" x="44" y="202" fill="#565d70">Longer running text</text>
+<text font-size="20" x="556" y="194" text-anchor="end" font-weight="700" fill="#5b4bdb">pretty</text>
+<rect x="24" y="234" width="552" height="64" rx="12" fill="#e9e6fc" stroke="#5b4bdb" stroke-width="2"/>
+<text font-size="20" x="44" y="262" font-weight="600">Editable region</text>
+<text font-size="20" x="44" y="286" fill="#565d70">contenteditable, typing</text>
+<text font-size="20" x="556" y="278" text-anchor="end" font-weight="700" fill="#5b4bdb">stable</text>
+<rect x="24" y="318" width="552" height="64" rx="12" fill="#fdebc4" stroke="#dcdfe8" stroke-width="2"/>
+<text font-size="20" x="44" y="346" font-weight="600">Code, buttons, nav, animated width</text>
+<text font-size="20" x="44" y="370" fill="#565d70">Leave it alone</text>
+<text font-size="20" x="556" y="362" text-anchor="end" font-weight="700">auto</text>
+<text font-size="20" x="24" y="430" fill="#565d70">One value per element:</text>
+<text font-size="20" x="24" y="456" fill="#565d70">set balance on the heading</text>
+<text font-size="20" x="24" y="482" fill="#565d70">and pretty on its paragraph.</text>
+</g>
+</svg>
