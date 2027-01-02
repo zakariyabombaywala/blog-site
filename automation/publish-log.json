@@ -657,5 +657,19 @@
     "sources": 3,
     "live": "yes",
     "note": "Assigned ai (no skips). Cluster: AI workflows (cluster post). Queue topic claude-code-hooks-examples; winnability 6 (narrowed to 'claude code hooks examples'). Editor: FAIL round 1 (1 major, 3 minor), all fixed, not re-reviewed. Pillar link replaced the /ai category link there to stay within the 4-link limit."
+  },
+  {
+    "date": "2027-01-02",
+    "time": "06:49",
+    "run": "morning",
+    "status": "published",
+    "title": "CSS text-wrap: balance vs pretty, and When Each One Helps",
+    "slug": "css-text-wrap-balance-pretty",
+    "category": "design",
+    "url": "https://quillyst.com/design/css-text-wrap-balance-pretty",
+    "words": 1631,
+    "sources": 4,
+    "live": "yes",
+    "note": "Cluster modern-css (cluster post, pillar modern-css-layout-cheatsheet). Winnability 8/10. Editor: FAIL x3 on sourcing details, fixed (Safari 26 verified via WebKit release post); final re-review not re-run. No categories skipped."
   }
 ]
